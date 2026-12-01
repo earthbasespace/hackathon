@@ -80,13 +80,13 @@
         },
         {
           "ad": "three.js",
-          "ne_ise_yarar": "Tarayıcıda 3B gösterim kütüphanesi.",
+          "ne_ise_yarar": "Tarayıcıda 3D gösterim kütüphanesi.",
           "oyunda": "Bu projede: habitatı ve modülleri ekranda gösterir.",
           "url": "https://threejs.org"
         },
         {
           "ad": "Tripo",
-          "ne_ise_yarar": "Metinden ya da görselden 3B model üretir.",
+          "ne_ise_yarar": "Metinden ya da görselden 3D model üretir.",
           "oyunda": "Bu projede: modüllerin dış görünüşünü üretir.",
           "not": "Tripo yürünebilir iç mekân üretmez, dış görünüm üretir. İç mekân, plan ve alan mantığıyla kodda çözülür.",
           "url": "https://developers.tripo3d.ai/tr/docs/cli"

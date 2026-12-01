@@ -1,6 +1,6 @@
 # Habitat Simülasyonu (takım projesi)
 
-> Tarayıcıda çalışan 3B uzay habitatı simülasyonu. Vite + three.js, düz JavaScript.
+> Tarayıcıda çalışan 3D uzay habitatı simülasyonu. Vite + three.js, düz JavaScript.
 > Bu dosya Claude Code'un kurallarıdır (proje kökünde `CLAUDE.md` adıyla durur).
 > Her işten önce oku.
 

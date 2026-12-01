@@ -67,7 +67,7 @@
         {
           "ad": "Tripo 3D",
           "url": "https://www.tripo3d.ai",
-          "not": "3B model üretimi için hesap"
+          "not": "3D model üretimi için hesap"
         }
       ],
       "dosyalar": [
@@ -148,12 +148,12 @@
     {
       "id": 3,
       "ad": "Varlıklar",
-      "kisa": "3B modüller",
-      "amac": "Kendi tasarladığınız modülleri 3B modele çevirmek.",
+      "kisa": "3D modüller",
+      "amac": "Kendi tasarladığınız modülleri 3D modele çevirmek.",
       "yapilacaklar": [
         "Kit zaten Claude Project'inde; yeni sohbette \"Faz 3'e başlıyoruz\" yaz.",
         "Her modül için bir eskiz çiz (kara kalem, boyalı kalem ya da yapay zekâ görseli olabilir).",
-        "Claude Code eskizleri 3B modele çevirir. Önce tek bir modeli dener ve kaç kredi harcanacağını söyler; sonucu tarayıcıda birlikte görürsünüz.",
+        "Claude Code eskizleri 3D modele çevirir. Önce tek bir modeli dener ve kaç kredi harcanacağını söyler; sonucu tarayıcıda birlikte görürsünüz.",
         "Beğenirsen kalan modüller üretilir. Ne kadar kredi harcanabileceğine sen karar verirsin; bu sınır karar günlüğüne yazılır.",
         "Her modelin nasıl üretildiği bir kayıt dosyasına işlenir.",
         "Yedek plan: model beklendiği gibi çıkmazsa basit bloklar (küp, silindir) ve yalnızca 1–2 Tripo modeli kullanılır.",
@@ -161,7 +161,7 @@
         "Not: Modüller hareketsizdir, animasyon gerekmez. İç mekân modellenmez; plan ve alan mantığıyla çözülür."
       ],
       "bitti_sayilir": [
-        "Seçilen modüller 3B olarak sahnede görünüyor.",
+        "Seçilen modüller 3D olarak sahnede görünüyor.",
         "Modellerin kaydı tutuldu.",
         "Harcanan kredi not edildi."
       ],

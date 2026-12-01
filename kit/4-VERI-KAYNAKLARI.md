@@ -29,8 +29,8 @@
 
 ## Araçlar
 - **Claude:** fikir, araştırma ve kodlama yardımcısı.
-- **three.js** (https://threejs.org): tarayıcıda 3B gösterim kütüphanesi.
-- **Tripo** (https://developers.tripo3d.ai/tr/docs/cli): metin veya görselden 3B model. Not: yürünebilir iç mekân üretmez.
+- **three.js** (https://threejs.org): tarayıcıda 3D gösterim kütüphanesi.
+- **Tripo** (https://developers.tripo3d.ai/tr/docs/cli): metin veya görselden 3D model. Not: yürünebilir iç mekân üretmez.
 
 ## Bölgeye göre neyi nerede arayacaksın (öneri)
 - **Güneş/radyasyon olayı:** DONKI'de bir tarih aralığı seç, olay kayıtlarını çek.

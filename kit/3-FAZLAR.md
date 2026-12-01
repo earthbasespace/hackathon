@@ -45,8 +45,8 @@ Tripo komutları sürüme göre değişebilir. Kaynak: Tripo CLI resmî belgesi
 **Not:** Gerçek veriden gelen kuralı ve takımın uydurduğu oyun kuralını ayrı sütunlarda yaz.
 **Bitti sayılır:** Kural tablosu (`kurallar.md`) ve ekran taslağı hazır · takım onayladı · kararlar günlükte.
 
-## Faz 3 · Varlıklar (3B modeller)
-**Amaç:** Kendi tasarladığınız modülleri 3B modele çevirmek.
+## Faz 3 · Varlıklar (3D modeller)
+**Amaç:** Kendi tasarladığınız modülleri 3D modele çevirmek.
 **Başlangıçta:** `tripo doctor` ve `tripo balance` tekrar çalıştır.
 **Yapılacaklar**
 1. Her modül için eskiz çiz (kara kalem, boyalı kalem, Flow/Gemini görseli olabilir) ve `eskizler/` içine koy.

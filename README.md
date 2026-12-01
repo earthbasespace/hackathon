@@ -2,7 +2,7 @@
 
 **Siteyi aç:** [https://earthbasespace.github.io/hackathon/](https://earthbasespace.github.io/hackathon/)
 
-Mimarlık öğrencilerinin bir haftada NASA verisine dayanan, tarayıcıda çalışan 3B bir habitat simülasyonu yapması için 4 sayfalık statik rehber site.
+Mimarlık öğrencilerinin bir haftada NASA verisine dayanan, tarayıcıda çalışan 3D bir habitat simülasyonu yapması için 4 sayfalık statik rehber site.
 
 ## Yapı
 

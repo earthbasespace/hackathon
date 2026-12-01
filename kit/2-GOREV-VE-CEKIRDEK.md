@@ -5,7 +5,7 @@
 
 ## 1. Görev
 
-Bir uzay habitatı simülasyonu tasarlayıp **tarayıcıda çalışan 3B bir uygulama** olarak yapıyorsunuz.
+Bir uzay habitatı simülasyonu tasarlayıp **tarayıcıda çalışan 3D bir uygulama** olarak yapıyorsunuz.
 
 **Kitle:** üniversite ve doktora öğrencileri, akademisyenler. Ürün bir çocuk oyunu değil;
 yerleşim kararlarının sonuçlarını gösteren bir **simülasyon / tasarım test aracı**. Puan, süre
