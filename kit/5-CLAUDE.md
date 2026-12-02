@@ -106,7 +106,14 @@ Akış: **girdi → işlem → sim yeni durum üretir → sahne ve arayüz onu �
 ## Her özellikten sonra
 - `npm run build` çalıştır, hata varsa düzelt.
 - Çalışan sayfanın **ekran görüntüsünü al** ve gerçekten baktıktan sonra "tamam" de. Görmediğin şeyi "çalışıyor" diye bildirme.
-- Faz sonunda `devir-notu.md`'yi güncelle (şablon `kit/1-DANISMAN-TALIMATI.md` sonunda) ve `git commit` at (yerel). Sonra kullanıcıya söyle: "Yeni oturum aç, aynı klasörü seç ve `Faz X'e başlıyoruz. devir-notu.md dosyasını oku.` yaz." Aynı oturumda sıradaki faza geçme.
+- Faz sonunda `git commit` at (yerel).
+
+## Faz bitiş promptu gelince
+Kullanıcı Claude sohbetten aldığı "Faz X bitti. devir-notu.md dosyasını güncelle…" promptunu yapıştırınca:
+1. `devir-notu.md`'yi güncelle: **sıfırdan yazma**, mevcut içerik kalsın; bu faz için yeni bir başlık ekle (ne yapıldı, kararlar, sıradaki adım; en fazla 5-6 satır). Şablon `kit/1-DANISMAN-TALIMATI.md` sonunda.
+2. Dosyanın tamamını panoya kopyala (Windows'ta `clip`, Mac'te `pbcopy`) ve ekrana da yaz.
+3. Kullanıcıya söyle: "Notu kopyaladım. Claude Code'da yeni oturum aç, Claude sohbette de yeni sohbet aç."
+Aynı oturumda sıradaki faza geçme. Tek devir notu `devir-notu.md`'dir ve onu yalnızca sen yazarsın.
 
 ## Yayın (Faz 7)
 GitHub Pages. Kullanıcı `gh auth login` ile giriş yaptıysa depoyu sen oluştur ve yayınla; yapmadıysa girişi nasıl yapacağını anlat. Push ve yayın için her seferinde onay iste.

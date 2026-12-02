@@ -1,6 +1,6 @@
 {
   "baslik": "Yol haritası",
-  "giris": "Sekiz faz, sekiz durak. Fazlar gün değil, çalışma aşamasıdır; takım hızına göre bir fazda birkaç saat ya da bir gün geçebilir. Her fazın sonunda: tarayıcıda dene, \"bitti sayılır\" maddelerini kontrol et, sohbetten devir notu al, fazı burada işaretle, yeni sohbet ve yeni Claude Code oturumu aç.",
+  "giris": "Sekiz faz, sekiz durak. Fazlar gün değil, çalışma aşamasıdır; takım hızına göre bir fazda birkaç saat ya da bir gün geçebilir. Her fazın sonunda: tarayıcıda dene, \"bitti sayılır\" maddelerini kontrol et, fazı burada işaretle, fazın sonundaki \"Faz bitti\" adımlarını uygula.",
   "anlatim_notu": "Bu fazdaki teknik adımları zamanı geldiğinde Claude Code sana açıklar ve senin adına yapar. Senden beklenen, karar kartlarında seçim yapmaktır.",
   "fazlar": [
     {
@@ -16,7 +16,7 @@
         "Kit dosyalarını Claude Project'in dosya bölümüne ekle (sohbete değil). Aynı 5 dosyayı bilgisayardaki boş proje klasörüne sürükle; düzenlemeyi Claude Code yapar.",
         "GitHub hesabını aç (ücretsiz).",
         "Tripo hesabını tripo3d.ai'den aç (ücretsiz). Model üretimi komut satırı (API) kredisiyle yapılır: Tripo Developer sayfasından başlangıç için yaklaşık 10 dolarlık kredi yükle (takım başına bir kişi yükleyebilir). Web üyeliğinin kredisi bu işe geçmez. Girişi Claude Code tarayıcıdan yaptırır; sana bir kod gösterir, kodu eşleştirip izin verirsin. Anahtar kopyalamana gerek yok.",
-        "Proje klasörünü Claude Code'da seç ve danışmanın verdiği başlangıç komutunu Claude Code'a ver. Eksik programları ve Tripo'yu o kurar ve test eder; senden yalnızca onay ister.",
+        "Proje klasörünü Claude Code'da seç ve Claude sohbetin verdiği başlangıç komutunu Claude Code'a ver. Eksik programları ve Tripo'yu o kurar ve test eder; senden yalnızca onay ister.",
         "Karar kartı: bilgisayardaki işleri Claude Code mu yapsın, sen mi yapacaksın?"
       ],
       "bitti_sayilir": [
@@ -132,8 +132,9 @@
         "baslik": "Faz bitti, şimdi ne yapacaksın?",
         "not": "Bu adımları Claude sohbetin de sana söyleyecek. Söylemezse bu listeyi kendin uygula.",
         "adimlar": [
-          "Claude Code'a \"devir-notu.md dosyasını güncelle\" de.",
-          "Claude sohbetinde (proje içinde) yeni sohbet aç. İlk mesaj: \"Faz 2'ye başlıyoruz.\"",
+          "Fazın çıktısını Claude sohbete göster. Bitti derse verdiği promptu Claude Code'a yapıştır.",
+          "Claude Code devir notunu günceller ve kopyalar.",
+          "Claude sohbette yeni sohbet aç: \"Faz 2'ye başlıyoruz.\" yaz, Ctrl+V yap.",
           "Claude Code'da yeni oturum aç, aynı proje klasörünü seç. İlk mesaj: \"Faz 2'ye başlıyoruz. devir-notu.md dosyasını oku.\""
         ],
         "neden": "Uzun sohbetler yavaşlar ve karışır. Not dosyası sayesinde hiçbir şey kaybolmaz."
@@ -164,8 +165,9 @@
         "baslik": "Faz bitti, şimdi ne yapacaksın?",
         "not": "Bu adımları Claude sohbetin de sana söyleyecek. Söylemezse bu listeyi kendin uygula.",
         "adimlar": [
-          "Claude Code'a \"devir-notu.md dosyasını güncelle\" de.",
-          "Claude sohbetinde (proje içinde) yeni sohbet aç. İlk mesaj: \"Faz 3'e başlıyoruz.\"",
+          "Fazın çıktısını Claude sohbete göster. Bitti derse verdiği promptu Claude Code'a yapıştır.",
+          "Claude Code devir notunu günceller ve kopyalar.",
+          "Claude sohbette yeni sohbet aç: \"Faz 3'e başlıyoruz.\" yaz, Ctrl+V yap.",
           "Claude Code'da yeni oturum aç, aynı proje klasörünü seç. İlk mesaj: \"Faz 3'e başlıyoruz. devir-notu.md dosyasını oku.\""
         ],
         "neden": "Uzun sohbetler yavaşlar ve karışır. Not dosyası sayesinde hiçbir şey kaybolmaz."
@@ -179,8 +181,8 @@
       "yapilacaklar": [
         "Kit zaten Claude Project'inde; yeni sohbette \"Faz 3'e başlıyoruz\" yaz.",
         "Üssün tamamını tek görselle Tripo'ya verme. Her modül ayrı ayrı, sırayla üretilir. 10 modülün hepsi Tripo ile üretilir (bağlam modülleri dahil); oyuncu simülasyonda istediğini ekler.",
-        "1. Karar kartı (danışman sorar): 10 modüllük liste onaylanır: 3 zorunlu, 5 isteğe bağlı, 2 ek. Adları ve isteğe bağlı / ek modülleri takım değiştirebilir; sayı 10 kalır. Her modülün amacı kısaca yazılır.",
-        "2. Danışman her modül için (örneğin Sera) örnek bir görsel promptu verir. Olduğu gibi kullanabilir ya da düzenleyebilirsiniz.",
+        "1. Karar kartı (Claude sohbet sorar): 10 modüllük liste onaylanır: 3 zorunlu, 5 isteğe bağlı, 2 ek. Adları ve isteğe bağlı / ek modülleri takım değiştirebilir; sayı 10 kalır. Her modülün amacı kısaca yazılır.",
+        "2. Claude sohbet her modül için (örneğin Sera) örnek bir görsel promptu verir. Olduğu gibi kullanabilir ya da düzenleyebilirsiniz.",
         "3. Promptu görsel üretim aracına (Flow, ya da isterseniz Gemini) götürün ve çıkan görseli Claude Code'a verin. Kendi çizdiğiniz bir eskiz de olur.",
         "4. Claude Code görseli inceler. Fazla karmaşıksa \"bunu sadeleştirelim\" der ve daha basit yeni bir prompt önerir; yeni görseli üretirsiniz.",
         "5. Görsel uygunsa Claude Code Tripo ile 3D modele çevirir ve dosyayı kendisi `varliklar/` klasörüne koyar. Elle indirip sürüklemeniz gerekmez. İpucu: önce standart doku, HD doku yalnızca son modellerde.",
@@ -203,8 +205,9 @@
         "baslik": "Faz bitti, şimdi ne yapacaksın?",
         "not": "Bu adımları Claude sohbetin de sana söyleyecek. Söylemezse bu listeyi kendin uygula.",
         "adimlar": [
-          "Claude Code'a \"devir-notu.md dosyasını güncelle\" de.",
-          "Claude sohbetinde (proje içinde) yeni sohbet aç. İlk mesaj: \"Faz 4'e başlıyoruz.\"",
+          "Fazın çıktısını Claude sohbete göster. Bitti derse verdiği promptu Claude Code'a yapıştır.",
+          "Claude Code devir notunu günceller ve kopyalar.",
+          "Claude sohbette yeni sohbet aç: \"Faz 4'e başlıyoruz.\" yaz, Ctrl+V yap.",
           "Claude Code'da yeni oturum aç, aynı proje klasörünü seç. İlk mesaj: \"Faz 4'e başlıyoruz. devir-notu.md dosyasını oku.\""
         ],
         "neden": "Uzun sohbetler yavaşlar ve karışır. Not dosyası sayesinde hiçbir şey kaybolmaz."
@@ -236,8 +239,9 @@
         "baslik": "Faz bitti, şimdi ne yapacaksın?",
         "not": "Bu adımları Claude sohbetin de sana söyleyecek. Söylemezse bu listeyi kendin uygula.",
         "adimlar": [
-          "Claude Code'a \"devir-notu.md dosyasını güncelle\" de.",
-          "Claude sohbetinde (proje içinde) yeni sohbet aç. İlk mesaj: \"Faz 5'e başlıyoruz.\"",
+          "Fazın çıktısını Claude sohbete göster. Bitti derse verdiği promptu Claude Code'a yapıştır.",
+          "Claude Code devir notunu günceller ve kopyalar.",
+          "Claude sohbette yeni sohbet aç: \"Faz 5'e başlıyoruz.\" yaz, Ctrl+V yap.",
           "Claude Code'da yeni oturum aç, aynı proje klasörünü seç. İlk mesaj: \"Faz 5'e başlıyoruz. devir-notu.md dosyasını oku.\""
         ],
         "neden": "Uzun sohbetler yavaşlar ve karışır. Not dosyası sayesinde hiçbir şey kaybolmaz."
@@ -267,8 +271,9 @@
         "baslik": "Faz bitti, şimdi ne yapacaksın?",
         "not": "Bu adımları Claude sohbetin de sana söyleyecek. Söylemezse bu listeyi kendin uygula.",
         "adimlar": [
-          "Claude Code'a \"devir-notu.md dosyasını güncelle\" de.",
-          "Claude sohbetinde (proje içinde) yeni sohbet aç. İlk mesaj: \"Faz 6'ya başlıyoruz.\"",
+          "Fazın çıktısını Claude sohbete göster. Bitti derse verdiği promptu Claude Code'a yapıştır.",
+          "Claude Code devir notunu günceller ve kopyalar.",
+          "Claude sohbette yeni sohbet aç: \"Faz 6'ya başlıyoruz.\" yaz, Ctrl+V yap.",
           "Claude Code'da yeni oturum aç, aynı proje klasörünü seç. İlk mesaj: \"Faz 6'ya başlıyoruz. devir-notu.md dosyasını oku.\""
         ],
         "neden": "Uzun sohbetler yavaşlar ve karışır. Not dosyası sayesinde hiçbir şey kaybolmaz."
@@ -296,8 +301,9 @@
         "baslik": "Faz bitti, şimdi ne yapacaksın?",
         "not": "Bu adımları Claude sohbetin de sana söyleyecek. Söylemezse bu listeyi kendin uygula.",
         "adimlar": [
-          "Claude Code'a \"devir-notu.md dosyasını güncelle\" de.",
-          "Claude sohbetinde (proje içinde) yeni sohbet aç. İlk mesaj: \"Faz 7'ye başlıyoruz.\"",
+          "Fazın çıktısını Claude sohbete göster. Bitti derse verdiği promptu Claude Code'a yapıştır.",
+          "Claude Code devir notunu günceller ve kopyalar.",
+          "Claude sohbette yeni sohbet aç: \"Faz 7'ye başlıyoruz.\" yaz, Ctrl+V yap.",
           "Claude Code'da yeni oturum aç, aynı proje klasörünü seç. İlk mesaj: \"Faz 7'ye başlıyoruz. devir-notu.md dosyasını oku.\""
         ],
         "neden": "Uzun sohbetler yavaşlar ve karışır. Not dosyası sayesinde hiçbir şey kaybolmaz."
@@ -328,7 +334,7 @@
         "baslik": "Çalışma bitti, şimdi ne yapacaksın?",
         "adimlar": [
           "Claude Code'a \"devir-notu.md dosyasını güncelle\" de.",
-          "Sıradaki faz yok; yeni sohbet ya da yeni Code oturumu açmana gerek yok.",
+          "Sıradaki faz yok; yeni sohbet ya da yeni Claude Code oturumu açmana gerek yok.",
           "Teslim adımlarına bak (Görev sayfası, \"Ne teslim edilir?\")."
         ]
       }

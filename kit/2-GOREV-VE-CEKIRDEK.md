@@ -1,6 +1,6 @@
 # 2 · Görev ve Çekirdek Kurallar
 
-> Hem Claude sohbeti hem Claude Code bu dosyayı okur. Buradaki sayıların çoğu
+> Hem Claude sohbet hem Claude Code bu dosyayı okur. Buradaki sayıların çoğu
 > **başlangıç değeridir**; takım karar kartlarıyla değiştirir.
 
 ## 1. Görev

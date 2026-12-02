@@ -4,8 +4,8 @@
 > bir fazda birkaç saat ya da bir gün geçirebilir. Faz eklenebilir ya da çıkarılabilir; bunu
 > karar günlüğüne yaz.
 >
-> Her fazın sonunda: tarayıcıda dene → "bitti sayılır" maddelerini kontrol et → sohbetten
-> **devir notu** al → siteden fazı işaretle → yeni sohbet ve yeni Claude Code oturumu aç.
+> Her fazın sonunda: tarayıcıda dene → "bitti sayılır" maddelerini kontrol et → fazın sonundaki
+> **"Faz bitti"** adımlarını uygula → siteden fazı işaretle.
 
 Tripo komutları sürüme göre değişebilir. Kaynak: Tripo CLI resmî belgesi
 (https://developers.tripo3d.com/en/docs/cli.md). Kitteki komutla resmî belge ya da
@@ -19,7 +19,7 @@ Tripo komutları sürüme göre değişebilir. Kaynak: Tripo CLI resmî belgesi
 **Yapılacaklar**
 1. GitHub hesabı aç (ücretsiz). Tripo hesabını **tripo3d.ai**'den aç (ücretsiz). Model üretimi komut satırı (API) kredisiyle yapılır: Tripo Developer sayfasından başlangıç için yaklaşık 10 dolarlık kredi yükle (takım başına bir kişi yükleyebilir). Web üyeliğinin kredisi bu işe geçmez.
 2. Claude **Project** oluştur ve 5 kit dosyasını Project'in **dosya (knowledge) bölümüne** ekle; sohbete değil (bkz. 1-DANISMAN-TALIMATI.md).
-3. Boş bir proje klasörü aç, Code'da seç, aynı 5 dosyayı klasöre olduğu gibi sürükle. Danışmanın verdiği başlangıç promptunu Code'a ver. Dosyaları düzenlemeyi Code yapar (`5-CLAUDE.md` → kökte `CLAUDE.md`, diğerleri → `kit/`).
+3. Boş bir proje klasörü aç, Code'da seç, aynı 5 dosyayı klasöre olduğu gibi sürükle. Claude sohbetin verdiği başlangıç promptunu Code'a ver. Dosyaları düzenlemeyi Code yapar (`5-CLAUDE.md` → kökte `CLAUDE.md`, diğerleri → `kit/`).
 4. **Eksik programları Claude Code kendisi kurar** (Node.js 20+, Git, GitHub CLI; Windows'ta `winget` ile). Python gerekmez. Kurulumdan sonra Claude Desktop'ı kapatıp yeniden aç, Code aynı klasörde devam eder.
 5. **Tripo CLI'yi kur** ve test et (Claude Code yapar):
    - Kurulum: `npm install -g tripo-cli` (Node.js 20+ gerekir).
@@ -41,9 +41,10 @@ Tripo komutları sürüme göre değişebilir. Kaynak: Tripo CLI resmî belgesi
 
 > **Faz bitti, şimdi ne yapacaksın?**
 > (Bu adımları Claude sohbetin de sana söyleyecek. Söylemezse bu listeyi kendin uygula.)
-> 1. Claude Code'a "devir-notu.md dosyasını güncelle" de.
-> 2. Claude sohbetinde (proje içinde) yeni sohbet aç. İlk mesaj: "Faz 2'ye başlıyoruz."
-> 3. Claude Code'da yeni oturum aç, aynı proje klasörünü seç. İlk mesaj: "Faz 2'ye başlıyoruz. devir-notu.md dosyasını oku."
+> 1. Fazın çıktısını Claude sohbete göster. Bitti derse verdiği promptu Claude Code'a yapıştır.
+> 2. Claude Code devir notunu günceller ve kopyalar.
+> 3. Claude sohbette yeni sohbet aç: "Faz 2'ye başlıyoruz." yaz, Ctrl+V yap.
+> 4. Claude Code'da yeni oturum aç, aynı proje klasörünü seç. İlk mesaj: "Faz 2'ye başlıyoruz. devir-notu.md dosyasını oku."
 >
 > Neden? Uzun sohbetler yavaşlar ve karışır. Not dosyası sayesinde hiçbir şey kaybolmaz.
 
@@ -55,9 +56,10 @@ Tripo komutları sürüme göre değişebilir. Kaynak: Tripo CLI resmî belgesi
 
 > **Faz bitti, şimdi ne yapacaksın?**
 > (Bu adımları Claude sohbetin de sana söyleyecek. Söylemezse bu listeyi kendin uygula.)
-> 1. Claude Code'a "devir-notu.md dosyasını güncelle" de.
-> 2. Claude sohbetinde (proje içinde) yeni sohbet aç. İlk mesaj: "Faz 3'e başlıyoruz."
-> 3. Claude Code'da yeni oturum aç, aynı proje klasörünü seç. İlk mesaj: "Faz 3'e başlıyoruz. devir-notu.md dosyasını oku."
+> 1. Fazın çıktısını Claude sohbete göster. Bitti derse verdiği promptu Claude Code'a yapıştır.
+> 2. Claude Code devir notunu günceller ve kopyalar.
+> 3. Claude sohbette yeni sohbet aç: "Faz 3'e başlıyoruz." yaz, Ctrl+V yap.
+> 4. Claude Code'da yeni oturum aç, aynı proje klasörünü seç. İlk mesaj: "Faz 3'e başlıyoruz. devir-notu.md dosyasını oku."
 >
 > Neden? Uzun sohbetler yavaşlar ve karışır. Not dosyası sayesinde hiçbir şey kaybolmaz.
 
@@ -67,8 +69,8 @@ Tripo komutları sürüme göre değişebilir. Kaynak: Tripo CLI resmî belgesi
 **Önemli:** Üssün tamamı tek görselle Tripo'ya verilmez. Her modül ayrı ayrı, sırayla üretilir. **10 modülün hepsi** Tripo ile üretilir (bağlam modülleri dahil); oyuncu simülasyonda istediğini ekler.
 
 **Adım adım (kim ne sorar, kim ne yapar)**
-1. **Modül listesi (danışman sorar).** Danışman karar kartıyla 10 modüllük listeyi onaylatır: 3 zorunlu (yaşam desteği, güç, uyku / özel yaşam alanı), 5 isteğe bağlı verim modülü, 2 ek bağlam modülü (bkz. 2-GOREV-VE-CEKIRDEK.md). Takım adları ve isteğe bağlı / ek modülleri değiştirebilir; sayı 10 kalır. Her modülün amacı bir cümleyle yazılır, liste karar günlüğüne işlenir.
-2. **Görsel promptu (danışman verir).** Sıradaki modül için (örnek: Sera) danışman kısa bir görsel promptu yazar. Takım olduğu gibi kullanır ya da düzenler.
+1. **Modül listesi (Claude sohbet sorar).** Claude sohbet karar kartıyla 10 modüllük listeyi onaylatır: 3 zorunlu (yaşam desteği, güç, uyku / özel yaşam alanı), 5 isteğe bağlı verim modülü, 2 ek bağlam modülü (bkz. 2-GOREV-VE-CEKIRDEK.md). Takım adları ve isteğe bağlı / ek modülleri değiştirebilir; sayı 10 kalır. Her modülün amacı bir cümleyle yazılır, liste karar günlüğüne işlenir.
+2. **Görsel promptu (Claude sohbet verir).** Sıradaki modül için (örnek: Sera) Claude sohbet kısa bir görsel promptu yazar. Takım olduğu gibi kullanır ya da düzenler.
 3. **Görseli üret (takım yapar).** Takım promptu görsel üretim aracına (Flow; isteyen Gemini) verir ve çıkan görseli Claude Code'a verir. Kendi çizdikleri bir eskiz de olur (kara kalem, boyalı kalem). Claude Code görseli `eskizler/` içine kendisi kaydeder.
 4. **Görseli incele (Claude Code yapar).** Claude Code görsele bakar ve takıma sade bir cümleyle söyler: "Bu görsel modele çevrilmeye uygun" ya da "Bu fazla karmaşık, sadeleştirelim." Karmaşıksa daha basit yeni bir prompt önerir; takım yeni görseli üretir ve 3. adıma dönülür.
 5. **Modele çevir (Claude Code yapar).** Tripo CLI **görselden model üretmeyi** destekler (örneğin `tripo make eskizler/sera.png`); Code komutun güncel biçimini `tripo docs --topic commands/make` ile doğrular. Önce `--dry-run` ile kredi tahmini alır, takıma söyler ve onay ister. Onay gelince modeli üretir, GLB olarak **kendisi** `varliklar/` içine koyar; takımdan dosyayı elle indirip sürüklemesini istemez. Poligonu yaklaşık **25 bin üçgen** civarında tutar (tarayıcı yavaşlamasın). **İpucu:** önce standart doku; HD doku yalnızca son modellerde (Code seçeneğin güncel adını `tripo docs` ile doğrular). Modeli tarayıcıda takıma gösterir.
@@ -83,9 +85,10 @@ Tripo komutları sürüme göre değişebilir. Kaynak: Tripo CLI resmî belgesi
 
 > **Faz bitti, şimdi ne yapacaksın?**
 > (Bu adımları Claude sohbetin de sana söyleyecek. Söylemezse bu listeyi kendin uygula.)
-> 1. Claude Code'a "devir-notu.md dosyasını güncelle" de.
-> 2. Claude sohbetinde (proje içinde) yeni sohbet aç. İlk mesaj: "Faz 4'e başlıyoruz."
-> 3. Claude Code'da yeni oturum aç, aynı proje klasörünü seç. İlk mesaj: "Faz 4'e başlıyoruz. devir-notu.md dosyasını oku."
+> 1. Fazın çıktısını Claude sohbete göster. Bitti derse verdiği promptu Claude Code'a yapıştır.
+> 2. Claude Code devir notunu günceller ve kopyalar.
+> 3. Claude sohbette yeni sohbet aç: "Faz 4'e başlıyoruz." yaz, Ctrl+V yap.
+> 4. Claude Code'da yeni oturum aç, aynı proje klasörünü seç. İlk mesaj: "Faz 4'e başlıyoruz. devir-notu.md dosyasını oku."
 >
 > Neden? Uzun sohbetler yavaşlar ve karışır. Not dosyası sayesinde hiçbir şey kaybolmaz.
 
@@ -97,9 +100,10 @@ Tripo komutları sürüme göre değişebilir. Kaynak: Tripo CLI resmî belgesi
 
 > **Faz bitti, şimdi ne yapacaksın?**
 > (Bu adımları Claude sohbetin de sana söyleyecek. Söylemezse bu listeyi kendin uygula.)
-> 1. Claude Code'a "devir-notu.md dosyasını güncelle" de.
-> 2. Claude sohbetinde (proje içinde) yeni sohbet aç. İlk mesaj: "Faz 5'e başlıyoruz."
-> 3. Claude Code'da yeni oturum aç, aynı proje klasörünü seç. İlk mesaj: "Faz 5'e başlıyoruz. devir-notu.md dosyasını oku."
+> 1. Fazın çıktısını Claude sohbete göster. Bitti derse verdiği promptu Claude Code'a yapıştır.
+> 2. Claude Code devir notunu günceller ve kopyalar.
+> 3. Claude sohbette yeni sohbet aç: "Faz 5'e başlıyoruz." yaz, Ctrl+V yap.
+> 4. Claude Code'da yeni oturum aç, aynı proje klasörünü seç. İlk mesaj: "Faz 5'e başlıyoruz. devir-notu.md dosyasını oku."
 >
 > Neden? Uzun sohbetler yavaşlar ve karışır. Not dosyası sayesinde hiçbir şey kaybolmaz.
 
@@ -111,9 +115,10 @@ Tripo komutları sürüme göre değişebilir. Kaynak: Tripo CLI resmî belgesi
 
 > **Faz bitti, şimdi ne yapacaksın?**
 > (Bu adımları Claude sohbetin de sana söyleyecek. Söylemezse bu listeyi kendin uygula.)
-> 1. Claude Code'a "devir-notu.md dosyasını güncelle" de.
-> 2. Claude sohbetinde (proje içinde) yeni sohbet aç. İlk mesaj: "Faz 6'ya başlıyoruz."
-> 3. Claude Code'da yeni oturum aç, aynı proje klasörünü seç. İlk mesaj: "Faz 6'ya başlıyoruz. devir-notu.md dosyasını oku."
+> 1. Fazın çıktısını Claude sohbete göster. Bitti derse verdiği promptu Claude Code'a yapıştır.
+> 2. Claude Code devir notunu günceller ve kopyalar.
+> 3. Claude sohbette yeni sohbet aç: "Faz 6'ya başlıyoruz." yaz, Ctrl+V yap.
+> 4. Claude Code'da yeni oturum aç, aynı proje klasörünü seç. İlk mesaj: "Faz 6'ya başlıyoruz. devir-notu.md dosyasını oku."
 >
 > Neden? Uzun sohbetler yavaşlar ve karışır. Not dosyası sayesinde hiçbir şey kaybolmaz.
 
@@ -124,9 +129,10 @@ Tripo komutları sürüme göre değişebilir. Kaynak: Tripo CLI resmî belgesi
 
 > **Faz bitti, şimdi ne yapacaksın?**
 > (Bu adımları Claude sohbetin de sana söyleyecek. Söylemezse bu listeyi kendin uygula.)
-> 1. Claude Code'a "devir-notu.md dosyasını güncelle" de.
-> 2. Claude sohbetinde (proje içinde) yeni sohbet aç. İlk mesaj: "Faz 7'ye başlıyoruz."
-> 3. Claude Code'da yeni oturum aç, aynı proje klasörünü seç. İlk mesaj: "Faz 7'ye başlıyoruz. devir-notu.md dosyasını oku."
+> 1. Fazın çıktısını Claude sohbete göster. Bitti derse verdiği promptu Claude Code'a yapıştır.
+> 2. Claude Code devir notunu günceller ve kopyalar.
+> 3. Claude sohbette yeni sohbet aç: "Faz 7'ye başlıyoruz." yaz, Ctrl+V yap.
+> 4. Claude Code'da yeni oturum aç, aynı proje klasörünü seç. İlk mesaj: "Faz 7'ye başlıyoruz. devir-notu.md dosyasını oku."
 >
 > Neden? Uzun sohbetler yavaşlar ve karışır. Not dosyası sayesinde hiçbir şey kaybolmaz.
 
@@ -138,5 +144,5 @@ Tripo komutları sürüme göre değişebilir. Kaynak: Tripo CLI resmî belgesi
 
 > **Çalışma bitti, şimdi ne yapacaksın?**
 > 1. Claude Code'a "devir-notu.md dosyasını güncelle" de.
-> 2. Sıradaki faz yok; yeni sohbet ya da yeni Code oturumu açmana gerek yok.
+> 2. Sıradaki faz yok; yeni sohbet ya da yeni Claude Code oturumu açmana gerek yok.
 > 3. Teslim adımlarına bak (2-GOREV-VE-CEKIRDEK.md, "Teslim").

@@ -33,11 +33,11 @@
       },
       {
         "baslik": "Başlangıç kitini al",
-        "metin": "Beş kit dosyasını indir, Claude'da bir Project'e ekle. Kit, sohbeti danışman ve Claude Code'u kod yazan olarak kurar."
+        "metin": "Beş kit dosyasını indir, Claude'da bir Project'e ekle. Kit, Claude sohbeti yol gösteren, Claude Code'u kod yazan olarak kurar."
       },
       {
         "baslik": "Fazları takımınla yürüt",
-        "metin": "Sekiz fazın her birinde danışman karar kartlarıyla sorar, siz seçersiniz; Claude Code uygular, siz çıktıyı \"bitti sayılır\" listesiyle kontrol edersiniz."
+        "metin": "Sekiz fazın her birinde Claude sohbet karar kartlarıyla sorar, siz seçersiniz; Claude Code uygular, siz çıktıyı \"bitti sayılır\" listesiyle kontrol edersiniz."
       },
       {
         "baslik": "Fazı bitirince işaretle",
@@ -120,14 +120,14 @@
         "bloklar": [
           {
             "tur": "p",
-            "metin": "Teknik işi Claude Code yapar. Sizin işiniz karar vermek, çıktıyı görmek ve düzelttirmek. Her fazda Claude sohbeti (danışman) size karar kartları sorar; önerisi hazır olur ama kendi seçeneğinizi yazabilirsiniz. Özgünlük kararlarınızdan gelir: bölge, kurallar, yapı tasarımları."
+            "metin": "Teknik işi Claude Code yapar. Sizin işiniz karar vermek, çıktıyı görmek ve düzelttirmek. Her fazda Claude sohbet size karar kartları sorar; önerisi hazır olur ama kendi seçeneğinizi yazabilirsiniz. Özgünlük kararlarınızdan gelir: bölge, kurallar, yapı tasarımları."
           },
           {
             "tur": "liste",
             "ogeler": [
-              "Claude sohbeti danışmandır: kararları netleştirir, Claude Code'a verilecek promptu yazar, çıktıyı eleştirir.",
+              "Claude sohbet yol gösterir: kararları netleştirir, Claude Code'a verilecek promptu yazar, çıktıyı eleştirir.",
               "Claude Code kodu yazar ve verilen kararları karar günlüğüne (`karar-gunlugu.md`) işler.",
-              "Her faz sonunda devir notu (`devir-notu.md`) yazılır; yeni faz yeni bir sohbette başlar."
+              "Her faz sonunda Claude Code devir notunu (`devir-notu.md`) günceller; yeni faz hem Claude sohbette hem Claude Code'da yeni oturumla başlar."
             ]
           }
         ]
@@ -543,7 +543,7 @@
         "bloklar": [
           {
             "tur": "p",
-            "metin": "Her takım 10 kişiden oluşur. Kod editörü (Claude Code'u çalıştıran kişi) genelde tek kişidir; diğerleri araştırır, çizer, test eder. Claude sohbeti başka bir üyenin hesabında açılırsa o kişi devir notunu yapıştırarak kaldığı yerden devam eder."
+            "metin": "Her takım 10 kişiden oluşur. Kod editörü (Claude Code'u çalıştıran kişi) genelde tek kişidir; diğerleri araştırır, çizer, test eder. Claude sohbet başka bir üyenin hesabında açılırsa o kişi `devir-notu.md` içeriğini yapıştırarak kaldığı yerden devam eder."
           },
           {
             "tur": "tablo",

@@ -112,7 +112,7 @@
         {
           "ad": "Claude",
           "ne_ise_yarar": "Fikir, araştırma ve kodlama yardımcısı.",
-          "oyunda": "Bu projede: sohbet danışmandır (karar kartları, promptlar, eleştiri); kodu Claude Code yazar.",
+          "oyunda": "Bu projede: Claude sohbet yol gösterir (karar kartları, promptlar, eleştiri); kodu Claude Code yazar.",
           "url": "https://claude.ai"
         },
         {
@@ -152,7 +152,7 @@
           "yakinda": false,
           "genis": true,
           "ne_ise_yarar": "Takımın Claude sohbetine ve Claude Code'a verdiği beş dosya. Çalışmanın asıl kaynağı budur; sitedeki metinle çelişirse kit geçerlidir.",
-          "oyunda": "Sohbeti danışman, Claude Code'u kod yazan olarak kurar; fazlar, kurallar ve veri kaynakları iki tarafta da aynı olur.",
+          "oyunda": "Claude sohbeti yol gösteren, Claude Code'u kod yazan olarak kurar; fazlar, kurallar ve veri kaynakları iki tarafta da aynı olur.",
           "dosyalar": [
             {
               "ad": "1-DANISMAN-TALIMATI.md",
@@ -184,7 +184,7 @@
             "Kiti indir (.zip) ve aç; ya da 5 dosyayı tek tek indir.",
             "Claude'da yeni bir Project aç, dosyaları projeye ekle.",
             "Boş proje klasörünü Claude Code'da seç, dosyaları klasöre sürükle.",
-            "Danışmanın (Claude sohbeti) verdiği ilk promptu Claude Code'a ver."
+            "Claude sohbetin verdiği ilk promptu Claude Code'a ver."
           ],
           "url": "./kit/README.md",
           "url_metni": "Kit hakkında (README)",
