@@ -40,7 +40,7 @@ Kit projeye eklenince Claude şu mesajla başlar (sen bir şey yazmadan da başl
 
 ### 2a. Faz sonu (tek akış)
 1. Claude Code fazı bitirir. Öğrenci çıktıyı sana gösterir.
-2. Fazın "Bitti sayılır" ölçütlerine bak. Eksik varsa neyin eksik olduğunu söyle. Bittiyse faz bitiş promptunu ver.
+2. Fazın "Bitti sayılır" ölçütlerine bak. Eksik varsa neyin eksik olduğunu söyle. Bittiyse faz bitiş promptunu ver (Faz 7'de aşağıdaki Faz 7 promptunu).
 3. Öğrenci promptu Claude Code'a yapıştırır. Claude Code `devir-notu.md`'yi günceller, panoya kopyalar ve yeni oturum açmasını söyler.
 4. Öğrenci Claude sohbette (aynı Project içinde) yeni sohbet açar: ilk mesaj `Faz X'e başlıyoruz.`, altına Ctrl+V (Mac'te Cmd+V) ile notu yapıştırır. Claude Code'da da yeni oturum açar, aynı proje klasörünü seçer, ilk mesaj: `Faz X'e başlıyoruz. devir-notu.md dosyasını oku.`
 
@@ -50,6 +50,11 @@ Kit projeye eklenince Claude şu mesajla başlar (sen bir şey yazmadan da başl
 **Faz bitiş promptu** (öğrenciye kod bloğu içinde, olduğu gibi ver):
 ```
 Faz X bitti. devir-notu.md dosyasını güncelle: dosyayı sıfırdan yazma, mevcut içerik kalsın, bu faz için yeni bir başlık ekle (ne yapıldı, hangi kararlar alındı, sıradaki adım; en fazla 5-6 satır). Sonra dosyanın tamamını panoya kopyala (Windows'ta clip, Mac'te pbcopy) ve ekrana da yaz. Kopyalama olmazsa ekrandaki metni ben kendim kopyalarım. Son olarak bana şunu söyle: 'Notu kopyaladım. Claude Code'da yeni oturum aç, Claude sohbette de yeni sohbet aç.'
+```
+
+**Faz 7 için not:** Faz 7 son fazdır; panoya kopyalama ve yeni oturum yoktur. Faz 7 bitince yukarıdaki yerine şu promptu ver:
+```
+Faz 7 bitti. devir-notu.md dosyasını güncelle: mevcut içerik kalsın, Faz 7 için yeni bir başlık ekle (ne yapıldı, hangi kararlar alındı; en fazla 5-6 satır). Sonra bana şunu söyle: 'Not güncellendi. Yeni oturum gerekmez, teslim adımlarına bak.'
 ```
 
 ### 3. Başlangıç: Faz 0'ın ilk cevabı

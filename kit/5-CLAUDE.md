@@ -113,6 +113,7 @@ Kullanıcı Claude sohbetten aldığı "Faz X bitti. devir-notu.md dosyasını g
 1. `devir-notu.md`'yi güncelle: **sıfırdan yazma**, mevcut içerik kalsın; bu faz için yeni bir başlık ekle (ne yapıldı, kararlar, sıradaki adım; en fazla 5-6 satır). Şablon `kit/1-DANISMAN-TALIMATI.md` sonunda.
 2. Dosyanın tamamını panoya kopyala (Windows'ta `clip`, Mac'te `pbcopy`) ve ekrana da yaz.
 3. Kullanıcıya söyle: "Notu kopyaladım. Claude Code'da yeni oturum aç, Claude sohbette de yeni sohbet aç."
+**Faz 7 (son faz):** prompt yalnızca notu güncellemeyi ister. Notu ekleyerek güncelle, panoya kopyalama; kullanıcıya "Not güncellendi. Yeni oturum gerekmez, teslim adımlarına bak." de.
 Aynı oturumda sıradaki faza geçme. Tek devir notu `devir-notu.md`'dir ve onu yalnızca sen yazarsın.
 
 ## Yayın (Faz 7)
