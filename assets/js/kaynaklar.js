@@ -20,11 +20,15 @@
     var adimlar = (k.adimlar || []).length
       ? '<p class="etiket">Nasıl kullanılır?</p><ol class="liste">' + k.adimlar.map(function (a) { return '<li>' + Y.fmt(a) + '</li>'; }).join('') + '</ol>'
       : '';
+    var gorsel = k.gorsel && Y.guvenliUrl(k.gorsel) && !Y.disMi(k.gorsel)
+      ? '<img class="kart-gorsel" src="' + Y.esc(k.gorsel) + '" alt="' + Y.esc(k.ad) + ' ekran görüntüsü" loading="lazy">'
+      : '';
     return '<li class="kart kaynak kraterli' + (k.yakinda ? ' yakinda' : '') + (k.genis ? ' genis' : '') + '">' +
       (k.yakinda ? '<span class="rozet">Yakında</span>' : '') +
+      gorsel +
       '<h3>' + Y.fmt(k.ad) + '</h3>' +
       '<p>' + Y.fmt(k.ne_ise_yarar) + '</p>' +
-      '<p class="oyunda"><span class="etiket">Simülasyonda</span> ' + Y.fmt(k.oyunda) + '</p>' +
+      (k.oyunda ? '<p class="oyunda"><span class="etiket">Simülasyonda</span> ' + Y.fmt(k.oyunda) + '</p>' : '') +
       (k.not ? '<p class="kutu kutu-not">' + Y.fmt(k.not) + '</p>' : '') +
       anaDosya + (dosyalar || adimlar ? '<div class="kit-ic">' + (dosyalar ? '<div>' + dosyalar + '</div>' : '') + (adimlar ? '<div>' + adimlar + '</div>' : '') + '</div>' : '') +
       bag + '</li>';
@@ -41,6 +45,7 @@
     gr.forEach(function (g) {
       h += '<section class="grup" id="' + Y.esc(g.id) + '" aria-labelledby="g-' + Y.esc(g.id) + '">' +
         '<h2 class="bolum-baslik" id="g-' + Y.esc(g.id) + '"><span class="no">' + Y.esc(g.kod) + '</span> ' + Y.fmt(g.baslik) + '</h2>' +
+        (g.aciklama ? '<p class="soluk grup-aciklama">' + Y.fmt(g.aciklama) + '</p>' : '') +
         '<ul class="kartlar">' + (g.kartlar || []).map(kart).join('') + '</ul></section>';
     });
     if (d.uyari) h += '<p class="kutu kutu-uyari" role="note"><strong>Dikkat:</strong> ' + Y.fmt(d.uyari) + '</p>';

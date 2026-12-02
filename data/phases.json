@@ -10,17 +10,19 @@
       "amac": "Araçlar hazır olsun ve çalıştığı görülsün.",
       "yapilacaklar": [
         "Claude Desktop'ı ve Claude Code'u kur (Video sekmesinde kurulum videosu var).",
+        "Claude ücretli plana abone ol (bir aylık yeterli).",
         "Başlangıç kitini indir (Ek dosyalar sekmesinde). Tüm fazların dosyaları tek pakettedir; sonraki fazlarda yeni dosya indirmen gerekmez.",
         "Claude'da bir Project aç.",
         "Kit dosyalarını Claude Project'in dosya bölümüne ekle (sohbete değil). Aynı 5 dosyayı bilgisayardaki boş proje klasörüne sürükle; düzenlemeyi Claude Code yapar.",
         "GitHub hesabını aç (ücretsiz).",
-        "Tripo hesabını tripo3d.ai adresinden aç ve planı al. Girişi Claude Code tarayıcıdan yaptırır; sana bir kod gösterir, kodu eşleştirip izin verirsin. Anahtar kopyalamana gerek yok.",
+        "Tripo hesabını tripo3d.ai'den aç (ücretsiz). Model üretimi komut satırı (API) kredisiyle yapılır: Tripo Developer sayfasından başlangıç için yaklaşık 10 dolarlık kredi yükle (takım başına bir kişi yükleyebilir). Web üyeliğinin kredisi bu işe geçmez. Girişi Claude Code tarayıcıdan yaptırır; sana bir kod gösterir, kodu eşleştirip izin verirsin. Anahtar kopyalamana gerek yok.",
         "Proje klasörünü Claude Code'da seç ve danışmanın verdiği başlangıç komutunu Claude Code'a ver. Eksik programları ve Tripo'yu o kurar ve test eder; senden yalnızca onay ister.",
         "Karar kartı: bilgisayardaki işleri Claude Code mu yapsın, sen mi yapacaksın?"
       ],
       "bitti_sayilir": [
         "Boş sahne tarayıcıda açılıyor.",
         "Tripo bağlantısı çalışıyor ve kredi bakiyesi görülüyor.",
+        "`tripo balance` sıfırdan büyük kredi gösteriyor.",
         "Kit dosyaları klasörde.",
         "CLAUDE.md dosyası proje klasöründe."
       ],
@@ -152,15 +154,21 @@
       "amac": "Kendi tasarladığınız modülleri 3D modele çevirmek.",
       "yapilacaklar": [
         "Kit zaten Claude Project'inde; yeni sohbette \"Faz 3'e başlıyoruz\" yaz.",
-        "Her modül için bir eskiz çiz (kara kalem, boyalı kalem ya da yapay zekâ görseli olabilir).",
-        "Claude Code eskizleri 3D modele çevirir. Önce tek bir modeli dener ve kaç kredi harcanacağını söyler; sonucu tarayıcıda birlikte görürsünüz.",
-        "Beğenirsen kalan modüller üretilir. Ne kadar kredi harcanabileceğine sen karar verirsin; bu sınır karar günlüğüne yazılır.",
+        "Üssün tamamını tek görselle Tripo'ya verme. Her modül ayrı ayrı, sırayla üretilir.",
+        "1. Karar kartı (danışman sorar): üs kaç modülden oluşsun, 8, 10 ya da 12? Her modülün amacı kısaca yazılır. Takım hangi modüllerin zorunlu (örneğin 3 tane), hangilerinin isteğe bağlı olduğunu seçer. İsteğe bağlı modüller verimliliği artırır ya da azaltır. Zorunlu modül sayısı ve adları örnektir, takım kararıdır; kesin değerler NASA araştırmasından sonra gelir.",
+        "2. Danışman her modül için (örneğin Sera) örnek bir görsel promptu verir. Olduğu gibi kullanabilir ya da düzenleyebilirsiniz.",
+        "3. Promptu görsel üretim aracına (Flow, ya da isterseniz Gemini) götürün ve çıkan görseli Claude Code'a verin. Kendi çizdiğiniz bir eskiz de olur.",
+        "4. Claude Code görseli inceler. Fazla karmaşıksa \"bunu sadeleştirelim\" der ve daha basit yeni bir prompt önerir; yeni görseli üretirsiniz.",
+        "5. Görsel uygunsa Claude Code Tripo ile 3D modele çevirir ve dosyayı kendisi `varliklar/` klasörüne koyar. Elle indirip sürüklemeniz gerekmez.",
+        "6. Sıradaki modüle geçilir. Her modülde önce tek model denenir ve kaç kredi harcanacağı söylenir; sonucu tarayıcıda birlikte görürsünüz. Tüm modüller bitince sahnede birleştirilir.",
+        "Ne kadar kredi harcanabileceğine siz karar verirsiniz; bu sınır karar günlüğüne yazılır.",
         "Her modelin nasıl üretildiği bir kayıt dosyasına işlenir.",
         "Yedek plan: model beklendiği gibi çıkmazsa basit bloklar (küp, silindir) ve yalnızca 1–2 Tripo modeli kullanılır.",
-        "Karar kartları: stil (gerçekçi / stilize), modül sayısı (3–5), hangi yapı Tripo'dan, hangisi basit blok.",
+        "Karar kartları: modül sayısı (8 / 10 / 12) ve zorunlu / isteğe bağlı modüller, stil (gerçekçi / stilize), hangi yapı Tripo'dan, hangisi basit blok.",
         "Not: Modüller hareketsizdir, animasyon gerekmez. İç mekân modellenmez; plan ve alan mantığıyla çözülür."
       ],
       "bitti_sayilir": [
+        "Zorunlu modüllerin hepsi model olarak üretildi.",
         "Seçilen modüller 3D olarak sahnede görünüyor.",
         "Modellerin kaydı tutuldu.",
         "Harcanan kredi not edildi."

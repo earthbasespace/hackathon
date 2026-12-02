@@ -1,7 +1,7 @@
 {
   "baslik": "Kaynaklar",
-  "giris": "Simülasyonda kullanabileceğin veri kaynakları, esin kaynakları, araçlar ve başlangıç kiti. Her kartta kaynağın ne işe yaradığı ve simülasyonda neye dönüşebileceği yazıyor.",
-  "bilgi_notu": "Bu sayfadaki her şey başlangıç kitinde de var. Burası yalnızca bilgilendirme içindir; kendin bir şey eklemene veya çıkarmana gerek yok.",
+  "giris": "Simülasyonda kullanabileceğin veri kaynakları, esin kaynakları, örnek oyunlar, araçlar ve başlangıç kiti. Her kartta kaynağın ne işe yaradığı ve simülasyonda neye dönüşebileceği yazıyor.",
+  "bilgi_notu": "Bu kaynaklar zaten başlangıç kitinde var; burada yalnızca bilgilendirme amaçlıdır. Bir şey eklemene ya da çıkarmana gerek yok.",
   "uyari": "Simülasyonda kullandığın her NASA bilgisinin kaynağını göster. Emin olmadığın bilgiyi NASA verisi gibi yazma; takımın uydurduğu kuralı \"oyun kuralı\" diye belirt.",
   "gruplar": [
     {
@@ -63,13 +63,36 @@
           "ad": "NASA Moonbase Alpha oyunu",
           "ne_ise_yarar": "NASA'nın Ay üssü temalı oyunu; nasıl bir oyun olabileceğini görmek için.",
           "oyunda": "Fikir ve karşılaştırma. Kopyalamak için değil, görmek için.",
-          "url": "https://robotics.nasa.gov/moonbase-alpha-nasa-video-game/"
+          "url": "https://robotics.nasa.gov/moonbase-alpha-nasa-video-game/",
+          "not": "Oynayın, mekaniklerini inceleyin."
         }
       ]
     },
     {
+      "id": "ornek-oyunlar",
+      "baslik": "Örnek oyunlar",
+      "aciklama": "Daha önce yapılmış örnek oyunlar; ilham ve karşılaştırma için.",
+      "kartlar": [
+        {
+          "ad": "Seyir Defteri, versiyon 1",
+          "ne_ise_yarar": "Daha önce yapılmış örnek bir oyun. Oynayıp karşılaştırabilirsin.",
+          "url": "https://saidbilaldariyemez.github.io/seyirdefteri-oyun/",
+          "url_metni": "Oyunu aç",
+          "gorsel": "assets/img/ornek-seyir-defteri-1.jpg"
+        },
+        {
+          "ad": "Seyir Defteri, versiyon 2",
+          "ne_ise_yarar": "Daha önce yapılmış örnek bir oyun. Oynayıp karşılaştırabilirsin.",
+          "url": "https://saidbilaldariyemez.github.io/seyir-defteri/",
+          "url_metni": "Oyunu aç",
+          "gorsel": "assets/img/ornek-seyir-defteri-2.jpg"
+        }
+      ],
+      "kod": "C"
+    },
+    {
       "id": "araclar",
-      "kod": "C",
+      "kod": "D",
       "baslik": "Araçlar",
       "kartlar": [
         {
@@ -90,12 +113,24 @@
           "oyunda": "Bu projede: modüllerin dış görünüşünü üretir.",
           "not": "Tripo yürünebilir iç mekân üretmez, dış görünüm üretir. İç mekân, plan ve alan mantığıyla kodda çözülür.",
           "url": "https://developers.tripo3d.ai/tr/docs/cli"
+        },
+        {
+          "ad": "Flow",
+          "ne_ise_yarar": "Google'ın yapay zekâ ile görsel üretim aracı.",
+          "oyunda": "Bu projede: Faz 3'te her modülün görselini üretir; görseli Claude Code modele çevirir.",
+          "url": "https://labs.google/fx/tools/flow"
+        },
+        {
+          "ad": "Gemini",
+          "ne_ise_yarar": "Görsel üretiminde alternatif olarak kullanılabilir (öğrenci sürümü ücretsiz).",
+          "oyunda": "Bu projede: Flow yerine modül görsellerini üretmek için.",
+          "url": "https://gemini.google.com"
         }
       ]
     },
     {
       "id": "baslangic-kiti",
-      "kod": "D",
+      "kod": "E",
       "baslik": "Başlangıç kiti",
       "kartlar": [
         {

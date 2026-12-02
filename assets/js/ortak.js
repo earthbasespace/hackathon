@@ -14,6 +14,7 @@
   Y.fmt = function (s) {
     var h = Y.esc(s);
     h = h.replace(/`([^`]+)`/g, '<code>$1</code>');
+    h = h.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
     h = h.replace(/TEYİT BEKLİYOR/g, '<span class="teyit">TEYİT BEKLİYOR</span>');
     return h;
   };
@@ -88,6 +89,30 @@
       }
     }
   };
+
+  // Yenileme notu: sayfanın üstünde küçük, kapatılabilir bir not.
+  // Kapatılınca sürüm localStorage'a yazılır; sürüm değişince (stamp-version.sh) yeniden görünür.
+  (function yenilemeNotu() {
+    var surum = '';
+    var s = document.querySelector('script[src*="assets/js/ortak.js"]');
+    var m = s && /[?&]v=([^&]+)/.exec(s.getAttribute('src'));
+    if (m) surum = m[1];
+    var ANAHTAR = 'yenileme-notu-kapali';
+    if (Y.depo.oku(ANAHTAR) === surum) return;
+    var not = document.createElement('div');
+    not.className = 'yenile-notu';
+    not.setAttribute('role', 'note');
+    not.innerHTML = '<div class="kap yenile-ic"><p>Güncel görmüyorsan sayfayı yenile: ' +
+      'Windows <kbd>Ctrl+Shift+R</kbd> (ya da <kbd>Ctrl+F5</kbd>), Mac <kbd>Cmd+Shift+R</kbd>.</p>' +
+      '<button type="button" class="yenile-kapat" aria-label="Notu kapat">×</button></div>';
+    not.querySelector('button').addEventListener('click', function () {
+      Y.depo.yaz(ANAHTAR, surum);
+      not.remove();
+    });
+    var atla = document.querySelector('.atla');
+    if (atla && atla.nextSibling) atla.parentNode.insertBefore(not, atla.nextSibling);
+    else document.body.insertBefore(not, document.body.firstChild);
+  })();
 
   // site.json bir kez yüklenir; alt bilgi ve data-site alanları doldurulur.
   Y.site = Y.veri('data/site.json').then(function (d) {

@@ -7,7 +7,7 @@
 
 Bir uzay habitatı simülasyonu tasarlayıp **tarayıcıda çalışan 3D bir uygulama** olarak yapıyorsunuz.
 
-**Kitle:** üniversite ve doktora öğrencileri, akademisyenler. Ürün bir çocuk oyunu değil;
+**Kitle:** lisans ve lisansüstü öğrenciler. Ürün bir çocuk oyunu değil;
 yerleşim kararlarının sonuçlarını gösteren bir **simülasyon / tasarım test aracı**. Puan, süre
 ve hikâye gibi oyun öğeleri istenirse eklenir, zorunlu değildir.
 
@@ -36,6 +36,8 @@ Her fazda sohbet size karar kartları sorar. Önerisi hazır olur, ama kendi se�
 5. **Başarı yüzdesi.** Başlangıç formülü (ağırlıklı ortalama):
    yaşam desteği (oksijen/su/yiyecek karşılanma oranı) **%40** + mürettebat kapasitesi **%20** + enerji dengesi **%20** + Dünya'ya bağımlılığın azlığı (az ikmal) **%20**.
    Hedef: seçilen sürenin sonunda **%80**.
+
+**Zorunlu ve isteğe bağlı modüller.** Her üste zorunlu modüller ve isteğe bağlı modüller vardır; zorunlu modüller eksikse üs kurulamaz. İsteğe bağlı modüller verimliliği artırır ya da azaltır (örnek değerler, NASA verisiyle kesinleşecek).
 
 > **Önemli:** Yukarıdaki çarpanlar ve yüzdeler **oyun kuralıdır**, NASA verisi değildir.
 > Arayüzde "oyun kuralı" olarak belirtilir. Gerçek veri yalnızca `4-VERI-KAYNAKLARI.md`'deki

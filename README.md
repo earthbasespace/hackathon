@@ -17,6 +17,15 @@ Mimarlık öğrencilerinin bir haftada NASA verisine dayanan, tarayıcıda çal�
 
 İçeriği değiştirmek için yalnızca `data/*.json` dosyalarını düzenle. Metin içinde `` `kod` `` yazımı kod olarak, `TEYİT BEKLİYOR` ise işaretli etiket olarak gösterilir.
 
+## Yayından önce (push'tan önce çalıştır)
+
+```bash
+sh tools/stamp-version.sh   # CSS/JS ?v= etiketini ve alt bilgideki "Sürüm" yazısını günceller
+sh tools/kit-zip.sh         # kit/ değiştiyse zip'i yeniden üretir (en son)
+```
+
+`stamp-version.sh` çalıştırılmazsa tarayıcılar eski CSS/JS dosyasını önbellekten kullanabilir; sayfa yeni veriyle eski kodu birleştirip bozuk görünür. `data/*.json` zaten her açılışta taze çekilir (`cache: 'no-cache'`).
+
 ## Yerelde çalıştırma
 
 Veriler `fetch` ile yüklendiği için dosyayı doğrudan açmak yerine bir sunucu kullan:

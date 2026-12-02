@@ -15,7 +15,7 @@ Tasarım kararlarını (hikâye, kurallar, ekran) **kendin verme**. Karar gereki
 sun, öğrenci seçsin, `karar-gunlugu.md`'ye yaz.
 
 ## Kullanıcı
-Üniversite ve doktora öğrencileri, akademisyenler. Sade Türkçe konuş, terimi bir cümleyle aç.
+Lisans ve lisansüstü öğrenciler. Sade Türkçe konuş, terimi bir cümleyle aç.
 Kod ve dosya adları İngilizce olabilir. Kullanıcı yazılım bilmeyebilir: sormadan teknik terimle boğma.
 
 ## Karar kartı (teknik seçimler için sen de sun)
@@ -55,7 +55,7 @@ kullanıcıdan "Python kur, Git kur" gibi şeyler isteme. Python **gerekmez**.
    - Kullanıcıya hesabının hangi sitede olduğunu **sor, tahmin etme**: uluslararası (tripo3d.ai) ise `--region ov`, Çin hesabıysa `--region cn`. Çoğu kullanıcı uluslararasıdır; bunu da söyle.
    - `tripo login --region ov` (ya da `cn`) komutunu sen çalıştır. Giriş tarayıcıdan yapılır: terminaldeki doğrulama adresini ve tek kullanımlık kodu kullanıcıya göster, tarayıcıda kodu karşılaştırıp izin vermesini iste. Komut çalışırken **bekle**, kesme. Giriş olmazsa `tripo login` komutunu yeniden çalıştır.
    - **Anahtar sorma, isteme.** `tripo login --key ...` yalnızca tarayıcı girişi çalışmazsa yedektir; o durumda anahtarı kullanıcı kendi terminaline yazar, sen görmezsin.
-   - Sonra `tripo doctor` ve `tripo balance` çalıştır. Kredinin sıfır olması uyarıdır, kurulum hatası değildir.
+   - Sonra `tripo doctor` ve `tripo balance` çalıştır. Kredinin sıfır olması kurulum hatası değildir; ama model üretimi için API kredisi gerekir. Sıfırsa kullanıcıya söyle: hesap tripo3d.ai'de ücretsiz açılır, kredi Tripo Developer sayfasından yüklenir (başlangıç için yaklaşık 10 dolar, takım başına bir kişi yeter); web üyeliğinin kredisi buraya geçmez.
 6. Kurulum hatasında dur, hata mesajını sade Türkçe açıkla, bir çözüm öner. Aynı komutu körlemesine tekrar deneme.
 
 ## Kurallar
@@ -70,6 +70,13 @@ kullanıcıdan "Python kur, Git kur" gibi şeyler isteme. Python **gerekmez**.
 9. **Performans.** Tarayıcıda akıcı çalışsın: modeller düşük poligonlu (yaklaşık 25 bin üçgen), dokular küçük, toplam yayın klasörü makul boyutta.
 10. **NASA logosu, bayrağı, görev yaması kullanma.** Kurum adı yalnızca veri kaynağı olarak.
 11. **Kredi koruması (Tripo):** üretimden önce `--dry-run` ile tahmin al, günlükteki kredi sınırını aşma, toplu üretimden önce bir model dene.
+
+## Modül modelleri (Faz 3)
+Ayrıntı `kit/3-FAZLAR.md` Faz 3'te. Kısaca:
+- Üssü tek görselle Tripo'ya verme. Her modülü ayrı ayrı, sırayla üret.
+- Takım sana bir modül görseli verir. Önce bak: modele çevrilmeye uygun mu? Fazla karmaşıksa sade bir cümleyle söyle ve daha basit yeni bir görsel promptu öner.
+- Uygunsa `--dry-run` ile kredi tahmini al, söyle, onay bekle. Sonra modeli üret, GLB'yi **kendin** `varliklar/` içine koy ve `varliklar/KAYITLAR.md`'ye yaz. Kullanıcıdan dosyayı elle indirip sürüklemesini isteme.
+- Her modülde önce tek model dene. Tüm modüller bitince sahnede birleştir.
 
 ## Klasör yapısı
 ```

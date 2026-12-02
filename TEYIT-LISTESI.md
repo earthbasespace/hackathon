@@ -14,6 +14,6 @@ Sitede "TEYİT BEKLİYOR" olarak işaretli bilgiler. Teyit edilince ilgili JSON 
 ## İşaretsiz ama dikkat
 
 - Tripo komutları resmî belgeye göre doğrulandı (https://developers.tripo3d.com/en/docs/cli.md, tripo-cli 0.9.0): `npm install -g tripo-cli`, `tripo login --region ov|cn`, `tripo login --key`, `tripo doctor`, `tripo balance`, `tripo make <görsel>`, `--dry-run`. Sürüm değişirse resmî belge geçerlidir.
-- Resmî belgeye göre `--region ov` uluslararası hesabı **developers.tripo3d.ai** üzerinden yetkilendirir; kit öğrenciye hesabı **tripo3d.ai** adresinden açtırıyor. tripo3d.ai'deki planın kredisinin CLI (API) tarafında kullanılıp kullanılamadığı belgede yazmıyor: TEYİT BEKLİYOR. `tripo balance` sıfır gösterirse ilk bakılacak yer burası.
-- Fazların `video` alanları boş; pop-up'ta "Video yakında" görünür.
+- Toplantı kararı: Tripo hesabı tripo3d.ai'de ücretsiz açılır; model üretimi API kredisiyle yapılır (Developer sayfasından yaklaşık 10 dolar, takım başına bir kişi). Web üyeliğinin kredisi API'ye geçmez. Faz 0'ın bitmesi için `tripo balance` sıfırdan büyük olmalı.
+- Faz 0 dışındaki fazların `video` alanları boş; pop-up'ta "Video yakında" görünür.
 - Başlangıç kiti yalnızca Faz 0'da indirilir (`kit/baslangic-kiti.zip`). Kit dosyaları değişirse `sh tools/kit-zip.sh` çalıştırılmalı; yoksa zip eski kalır.

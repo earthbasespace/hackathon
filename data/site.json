@@ -2,7 +2,7 @@
   "site": {
     "baslik": "Uzay Habitatı Yol Haritası",
     "alt_baslik": "Bir hafta. Gerçek NASA verisi. Kendi habitat simülasyonun.",
-    "altbilgi": "Uzay Habitatı Yol Haritası · Üniversite ve doktora öğrencileri ile akademisyenler için bir hafta süren uzay habitatı simülasyonu çalışmasının rehberi.",
+    "altbilgi": "Uzay Habitatı Yol Haritası · Lisans ve lisansüstü öğrenciler için bir hafta süren uzay habitatı simülasyonu çalışmasının rehberi.",
     "altbilgi_not": "Bu site statiktir; hesap, sunucu ya da veritabanı yoktur. İlerlemen yalnızca kendi tarayıcında saklanır."
   },
   "tarihler": [
@@ -12,7 +12,7 @@
     },
     {
       "tarih": "15 Aralık 2026",
-      "etiket": "Değerlendirme günü"
+      "etiket": "Hackathon + Çalıştay (Hackathon Kritik)"
     },
     {
       "tarih": "Ocak 2027",
@@ -21,15 +21,15 @@
   ],
   "ana": {
     "tanitim": [
-      "Bu çalışmada mimarlık alanından üniversite ve doktora öğrencileri ile akademisyenler, NASA verilerine dayanan bir uzay habitatı simülasyonunu tarayıcıda çalışan 3D bir uygulama olarak tasarlayacak ve kodlayacak.",
+      "Bu çalışmada mimarlık alanından lisans ve lisansüstü öğrenciler, NASA verilerine dayanan bir uzay habitatını tarayıcıda çalışan 3D bir simülasyon olarak tasarlayacak ve kodlayacak.",
       "Kullanıcı bir Ay ya da Mars üssünün modüllerini yerleştirir; yerleşim kararlarının sonucu kaynak dengesinde ve misyon başarı yüzdesinde görünür. Ürün bir oyun değil, bir simülasyon ve tasarım test aracıdır.",
       "Bu site, o yolculukta adım adım ne yapılacağını gösteren bir rehberdir: neyi okuyacağını, hangi aracı ne zaman kullanacağını ve bir aşamanın ne zaman bitmiş sayılacağını burada bulursun."
     ],
     "adimlar_baslik": "Nasıl çalışır?",
     "adimlar": [
       {
-        "baslik": "Claude'u kur",
-        "metin": "Claude Desktop'ı indir ve kur, ücretli planla giriş yap. Kod sekmesi Claude Code'dur. Kurulum videosu Faz 0'dadır."
+        "baslik": "Claude'u kur ve abone ol",
+        "metin": "Claude Desktop'ı indir, ücretli plana abone ol (bir aylık yeterli, aylık yaklaşık 20 dolar). Kod sekmesi Claude Code'dur. Kurulum videosu Faz 0'dadır."
       },
       {
         "baslik": "Başlangıç kitini al",
@@ -43,6 +43,13 @@
         "baslik": "Fazı bitirince işaretle",
         "metin": "Yüzeyde bayrağın dikilsin. İlerlemen bu cihazda saklanır ve her açtığında görünür."
       }
+    ],
+    "onemli_baslik": "Önemli bilgiler",
+    "onemli": [
+      "**Claude:** ücretli plan gerekir. Bir aylık abonelik yeterli (aylık yaklaşık 20 dolar).",
+      "**Tripo hesabı ücretsizdir**, ama model üretimi komut satırı (API) kredisiyle yapılır. Tripo Developer sayfasından yaklaşık 10 dolarlık kredi yükle; takım başına bir kişinin yüklemesi yeter.",
+      "**Tripo web üyeliğinin kredisi API'ye geçmez.** Krediyi `tripo balance` komutuyla kontrol edersin (Claude Code çalıştırır).",
+      "**Site güncel görünmüyorsa** sayfayı yenile: Windows'ta Ctrl+Shift+R (ya da Ctrl+F5), Mac'te Cmd+Shift+R."
     ],
     "rehber_baslik": "Bu sitede neler var?",
     "rehber": [
@@ -95,11 +102,11 @@
         "bloklar": [
           {
             "tur": "p",
-            "metin": "Bir uzay habitatı simülasyonu tasarlayıp tarayıcıda çalışan 3D bir uygulama olarak yapıyorsunuz."
+            "metin": "Bir uzay habitatı tasarlayıp tarayıcıda çalışan 3D bir simülasyon olarak yapıyorsunuz."
           },
           {
             "tur": "p",
-            "metin": "Kitle: üniversite ve doktora öğrencileri, akademisyenler. Ürün bir çocuk oyunu değil; yerleşim kararlarının sonuçlarını gösteren bir simülasyon / tasarım test aracı. Puan, süre ve hikâye gibi oyun öğeleri istenirse eklenir, zorunlu değildir."
+            "metin": "Kitle: lisans ve lisansüstü öğrenciler. Ürün bir çocuk oyunu değil; yerleşim kararlarının sonuçlarını gösteren bir simülasyon / tasarım test aracı. Puan, süre ve hikâye gibi oyun öğeleri istenirse eklenir, zorunlu değildir."
           },
           {
             "tur": "p",
@@ -374,6 +381,10 @@
               [
                 "8 Aralık 2026",
                 "Çalışma başlar."
+              ],
+              [
+                "15 Aralık 2026",
+                "**Hackathon + Çalıştay (Hackathon Kritik).** Yüz yüze, tüm takımlar tek salonda çalışır. Bu gün notlama yoktur; amaç teşvik ve birlikte çalışmadır. Nihai ürünler daha sonra kısa sunulur ve değerlendirilir."
               ],
               [
                 "15 Aralık 2026 · ilk saat",
