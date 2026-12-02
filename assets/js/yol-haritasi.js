@@ -101,12 +101,24 @@
     return m ? m[1] : '';
   }
 
+  // Faz sonu kutusu: yeni sohbet ve yeni Code oturumu adımları.
+  function fazSonu(k) {
+    if (!k || !(k.adimlar || []).length) return '';
+    return '<div class="kutu kutu-not faz-sonu" role="note">' +
+      '<h3 class="kucuk-baslik">' + Y.fmt(k.baslik) + '</h3>' +
+      (k.not ? '<p class="soluk">' + Y.fmt(k.not) + '</p>' : '') +
+      '<ol class="liste">' + k.adimlar.map(function (a) { return '<li>' + Y.fmt(a) + '</li>'; }).join('') + '</ol>' +
+      (k.neden ? '<p><strong>Neden?</strong> ' + Y.fmt(k.neden) + '</p>' : '') +
+      '</div>';
+  }
+
   function panelIcerik(f, sekme) {
     if (sekme === 'anlatim') {
       return (anlatimNotu ? '<p class="kutu kutu-not">' + Y.fmt(anlatimNotu) + '</p>' : '') +
         '<h3 class="kucuk-baslik">Amaç</h3><p>' + Y.fmt(f.amac) + '</p>' +
         '<h3 class="kucuk-baslik">Yapılacaklar</h3>' + liste(f.yapilacaklar, 'liste') +
-        '<h3 class="kucuk-baslik">Bitti sayılır</h3>' + liste(f.bitti_sayilir, 'kontrol');
+        '<h3 class="kucuk-baslik">Bitti sayılır</h3>' + liste(f.bitti_sayilir, 'kontrol') +
+        fazSonu(f.faz_sonu);
     }
     if (sekme === 'video') {
       // "video" tek bir adres ya da [{ url, baslik }] listesi olabilir.

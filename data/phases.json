@@ -1,6 +1,6 @@
 {
   "baslik": "Yol haritası",
-  "giris": "Sekiz faz, sekiz durak. Fazlar gün değil, çalışma aşamasıdır; takım hızına göre bir fazda birkaç saat ya da bir gün geçebilir. Her fazın sonunda: tarayıcıda dene, \"bitti sayılır\" maddelerini kontrol et, sohbetten devir notu al, fazı burada işaretle, yeni sohbet aç.",
+  "giris": "Sekiz faz, sekiz durak. Fazlar gün değil, çalışma aşamasıdır; takım hızına göre bir fazda birkaç saat ya da bir gün geçebilir. Her fazın sonunda: tarayıcıda dene, \"bitti sayılır\" maddelerini kontrol et, sohbetten devir notu al, fazı burada işaretle, yeni sohbet ve yeni Claude Code oturumu aç.",
   "anlatim_notu": "Bu fazdaki teknik adımları zamanı geldiğinde Claude Code sana açıklar ve senin adına yapar. Senden beklenen, karar kartlarında seçim yapmaktır.",
   "fazlar": [
     {
@@ -127,7 +127,17 @@
         "Kararlar karar günlüğüne işlendi."
       ],
       "video": "",
-      "dosyalar": []
+      "dosyalar": [],
+      "faz_sonu": {
+        "baslik": "Faz bitti, şimdi ne yapacaksın?",
+        "not": "Bu adımları Claude sohbetin de sana söyleyecek. Söylemezse bu listeyi kendin uygula.",
+        "adimlar": [
+          "Claude Code'a \"devir-notu.md dosyasını güncelle\" de.",
+          "Claude sohbetinde (proje içinde) yeni sohbet aç. İlk mesaj: \"Faz 2'ye başlıyoruz.\"",
+          "Claude Code'da yeni oturum aç, aynı proje klasörünü seç. İlk mesaj: \"Faz 2'ye başlıyoruz. devir-notu.md dosyasını oku.\""
+        ],
+        "neden": "Uzun sohbetler yavaşlar ve karışır. Not dosyası sayesinde hiçbir şey kaybolmaz."
+      }
     },
     {
       "id": 2,
@@ -149,7 +159,17 @@
         "Kararlar günlükte."
       ],
       "video": "",
-      "dosyalar": []
+      "dosyalar": [],
+      "faz_sonu": {
+        "baslik": "Faz bitti, şimdi ne yapacaksın?",
+        "not": "Bu adımları Claude sohbetin de sana söyleyecek. Söylemezse bu listeyi kendin uygula.",
+        "adimlar": [
+          "Claude Code'a \"devir-notu.md dosyasını güncelle\" de.",
+          "Claude sohbetinde (proje içinde) yeni sohbet aç. İlk mesaj: \"Faz 3'e başlıyoruz.\"",
+          "Claude Code'da yeni oturum aç, aynı proje klasörünü seç. İlk mesaj: \"Faz 3'e başlıyoruz. devir-notu.md dosyasını oku.\""
+        ],
+        "neden": "Uzun sohbetler yavaşlar ve karışır. Not dosyası sayesinde hiçbir şey kaybolmaz."
+      }
     },
     {
       "id": 3,
@@ -178,7 +198,17 @@
         "Harcanan kredi not edildi."
       ],
       "video": "",
-      "dosyalar": []
+      "dosyalar": [],
+      "faz_sonu": {
+        "baslik": "Faz bitti, şimdi ne yapacaksın?",
+        "not": "Bu adımları Claude sohbetin de sana söyleyecek. Söylemezse bu listeyi kendin uygula.",
+        "adimlar": [
+          "Claude Code'a \"devir-notu.md dosyasını güncelle\" de.",
+          "Claude sohbetinde (proje içinde) yeni sohbet aç. İlk mesaj: \"Faz 4'e başlıyoruz.\"",
+          "Claude Code'da yeni oturum aç, aynı proje klasörünü seç. İlk mesaj: \"Faz 4'e başlıyoruz. devir-notu.md dosyasını oku.\""
+        ],
+        "neden": "Uzun sohbetler yavaşlar ve karışır. Not dosyası sayesinde hiçbir şey kaybolmaz."
+      }
     },
     {
       "id": 4,
@@ -201,7 +231,17 @@
         "Seçilen sürede kazanma / kaybetme durumu var."
       ],
       "video": "",
-      "dosyalar": []
+      "dosyalar": [],
+      "faz_sonu": {
+        "baslik": "Faz bitti, şimdi ne yapacaksın?",
+        "not": "Bu adımları Claude sohbetin de sana söyleyecek. Söylemezse bu listeyi kendin uygula.",
+        "adimlar": [
+          "Claude Code'a \"devir-notu.md dosyasını güncelle\" de.",
+          "Claude sohbetinde (proje içinde) yeni sohbet aç. İlk mesaj: \"Faz 5'e başlıyoruz.\"",
+          "Claude Code'da yeni oturum aç, aynı proje klasörünü seç. İlk mesaj: \"Faz 5'e başlıyoruz. devir-notu.md dosyasını oku.\""
+        ],
+        "neden": "Uzun sohbetler yavaşlar ve karışır. Not dosyası sayesinde hiçbir şey kaybolmaz."
+      }
     },
     {
       "id": 5,
@@ -222,7 +262,17 @@
         "Açıklama olmadan yeni biri durumu okuyabiliyor."
       ],
       "video": "",
-      "dosyalar": []
+      "dosyalar": [],
+      "faz_sonu": {
+        "baslik": "Faz bitti, şimdi ne yapacaksın?",
+        "not": "Bu adımları Claude sohbetin de sana söyleyecek. Söylemezse bu listeyi kendin uygula.",
+        "adimlar": [
+          "Claude Code'a \"devir-notu.md dosyasını güncelle\" de.",
+          "Claude sohbetinde (proje içinde) yeni sohbet aç. İlk mesaj: \"Faz 6'ya başlıyoruz.\"",
+          "Claude Code'da yeni oturum aç, aynı proje klasörünü seç. İlk mesaj: \"Faz 6'ya başlıyoruz. devir-notu.md dosyasını oku.\""
+        ],
+        "neden": "Uzun sohbetler yavaşlar ve karışır. Not dosyası sayesinde hiçbir şey kaybolmaz."
+      }
     },
     {
       "id": 6,
@@ -241,7 +291,17 @@
         "Belirlenen hatalar giderildi."
       ],
       "video": "",
-      "dosyalar": []
+      "dosyalar": [],
+      "faz_sonu": {
+        "baslik": "Faz bitti, şimdi ne yapacaksın?",
+        "not": "Bu adımları Claude sohbetin de sana söyleyecek. Söylemezse bu listeyi kendin uygula.",
+        "adimlar": [
+          "Claude Code'a \"devir-notu.md dosyasını güncelle\" de.",
+          "Claude sohbetinde (proje içinde) yeni sohbet aç. İlk mesaj: \"Faz 7'ye başlıyoruz.\"",
+          "Claude Code'da yeni oturum aç, aynı proje klasörünü seç. İlk mesaj: \"Faz 7'ye başlıyoruz. devir-notu.md dosyasını oku.\""
+        ],
+        "neden": "Uzun sohbetler yavaşlar ve karışır. Not dosyası sayesinde hiçbir şey kaybolmaz."
+      }
     },
     {
       "id": 7,
@@ -263,7 +323,15 @@
         "Veri sayfası ve sunum hazır."
       ],
       "video": "",
-      "dosyalar": []
+      "dosyalar": [],
+      "faz_sonu": {
+        "baslik": "Çalışma bitti, şimdi ne yapacaksın?",
+        "adimlar": [
+          "Claude Code'a \"devir-notu.md dosyasını güncelle\" de.",
+          "Sıradaki faz yok; yeni sohbet ya da yeni Code oturumu açmana gerek yok.",
+          "Teslim adımlarına bak (Görev sayfası, \"Ne teslim edilir?\")."
+        ]
+      }
     }
   ]
 }

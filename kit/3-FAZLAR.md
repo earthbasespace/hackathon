@@ -5,7 +5,7 @@
 > karar günlüğüne yaz.
 >
 > Her fazın sonunda: tarayıcıda dene → "bitti sayılır" maddelerini kontrol et → sohbetten
-> **devir notu** al → siteden fazı işaretle → yeni sohbet aç.
+> **devir notu** al → siteden fazı işaretle → yeni sohbet ve yeni Claude Code oturumu aç.
 
 Tripo komutları sürüme göre değişebilir. Kaynak: Tripo CLI resmî belgesi
 (https://developers.tripo3d.com/en/docs/cli.md). Kitteki komutla resmî belge ya da
@@ -39,11 +39,27 @@ Tripo komutları sürüme göre değişebilir. Kaynak: Tripo CLI resmî belgesi
 **Karar kartları:** Bölge (Ay kutbu / Mars ovası / diğer), kısa hikâye, kaynak seçimi.
 **Bitti sayılır:** 1 sayfalık araştırma özeti yazıldı (Code `kit/` dışında `arastirma.md`'ye yazar) · en az 3 kaynak listelendi · bölge seçildi · karar günlüğüne işlendi.
 
+> **Faz bitti, şimdi ne yapacaksın?**
+> (Bu adımları Claude sohbetin de sana söyleyecek. Söylemezse bu listeyi kendin uygula.)
+> 1. Claude Code'a "devir-notu.md dosyasını güncelle" de.
+> 2. Claude sohbetinde (proje içinde) yeni sohbet aç. İlk mesaj: "Faz 2'ye başlıyoruz."
+> 3. Claude Code'da yeni oturum aç, aynı proje klasörünü seç. İlk mesaj: "Faz 2'ye başlıyoruz. devir-notu.md dosyasını oku."
+>
+> Neden? Uzun sohbetler yavaşlar ve karışır. Not dosyası sayesinde hiçbir şey kaybolmaz.
+
 ## Faz 2 · Planlama
 **Amaç:** Kuralları ve yerleşimi çizmek.
 **Karar kartları (sırayla):** simülasyon süresi (7/10/14 gün, öneri 10) · modül listesi (tam 10 modül: 3 zorunlu, 5 isteğe bağlı, 2 ek; bkz. 2-GOREV-VE-CEKIRDEK.md) · bağlanma, komşuluk ve mesafe tablosu · başarı formülü ve kaybetme koşulu · tek gösterge paneli taslağı.
 **Not:** Gerçek veriden gelen kuralı ve takımın uydurduğu oyun kuralını ayrı sütunlarda yaz.
 **Bitti sayılır:** Kural tablosu (`kurallar.md`) ve ekran taslağı hazır · takım onayladı · kararlar günlükte.
+
+> **Faz bitti, şimdi ne yapacaksın?**
+> (Bu adımları Claude sohbetin de sana söyleyecek. Söylemezse bu listeyi kendin uygula.)
+> 1. Claude Code'a "devir-notu.md dosyasını güncelle" de.
+> 2. Claude sohbetinde (proje içinde) yeni sohbet aç. İlk mesaj: "Faz 3'e başlıyoruz."
+> 3. Claude Code'da yeni oturum aç, aynı proje klasörünü seç. İlk mesaj: "Faz 3'e başlıyoruz. devir-notu.md dosyasını oku."
+>
+> Neden? Uzun sohbetler yavaşlar ve karışır. Not dosyası sayesinde hiçbir şey kaybolmaz.
 
 ## Faz 3 · Varlıklar (3D modeller)
 **Amaç:** Kendi tasarladığınız modülleri 3D modele çevirmek.
@@ -65,11 +81,27 @@ Tripo komutları sürüme göre değişebilir. Kaynak: Tripo CLI resmî belgesi
 **Not:** Statik modüller için rig ve animasyon gerekmez. Tripo yürünebilir iç mekân üretmez; iç mekân plan ve alan mantığıyla kodda çözülür.
 **Bitti sayılır:** 10 modülün hepsi GLB olarak üretildi ve three.js sahnesinde görünüyor · kayıt dosyası dolu · harcanan kredi not edildi.
 
+> **Faz bitti, şimdi ne yapacaksın?**
+> (Bu adımları Claude sohbetin de sana söyleyecek. Söylemezse bu listeyi kendin uygula.)
+> 1. Claude Code'a "devir-notu.md dosyasını güncelle" de.
+> 2. Claude sohbetinde (proje içinde) yeni sohbet aç. İlk mesaj: "Faz 4'e başlıyoruz."
+> 3. Claude Code'da yeni oturum aç, aynı proje klasörünü seç. İlk mesaj: "Faz 4'e başlıyoruz. devir-notu.md dosyasını oku."
+>
+> Neden? Uzun sohbetler yavaşlar ve karışır. Not dosyası sayesinde hiçbir şey kaybolmaz.
+
 ## Faz 4 · Çekirdek
 **Amaç:** Simülasyon mantığı.
 **Yapılacaklar:** Modül yerleştirme (ızgara, yeşil/kırmızı önizleme, "önce → sonra" etkisi) · koridor / hava kilidiyle bağlanma kontrolü · komşuluk, mesafe ve bölge çarpanları · günlük kaynak dengesi · zaman ilerlemesi (duraklat / 1x / 2x) · başarı yüzdesi · başarısızlıkta kısa rapor ve "tekrar dene".
 **Karar kartları:** denge sayıları.
 **Bitti sayılır:** Yerleşim değişince sayılar değişiyor · bağlantısız modül gri ve çalışmıyor · seçilen sürede kazanma/kaybetme durumu var.
+
+> **Faz bitti, şimdi ne yapacaksın?**
+> (Bu adımları Claude sohbetin de sana söyleyecek. Söylemezse bu listeyi kendin uygula.)
+> 1. Claude Code'a "devir-notu.md dosyasını güncelle" de.
+> 2. Claude sohbetinde (proje içinde) yeni sohbet aç. İlk mesaj: "Faz 5'e başlıyoruz."
+> 3. Claude Code'da yeni oturum aç, aynı proje klasörünü seç. İlk mesaj: "Faz 5'e başlıyoruz. devir-notu.md dosyasını oku."
+>
+> Neden? Uzun sohbetler yavaşlar ve karışır. Not dosyası sayesinde hiçbir şey kaybolmaz.
 
 ## Faz 5 · Arayüz
 **Amaç:** Tek ekranda okunabilir gösterge paneli.
@@ -77,13 +109,34 @@ Tripo komutları sürüme göre değişebilir. Kaynak: Tripo CLI resmî belgesi
 **Karar kartları:** gösterge seçimi, uyarı dili, renkler.
 **Bitti sayılır:** Açıklama olmadan yeni biri durumu okuyabiliyor.
 
+> **Faz bitti, şimdi ne yapacaksın?**
+> (Bu adımları Claude sohbetin de sana söyleyecek. Söylemezse bu listeyi kendin uygula.)
+> 1. Claude Code'a "devir-notu.md dosyasını güncelle" de.
+> 2. Claude sohbetinde (proje içinde) yeni sohbet aç. İlk mesaj: "Faz 6'ya başlıyoruz."
+> 3. Claude Code'da yeni oturum aç, aynı proje klasörünü seç. İlk mesaj: "Faz 6'ya başlıyoruz. devir-notu.md dosyasını oku."
+>
+> Neden? Uzun sohbetler yavaşlar ve karışır. Not dosyası sayesinde hiçbir şey kaybolmaz.
+
 ## Faz 6 · Test ve cila
 **Amaç:** Hatasız ve anlaşılır uygulama.
 **Yapılacaklar:** Takım dışından 2 kişiye dene · hataları listele · dengeyi ayarla · telefonda ve bilgisayarda dene · donma var mı bak.
 **Bitti sayılır:** Test notları yazıldı, belirlenen hatalar giderildi.
+
+> **Faz bitti, şimdi ne yapacaksın?**
+> (Bu adımları Claude sohbetin de sana söyleyecek. Söylemezse bu listeyi kendin uygula.)
+> 1. Claude Code'a "devir-notu.md dosyasını güncelle" de.
+> 2. Claude sohbetinde (proje içinde) yeni sohbet aç. İlk mesaj: "Faz 7'ye başlıyoruz."
+> 3. Claude Code'da yeni oturum aç, aynı proje klasörünü seç. İlk mesaj: "Faz 7'ye başlıyoruz. devir-notu.md dosyasını oku."
+>
+> Neden? Uzun sohbetler yavaşlar ve karışır. Not dosyası sayesinde hiçbir şey kaybolmaz.
 
 ## Faz 7 · Yayın ve sunum
 **Amaç:** Paylaşmak.
 **Son gün kuralı:** yeni özellik yok; yalnızca cila ve anlatı.
 **Yapılacaklar:** GitHub Pages'e yayınla (Claude Code `gh` ile yapar; giriş için `gh auth login`) · internet olmadan çalışan yedek demo (veri gömülü) ve 60 saniyelik ekran kaydı · tek sayfa "hangi veriyi neden kullandık" · kısa sunum (canlı oyunla) · karar günlüğünü ve kaynak kayıtlarını ekle.
 **Bitti sayılır:** Herkesin açabileceği bağlantı çalışıyor · yedek demo ve ekran kaydı hazır · veri sayfası ve sunum hazır.
+
+> **Çalışma bitti, şimdi ne yapacaksın?**
+> 1. Claude Code'a "devir-notu.md dosyasını güncelle" de.
+> 2. Sıradaki faz yok; yeni sohbet ya da yeni Code oturumu açmana gerek yok.
+> 3. Teslim adımlarına bak (2-GOREV-VE-CEKIRDEK.md, "Teslim").

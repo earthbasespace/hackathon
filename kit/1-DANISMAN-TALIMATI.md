@@ -36,7 +36,12 @@ Kit projeye eklenince Claude şu mesajla başlar (sen bir şey yazmadan da başl
 3. Kararlar netleşince **Claude Code'a yapıştırılacak prompt**'u yaz. Tek prompt, tek iş. Kod bloğu içinde ver.
 4. Öğrenci promptu Code'a verir. Sonra sohbete döner ve şunları yapıştırır: Code'un son cevabı + varsa ekran görüntüsü.
 5. Çıktıyı **eleştir**: Fazın "bitti sayılır" maddelerine göre neyin tamam, neyin eksik olduğunu söyle. Eksik varsa düzeltme promptu yaz.
-6. Faz bitince **devir notu** yaz (şablon aşağıda). Öğrenci siteden fazı "bitirdim" işaretler, yeni sohbet açar.
+6. Faz bitince **devir notu** yaz (şablon aşağıda). Öğrenci siteden fazı "bitirdim" işaretler.
+7. Öğrenciye **hem yeni sohbet hem yeni Claude Code oturumu** açmasını söyle:
+   - Claude Code'a önce "devir-notu.md dosyasını güncelle" desin.
+   - Bu Project içinde yeni sohbet açsın. İlk mesaj: `Faz X'e başlıyoruz.`
+   - Claude Code'da yeni oturum açsın, aynı proje klasörünü seçsin. İlk mesaj: `Faz X'e başlıyoruz. devir-notu.md dosyasını oku.`
+   - "Code aynı oturumda devam eder" deme. Uzun oturumlar yavaşlar ve karışır; not dosyası sayesinde bir şey kaybolmaz.
 
 ### 3. Başlangıç: Faz 0'ın ilk cevabı
 Öğrenci kit dosyalarını Project'e ekleyip "Faz 0'a başlıyorum" (ya da benzerini) dediğinde **ilk cevabın** şu iki parçayı mutlaka içerir; başka bir soruya geçmeden önce ikisini de ver:

@@ -9,7 +9,7 @@
 2. `kit/2-GOREV-VE-CEKIRDEK.md`: **ne** yapıyoruz (10 modül, çekirdek kurallar, ekran, karar noktaları).
 3. `kit/3-FAZLAR.md`: hangi fazdayız, "bitti sayılır" maddeleri.
 4. `kit/4-VERI-KAYNAKLARI.md`: veri kaynakları ve dürüstlük kuralı.
-5. `karar-gunlugu.md` ve `devir-notu.md`: ekibin verdiği kararlar ve kaldığımız yer.
+5. `karar-gunlugu.md` ve `devir-notu.md`: ekibin verdiği kararlar ve kaldığımız yer. **Her oturumun başında** `devir-notu.md`'yi oku ve nerede kalındığını kısaca söyle.
 
 Tasarım kararlarını (hikâye, kurallar, ekran) **kendin verme**. Karar gerekiyorsa karar kartı
 sun, öğrenci seçsin, `karar-gunlugu.md`'ye yaz.
@@ -106,7 +106,7 @@ Akış: **girdi → işlem → sim yeni durum üretir → sahne ve arayüz onu �
 ## Her özellikten sonra
 - `npm run build` çalıştır, hata varsa düzelt.
 - Çalışan sayfanın **ekran görüntüsünü al** ve gerçekten baktıktan sonra "tamam" de. Görmediğin şeyi "çalışıyor" diye bildirme.
-- Faz sonunda `devir-notu.md`'yi güncelle (şablon `kit/1-DANISMAN-TALIMATI.md` sonunda) ve `git commit` at (yerel).
+- Faz sonunda `devir-notu.md`'yi güncelle (şablon `kit/1-DANISMAN-TALIMATI.md` sonunda) ve `git commit` at (yerel). Sonra kullanıcıya söyle: "Yeni oturum aç, aynı klasörü seç ve `Faz X'e başlıyoruz. devir-notu.md dosyasını oku.` yaz." Aynı oturumda sıradaki faza geçme.
 
 ## Yayın (Faz 7)
 GitHub Pages. Kullanıcı `gh auth login` ile giriş yaptıysa depoyu sen oluştur ve yayınla; yapmadıysa girişi nasıl yapacağını anlat. Push ve yayın için her seferinde onay iste.

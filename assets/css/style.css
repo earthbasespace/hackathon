@@ -562,3 +562,9 @@ tbody th { font-weight: 650; }
 .kart-gorsel { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; border: 1px solid var(--toz-2); margin-bottom: .9rem; }
 .grup-aciklama { margin-top: -.5rem; }
 .surum { font-family: var(--mono); font-size: .8rem; }
+
+/* Faz sonu kutusu (yol haritası modalı) */
+.faz-sonu { margin-top: 1.5rem; }
+.faz-sonu .kucuk-baslik { margin-top: 0; }
+.faz-sonu ol { margin: .5rem 0; }
+.faz-sonu p:last-child { margin-bottom: 0; }
