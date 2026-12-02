@@ -170,7 +170,7 @@
               [
                 "2. Güç",
                 "zorunlu",
-                "6 kişilik Mars habitatı ~12–23 kW (NASA)"
+                "Yaşam desteği ve en büyük tüketici yerinde kaynak üretimi (ISRU) en çok enerjiyi harcar; oyunda güç, modül sayısı ve ekip sayısıyla ölçeklenir (örnek oyun değeri, değiştirebilirsiniz)."
               ],
               [
                 "3. Uyku / özel yaşam alanı",
@@ -251,7 +251,7 @@
           },
           {
             "tur": "p",
-            "metin": "**Komşuluk tablosu** (hepsi örnek oyun değeri, ±%20). Temiz alan: uyku, mutfak, bilim, tıp. Kirli alan: WC, hijyen, egzersiz (NASA NextSTEP temiz/kirli bölge ilkesi). Tablodaki işlev takımın listesinde yoksa o satır atlanır."
+            "metin": "**Komşuluk tablosu** (hepsi örnek oyun değeri, ±%20). Temiz alan: uyku, mutfak ve gıda deposu, bilim. Kirli alan: hijyen ve egzersiz (NASA NextSTEP temiz/kirli bölge ilkesi)."
           },
           {
             "tur": "tablo",
@@ -261,36 +261,32 @@
             ],
             "satirlar": [
               [
-                "hijyen + egzersiz",
+                "mutfak ve gıda deposu + uyku alanı",
                 "+"
               ],
               [
-                "mutfak + uyku / bilim / tıp",
+                "mutfak ve gıda deposu + bilim istasyonu",
                 "+"
               ],
               [
-                "gıda deposu + mutfak",
+                "sera + su geri kazanım",
                 "+"
               ],
               [
-                "mutfak + kirli alan",
+                "sera + mutfak ve gıda deposu",
+                "+"
+              ],
+              [
+                "mutfak + hijyen/egzersiz",
                 "−"
               ],
               [
-                "uyku + kirli alan",
+                "uyku alanı + hijyen/egzersiz",
                 "−"
               ],
               [
-                "WC + hijyen",
-                "−"
-              ],
-              [
-                "iş istasyonu koridorun üstünde",
-                "−"
-              ],
-              [
-                "çöp yaşam alanına bitişik",
-                "−"
+                "güç (reaktör) + uyku alanı",
+                "− (mesafe kuralıyla uyumlu)"
               ]
             ]
           },

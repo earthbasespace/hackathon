@@ -22,7 +22,7 @@
 | Yiyecek | Kişi başı günde 1,76 kg | NASA kütle dengesi |
 | CO2 | Kişi başı günde 1,08 kg | NASA kütle dengesi |
 | Su ve enerji alt sınırı | Günde en az 2,5 L su, 3.035 kcal | NASA-STD-3001 |
-| Güç | 6 kişilik Mars yüzey habitatı ~12–23 kW; en büyük tüketici ISRU (yerinde kaynak üretimi) | NASA |
+| Güç | ISRU (yerinde kaynak üretimi) en büyük tüketici | NASA |
 | Reaktör mesafesi | Fisyon reaktörü habitattan 1 km'den uzak | NASA |
 | Ay üssü | 3 faz (2032'ye kadar); önce güneşli sırtlarda paneller (direk 20 m'ye kadar), sonra fisyon | NASA Moon Base |
 

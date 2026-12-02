@@ -36,7 +36,7 @@ Sayıların yanında kaynak yazar; kaynak yoksa **örnek oyun değeri, değişti
 | # | Modül | Tür | Ne yapar | Sayı |
 |---|---|---|---|---|
 | 1 | Yaşam desteği (oksijen) | zorunlu | Oksijen üretir, CO2 temizler | Kişi başı günde 0,89 kg O2, 1,08 kg CO2 (NASA kütle dengesi) |
-| 2 | Güç | zorunlu | Tüm modüllere enerji verir | 6 kişilik Mars habitatı ~12–23 kW (NASA) |
+| 2 | Güç | zorunlu | Tüm modüllere enerji verir | Yaşam desteği ve en büyük tüketici yerinde kaynak üretimi (ISRU) en çok enerjiyi harcar; oyunda güç, modül sayısı ve ekip sayısıyla ölçeklenir (örnek oyun değeri, değiştirebilirsiniz). |
 | 3 | Uyku / özel yaşam alanı | zorunlu | Mürettebatı barındırır (temiz alan) | 4 kişi (örnek oyun değeri, değiştirebilirsiniz) |
 | 4 | Sera | isteğe bağlı | Yiyecek üretir, ikmali azaltır | Kişi başı günde 1,76 kg yiyecek gerekir (NASA kütle dengesi); sera bunun %30'unu karşılar (örnek oyun değeri, değiştirebilirsiniz) |
 | 5 | Su geri kazanım | isteğe bağlı | Kullanılmış suyu geri kazanır | Kişi başı günde 2,79 kg içme suyu (NASA kütle dengesi); hijyen suyu örnek oyun değeri |
@@ -63,20 +63,18 @@ Sayıların yanında kaynak yazar; kaynak yoksa **örnek oyun değeri, değişti
 
 ### Komşuluk tablosu (hepsi örnek oyun değeri, ±%20)
 
-Temiz alan: uyku, mutfak, bilim, tıp. Kirli alan: WC, hijyen, egzersiz.
+Temiz alan: uyku, mutfak ve gıda deposu, bilim. Kirli alan: hijyen ve egzersiz.
 (NASA NextSTEP habitat çalışmalarındaki temiz/kirli bölge ilkesi.)
-Tablodaki işlev takımın listesinde yoksa o satır atlanır.
 
 | Yan yana | Etki |
 |---|---|
-| hijyen + egzersiz | + |
-| mutfak + uyku / bilim / tıp | + |
-| gıda deposu + mutfak | + |
-| mutfak + kirli alan | − |
-| uyku + kirli alan | − |
-| WC + hijyen | − |
-| iş istasyonu koridorun üstünde | − |
-| çöp yaşam alanına bitişik | − |
+| mutfak ve gıda deposu + uyku alanı | + |
+| mutfak ve gıda deposu + bilim istasyonu | + |
+| sera + su geri kazanım | + |
+| sera + mutfak ve gıda deposu | + |
+| mutfak + hijyen/egzersiz | − |
+| uyku alanı + hijyen/egzersiz | − |
+| güç (reaktör) + uyku alanı | − (mesafe kuralıyla uyumlu) |
 
 ### Başarı yüzdesi (örnek formül)
 
