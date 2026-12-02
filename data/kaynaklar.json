@@ -16,12 +16,6 @@
           "url": "https://api.nasa.gov"
         },
         {
-          "ad": "DONKI (Uzay Havası Veritabanı)",
-          "ne_ise_yarar": "Güneş patlamaları ve uzay havası olaylarının kaydını tutar.",
-          "oyunda": "Radyasyon riski olayları (örneğin güneş fırtınası uyarısı).",
-          "url": "https://ccmc.gsfc.nasa.gov/tools/DONKI/"
-        },
-        {
           "ad": "OSDR (Açık Bilim Veri Deposu)",
           "ne_ise_yarar": "Uzayda yaşam ve astronot sağlığı araştırmalarının verilerini barındırır.",
           "oyunda": "Mürettebat sağlığı kuralları için dayanak.",
@@ -45,6 +39,26 @@
           "ne_ise_yarar": "Gerçek Ay yüzeyi verisini gösterir.",
           "oyunda": "İniş bölgesi seçimi.",
           "url": "https://trek.nasa.gov/moon/"
+        },
+        {
+          "ad": "NASA Moon Base",
+          "ne_ise_yarar": "NASA'nın Ay üssü planı: 3 faz (2032'ye kadar), önce güneşli sırtlarda paneller (direk 20 m'ye kadar), sonra fisyon.",
+          "oyunda": "Bölge, güç ve yerleşim kuralları.",
+          "url": "https://www.nasa.gov/moonbase-systems/"
+        },
+        {
+          "ad": "Moon Base User's Guide (PDF)",
+          "ne_ise_yarar": "Ay üssü mimarisinin kullanıcı kılavuzu.",
+          "oyunda": "Fazlar, yerleşim ve güç.",
+          "url": "https://nasa.gov/wp-content/uploads/2026/04/moon-base-architecture-users-guide.pdf",
+          "url_metni": "PDF'i aç"
+        },
+        {
+          "ad": "Building the Moon Base (PDF)",
+          "ne_ise_yarar": "Ay üssünün adım adım nasıl kurulacağı.",
+          "oyunda": "Yerleşim sırası ve modül bağlantıları.",
+          "url": "https://www.nasa.gov/wp-content/uploads/2026/03/building-the-moon-base.pdf",
+          "url_metni": "PDF'i aç"
         },
         {
           "ad": "CSA (Kanada Uzay Ajansı) kaynakları",
@@ -147,7 +161,7 @@
             },
             {
               "ad": "2-GOREV-VE-CEKIRDEK.md",
-              "kime": "Görev ve 5 kural çekirdek",
+              "kime": "Görev, 10 modül ve çekirdek kurallar",
               "url": "./kit/2-GOREV-VE-CEKIRDEK.md"
             },
             {

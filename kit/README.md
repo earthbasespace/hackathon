@@ -9,7 +9,7 @@ Takımın Claude sohbetine ve Claude Code'a verdiği beş dosya. Bu dosyalar ça
 | Dosya | Kime | Ne işe yarar |
 |---|---|---|
 | [1-DANISMAN-TALIMATI.md](./1-DANISMAN-TALIMATI.md) | Claude sohbeti (danışman) ve takım | Sohbetin danışman rolü, Project kurulumu, faz döngüsü, karar kartı, ilk Claude Code promptu, devir notu ve karar günlüğü şablonları. |
-| [2-GOREV-VE-CEKIRDEK.md](./2-GOREV-VE-CEKIRDEK.md) | Claude sohbeti ve Claude Code | Görev, 5 kurallık çekirdek (başlangıç değerleriyle), karar noktaları, tasarım ilkeleri, bu hafta yapılmayacaklar. |
+| [2-GOREV-VE-CEKIRDEK.md](./2-GOREV-VE-CEKIRDEK.md) | Claude sohbeti ve Claude Code | Görev, 10 modül, çekirdek kurallar, ekran, karar noktaları, bu hafta yapılmayacaklar. |
 | [3-FAZLAR.md](./3-FAZLAR.md) | Herkes (sohbet, Code, takım) | Sekiz fazın amacı, yapılacakları, karar kartları ve "bitti sayılır" maddeleri. Sitedeki yol haritasıyla aynıdır. |
 | [4-VERI-KAYNAKLARI.md](./4-VERI-KAYNAKLARI.md) | Claude Code ve veri araştırmacısı | NASA ve ortak veri kaynakları, veri dürüstlüğü kuralları, kaynak kaydı. |
 | [5-CLAUDE.md](./5-CLAUDE.md) | Claude Code | Claude Code'un çalışma ve kurulum kuralları, klasör yapısı. Proje kökünde `CLAUDE.md` adıyla durur. |

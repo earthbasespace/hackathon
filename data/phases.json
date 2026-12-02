@@ -90,7 +90,7 @@
         {
           "ad": "2-GOREV-VE-CEKIRDEK.md",
           "url": "./kit/2-GOREV-VE-CEKIRDEK.md",
-          "not": "Görev ve 5 kural çekirdek"
+          "not": "Görev, 10 modül ve çekirdek kurallar"
         },
         {
           "ad": "3-FAZLAR.md",
@@ -137,8 +137,8 @@
       "yapilacaklar": [
         "Kit zaten Claude Project'inde; yeni sohbette \"Faz 2'ye başlıyoruz\" yaz.",
         "Karar kartı: simülasyon süresi (7 / 10 / 14 gün; öneri 10).",
-        "Karar kartı: modül listesi (8, 10 ya da 12 modül: habitat, enerji, su, sera, laboratuvar, koridor, depo…). Örnek: 3 zorunlu, gerisi isteğe bağlı; zorunlu modüller eksikse üs kurulamaz. Takım kararıdır, kesin liste Faz 3'te karar kartıyla netleşir.",
-        "Karar kartı: bağlanma ve komşuluk tablosu.",
+        "Karar kartı: modül listesi. Tam 10 modül: 3 zorunlu (yaşam desteği, güç, uyku / özel yaşam alanı), 5 isteğe bağlı verim modülü (örneğin sera, su geri kazanım), 2 ek bağlam modülü (örneğin rover garajı, iniş alanı). Ayrıntı Görev sayfasında.",
+        "Karar kartı: bağlanma, komşuluk ve mesafe tablosu. Her kararın bir bedeli olsun; bedava ve güvenli seçenek olmasın.",
         "Karar kartı: başarı formülü ve kaybetme koşulu.",
         "Karar kartı: tek gösterge paneli taslağı.",
         "Gerçek veriden gelen kuralları ve takımın belirlediği kuralları ayrı tutun."
@@ -158,22 +158,22 @@
       "amac": "Kendi tasarladığınız modülleri 3D modele çevirmek.",
       "yapilacaklar": [
         "Kit zaten Claude Project'inde; yeni sohbette \"Faz 3'e başlıyoruz\" yaz.",
-        "Üssün tamamını tek görselle Tripo'ya verme. Her modül ayrı ayrı, sırayla üretilir.",
-        "1. Karar kartı (danışman sorar): üs kaç modülden oluşsun, 8, 10 ya da 12? Her modülün amacı kısaca yazılır. Takım hangi modüllerin zorunlu (örneğin 3 tane), hangilerinin isteğe bağlı olduğunu seçer. İsteğe bağlı modüller verimliliği artırır ya da azaltır. Zorunlu modül sayısı ve adları örnektir, takım kararıdır; kesin değerler NASA araştırmasından sonra gelir.",
+        "Üssün tamamını tek görselle Tripo'ya verme. Her modül ayrı ayrı, sırayla üretilir. 10 modülün hepsi Tripo ile üretilir (bağlam modülleri dahil); oyuncu simülasyonda istediğini ekler.",
+        "1. Karar kartı (danışman sorar): 10 modüllük liste onaylanır: 3 zorunlu, 5 isteğe bağlı, 2 ek. Adları ve isteğe bağlı / ek modülleri takım değiştirebilir; sayı 10 kalır. Her modülün amacı kısaca yazılır.",
         "2. Danışman her modül için (örneğin Sera) örnek bir görsel promptu verir. Olduğu gibi kullanabilir ya da düzenleyebilirsiniz.",
         "3. Promptu görsel üretim aracına (Flow, ya da isterseniz Gemini) götürün ve çıkan görseli Claude Code'a verin. Kendi çizdiğiniz bir eskiz de olur.",
         "4. Claude Code görseli inceler. Fazla karmaşıksa \"bunu sadeleştirelim\" der ve daha basit yeni bir prompt önerir; yeni görseli üretirsiniz.",
-        "5. Görsel uygunsa Claude Code Tripo ile 3D modele çevirir ve dosyayı kendisi `varliklar/` klasörüne koyar. Elle indirip sürüklemeniz gerekmez.",
+        "5. Görsel uygunsa Claude Code Tripo ile 3D modele çevirir ve dosyayı kendisi `varliklar/` klasörüne koyar. Elle indirip sürüklemeniz gerekmez. İpucu: önce standart doku, HD doku yalnızca son modellerde.",
         "6. Sıradaki modüle geçilir. Her modülde önce tek model denenir ve kaç kredi harcanacağı söylenir; sonucu tarayıcıda birlikte görürsünüz. Tüm modüller bitince sahnede birleştirilir.",
-        "Ne kadar kredi harcanabileceğine siz karar verirsiniz; bu sınır karar günlüğüne yazılır.",
+        "Kredi: 10 model yaklaşık 300–400 kredi tutar; 10 dolarlık API kredisi yeter. Sınırı siz seçersiniz, karar günlüğüne yazılır.",
         "Her modelin nasıl üretildiği bir kayıt dosyasına işlenir.",
-        "Yedek plan: model beklendiği gibi çıkmazsa basit bloklar (küp, silindir) ve yalnızca 1–2 Tripo modeli kullanılır.",
-        "Karar kartları: modül sayısı (8 / 10 / 12) ve zorunlu / isteğe bağlı modüller, stil (gerçekçi / stilize), hangi yapı Tripo'dan, hangisi basit blok.",
+        "Yedek plan: model beklendiği gibi çıkmazsa görsel sadeleştirilip yeniden üretilir. O sırada sahnede geçici basit blok durabilir, ama sonunda 10 modelin hepsi tamamlanır.",
+        "Karar kartları: 10 modüllük liste (zorunlu / isteğe bağlı / ek), stil (gerçekçi / stilize).",
         "Not: Modüller hareketsizdir, animasyon gerekmez. İç mekân modellenmez; plan ve alan mantığıyla çözülür."
       ],
       "bitti_sayilir": [
-        "Zorunlu modüllerin hepsi model olarak üretildi.",
-        "Seçilen modüller 3D olarak sahnede görünüyor.",
+        "10 modülün hepsi model olarak üretildi.",
+        "Modüller 3D olarak sahnede görünüyor.",
         "Modellerin kaydı tutuldu.",
         "Harcanan kredi not edildi."
       ],
@@ -187,17 +187,17 @@
       "amac": "Simülasyon mantığını kurmak.",
       "yapilacaklar": [
         "Kit zaten Claude Project'inde; yeni sohbette \"Faz 4'e başlıyoruz\" yaz.",
-        "Modüller bir ızgaraya yerleştirilir; uygun yer yeşil, uygunsuz yer kırmızı görünür.",
-        "Modüller koridorla bağlanmadan çalışmaz.",
-        "Yan yana gelen modüller ve seçilen bölge verimi etkiler.",
-        "Oksijen, su, yiyecek ve güç her gün yeniden hesaplanır; zaman ilerler.",
-        "Gerçek bir kayda dayanan olaylar yaşanır (örneğin güneş fırtınası).",
+        "Modüller bir ızgaraya yerleştirilir; koymadan önce \"önce → sonra\" etkisi görünür (yeşil +, kırmızı −).",
+        "Modüller koridor ya da hava kilidiyle bağlanmadan çalışmaz; bağlı olmayan modül gri görünür.",
+        "Yan yana gelen modüller, mesafe (güç yaşam alanından uzak) ve seçilen bölge verimi etkiler.",
+        "Oksijen, su, yiyecek ve güç her gün yeniden hesaplanır; zaman ilerler (duraklat / 1x / 2x).",
+        "Başarısızlıkta kısa bir rapor ve \"tekrar dene\" düğmesi çıkar.",
         "Başarı yüzdesi her an görünür.",
-        "Karar kartları: denge sayıları, olay sıklığı."
+        "Karar kartı: denge sayıları."
       ],
       "bitti_sayilir": [
         "Yerleşim değişince sayılar değişiyor.",
-        "Bağlantısız modül üretmiyor.",
+        "Bağlantısız modül gri ve çalışmıyor.",
         "Seçilen sürede kazanma / kaybetme durumu var."
       ],
       "video": "",
@@ -210,12 +210,12 @@
       "amac": "Tek ekranda okunabilir gösterge paneli.",
       "yapilacaklar": [
         "Kit zaten Claude Project'inde; yeni sohbette \"Faz 5'e başlıyoruz\" yaz.",
-        "Karar kartı: hangi göstergeler ekranda olacak (en fazla 6; her biri çubuk, sayı ve akışla).",
-        "Kritik seviyeye düşen değer kırmızı yanıp söner.",
+        "Karar kartı: göstergeler. En fazla 3 grup: Yaşam (oksijen, su/yiyecek), Enerji (güç), Görev (başarı %, gün); her biri bar, sayı ve ± ile.",
+        "Kaynak %20'nin altına inince göstergesi kırmızı yanıp söner.",
         "Modül üstünde verim yüzdesi ve uyarı işareti görünür.",
         "Başarı yüzdesi sürekli görünür.",
         "Harita yalnızca işe yarıyorsa eklenir.",
-        "Bilgi bölümünde kaynağı belirtilmiş bilgiler yer alır.",
+        "Her NASA sayısının yanında kısa kaynak adı, uydurma değerin yanında \"örnek oyun değeri\" yazar; yüzdeler oyun puanıdır.",
         "Karar kartları: uyarı dili, renkler."
       ],
       "bitti_sayilir": [
@@ -250,13 +250,17 @@
       "amac": "Paylaşmak.",
       "yapilacaklar": [
         "Kit zaten Claude Project'inde; yeni sohbette \"Faz 7'ye başlıyoruz\" yaz.",
+        "Son gün kuralı: yeni özellik yok; yalnızca cila ve anlatı.",
         "Simülasyon herkesin açabileceği bir bağlantıyla yayınlanır. Bunu Claude Code yapar; yayından önce her seferinde senden onay ister.",
-        "Kısa sunum hazırla: problem, veri, kurallar, ekran görüntüleri, öğrenilenler.",
+        "İnternet olmadan çalışan yedek demo (veri gömülü) ve 60 saniyelik ekran kaydı hazırla.",
+        "Tek sayfa yaz: \"Hangi veriyi neden kullandık\".",
+        "Kısa sunum hazırla (problem, veri, kurallar, öğrenilenler); sunumda simülasyon canlı oynanır.",
         "Karar günlüğünü ve kaynak kayıtlarını ekle."
       ],
       "bitti_sayilir": [
         "Herkesin açabileceği bağlantı çalışıyor.",
-        "Sunum hazır."
+        "Yedek demo ve ekran kaydı hazır.",
+        "Veri sayfası ve sunum hazır."
       ],
       "video": "",
       "dosyalar": []

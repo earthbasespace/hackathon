@@ -41,39 +41,39 @@ Tripo komutları sürüme göre değişebilir. Kaynak: Tripo CLI resmî belgesi
 
 ## Faz 2 · Planlama
 **Amaç:** Kuralları ve yerleşimi çizmek.
-**Karar kartları (sırayla):** simülasyon süresi (7/10/14 gün, öneri 10) · modül listesi (8 / 10 / 12 modül; örnek: 3 zorunlu, gerisi isteğe bağlı; kesin liste Faz 3'te) · bağlanma ve komşuluk tablosu · başarı formülü ve kaybetme koşulu · tek gösterge paneli taslağı.
+**Karar kartları (sırayla):** simülasyon süresi (7/10/14 gün, öneri 10) · modül listesi (tam 10 modül: 3 zorunlu, 5 isteğe bağlı, 2 ek; bkz. 2-GOREV-VE-CEKIRDEK.md) · bağlanma, komşuluk ve mesafe tablosu · başarı formülü ve kaybetme koşulu · tek gösterge paneli taslağı.
 **Not:** Gerçek veriden gelen kuralı ve takımın uydurduğu oyun kuralını ayrı sütunlarda yaz.
 **Bitti sayılır:** Kural tablosu (`kurallar.md`) ve ekran taslağı hazır · takım onayladı · kararlar günlükte.
 
 ## Faz 3 · Varlıklar (3D modeller)
 **Amaç:** Kendi tasarladığınız modülleri 3D modele çevirmek.
 **Başlangıçta:** `tripo doctor` ve `tripo balance` tekrar çalıştır.
-**Önemli:** Üssün tamamı tek görselle Tripo'ya verilmez. Her modül ayrı ayrı, sırayla üretilir.
+**Önemli:** Üssün tamamı tek görselle Tripo'ya verilmez. Her modül ayrı ayrı, sırayla üretilir. **10 modülün hepsi** Tripo ile üretilir (bağlam modülleri dahil); oyuncu simülasyonda istediğini ekler.
 
 **Adım adım (kim ne sorar, kim ne yapar)**
-1. **Modül listesi (danışman sorar).** Danışman karar kartıyla sorar: "Üs kaç modülden oluşsun: 8, 10 ya da 12?" Her modülün amacını bir cümleyle yazar. Takım hangi modüllerin **zorunlu** (örnek: 3 tane), hangilerinin **isteğe bağlı** olduğunu seçer. İsteğe bağlı modüller verimliliği artırır ya da azaltır. Zorunlu modüllerin sayısı ve adları **örnektir, takım kararıdır**; kesin değerler NASA araştırmasından sonra gelir. Liste karar günlüğüne yazılır.
+1. **Modül listesi (danışman sorar).** Danışman karar kartıyla 10 modüllük listeyi onaylatır: 3 zorunlu (yaşam desteği, güç, uyku / özel yaşam alanı), 5 isteğe bağlı verim modülü, 2 ek bağlam modülü (bkz. 2-GOREV-VE-CEKIRDEK.md). Takım adları ve isteğe bağlı / ek modülleri değiştirebilir; sayı 10 kalır. Her modülün amacı bir cümleyle yazılır, liste karar günlüğüne işlenir.
 2. **Görsel promptu (danışman verir).** Sıradaki modül için (örnek: Sera) danışman kısa bir görsel promptu yazar. Takım olduğu gibi kullanır ya da düzenler.
 3. **Görseli üret (takım yapar).** Takım promptu görsel üretim aracına (Flow; isteyen Gemini) verir ve çıkan görseli Claude Code'a verir. Kendi çizdikleri bir eskiz de olur (kara kalem, boyalı kalem). Claude Code görseli `eskizler/` içine kendisi kaydeder.
 4. **Görseli incele (Claude Code yapar).** Claude Code görsele bakar ve takıma sade bir cümleyle söyler: "Bu görsel modele çevrilmeye uygun" ya da "Bu fazla karmaşık, sadeleştirelim." Karmaşıksa daha basit yeni bir prompt önerir; takım yeni görseli üretir ve 3. adıma dönülür.
-5. **Modele çevir (Claude Code yapar).** Tripo CLI **görselden model üretmeyi** destekler (örneğin `tripo make eskizler/sera.png`); Code komutun güncel biçimini `tripo docs --topic commands/make` ile doğrular. Önce `--dry-run` ile kredi tahmini alır, takıma söyler ve onay ister. Onay gelince modeli üretir, GLB olarak **kendisi** `varliklar/` içine koyar; takımdan dosyayı elle indirip sürüklemesini istemez. Poligonu yaklaşık **25 bin üçgen** civarında tutar (tarayıcı yavaşlamasın). Modeli tarayıcıda takıma gösterir.
+5. **Modele çevir (Claude Code yapar).** Tripo CLI **görselden model üretmeyi** destekler (örneğin `tripo make eskizler/sera.png`); Code komutun güncel biçimini `tripo docs --topic commands/make` ile doğrular. Önce `--dry-run` ile kredi tahmini alır, takıma söyler ve onay ister. Onay gelince modeli üretir, GLB olarak **kendisi** `varliklar/` içine koyar; takımdan dosyayı elle indirip sürüklemesini istemez. Poligonu yaklaşık **25 bin üçgen** civarında tutar (tarayıcı yavaşlamasın). **İpucu:** önce standart doku; HD doku yalnızca son modellerde (Code seçeneğin güncel adını `tripo docs` ile doğrular). Modeli tarayıcıda takıma gösterir.
 6. **Kaydet, sıradakine geç (Claude Code yapar).** Her dosyayı `varliklar/KAYITLAR.md` içine yazar: ad, nasıl üretildi, tarih, görsel ve prompt. Sonra sıradaki modül için 2. adıma dönülür. Her modülde önce tek model denenir.
 7. **Birleştir (Claude Code yapar).** Tüm modüller bitince hepsini three.js sahnesinde bir araya getirir.
 
-**Kredi sınırı:** Takım ne kadar kredi harcanacağını seçer; Code bunu karar günlüğüne yazar ve sınırı aşmaz.
-**Yedek plan:** Model beklenen gibi çıkmazsa basit bloklar (küp, silindir) ve en fazla 1–2 Tripo modeli. Hazır kütüphaneden model alırsan lisansını (tercihen CC0) kayda yaz.
-**Karar kartları:** modül sayısı (8 / 10 / 12) ve zorunlu / isteğe bağlı modüller · stil (gerçekçi / stilize) · hangi yapı Tripo'dan hangisi basit blok.
+**Kredi:** 10 model yaklaşık 300–400 kredi tutar; 10 dolarlık API kredisi yeter. Takım bir sınır seçer; Code bunu karar günlüğüne yazar ve sınırı aşmaz.
+**Yedek plan:** Model beklenen gibi çıkmazsa görseli sadeleştirip yeniden üret. O sırada sahnede geçici basit blok (küp, silindir) durabilir, ama sonunda 10 modelin hepsi tamamlanır.
+**Karar kartları:** 10 modüllük liste (zorunlu / isteğe bağlı / ek) · stil (gerçekçi / stilize).
 **Not:** Statik modüller için rig ve animasyon gerekmez. Tripo yürünebilir iç mekân üretmez; iç mekân plan ve alan mantığıyla kodda çözülür.
-**Bitti sayılır:** Zorunlu modüllerin hepsi üretildi · seçilen modüller GLB olarak üretildi ve three.js sahnesinde görünüyor · kayıt dosyası dolu · harcanan kredi not edildi.
+**Bitti sayılır:** 10 modülün hepsi GLB olarak üretildi ve three.js sahnesinde görünüyor · kayıt dosyası dolu · harcanan kredi not edildi.
 
 ## Faz 4 · Çekirdek
 **Amaç:** Simülasyon mantığı.
-**Yapılacaklar:** Modül yerleştirme (ızgara, yeşil/kırmızı önizleme) · koridorla bağlanma kontrolü · komşuluk ve bölge çarpanları · günlük kaynak dengesi · zaman ilerlemesi · olaylar (örneğin güneş fırtınası, `4-VERI-KAYNAKLARI.md`'deki gerçek bir kayıttan) · başarı yüzdesi.
-**Karar kartları:** denge sayıları, olay sıklığı.
-**Bitti sayılır:** Yerleşim değişince sayılar değişiyor · bağlantısız modül üretmiyor · seçilen sürede kazanma/kaybetme durumu var.
+**Yapılacaklar:** Modül yerleştirme (ızgara, yeşil/kırmızı önizleme, "önce → sonra" etkisi) · koridor / hava kilidiyle bağlanma kontrolü · komşuluk, mesafe ve bölge çarpanları · günlük kaynak dengesi · zaman ilerlemesi (duraklat / 1x / 2x) · başarı yüzdesi · başarısızlıkta kısa rapor ve "tekrar dene".
+**Karar kartları:** denge sayıları.
+**Bitti sayılır:** Yerleşim değişince sayılar değişiyor · bağlantısız modül gri ve çalışmıyor · seçilen sürede kazanma/kaybetme durumu var.
 
 ## Faz 5 · Arayüz
 **Amaç:** Tek ekranda okunabilir gösterge paneli.
-**Yapılacaklar:** En fazla 6 gösterge, bar + sayı + akış · kritik seviyede kırmızı yanıp sönme · modül üstünde verim yüzdesi ve uyarı ikonu · başarı yüzdesi sürekli görünür · harita yalnızca işe yarıyorsa · kütüphane/bilgi bölümünde kaynaklı bilgi.
+**Yapılacaklar:** En fazla 3 gösterge grubu (Yaşam, Enerji, Görev), her göstergede bar + sayı + ± · kaynak %20 altına inince kırmızı yanıp sönme · modül üstünde verim yüzdesi ve uyarı ikonu · başarı yüzdesi sürekli görünür · harita yalnızca işe yarıyorsa · kütüphane/bilgi bölümünde kaynaklı bilgi.
 **Karar kartları:** gösterge seçimi, uyarı dili, renkler.
 **Bitti sayılır:** Açıklama olmadan yeni biri durumu okuyabiliyor.
 
@@ -84,5 +84,6 @@ Tripo komutları sürüme göre değişebilir. Kaynak: Tripo CLI resmî belgesi
 
 ## Faz 7 · Yayın ve sunum
 **Amaç:** Paylaşmak.
-**Yapılacaklar:** GitHub Pages'e yayınla (Claude Code `gh` ile yapar; giriş için `gh auth login`) · kısa sunum hazırla · karar günlüğünü ve kaynak kayıtlarını ekle.
-**Bitti sayılır:** Herkesin açabileceği bağlantı çalışıyor · sunum hazır.
+**Son gün kuralı:** yeni özellik yok; yalnızca cila ve anlatı.
+**Yapılacaklar:** GitHub Pages'e yayınla (Claude Code `gh` ile yapar; giriş için `gh auth login`) · internet olmadan çalışan yedek demo (veri gömülü) ve 60 saniyelik ekran kaydı · tek sayfa "hangi veriyi neden kullandık" · kısa sunum (canlı oyunla) · karar günlüğünü ve kaynak kayıtlarını ekle.
+**Bitti sayılır:** Herkesin açabileceği bağlantı çalışıyor · yedek demo ve ekran kaydı hazır · veri sayfası ve sunum hazır.

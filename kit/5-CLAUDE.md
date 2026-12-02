@@ -6,7 +6,7 @@
 
 ## Okuma sırası
 1. Bu dosya: **nasıl** çalışırız.
-2. `kit/2-GOREV-VE-CEKIRDEK.md`: **ne** yapıyoruz (5 kural çekirdek, karar noktaları).
+2. `kit/2-GOREV-VE-CEKIRDEK.md`: **ne** yapıyoruz (10 modül, çekirdek kurallar, ekran, karar noktaları).
 3. `kit/3-FAZLAR.md`: hangi fazdayız, "bitti sayılır" maddeleri.
 4. `kit/4-VERI-KAYNAKLARI.md`: veri kaynakları ve dürüstlük kuralı.
 5. `karar-gunlugu.md` ve `devir-notu.md`: ekibin verdiği kararlar ve kaldığımız yer.
@@ -63,7 +63,7 @@ kullanıcıdan "Python kur, Git kur" gibi şeyler isteme. Python **gerekmez**.
 2. **Simülasyon mantığı ekrandan ayrıdır.** `src/sim/` three.js ve DOM bilmez; girdi durum + işlem, çıktı yeni durumdur. Böylece test edilebilir.
 3. **Sayılar tek yerde.** Denge sayıları, çarpanlar, ağırlıklar `src/sim/balance.js` içinde. Başka yerde sihirli sayı yok.
 4. **İçerik veridir.** Modül listesi, olaylar, metinler JSON olarak `src/content/` içinde.
-5. **Veri dürüstlüğü.** `kit/4-VERI-KAYNAKLARI.md` kuralları geçerli: gerçek veri kopyalanır, `source/url/fetchedAt/license` yazılır, CANLI/KAYITLI rozeti, uydurma sayı NASA verisi gibi gösterilmez, oyun kuralı "oyun kuralı" diye belirtilir.
+5. **Veri dürüstlüğü.** `kit/4-VERI-KAYNAKLARI.md` kuralları geçerli: gerçek veri kopyalanır, `source/url/fetchedAt/license` yazılır, arşiv/canlı etiketi (KAYITLI + tarih ya da CANLI) görünür, her NASA sayısının yanında kısa kaynak adı, uydurma değerin yanında "örnek oyun değeri" yazar. Ekranda "yüzdeler oyun puanıdır" notu bulunur.
 6. **Her varlık ve kaynak kaydedilir.** Modeller `varliklar/KAYITLAR.md`, veri kaynakları `karar-gunlugu.md`'de. Tercihen CC0 lisans.
 7. **Yeni kütüphane eklemeden önce sor** ve karar günlüğüne yaz.
 8. **Gizli bilgi yok.** API anahtarı, şifre koda ya da dosyalara yazılmaz, sohbete yazdırılmaz, ekrana basılmaz. Tripo girişi tarayıcıdan yapılır; kullanıcıdan anahtar isteme. Kimlik bilgisi dosyalarını (örneğin `~/.tripo`) okuma.
@@ -71,11 +71,17 @@ kullanıcıdan "Python kur, Git kur" gibi şeyler isteme. Python **gerekmez**.
 10. **NASA logosu, bayrağı, görev yaması kullanma.** Kurum adı yalnızca veri kaynağı olarak.
 11. **Kredi koruması (Tripo):** üretimden önce `--dry-run` ile tahmin al, günlükteki kredi sınırını aşma, toplu üretimden önce bir model dene.
 
+## Kapsam sınırı
+Her istekte bu sınırı koru: **en fazla 3 gösterge grubu (Yaşam, Enerji, Görev), tek HTML sayfası
+(`index.html`), kurallar `kit/2-GOREV-VE-CEKIRDEK.md`'deki kadar.** Fazlası istenirse önce karar kartı sun.
+
 ## Modül modelleri (Faz 3)
 Ayrıntı `kit/3-FAZLAR.md` Faz 3'te. Kısaca:
+- Tam 10 modül: 3 zorunlu, 5 isteğe bağlı, 2 ek. **Hepsi** Tripo ile üretilir; oyuncu simülasyonda istediğini ekler.
 - Üssü tek görselle Tripo'ya verme. Her modülü ayrı ayrı, sırayla üret.
 - Takım sana bir modül görseli verir. Önce bak: modele çevrilmeye uygun mu? Fazla karmaşıksa sade bir cümleyle söyle ve daha basit yeni bir görsel promptu öner.
 - Uygunsa `--dry-run` ile kredi tahmini al, söyle, onay bekle. Sonra modeli üret, GLB'yi **kendin** `varliklar/` içine koy ve `varliklar/KAYITLAR.md`'ye yaz. Kullanıcıdan dosyayı elle indirip sürüklemesini isteme.
+- Önce standart doku; HD doku yalnızca son modellerde. 10 model yaklaşık 300–400 kredi tutar, 10 dolarlık API kredisi yeter.
 - Her modülde önce tek model dene. Tüm modüller bitince sahnede birleştir.
 
 ## Klasör yapısı
@@ -104,6 +110,13 @@ Akış: **girdi → işlem → sim yeni durum üretir → sahne ve arayüz onu �
 
 ## Yayın (Faz 7)
 GitHub Pages. Kullanıcı `gh auth login` ile giriş yaptıysa depoyu sen oluştur ve yayınla; yapmadıysa girişi nasıl yapacağını anlat. Push ve yayın için her seferinde onay iste.
+
+## Son gün
+- **Yeni özellik yok.** Yalnızca cila ve anlatı. Yeni özellik istenirse hatırlat ve karar kartı sun.
+- **Yedek demo:** internet olmadan çalışan sürüm; veriler gömülü (`src/data/` kopyaları), dış istek yok.
+- **60 saniyelik ekran kaydı** hazırlanır (canlı demo bozulursa diye).
+- **Tek sayfa:** "Hangi veriyi neden kullandık" (veri, kaynak adı, oyunda neye dönüştüğü).
+- Sunumda simülasyon **canlı** oynanır.
 
 ## Öğrenilen dersler
 > Her oturumda oku, yeni bir ders çıkarsa buraya ekle.
