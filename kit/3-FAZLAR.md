@@ -41,7 +41,7 @@ Tripo komutları sürüme göre değişebilir. Kaynak: Tripo CLI resmî belgesi
 
 ## Faz 2 · Planlama
 **Amaç:** Kuralları ve yerleşimi çizmek.
-**Karar kartları (sırayla):** simülasyon süresi (7/10/14 gün, öneri 10) · modül listesi · bağlanma ve komşuluk tablosu · başarı formülü ve kaybetme koşulu · tek gösterge paneli taslağı.
+**Karar kartları (sırayla):** simülasyon süresi (7/10/14 gün, öneri 10) · modül listesi (8 / 10 / 12 modül; örnek: 3 zorunlu, gerisi isteğe bağlı; kesin liste Faz 3'te) · bağlanma ve komşuluk tablosu · başarı formülü ve kaybetme koşulu · tek gösterge paneli taslağı.
 **Not:** Gerçek veriden gelen kuralı ve takımın uydurduğu oyun kuralını ayrı sütunlarda yaz.
 **Bitti sayılır:** Kural tablosu (`kurallar.md`) ve ekran taslağı hazır · takım onayladı · kararlar günlükte.
 

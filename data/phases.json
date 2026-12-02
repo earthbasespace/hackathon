@@ -133,7 +133,7 @@
       "yapilacaklar": [
         "Kit zaten Claude Project'inde; yeni sohbette \"Faz 2'ye başlıyoruz\" yaz.",
         "Karar kartı: simülasyon süresi (7 / 10 / 14 gün; öneri 10).",
-        "Karar kartı: modül listesi (6–8 modül: habitat, enerji, su, sera, laboratuvar, koridor, depo…).",
+        "Karar kartı: modül listesi (8, 10 ya da 12 modül: habitat, enerji, su, sera, laboratuvar, koridor, depo…). Örnek: 3 zorunlu, gerisi isteğe bağlı; zorunlu modüller eksikse üs kurulamaz. Takım kararıdır, kesin liste Faz 3'te karar kartıyla netleşir.",
         "Karar kartı: bağlanma ve komşuluk tablosu.",
         "Karar kartı: başarı formülü ve kaybetme koşulu.",
         "Karar kartı: tek gösterge paneli taslağı.",

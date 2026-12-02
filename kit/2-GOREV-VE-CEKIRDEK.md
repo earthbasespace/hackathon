@@ -49,10 +49,11 @@ Her fazda sohbet size karar kartları sorar. Önerisi hazır olur, ama kendi se�
 |---|---|---|
 | 1 | Bölge ve kısa hikâye | 1 bölge seç; Mars ovası ya da Ay kutbu |
 | 2 | **Simülasyon süresi** | **10 gün** (7 ya da 14 de olur). Günde 1–1,5 dk, toplam 10–15 dk. 30 gün bir haftaya göre fazla uzun |
-| 2 | Modül listesi | 6–8 modül (habitat, enerji, su, sera, laboratuvar, koridor, depo…) |
+| 2 | Modül listesi | 8, 10 ya da 12 modül (habitat, enerji, su, sera, laboratuvar, koridor, depo…); örnek: 3 zorunlu, gerisi isteğe bağlı (takım kararı, kesin değerler NASA araştırmasından sonra) |
 | 2 | Bağlanma ve komşuluk tablosu | Yukarıdaki örneklerden başla |
 | 2 | Başarı formülü ve kaybetme koşulu | Yukarıdaki ağırlıklar |
-| 3 | Yapı eskizleri ve stil | Öğrenci kendi çizer; model sayısı 3–5 |
+| 3 | Yapı görselleri ve stil | Her modül için ayrı görsel (Flow / Gemini ya da kendi eskizi); modül sayısı (8 / 10 / 12) ve zorunlu modüller karar kartıyla kesinleşir |
+| 3 | Tripo ile üretilecek model sayısı | 3–5 (diğer modüller basit blok olabilir) |
 | 4 | Denge sayıları | Ekip test edip ayarlar |
 | 5 | Göstergeler (en fazla 6) ve uyarı biçimi | 3 grup: Yaşam, Enerji, Misyon |
 | 6 | Neyin sadeleşeceği | Test notlarına göre |

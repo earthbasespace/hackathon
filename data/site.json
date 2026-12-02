@@ -239,7 +239,7 @@
               [
                 "2",
                 "Modül listesi",
-                "6–8 modül (habitat, enerji, su, sera, laboratuvar, koridor, depo…)"
+                "8, 10 ya da 12 modül (habitat, enerji, su, sera, laboratuvar, koridor, depo…); örnek: 3 zorunlu, gerisi isteğe bağlı (takım kararı, kesin değerler NASA araştırmasından sonra)"
               ],
               [
                 "2",
@@ -253,8 +253,13 @@
               ],
               [
                 "3",
-                "Yapı eskizleri ve stil",
-                "Öğrenci kendi çizer; model sayısı 3–5"
+                "Yapı görselleri ve stil",
+                "Her modül için ayrı görsel (Flow / Gemini ya da kendi eskizi); modül sayısı (8 / 10 / 12) ve zorunlu modüller karar kartıyla kesinleşir"
+              ],
+              [
+                "3",
+                "Tripo ile üretilecek model sayısı",
+                "3–5 (diğer modüller basit blok olabilir)"
               ],
               [
                 "4",
