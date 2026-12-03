@@ -213,7 +213,12 @@
           "alt": "İki olay kartı: güneş patlaması radyasyon getirir, korumalı modülde etkisi azalır; toz fırtınası güç üretimini düşürür.",
           "baslik": "Olay seçimi"
         }
-      ]
+      ],
+      "kart_semasi": {
+        "src": "assets/img/sema-karar-karti.svg",
+        "alt": "Örnek karar kartı: üstte soru, altında seçenekler, önerilen seçenek işaretli, en altta kendi seçeneğini yazma satırı.",
+        "baslik": "Karar kartı nasıl okunur?"
+      }
     },
     {
       "id": 3,
@@ -422,10 +427,5 @@
         ]
       }
     }
-  ],
-  "karar_semasi": {
-    "src": "assets/img/sema-karar-karti.svg",
-    "alt": "Örnek karar kartı: üstte soru, altında seçenekler, önerilen seçenek işaretli, en altta kendi seçeneğini yazma satırı.",
-    "baslik": "Karar kartı nasıl okunur?"
-  }
+  ]
 }

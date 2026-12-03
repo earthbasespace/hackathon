@@ -137,7 +137,7 @@
   function panelIcerik(f, sekme) {
     if (sekme === 'anlatim') {
       var kartlar = (f.kartlar || []).length
-        ? '<h3 class="kucuk-baslik">Ek karar kartları (isteğe bağlı)</h3><div class="karar-kartlar">' + f.kartlar.map(kararKarti).join('') + '</div>'
+        ? '<h3 class="kucuk-baslik">Ek karar kartları (isteğe bağlı)</h3>' + sema(f.kart_semasi) + '<div class="karar-kartlar">' + f.kartlar.map(kararKarti).join('') + '</div>'
         : '';
       return (f.guncelleme ? '<p class="kutu kutu-uyari guncelleme" role="note">' + Y.fmt(f.guncelleme) + '</p>' : '') +
         (anlatimNotu ? '<p class="kutu kutu-not">' + Y.fmt(anlatimNotu) + '</p>' : '') +
@@ -306,7 +306,6 @@
       '<div class="ilerleme" id="ilerleme" role="progressbar" aria-labelledby="ilerleme-metin" aria-valuemin="0" aria-valuemax="' + fazlar.length + '" aria-valuenow="0">' +
       '<span class="ilerleme-dolgu"></span></div></div>';
     h += '<p class="kutu kutu-uyari" id="depo-uyari" hidden>Tarayıcın ilerlemeyi kaydetmeye izin vermiyor. İşaretlerin sayfa yenilenince kaybolur.</p>';
-    if (d.karar_semasi) h += sema(d.karar_semasi).replace('class="sema"', 'class="sema sema-sayfa"');
     h += '<div class="yuzey"><ol class="rota" aria-label="Sekiz faz">' + fazlar.map(durakHtml).join('') + '</ol></div>';
     h += '<div class="sifirla-kap"><button type="button" class="dugme dugme-sade" id="sifirla">İlerlemeyi sıfırla</button></div>';
     hedef.innerHTML = h;

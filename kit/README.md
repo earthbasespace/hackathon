@@ -1,7 +1,9 @@
 # kit/ — Başlangıç kiti
 
-© 2026 Said Bilal Darıyemez · Tüm hakları saklıdır. İzinsiz kopyalanamaz, çoğaltılamaz, yeniden yayınlanamaz.
+<!-- telif: tools/telif-esitle.sh üretir, elle düzenleme -->
+© 2026 Said Bilal Darıyemez. Bu eğitim içeriğinin (videolar, yol haritası, başlangıç kiti ve site) telif hakkı Said Bilal Darıyemez'e aittir; izinsiz kopyalanamaz, çoğaltılamaz, yeniden yayınlanamaz.
 Tam metin: [LISANS.txt](./LISANS.txt) (kaynağı `data/site.json` → `telif`).
+<!-- /telif -->
 
 Takımın Claude sohbetine ve Claude Code'a verdiği beş dosya. Bu dosyalar çalışmanın asıl kaynağıdır; sitedeki metinle çelişirse kit geçerlidir. Kit yalnızca Faz 0'da indirilir; sonraki fazlarda yeni dosya gerekmez.
 

@@ -1,7 +1,9 @@
 # Uzay Habitatı Yol Haritası
 
-© 2026 Said Bilal Darıyemez · Tüm hakları saklıdır. Ayrıntı: [LICENSE](./LICENSE).
-Telif metninin tek kaynağı `data/site.json` → `telif`; `sh tools/kit-zip.sh` LICENSE ve `kit/LISANS.txt` dosyalarını bu metinden yeniden yazar.
+<!-- telif: tools/telif-esitle.sh üretir, elle düzenleme -->
+© 2026 Said Bilal Darıyemez. Bu eğitim içeriğinin (videolar, yol haritası, başlangıç kiti ve site) telif hakkı Said Bilal Darıyemez'e aittir; izinsiz kopyalanamaz, çoğaltılamaz, yeniden yayınlanamaz.
+Tam metin: [LICENSE](./LICENSE) (kaynağı `data/site.json` → `telif`).
+<!-- /telif -->
 
 **Siteyi aç:** [https://earthbasespace.github.io/hackathon/](https://earthbasespace.github.io/hackathon/)
 

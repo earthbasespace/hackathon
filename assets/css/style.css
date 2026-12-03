@@ -585,7 +585,6 @@ tbody th { font-weight: 650; }
 .sema { margin: 1rem 0 1.25rem; }
 .sema img { display: block; width: 100%; height: auto; border-radius: var(--kose); }
 .sema figcaption { margin-top: .4rem; font-size: .85rem; color: var(--regolit); }
-.sema-sayfa { max-width: 30rem; margin: 0 auto 2rem; }
 .guncelleme { margin-top: 0; }
 
 /* Telif ve iletişim (alt bilgi) */
