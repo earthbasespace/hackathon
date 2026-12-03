@@ -3,7 +3,18 @@
     "baslik": "Uzay Habitatı Yol Haritası",
     "alt_baslik": "Bir hafta. Gerçek NASA verisi. Kendi habitat simülasyonun.",
     "altbilgi": "Uzay Habitatı Yol Haritası · Lisans ve lisansüstü öğrenciler için bir hafta süren uzay habitatı simülasyonu çalışmasının rehberi.",
-    "altbilgi_not": "Bu site statiktir; hesap, sunucu ya da veritabanı yoktur. İlerlemen yalnızca kendi tarayıcında saklanır."
+    "altbilgi_not": "Bu site statiktir; hesap, sunucu ya da veritabanı yoktur. İlerlemen yalnızca kendi tarayıcında saklanır.",
+    "telif": "© 2026 Said Bilal Darıyemez. Bu eğitim içeriğinin (videolar, yol haritası, başlangıç kiti ve site) tüm hakları saklıdır; izinsiz kopyalanamaz, çoğaltılamaz, yeniden yayınlanamaz. Etkinliğin organizasyonu ve etkinlik adına ilişkin haklar EarthBase ve Sait Aynacı'ya aittir. Katılımcıların kendi geliştirdiği çalışmaların hakları etkinlik şartlarında ayrıca belirtilecektir. NASA verileri ve görselleri ilgili kurumun kendi kullanım şartlarına tabidir.",
+    "iletisim": [
+      {
+        "ad": "Instagram",
+        "url": "https://www.instagram.com/saidbilaldaryemez/"
+      },
+      {
+        "ad": "LinkedIn",
+        "url": "https://www.linkedin.com/in/said-bilal-dar%C4%B1yemez"
+      }
+    ]
   },
   "tarihler": [
     {
@@ -246,6 +257,14 @@
               [
                 "5. Bölge",
                 "Krater kenarı (güneşli sırt: güneş yüksek, su uzak; NASA Ay üssü planında paneller güneşli sırtlarda), kalıcı gölge (buz bol, güneş yok, ısı kaybı yüksek), Mars ekvator ovası (toz güneşi düşürür, CO2'den oksijen üretilebilir)."
+              ],
+              [
+                "6. Moral (0–100)",
+                "Uyku / özel alan, egzersiz ve hijyen varsa her gün artar, yoksa düşer; düşük moral verimi düşürür."
+              ],
+              [
+                "7. Seçilirse",
+                "Olaylar (geri sayımlı ön uyarıyla), ikmal (iniş alanı varsa), bilim puanı, kütle bütçesi. Ayrıntı yol haritasında Faz 2 ve 4."
               ]
             ]
           },
@@ -328,10 +347,6 @@
                 "Daha uzun bir tur; dengeyi sınamak için daha fazla gün."
               ]
             ]
-          },
-          {
-            "tur": "not",
-            "metin": "30 gün bir haftalık çalışma için fazla uzun."
           }
         ]
       },
@@ -363,6 +378,11 @@
               ],
               [
                 "2",
+                "Mürettebat · olaylar · kütle bütçesi (isteğe bağlı)",
+                "4 kişi · güneş patlaması · kütle bütçesi kapalı"
+              ],
+              [
+                "2",
                 "Modül listesi",
                 "Tam 10 modül: 3 zorunlu, 5 isteğe bağlı, 2 ek (yukarıdaki tablodan başla)"
               ],
@@ -385,6 +405,16 @@
                 "3",
                 "Tripo ile üretim",
                 "10 modülün hepsi Tripo ile üretilir; önce standart doku, HD doku yalnızca son modellerde"
+              ],
+              [
+                "3",
+                "Astronot figürü (isteğe bağlı)",
+                "1 temsilci (çoğaltılır, rengi değişir)"
+              ],
+              [
+                "4",
+                "Başta: eksik kart kontrolü",
+                "Mürettebat, olay, kütle, astronot günlükte yoksa sor"
               ],
               [
                 "4",
@@ -417,10 +447,10 @@
           {
             "tur": "liste",
             "ogeler": [
-              "Üst panel en fazla 3 grup: Yaşam (oksijen, su/yiyecek) · Enerji (güç) · Görev (başarı %, gün). Her göstergede bar + sayı + ± akış.",
+              "Üst panel en fazla 3 grup: Yaşam (oksijen, su/yiyecek, moral) · Enerji (güç) · Görev (başarı %, gün, bilim puanı). Her göstergede bar + sayı + ± akış. Sürekli görünür: \"Mürettebat: N · Gün X/Y\".",
               "Kaynak %20'nin altına inince göstergesi kırmızı yanıp söner; sorunlu modülün üstünde ikon belirir.",
               "Yerleştirme önizlemesi: modülü koymadan önce \"önce → sonra\" etkisi görünür (yeşil +, kırmızı −).",
-              "Zaman kontrolü: duraklat / 1x / 2x.",
+              "Zaman kontrolü: duraklat / 1x / 2x; yanında \"Gün geçir\" düğmesi. Olay seçildiyse geri sayımlı uyarı şeridi.",
               "Başarısızlıkta kısa bir rapor ve \"tekrar dene\" düğmesi.",
               "Harita ya işe yarar ya da yoktur. Mümkünse gerçek bir Ay ya da Mars bölgesi kullanılır."
             ]

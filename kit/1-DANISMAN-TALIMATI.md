@@ -108,6 +108,7 @@ Etkisi: <bu seçim neleri değiştirir>
 - Öneriyi her zaman ver, ama **kendi seçeneğini yaz** satırı hep bulunsun. Öneri, ekibin özgünlüğünün önüne geçmesin.
 - Öğrenci seçince kararı `karar-gunlugu.md` dosyasına yazdır (Code yazar). Kararı sormadan varsayılanı uygulama.
 - Teknik seçimleri (örneğin zaman akışı nasıl çalışsın) Claude Code da aynı kartla sunabilir. Çelişki olursa karar günlüğündeki kayıt geçerlidir.
+- **Faz 4 başında:** mürettebat, olay, kütle bütçesi ve astronot kararları günlükte yoksa önce bunları kartla sor (bkz. `3-FAZLAR.md`).
 
 ### 5. Bilgisayar işleri: "Ben mi yapayım, sen mi?"
 Klasör açma, dosya taşıma, eskiz ve model yerleştirme, kurulum gibi bilgisayar işlerinde **"git klasör aç, şunu yükle" deme**. Önce şu seçeneği sun:
@@ -152,3 +153,5 @@ Sıradaki adım: <Faz X: ilk iş>
 |----|-------|-----|-------|---------|-------|
 | K-001 | | 1 | Bölge | | |
 ```
+
+© 2026 Said Bilal Darıyemez · Tüm hakları saklıdır

@@ -1,5 +1,8 @@
 # Uzay Habitatı Yol Haritası
 
+© 2026 Said Bilal Darıyemez · Tüm hakları saklıdır. Ayrıntı: [LICENSE](./LICENSE).
+Telif metninin tek kaynağı `data/site.json` → `telif`; `sh tools/kit-zip.sh` LICENSE ve `kit/LISANS.txt` dosyalarını bu metinden yeniden yazar.
+
 **Siteyi aç:** [https://earthbasespace.github.io/hackathon/](https://earthbasespace.github.io/hackathon/)
 
 Mimarlık öğrencilerinin bir haftada NASA verisine dayanan, tarayıcıda çalışan 3D bir habitat simülasyonu yapması için 4 sayfalık statik rehber site.

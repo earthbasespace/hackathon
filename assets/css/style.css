@@ -568,3 +568,26 @@ tbody th { font-weight: 650; }
 .faz-sonu .kucuk-baslik { margin-top: 0; }
 .faz-sonu ol { margin: .5rem 0; }
 .faz-sonu p:last-child { margin-bottom: 0; }
+
+/* Karar kartı (yol haritası modalı) */
+.karar-kartlar { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); margin: .75rem 0 1.25rem; }
+.karar-kart { background: #0B0908; border: 1px solid #3A2F27; border-radius: var(--kose); padding: 1rem 1.1rem; }
+.karar-etiket { margin: 0; font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--regolit); }
+.karar-soru { margin: .3rem 0 .7rem; font-weight: 600; color: var(--gun-isigi); }
+.karar-secenekler { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+.karar-secenekler li { border: 1px solid #3A2F27; border-radius: 8px; padding: .35rem .6rem; font-size: .95rem; }
+.karar-secenekler li.onerilen { border-color: var(--yasam); }
+.karar-secenekler li.kendi { border-style: dashed; color: var(--regolit); }
+.oneri-etiket { float: right; font-size: .72rem; font-weight: 600; color: #0B0908; background: var(--yasam); border-radius: 999px; padding: .05rem .5rem; margin-top: .1rem; }
+.karar-not { margin: .6rem 0 0; font-size: .85rem; color: var(--regolit); }
+
+/* SVG şemalar */
+.sema { margin: 1rem 0 1.25rem; }
+.sema img { display: block; width: 100%; height: auto; border-radius: var(--kose); }
+.sema figcaption { margin-top: .4rem; font-size: .85rem; color: var(--regolit); }
+.sema-sayfa { max-width: 30rem; margin: 0 auto 2rem; }
+.guncelleme { margin-top: 0; }
+
+/* Telif ve iletişim (alt bilgi) */
+.telif { font-size: .75rem; line-height: 1.5; color: var(--regolit); max-width: 60rem; }
+.iletisim { font-size: .8rem; }

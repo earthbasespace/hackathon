@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 220" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif">
+  <rect width="480" height="220" fill="#14100E"/>
+  <rect x="16" y="16" width="214" height="188" rx="14" fill="#0B0908" stroke="#3A2F27"/>
+  <rect x="250" y="16" width="214" height="188" rx="14" fill="#0B0908" stroke="#3A2F27"/>
+  <!-- güneş -->
+  <g stroke="#D9A66B" stroke-width="2.4" stroke-linecap="round" fill="none">
+    <circle cx="123" cy="80" r="20"/>
+    <path d="M123 44V36M123 124V116M87 80H79M167 80H159M98 55L92 49M154 111L148 105M148 55L154 49M92 111L98 105"/>
+  </g>
+  <!-- toz -->
+  <g stroke="#C4572B" stroke-width="2.4" stroke-linecap="round" fill="none">
+    <path d="M310 64C330 54 350 74 370 64S410 54 420 64"/>
+    <path d="M300 84C320 74 340 94 360 84S400 74 410 84"/>
+    <path d="M316 104C336 94 356 114 376 104S406 96 414 104"/>
+  </g>
+  <g fill="#C4572B"><circle cx="300" cy="60" r="2"/><circle cx="420" cy="92" r="2"/><circle cx="330" cy="118" r="2"/><circle cx="398" cy="50" r="2"/></g>
+  <g text-anchor="middle">
+    <text x="123" y="156" font-size="15" font-weight="600" fill="#F1E8DC">Güneş patlaması</text>
+    <text x="123" y="180" font-size="12" fill="#8C8378">Radyasyon · korumalı modül</text>
+    <text x="357" y="156" font-size="15" font-weight="600" fill="#F1E8DC">Toz fırtınası</text>
+    <text x="357" y="180" font-size="12" fill="#8C8378">Güç üretimi düşer</text>
+  </g>
+</svg>

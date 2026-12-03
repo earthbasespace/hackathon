@@ -1,10 +1,13 @@
 # kit/ — Başlangıç kiti
 
+© 2026 Said Bilal Darıyemez · Tüm hakları saklıdır. İzinsiz kopyalanamaz, çoğaltılamaz, yeniden yayınlanamaz.
+Tam metin: [LISANS.txt](./LISANS.txt) (kaynağı `data/site.json` → `telif`).
+
 Takımın Claude sohbetine ve Claude Code'a verdiği beş dosya. Bu dosyalar çalışmanın asıl kaynağıdır; sitedeki metinle çelişirse kit geçerlidir. Kit yalnızca Faz 0'da indirilir; sonraki fazlarda yeni dosya gerekmez.
 
 ## Tek paket
 
-[baslangic-kiti.zip](./baslangic-kiti.zip) beş dosyanın hepsini içerir (zip içinde klasör yok). Zip açmak istemeyen dosyaları aşağıdan tek tek indirebilir.
+[baslangic-kiti.zip](./baslangic-kiti.zip) beş dosyanın hepsini ve `LISANS.txt` dosyasını içerir (zip içinde klasör yok). Zip açmak istemeyen dosyaları aşağıdan tek tek indirebilir.
 
 | Dosya | Kime | Ne işe yarar |
 |---|---|---|

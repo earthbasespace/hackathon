@@ -121,6 +121,10 @@
       var k = el.getAttribute('data-site');
       if (s[k]) el.innerHTML = Y.fmt(s[k]);
     });
+    // İletişim bağlantıları (alt bilgi).
+    Array.prototype.forEach.call(document.querySelectorAll('[data-iletisim]'), function (el) {
+      el.innerHTML = (s.iletisim || []).map(function (x) { return Y.baglanti(x.url, x.ad, ''); }).filter(Boolean).join(' · ');
+    });
     return d;
   });
   // Hata sayfa betiklerinde ele alınır; burada yakalanmamış söz uyarısını önle.

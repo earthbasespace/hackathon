@@ -112,11 +112,39 @@
       '</div>';
   }
 
+  // Şema: yalnızca göreli (site içi) SVG görseli.
+  function sema(s) {
+    if (!s || !Y.guvenliUrl(s.src) || Y.disMi(s.src)) return '';
+    return '<figure class="sema">' +
+      '<img src="' + Y.esc(s.src) + '" alt="' + Y.esc(s.alt || '') + '" loading="lazy">' +
+      (s.baslik ? '<figcaption>' + Y.fmt(s.baslik) + '</figcaption>' : '') + '</figure>';
+  }
+
+  // Karar kartı: tek soru, seçenekler, "Önerilen" etiketi.
+  function kararKarti(k) {
+    return '<div class="karar-kart">' +
+      '<p class="karar-etiket">Neyi karara bağlıyorsun?</p>' +
+      '<p class="karar-soru">' + Y.fmt(k.soru) + '</p>' +
+      '<ul class="karar-secenekler">' + (k.secenekler || []).map(function (o, i) {
+        var on = i === k.onerilen;
+        return '<li' + (on ? ' class="onerilen"' : '') + '>' + Y.fmt(o) +
+          (on ? ' <span class="oneri-etiket">Önerilen</span>' : '') + '</li>';
+      }).join('') + '<li class="kendi">Kendi seçeneğini yaz</li></ul>' +
+      (k.not ? '<p class="karar-not">' + Y.fmt(k.not) + '</p>' : '') +
+      '</div>';
+  }
+
   function panelIcerik(f, sekme) {
     if (sekme === 'anlatim') {
-      return (anlatimNotu ? '<p class="kutu kutu-not">' + Y.fmt(anlatimNotu) + '</p>' : '') +
+      var kartlar = (f.kartlar || []).length
+        ? '<h3 class="kucuk-baslik">Ek karar kartları (isteğe bağlı)</h3><div class="karar-kartlar">' + f.kartlar.map(kararKarti).join('') + '</div>'
+        : '';
+      return (f.guncelleme ? '<p class="kutu kutu-uyari guncelleme" role="note">' + Y.fmt(f.guncelleme) + '</p>' : '') +
+        (anlatimNotu ? '<p class="kutu kutu-not">' + Y.fmt(anlatimNotu) + '</p>' : '') +
         '<h3 class="kucuk-baslik">Amaç</h3><p>' + Y.fmt(f.amac) + '</p>' +
+        (f.kontrol ? '<p class="kutu kutu-not">' + Y.fmt(f.kontrol) + '</p>' : '') +
         '<h3 class="kucuk-baslik">Yapılacaklar</h3>' + liste(f.yapilacaklar, 'liste') +
+        kartlar + (f.semalar || []).map(sema).join('') +
         '<h3 class="kucuk-baslik">Bitti sayılır</h3>' + liste(f.bitti_sayilir, 'kontrol') +
         fazSonu(f.faz_sonu);
     }
@@ -278,6 +306,7 @@
       '<div class="ilerleme" id="ilerleme" role="progressbar" aria-labelledby="ilerleme-metin" aria-valuemin="0" aria-valuemax="' + fazlar.length + '" aria-valuenow="0">' +
       '<span class="ilerleme-dolgu"></span></div></div>';
     h += '<p class="kutu kutu-uyari" id="depo-uyari" hidden>Tarayıcın ilerlemeyi kaydetmeye izin vermiyor. İşaretlerin sayfa yenilenince kaybolur.</p>';
+    if (d.karar_semasi) h += sema(d.karar_semasi).replace('class="sema"', 'class="sema sema-sayfa"');
     h += '<div class="yuzey"><ol class="rota" aria-label="Sekiz faz">' + fazlar.map(durakHtml).join('') + '</ol></div>';
     h += '<div class="sifirla-kap"><button type="button" class="dugme dugme-sade" id="sifirla">İlerlemeyi sıfırla</button></div>';
     hedef.innerHTML = h;

@@ -30,6 +30,11 @@
 - **NASA-STD-3001** güncel sürümü: Cilt 2, Rev F (2026). Hacim sayısı kullanılmaz.
 - Temiz / kirli bölge ayrımı NASA NextSTEP habitat çalışmalarından gelir (ilke olarak, sayı olmadan).
 
+## Ay ve su: iki kısa not
+- Ay'da yaklaşık 14 gün gündüz, 14 gün gece olur; gece güneş enerjisi kesilir.
+- Su, elektrolizle oksijene ve yakıta dönüştürülebilir.
+Kaynak: TÜBİTAK UZAY sunumu, https://www.youtube.com/watch?v=pBWFY5Sm9AA
+
 ## NASA ve ortak kaynaklar
 
 | Kaynak | Ne işe yarar | Oyunda neye dönüşür | Bağlantı |
@@ -60,3 +65,5 @@
 ## Her kullandığın kaynağı kaydet
 Kullandığın her veri, model ya da dış kaynak için `karar-gunlugu.md` ya da `varliklar/KAYITLAR.md` içine
 ad, bağlantı, tarih ve lisansı yaz. Sunumda bu liste kaynakçan olur.
+
+© 2026 Said Bilal Darıyemez · Tüm hakları saklıdır

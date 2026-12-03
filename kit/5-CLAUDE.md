@@ -74,6 +74,7 @@ kullanıcıdan "Python kur, Git kur" gibi şeyler isteme. Python **gerekmez**.
 ## Kapsam sınırı
 Her istekte bu sınırı koru: **en fazla 3 gösterge grubu (Yaşam, Enerji, Görev), tek HTML sayfası
 (`index.html`), kurallar `kit/2-GOREV-VE-CEKIRDEK.md`'deki kadar.** Fazlası istenirse önce karar kartı sun.
+**Faz 4 başında:** mürettebat, olay, kütle bütçesi, astronot kararı günlükte yoksa önce sor, sonra `karar-gunlugu.md`'ye yaz.
 
 ## Modül modelleri (Faz 3)
 Ayrıntı `kit/3-FAZLAR.md` Faz 3'te. Kısaca:
@@ -129,3 +130,5 @@ GitHub Pages. Kullanıcı `gh auth login` ile giriş yaptıysa depoyu sen oluşt
 ## Öğrenilen dersler
 > Her oturumda oku, yeni bir ders çıkarsa buraya ekle.
 - (boş)
+
+© 2026 Said Bilal Darıyemez · Tüm hakları saklıdır

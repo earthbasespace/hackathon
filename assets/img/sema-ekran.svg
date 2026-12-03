@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif">
+  <defs>
+    <pattern id="tara" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#241411"/><line x1="0" y1="0" x2="0" y2="8" stroke="#E5604D" stroke-width="3"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="360" fill="#14100E"/>
+  <rect x="12" y="12" width="616" height="336" rx="14" fill="#1A1411" stroke="#3A2F27"/>
+  <!-- üst şerit -->
+  <rect x="12" y="12" width="616" height="58" rx="14" fill="#231B16"/>
+  <text x="28" y="47" font-size="13" font-weight="600" fill="#F1E8DC">Mürettebat: 4 · Gün 3/10</text>
+  <g font-size="11" fill="#8C8378">
+    <text x="230" y="34">Yaşam</text><text x="360" y="34">Enerji</text><text x="490" y="34">Görev</text>
+  </g>
+  <g>
+    <rect x="230" y="42" width="96" height="10" rx="5" fill="#3A2F27"/><rect x="230" y="42" width="70" height="10" rx="5" fill="#7FB7A4"/>
+    <rect x="360" y="42" width="96" height="10" rx="5" fill="#3A2F27"/><rect x="360" y="42" width="30" height="10" rx="5" fill="#E5604D"/>
+    <rect x="490" y="42" width="96" height="10" rx="5" fill="#3A2F27"/><rect x="490" y="42" width="58" height="10" rx="5" fill="#D9A66B"/>
+  </g>
+  <g font-size="11" font-weight="600">
+    <text x="304" y="34" fill="#7FB7A4">+2</text><text x="436" y="34" fill="#E5604D">−3</text><text x="566" y="34" fill="#D9A66B">+1</text>
+  </g>
+  <!-- olay şeridi -->
+  <rect x="28" y="82" width="584" height="30" rx="8" fill="#241411" stroke="#E5604D"/>
+  <text x="44" y="102" font-size="12" font-weight="600" fill="#E5604D">Toz fırtınası 2 gün sonra</text>
+  <text x="596" y="102" font-size="11" fill="#8C8378" text-anchor="end">üstüne gel: etkilenen modüller</text>
+  <!-- ızgara -->
+  <g stroke="#3A2F27" fill="none">
+    <rect x="160" y="128" width="320" height="176"/>
+    <path d="M200 128V304M240 128V304M280 128V304M320 128V304M360 128V304M400 128V304M440 128V304M160 172H480M160 216H480M160 260H480"/>
+  </g>
+  <rect x="241" y="173" width="38" height="42" fill="#7FB7A4" opacity=".85"/>
+  <rect x="281" y="173" width="38" height="42" fill="#7FB7A4" opacity=".55"/>
+  <rect x="361" y="217" width="38" height="42" fill="url(#tara)"/>
+  <g font-size="11">
+    <text x="160" y="322" fill="#7FB7A4">yeşil: geçerli</text>
+    <text x="300" y="322" fill="#E5604D">kırmızı taralı: geçersiz</text>
+  </g>
+  <!-- gün geçir -->
+  <rect x="500" y="290" width="112" height="40" rx="10" fill="#D9A66B"/>
+  <text x="556" y="315" font-size="14" font-weight="700" fill="#14100E" text-anchor="middle">Gün geçir</text>
+</svg>

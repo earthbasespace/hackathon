@@ -60,6 +60,8 @@ Sayıların yanında kaynak yazar; kaynak yoksa **örnek oyun değeri, değişti
    - **Krater kenarı (güneşli sırt):** güneş yüksek, su uzak. NASA Ay üssü planında paneller güneşli sırtlara kurulur.
    - **Kalıcı gölge:** buz bol, güneş yok, ısı kaybı yüksek.
    - **Mars ekvator ovası:** toz güneşi düşürür, CO2'den oksijen üretilebilir.
+6. **Moral (0–100).** Uyku / özel alan, egzersiz ve hijyen varsa her gün artar, yoksa düşer; düşük moral verimi düşürür.
+7. **Seçilirse:** olaylar (geri sayımlı ön uyarıyla), ikmal (iniş alanı varsa), bilim puanı, kütle bütçesi. Ayrıntı: `3-FAZLAR.md` Faz 2 ve 4.
 
 ### Komşuluk tablosu (hepsi örnek oyun değeri, ±%20)
 
@@ -87,11 +89,11 @@ az ikmal %20. Hedef: sürenin sonunda %80. Bu **örnektir**, gerçek bir sabit g
 
 ## 6. Ekran
 
-- **Üst panel en fazla 3 grup:** Yaşam (oksijen, su/yiyecek) · Enerji (güç) · Görev (başarı %, gün).
-  Her göstergede bar + sayı + ± akış.
+- **Üst panel en fazla 3 grup:** Yaşam (oksijen, su/yiyecek, moral) · Enerji (güç) · Görev (başarı %, gün, bilim puanı).
+  Her göstergede bar + sayı + ± akış. Sürekli görünür: "Mürettebat: N · Gün X/Y".
 - Kaynak **%20'nin altına** inince göstergesi kırmızı yanıp söner; sorunlu modülün üstünde ikon belirir.
 - **Yerleştirme önizlemesi:** modülü koymadan önce "önce → sonra" etkisi görünür (yeşil +, kırmızı −).
-- **Zaman kontrolü:** duraklat / 1x / 2x.
+- **Zaman kontrolü:** duraklat / 1x / 2x; yanında "Gün geçir" düğmesi. Olay seçildiyse geri sayımlı uyarı şeridi.
 - **Başarısızlıkta** kısa bir rapor (ne bitti, neden) ve "tekrar dene" düğmesi.
 - Harita ya işe yarar ya da yoktur. Mümkünse gerçek bir Ay ya da Mars bölgesi kullanılır.
 
@@ -101,11 +103,14 @@ az ikmal %20. Hedef: sürenin sonunda %80. Bu **örnektir**, gerçek bir sabit g
 |---|---|---|
 | 1 | Bölge ve kısa hikâye | 1 bölge seç; Mars ovası ya da Ay kutbu |
 | 2 | **Simülasyon süresi** | **10 gün** (7 ya da 14 de olur). Günde 1–1,5 dk, toplam 10–15 dk |
+| 2 | Mürettebat · olaylar · kütle bütçesi (isteğe bağlı) | 4 kişi · güneş patlaması · kütle bütçesi kapalı |
 | 2 | Modül listesi | Tam 10 modül: 3 zorunlu, 5 isteğe bağlı, 2 ek (yukarıdaki tablodan başla) |
 | 2 | Bağlanma, komşuluk ve mesafe | Yukarıdaki tablolardan başla |
 | 2 | Başarı formülü ve kaybetme koşulu | Yukarıdaki örnek formül |
 | 3 | Yapı görselleri ve stil | Her modül için ayrı görsel (Flow / Gemini ya da kendi eskizi) |
 | 3 | Tripo ile üretim | 10 modülün hepsi Tripo ile üretilir; önce standart doku, HD doku yalnızca son modellerde |
+| 3 | Astronot figürü (isteğe bağlı) | 1 temsilci (çoğaltılır, rengi değişir) |
+| 4 | Başta: eksik kart kontrolü | Mürettebat, olay, kütle, astronot günlükte yoksa sor |
 | 4 | Denge sayıları | Ekip test edip ayarlar |
 | 5 | Göstergeler ve uyarı biçimi | 3 grup: Yaşam, Enerji, Görev |
 | 6 | Neyin sadeleşeceği | Test notlarına göre |
@@ -133,3 +138,5 @@ Bilimsel doğruluk (veriyi doğru kullanma), mimari ve mekânsal kurgu, kullanı
 ## 11. Takvim
 
 8 Aralık 2026 başlangıç. 15 Aralık'ta ilk saat eleştiri, ardından 3 saatlik revizyon, son saat tekrar eleştiri; sıralama açıklanmaz. Final jüri Ocak 2027 (tarih teyit bekliyor).
+
+© 2026 Said Bilal Darıyemez · Tüm hakları saklıdır

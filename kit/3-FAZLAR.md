@@ -52,6 +52,12 @@ Tripo komutları sürüme göre değişebilir. Kaynak: Tripo CLI resmî belgesi
 **Amaç:** Kuralları ve yerleşimi çizmek.
 **Karar kartları (sırayla):** simülasyon süresi (7/10/14 gün, öneri 10) · modül listesi (tam 10 modül: 3 zorunlu, 5 isteğe bağlı, 2 ek; bkz. 2-GOREV-VE-CEKIRDEK.md) · bağlanma, komşuluk ve mesafe tablosu · başarı formülü ve kaybetme koşulu · tek gösterge paneli taslağı.
 **Not:** Gerçek veriden gelen kuralı ve takımın uydurduğu oyun kuralını ayrı sütunlarda yaz.
+**Ek karar kartları (isteğe bağlı; "Önerilen" işaretli, kendi seçeneğini yazabilirsin):**
+- **Mürettebat:** 1 / 2 / 3 / 4 kişi (en fazla 4). Önerilen: 4.
+- **Olaylar:** güneş patlaması / toz fırtınası / ikisi / hiçbiri. Önerilen: güneş patlaması. Ay seçildiyse "uzun gece" de olur.
+  Güneş patlaması radyasyon getirir (korumalı modülde az etki); toz fırtınası güç üretimini düşürür; her olaydan önce geri sayımlı ön uyarı.
+- **Kütle bütçesi:** kapalı (önerilen) / açık, hazır değerlerle / açık, kendi değerlerimizle. Açıksa her modülün ağırlığı ve toplam sınırı olur.
+**Moral kuralı:** uyku / özel alan, egzersiz ve hijyen modülleri varsa moral her gün artar, yoksa düşer. Moral düşünce modüllerin verimi düşer.
 **Bitti sayılır:** Kural tablosu (`kurallar.md`) ve ekran taslağı hazır · takım onayladı · kararlar günlükte.
 
 > **Faz bitti, şimdi ne yapacaksın?**
@@ -80,6 +86,7 @@ Tripo komutları sürüme göre değişebilir. Kaynak: Tripo CLI resmî belgesi
 **Kredi:** 10 model yaklaşık 300–400 kredi tutar; 10 dolarlık API kredisi yeter. Takım bir sınır seçer; Code bunu karar günlüğüne yazar ve sınırı aşmaz.
 **Yedek plan:** Model beklenen gibi çıkmazsa görseli sadeleştirip yeniden üret. O sırada sahnede geçici basit blok (küp, silindir) durabilir, ama sonunda 10 modelin hepsi tamamlanır.
 **Karar kartları:** 10 modüllük liste (zorunlu / isteğe bağlı / ek) · stil (gerçekçi / stilize).
+**Ek karar kartı (isteğe bağlı, sonradan da eklenir):** Astronot figürü olsun mu? Hiç yok / 1 temsilci (önerilen: aynı model çoğaltılır, rengi değişir, ek kredi yok) / mürettebat sayısı kadar. Evet ise diğer modellerle birlikte Tripo ile üretilir.
 **Not:** Statik modüller için rig ve animasyon gerekmez. Tripo yürünebilir iç mekân üretmez; iç mekân plan ve alan mantığıyla kodda çözülür.
 **Bitti sayılır:** 10 modülün hepsi GLB olarak üretildi ve three.js sahnesinde görünüyor · kayıt dosyası dolu · harcanan kredi not edildi.
 
@@ -94,9 +101,17 @@ Tripo komutları sürüme göre değişebilir. Kaynak: Tripo CLI resmî belgesi
 
 ## Faz 4 · Çekirdek
 **Amaç:** Simülasyon mantığı.
+**Başlarken (kontrol):** Mürettebat, olay, kütle bütçesi ya da astronot kararı günlükte yoksa önce sor, `karar-gunlugu.md`'ye yaz. Astronot geç seçilirse model o an üretilir.
 **Yapılacaklar:** Modül yerleştirme (ızgara, yeşil/kırmızı önizleme, "önce → sonra" etkisi) · koridor / hava kilidiyle bağlanma kontrolü · komşuluk, mesafe ve bölge çarpanları · günlük kaynak dengesi · zaman ilerlemesi (duraklat / 1x / 2x) · başarı yüzdesi · başarısızlıkta kısa rapor ve "tekrar dene".
+**Ek (yeni kartlara göre):**
+- "Gün geçir" modu: tur tabanlı; duraklat / 1x / 2x'in yerine değil, yanına gelir.
+- Moral 0–100: Yaşam grubunda tek gösterge (3 grup sınırı aynı kalır).
+- Seçilen olaylar geri sayımlı ön uyarıyla gelir; etkilenecek modüller önceden bilinir.
+- İkmal: iniş alanı varsa belli bir günde ikmal gelir.
+- Bilim puanı: bilim istasyonu ve rover garajı üretir; Görev grubuna girer.
+- Kütle bütçesi açıksa toplam ağırlık sınırı kontrol edilir.
 **Karar kartları:** denge sayıları.
-**Bitti sayılır:** Yerleşim değişince sayılar değişiyor · bağlantısız modül gri ve çalışmıyor · seçilen sürede kazanma/kaybetme durumu var.
+**Bitti sayılır:** Yerleşim değişince sayılar değişiyor · bağlantısız modül gri ve çalışmıyor · seçilen sürede kazanma/kaybetme durumu var · seçilen olaylar ön uyarıyla geliyor.
 
 > **Faz bitti, şimdi ne yapacaksın?**
 > (Bu adımları Claude sohbetin de sana söyleyecek. Söylemezse bu listeyi kendin uygula.)
@@ -110,6 +125,12 @@ Tripo komutları sürüme göre değişebilir. Kaynak: Tripo CLI resmî belgesi
 ## Faz 5 · Arayüz
 **Amaç:** Tek ekranda okunabilir gösterge paneli.
 **Yapılacaklar:** En fazla 3 gösterge grubu (Yaşam, Enerji, Görev), her göstergede bar + sayı + ± · kaynak %20 altına inince kırmızı yanıp sönme · modül üstünde verim yüzdesi ve uyarı ikonu · başarı yüzdesi sürekli görünür · harita yalnızca işe yarıyorsa · kütüphane/bilgi bölümünde kaynaklı bilgi.
+**Ek (yeni kartlara göre):**
+- Ekranda sürekli: "Mürettebat: N · Gün X/Y"; "Gün geçir" düğmesi ve moral göstergesi.
+- Olay uyarı şeridi: geri sayımlı; üstüne gelince etkilenecek modüller listelenir, olayda ekran rengi hafifçe değişir.
+- Yerleştirme önizlemesi: geçerli kare yeşil, geçersiz kırmızı taralı; koridora bağlı olmayan modülde uyarı.
+- Kaynak panelinde her satırda +/− net akış; tıklayınca üretim / tüketim kırılımı.
+- Bölge kartında tehdit ve kaynak için 4 kademeli çubuk. İsteğe bağlı: "Mevcut hedef" kartı.
 **Karar kartları:** gösterge seçimi, uyarı dili, renkler.
 **Bitti sayılır:** Açıklama olmadan yeni biri durumu okuyabiliyor.
 
@@ -124,7 +145,7 @@ Tripo komutları sürüme göre değişebilir. Kaynak: Tripo CLI resmî belgesi
 
 ## Faz 6 · Test ve cila
 **Amaç:** Hatasız ve anlaşılır uygulama.
-**Yapılacaklar:** Takım dışından 2 kişiye dene · hataları listele · dengeyi ayarla · telefonda ve bilgisayarda dene · donma var mı bak.
+**Yapılacaklar:** Takım dışından 2 kişiye dene · hataları listele · dengeyi ayarla · telefonda ve bilgisayarda dene · donma var mı bak · seçilen olayları tek tek test et.
 **Bitti sayılır:** Test notları yazıldı, belirlenen hatalar giderildi.
 
 > **Faz bitti, şimdi ne yapacaksın?**
@@ -146,3 +167,5 @@ Tripo komutları sürüme göre değişebilir. Kaynak: Tripo CLI resmî belgesi
 > 1. Claude Code'a "devir-notu.md dosyasını güncelle" de.
 > 2. Sıradaki faz yok; yeni sohbet ya da yeni Claude Code oturumu açmana gerek yok.
 > 3. Teslim adımlarına bak (2-GOREV-VE-CEKIRDEK.md, "Teslim").
+
+© 2026 Said Bilal Darıyemez · Tüm hakları saklıdır

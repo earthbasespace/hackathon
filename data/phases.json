@@ -152,7 +152,8 @@
         "Karar kartı: bağlanma, komşuluk ve mesafe tablosu. Her kararın bir bedeli olsun; bedava ve güvenli seçenek olmasın.",
         "Karar kartı: başarı formülü ve kaybetme koşulu.",
         "Karar kartı: tek gösterge paneli taslağı.",
-        "Gerçek veriden gelen kuralları ve takımın belirlediği kuralları ayrı tutun."
+        "Gerçek veriden gelen kuralları ve takımın belirlediği kuralları ayrı tutun.",
+        "Moral kuralı: uyku / özel alan, egzersiz ve hijyen varsa moral her gün artar, yoksa düşer; moral düşünce verim düşer."
       ],
       "bitti_sayilir": [
         "Kural tablosu ve ekran taslağı hazır.",
@@ -171,7 +172,48 @@
           "Claude Code'da yeni oturum aç, aynı proje klasörünü seç. İlk mesaj: \"Faz 3'e başlıyoruz. devir-notu.md dosyasını oku.\""
         ],
         "neden": "Uzun sohbetler yavaşlar ve karışır. Not dosyası sayesinde hiçbir şey kaybolmaz."
-      }
+      },
+      "kartlar": [
+        {
+          "soru": "Habitatta kaç kişi yaşayacak?",
+          "secenekler": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "onerilen": 3,
+          "not": "En fazla 4."
+        },
+        {
+          "soru": "Hangi olaylar yaşanacak?",
+          "secenekler": [
+            "Güneş patlaması",
+            "Toz fırtınası",
+            "İkisi birden",
+            "Hiçbiri"
+          ],
+          "onerilen": 0,
+          "not": "Her olaydan önce geri sayımlı ön uyarı. Ay'da \"uzun gece\" de seçilebilir."
+        },
+        {
+          "soru": "Kütle bütçesi olsun mu?",
+          "secenekler": [
+            "Kapalı",
+            "Açık, hazır değerlerle",
+            "Açık, kendi değerlerimizle"
+          ],
+          "onerilen": 0,
+          "not": "Açıksa her modülün ağırlığı ve toplam sınırı olur."
+        }
+      ],
+      "semalar": [
+        {
+          "src": "assets/img/sema-olaylar.svg",
+          "alt": "İki olay kartı: güneş patlaması radyasyon getirir, korumalı modülde etkisi azalır; toz fırtınası güç üretimini düşürür.",
+          "baslik": "Olay seçimi"
+        }
+      ]
     },
     {
       "id": 3,
@@ -211,7 +253,19 @@
           "Claude Code'da yeni oturum aç, aynı proje klasörünü seç. İlk mesaj: \"Faz 4'e başlıyoruz. devir-notu.md dosyasını oku.\""
         ],
         "neden": "Uzun sohbetler yavaşlar ve karışır. Not dosyası sayesinde hiçbir şey kaybolmaz."
-      }
+      },
+      "kartlar": [
+        {
+          "soru": "Astronot figürü olsun mu?",
+          "secenekler": [
+            "Hiç yok",
+            "1 temsilci",
+            "Mürettebat sayısı kadar"
+          ],
+          "onerilen": 1,
+          "not": "1 temsilci: aynı model çoğaltılır, rengi değişir; ek kredi yok. Sonradan da eklenebilir."
+        }
+      ]
     },
     {
       "id": 4,
@@ -226,12 +280,19 @@
         "Oksijen, su, yiyecek ve güç her gün yeniden hesaplanır; zaman ilerler (duraklat / 1x / 2x).",
         "Başarısızlıkta kısa bir rapor ve \"tekrar dene\" düğmesi çıkar.",
         "Başarı yüzdesi her an görünür.",
-        "Karar kartı: denge sayıları."
+        "Karar kartı: denge sayıları.",
+        "\"Gün geçir\" modu: tur tabanlı; duraklat / 1x / 2x'in yanına gelir.",
+        "Moral 0–100: Yaşam grubunda tek gösterge.",
+        "Seçilen olaylar geri sayımlı ön uyarıyla gelir.",
+        "İkmal: iniş alanı varsa belli bir günde gelir.",
+        "Bilim puanı: bilim istasyonu ve rover garajı üretir; Görev grubuna girer.",
+        "Kütle bütçesi açıksa toplam sınır kontrol edilir."
       ],
       "bitti_sayilir": [
         "Yerleşim değişince sayılar değişiyor.",
         "Bağlantısız modül gri ve çalışmıyor.",
-        "Seçilen sürede kazanma / kaybetme durumu var."
+        "Seçilen sürede kazanma / kaybetme durumu var.",
+        "Seçilen olaylar ön uyarıyla geliyor."
       ],
       "video": "",
       "dosyalar": [],
@@ -245,7 +306,16 @@
           "Claude Code'da yeni oturum aç, aynı proje klasörünü seç. İlk mesaj: \"Faz 5'e başlıyoruz. devir-notu.md dosyasını oku.\""
         ],
         "neden": "Uzun sohbetler yavaşlar ve karışır. Not dosyası sayesinde hiçbir şey kaybolmaz."
-      }
+      },
+      "guncelleme": "Kit güncellendi: Faz 4'ten itibaren yeni kartlar var.",
+      "kontrol": "Başlarken: mürettebat, olay, kütle bütçesi ya da astronot kararı günlükte yoksa önce sor ve `karar-gunlugu.md`'ye yaz.",
+      "semalar": [
+        {
+          "src": "assets/img/sema-dongu.svg",
+          "alt": "Günlük döngü: üretim eksi tüketim net akışı verir, sonra Gün geçir ile ertesi güne geçilir.",
+          "baslik": "Günlük döngü"
+        }
+      ]
     },
     {
       "id": 5,
@@ -260,7 +330,12 @@
         "Başarı yüzdesi sürekli görünür.",
         "Harita yalnızca işe yarıyorsa eklenir.",
         "Her NASA sayısının yanında kısa kaynak adı, uydurma değerin yanında \"örnek oyun değeri\" yazar; yüzdeler oyun puanıdır.",
-        "Karar kartları: uyarı dili, renkler."
+        "Karar kartları: uyarı dili, renkler.",
+        "Ekranda sürekli: \"Mürettebat: N · Gün X/Y\"; Gün geçir düğmesi ve moral göstergesi.",
+        "Olay uyarı şeridi: geri sayımlı; üstüne gelince etkilenecek modüller görünür.",
+        "Önizleme: geçerli kare yeşil, geçersiz kırmızı taralı; bağlı olmayan modülde uyarı.",
+        "Kaynak satırında +/− net akış; tıklayınca üretim / tüketim kırılımı.",
+        "Bölge kartında tehdit ve kaynak için 4 kademeli çubuk. İsteğe bağlı: \"Mevcut hedef\" kartı."
       ],
       "bitti_sayilir": [
         "Açıklama olmadan yeni biri durumu okuyabiliyor."
@@ -277,7 +352,14 @@
           "Claude Code'da yeni oturum aç, aynı proje klasörünü seç. İlk mesaj: \"Faz 6'ya başlıyoruz. devir-notu.md dosyasını oku.\""
         ],
         "neden": "Uzun sohbetler yavaşlar ve karışır. Not dosyası sayesinde hiçbir şey kaybolmaz."
-      }
+      },
+      "semalar": [
+        {
+          "src": "assets/img/sema-ekran.svg",
+          "alt": "Ekran şeması: üst şeritte mürettebat ve gün, üç grup çubuğu ve artı eksi akış; altında olay uyarı şeridi; sağ altta Gün geçir düğmesi.",
+          "baslik": "Faz 5 ekran şeması"
+        }
+      ]
     },
     {
       "id": 6,
@@ -289,7 +371,8 @@
         "Takım dışından 2 kişiye denet.",
         "Bulunan hataları ve denge sorunlarını listele; Claude Code düzeltir.",
         "Telefonda ve bilgisayarda dene.",
-        "Donma ya da yavaşlama var mı bak."
+        "Donma ya da yavaşlama var mı bak.",
+        "Seçilen olayları tek tek test et."
       ],
       "bitti_sayilir": [
         "Test notları yazıldı.",
@@ -339,5 +422,10 @@
         ]
       }
     }
-  ]
+  ],
+  "karar_semasi": {
+    "src": "assets/img/sema-karar-karti.svg",
+    "alt": "Örnek karar kartı: üstte soru, altında seçenekler, önerilen seçenek işaretli, en altta kendi seçeneğini yazma satırı.",
+    "baslik": "Karar kartı nasıl okunur?"
+  }
 }

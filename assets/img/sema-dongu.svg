@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 210" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif">
+  <defs>
+    <marker id="ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#D9A66B"/></marker>
+  </defs>
+  <rect width="600" height="210" fill="#14100E"/>
+  <g font-size="15" font-weight="600" text-anchor="middle">
+    <rect x="20" y="40" width="120" height="56" rx="12" fill="#0B0908" stroke="#7FB7A4"/><text x="80" y="74" fill="#7FB7A4">Üretim</text>
+    <text x="165" y="76" font-size="24" fill="#F1E8DC">−</text>
+    <rect x="190" y="40" width="120" height="56" rx="12" fill="#0B0908" stroke="#E5604D"/><text x="250" y="74" fill="#E5604D">Tüketim</text>
+    <text x="335" y="76" font-size="24" fill="#F1E8DC">=</text>
+    <rect x="360" y="40" width="100" height="56" rx="12" fill="#0B0908" stroke="#F1E8DC"/><text x="410" y="74" fill="#F1E8DC">+/− net</text>
+    <rect x="490" y="40" width="96" height="56" rx="12" fill="#D9A66B"/><text x="538" y="74" fill="#14100E">Gün geçir</text>
+  </g>
+  <path d="M460 68H486" stroke="#D9A66B" stroke-width="2" marker-end="url(#ok)"/>
+  <path d="M538 98V160H80V102" fill="none" stroke="#D9A66B" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ok)"/>
+  <text x="310" y="184" font-size="13" fill="#8C8378" text-anchor="middle">ertesi gün yeniden hesaplanır</text>
+</svg>
