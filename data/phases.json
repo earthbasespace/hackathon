@@ -38,6 +38,10 @@
         {
           "url": "https://youtu.be/IzrfM7hR6Vk",
           "baslik": "3. Proje yükleme ve projeye başlama"
+        },
+        {
+          "url": "https://youtu.be/UrDH1T2v5bU",
+          "baslik": "4. Faz 0 anlatımı"
         }
       ],
       "baglantilar": [
@@ -126,7 +130,12 @@
         "Bölge seçildi.",
         "Kararlar karar günlüğüne işlendi."
       ],
-      "video": "",
+      "video": [
+        {
+          "url": "https://youtu.be/w0VT3Yu9JOs",
+          "baslik": "Faz 1 · Anlama ve araştırma"
+        }
+      ],
       "dosyalar": [],
       "faz_sonu": {
         "baslik": "Faz bitti, şimdi ne yapacaksın?",
@@ -160,7 +169,12 @@
         "Takım onayladı.",
         "Kararlar günlükte."
       ],
-      "video": "",
+      "video": [
+        {
+          "url": "https://youtu.be/qt8FYmlKi1w",
+          "baslik": "Faz 2 · Planlama"
+        }
+      ],
       "dosyalar": [],
       "faz_sonu": {
         "baslik": "Faz bitti, şimdi ne yapacaksın?",
@@ -246,7 +260,12 @@
         "Modellerin kaydı tutuldu.",
         "Harcanan kredi not edildi."
       ],
-      "video": "",
+      "video": [
+        {
+          "url": "https://youtu.be/aPLWWM-E500",
+          "baslik": "Faz 3 · Tripo ile 3D modeller"
+        }
+      ],
       "dosyalar": [],
       "faz_sonu": {
         "baslik": "Faz bitti, şimdi ne yapacaksın?",
