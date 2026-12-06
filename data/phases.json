@@ -9,22 +9,28 @@
       "kisa": "Araçlar hazır",
       "amac": "Araçlar hazır olsun ve çalıştığı görülsün.",
       "yapilacaklar": [
-        "Claude Desktop'ı ve Claude Code'u kur (Video sekmesinde kurulum videosu var).",
-        "Claude ücretli plana abone ol (bir aylık yeterli).",
-        "Başlangıç kitini indir (Ek dosyalar sekmesinde). Tüm fazların dosyaları tek pakettedir; sonraki fazlarda yeni dosya indirmen gerekmez.",
-        "Claude'da bir Project aç.",
-        "Kit dosyalarını Claude Project'in dosya bölümüne ekle (sohbete değil). Aynı 5 dosyayı bilgisayardaki boş proje klasörüne sürükle; düzenlemeyi Claude Code yapar.",
-        "GitHub hesabını aç (ücretsiz).",
-        "Tripo hesabını tripo3d.ai'den aç (ücretsiz). Model üretimi komut satırı (API) kredisiyle yapılır: Tripo Developer sayfasından başlangıç için yaklaşık 10 dolarlık kredi yükle (takım başına bir kişi yükleyebilir). Web üyeliğinin kredisi bu işe geçmez. Girişi Claude Code tarayıcıdan yaptırır; sana bir kod gösterir, kodu eşleştirip izin verirsin. Anahtar kopyalamana gerek yok.",
-        "Proje klasörünü Claude Code'da seç ve Claude sohbetin verdiği başlangıç komutunu Claude Code'a ver. Eksik programları ve Tripo'yu o kurar ve test eder; senden yalnızca onay ister.",
-        "Karar kartı: bilgisayardaki işleri Claude Code mu yapsın, sen mi yapacaksın?"
+        "Claude Desktop'ı indir ve kur (claude.com/download). Code sekmesi aynı uygulamada; kurulum videosu Video sekmesinde.",
+        "Kurulmuyorsa: Windows'ta iş ya da okul hesabı bağlıysa Ayarlar, Hesaplar, İş veya okul erişimi bölümünden bağlantıyı kes.",
+        "Claude'da ücretli plana abone ol (bir aylık yeterli). Limitler 5 saatlik ve haftalıktır; dolarsa sıfırlanmasını bekle.",
+        "Tripo'da tripo3d.ai'den Google ile ücretsiz hesap aç. Komut satırı (API) kredisi ayrıdır: Tripo Developer sayfasından en az yaklaşık 10 dolar yükle (yaklaşık 1000 kredi) ve faturalandırma sayfasından kontrol et. Takım başına bir kişi yükleyebilir; web üyeliğinin kredisi bu işe geçmez.",
+        "GitHub hesabını aç (ücretsiz; Google ile devam edebilirsin).",
+        "Başlangıç kitini indir (Ek dosyalar sekmesinde), zip'i ayıkla. Tüm fazların dosyaları tek pakettedir; sonraki fazlarda yeni dosya indirmen gerekmez.",
+        "Claude'da bir Project aç, 5 kit dosyasını Project'in dosya bölümüne ekle (sohbete değil).",
+        "Ana proje klasörü aç; her proje için ayrı klasör olsun (örnek: uzay-yolu). 5 dosyayı bu klasöre kopyala; düzenlemeyi Claude Code yapar.",
+        "Claude Code'da bu klasörü seç, Claude sohbetin verdiği başlangıç komutunu yapıştır. Karar kartında A'yı seç: bilgisayardaki işleri Claude Code yapsın.",
+        "Model: Claude Code'da Opus, Claude sohbette Sonnet.",
+        "Eksik programları ve Tripo'yu Claude Code kurar ve test eder. Windows yönetici izni sorarsa onay ver. Bitince Claude Desktop'ı tamamen kapatıp aç ve \"kuruluma devam\" yaz.",
+        "Tripo girişi tarayıcıdan yapılır: Claude Code sana bir kod gösterir, kodu eşleştirip izin verirsin. Anahtar kopyalamana gerek yok.",
+        "Takım adını ve GitHub e-postanı gir (gizli e-posta kullanabilirsin).",
+        "Anlamadığın yeri Claude sohbete sor; istersen telefondan ekran fotoğrafı gönder."
       ],
       "bitti_sayilir": [
         "Boş sahne tarayıcıda açılıyor.",
         "Tripo bağlantısı çalışıyor ve kredi bakiyesi görülüyor.",
         "`tripo balance` sıfırdan büyük kredi gösteriyor.",
         "Kit dosyaları klasörde.",
-        "CLAUDE.md dosyası proje klasöründe."
+        "CLAUDE.md dosyası proje klasöründe.",
+        "`karar-gunlugu.md` ve `devir-notu.md` oluştu."
       ],
       "video": [
         {
@@ -41,7 +47,7 @@
         },
         {
           "url": "https://youtu.be/UrDH1T2v5bU",
-          "baslik": "4. Faz 0 anlatımı"
+          "baslik": "4. Başlangıç komutu, programlar ve Tripo girişi"
         }
       ],
       "baglantilar": [
@@ -117,18 +123,22 @@
       "id": 1,
       "ad": "Anlama ve araştırma",
       "kisa": "Görevi ve veriyi anla",
-      "amac": "Görevi ve veriyi anlamak.",
+      "amac": "Görevi ve veriyi anlamak, kod yazmadan önce oyunun temel kararlarını vermek.",
       "yapilacaklar": [
         "Kit zaten Claude Project'inde; yeni sohbette \"Faz 1'e başlıyoruz\" yaz.",
+        "Claude sohbetin verdiği Faz 1 promptunu Claude Code'a yapıştır. Bu fazda Claude Code kod yazmaz; araştırma sayıları ve karar günlüğü güncellenir.",
         "Görevi oku (Görev sayfası).",
         "Kaynaklar sayfasından en az 3 kaynak seç; her biri için \"simülasyonda neye dönüşür\" notu yaz.",
-        "Karar kartları: bölge (Ay kutbu / Mars ovası / diğer), kısa hikâye, kaynak seçimi."
+        "Karar kartları: bölge (Ay kutbu / Mars ovası / diğer), kısa hikâye, kaynak seçimi.",
+        "Kartta önerilen seçenek (A) işine yarıyorsa onunla devam et; yaramıyorsa başka seçenek ya da kendi fikrini yaz (örnek: oyun kasmasın, NASA verilerinden çok sapmayalım, sayılar yuvarlanabilir).",
+        "Bir kartı anlamadıysan A'yı seçme: \"Bunu sade ve örnekle anlat\" de, sonra karar ver."
       ],
       "bitti_sayilir": [
         "1 sayfalık araştırma özeti yazıldı.",
         "En az 3 kaynak listelendi.",
         "Bölge seçildi.",
-        "Kararlar karar günlüğüne işlendi."
+        "Kararlar karar günlüğüne işlendi.",
+        "Araştırma sayıları kararlara göre güncellendi."
       ],
       "video": [
         {
@@ -161,13 +171,17 @@
         "Karar kartı: bağlanma, komşuluk ve mesafe tablosu. Her kararın bir bedeli olsun; bedava ve güvenli seçenek olmasın.",
         "Karar kartı: başarı formülü ve kaybetme koşulu.",
         "Karar kartı: tek gösterge paneli taslağı.",
+        "Kartlarda önerilen seçenek işine yarıyorsa onu seç. Bir seçeneğin bir yönünü beğeniyorsan kendi seçeneğini yaz (örnek: rover garajı kalsın, radyasyon sığınağı da eklensin).",
+        "Kararları tek Claude Code promptunda iste. Claude sohbet kartları tek tek sormaya başlarsa \"hepsini tek kartta, tek promptta sun\" de.",
         "Gerçek veriden gelen kuralları ve takımın belirlediği kuralları ayrı tutun.",
-        "Moral kuralı: uyku / özel alan, egzersiz ve hijyen varsa moral her gün artar, yoksa düşer; moral düşünce verim düşer."
+        "Moral kuralı: uyku / özel alan, egzersiz ve hijyen varsa moral her gün artar, yoksa düşer; moral düşünce verim düşer.",
+        "Claude Code'un bulduğu çelişkileri ve açık soruları oku (örnek: her modülden yalnızca bir tane konabilir; iniş alanı yerleşime sığmayabilir). Çözülmeyenleri Faz 3'e bırak."
       ],
       "bitti_sayilir": [
         "Kural tablosu ve ekran taslağı hazır.",
         "Takım onayladı.",
-        "Kararlar günlükte."
+        "Kararlar günlükte.",
+        "Çelişkiler ve açık sorular listelendi."
       ],
       "video": [
         {
@@ -244,10 +258,18 @@
         "Üssün tamamını tek görselle Tripo'ya verme. Her modül ayrı ayrı, sırayla üretilir. 10 modülün hepsi Tripo ile üretilir (bağlam modülleri dahil); oyuncu simülasyonda istediğini ekler.",
         "1. Karar kartı (Claude sohbet sorar): 10 modüllük liste onaylanır: 3 zorunlu, 5 isteğe bağlı, 2 ek. Adları ve isteğe bağlı / ek modülleri takım değiştirebilir; sayı 10 kalır. Her modülün amacı kısaca yazılır.",
         "2. Claude sohbet her modül için (örneğin Sera) örnek bir görsel promptu verir. Olduğu gibi kullanabilir ya da düzenleyebilirsiniz.",
+        "Prompt İngilizceyse ve okuyamıyorsan \"Türkçe sun\" de. Düzenleyip tekrar İngilizceye çevirt.",
         "3. Promptu görsel üretim aracına (Flow, ya da isterseniz Gemini) götürün ve çıkan görseli Claude Code'a verin. Kendi çizdiğiniz bir eskiz de olur.",
+        "Görsel hoşuna gitmediyse nedenini söyle (örnek: \"cam sera olsun, bitki olsun\"); prompt yeniden yazılsın.",
+        "İnternette örnek görsel aramak için Claude'dan arama kelimeleri iste. Beğendiğin görseli Claude'a ver.",
+        "Claude tarayıcıda Flow'a kendisi girerse \"robot değilim\" kutusunu sen işaretle ve \"devam\" de.",
         "4. Claude Code görseli inceler. Fazla karmaşıksa \"bunu sadeleştirelim\" der ve daha basit yeni bir prompt önerir; yeni görseli üretirsiniz.",
         "5. Görsel uygunsa Claude Code Tripo ile 3D modele çevirir ve dosyayı kendisi `varliklar/` klasörüne koyar. Elle indirip sürüklemeniz gerekmez. İpucu: önce standart doku, HD doku yalnızca son modellerde.",
+        "Model gelince tarayıcıda kontrol et (kopuk, delik, cam). Telefondan ekran fotoğrafı ya da video çekip Claude'a gönder, değerlendirsin.",
+        "Kusurlar (örnek: cam şeffaflığı) hemen düzeltilmez; kayda geçer ve sonraki adımda ele alınır.",
         "6. Sıradaki modüle geçilir. Her modülde önce tek model denenir ve kaç kredi harcanacağı söylenir; sonucu tarayıcıda birlikte görürsünüz. Tüm modüller bitince sahnede birleştirilir.",
+        "Hızlanmak için: beğendiğin görselleri `eskizler/` klasöründe topla, önce tek model dene, sonra toplu üretim iste (8 modül yaklaşık 20 dakika).",
+        "Modeller fazla basit çıkarsa \"akademik seviyeye uygun, daha detaylı\" iste. Detay arttıkça kredi artar.",
         "Kredi: 10 model yaklaşık 300–400 kredi tutar; 10 dolarlık API kredisi yeter. Sınırı siz seçersiniz, karar günlüğüne yazılır.",
         "Her modelin nasıl üretildiği bir kayıt dosyasına işlenir.",
         "Yedek plan: model beklendiği gibi çıkmazsa görsel sadeleştirilip yeniden üretilir. O sırada sahnede geçici basit blok durabilir, ama sonunda 10 modelin hepsi tamamlanır.",
@@ -258,7 +280,8 @@
         "10 modülün hepsi model olarak üretildi.",
         "Modüller 3D olarak sahnede görünüyor.",
         "Modellerin kaydı tutuldu.",
-        "Harcanan kredi not edildi."
+        "Harcanan kredi not edildi.",
+        "Bilinen kusurlar kayıtlı."
       ],
       "video": [
         {
