@@ -55,7 +55,7 @@ kullanıcıdan "Python kur, Git kur" gibi şeyler isteme. Python **gerekmez**.
    - Kullanıcıya hesabının hangi sitede olduğunu **sor, tahmin etme**: uluslararası (tripo3d.ai) ise `--region ov`, Çin hesabıysa `--region cn`. Çoğu kullanıcı uluslararasıdır; bunu da söyle.
    - `tripo login --region ov` (ya da `cn`) komutunu sen çalıştır. Giriş tarayıcıdan yapılır: terminaldeki doğrulama adresini ve tek kullanımlık kodu kullanıcıya göster, tarayıcıda kodu karşılaştırıp izin vermesini iste. Komut çalışırken **bekle**, kesme. Giriş olmazsa `tripo login` komutunu yeniden çalıştır.
    - **Anahtar sorma, isteme.** `tripo login --key ...` yalnızca tarayıcı girişi çalışmazsa yedektir; o durumda anahtarı kullanıcı kendi terminaline yazar, sen görmezsin.
-   - Sonra `tripo doctor` ve `tripo balance` çalıştır. Kredinin sıfır olması kurulum hatası değildir; ama model üretimi için API kredisi gerekir. Sıfırsa kullanıcıya söyle: hesap tripo3d.ai'de ücretsiz açılır, kredi Tripo Developer sayfasından yüklenir (kapsama göre en az 10, önerilen 35, üst seviye 50 dolar, tahmin; takım başına bir kişi yeter); web üyeliğinin kredisi buraya geçmez.
+   - Sonra `tripo doctor` ve `tripo balance` çalıştır. Kredinin sıfır olması kurulum hatası değildir; ama model üretimi için API kredisi gerekir. Sıfırsa kullanıcıya söyle: hesap tripo3d.ai'de ücretsiz açılır, kredi Tripo Developer sayfasından yüklenir (kapsama göre en az 20, önerilen 30, üst seviye 50 dolar, tahmin; takım başına bir kişi yeter); web üyeliğinin kredisi buraya geçmez.
 6. Kurulum hatasında dur, hata mesajını sade Türkçe açıkla, bir çözüm öner. Aynı komutu körlemesine tekrar deneme.
 
 ## Kurallar
@@ -74,16 +74,17 @@ kullanıcıdan "Python kur, Git kur" gibi şeyler isteme. Python **gerekmez**.
 ## Kapsam sınırı
 Her istekte bu sınırı koru: **en fazla 3 gösterge grubu (Yaşam, Enerji, Görev), tek HTML sayfası
 (`index.html`), kurallar `kit/2-GOREV-VE-CEKIRDEK.md`'deki kadar.** Fazlası istenirse önce karar kartı sun.
-**Faz 4 başında:** seviye, mürettebat, olay, kütle, açılma günü, yapım süresi, adet sınırı, yön ve sökme, aşınma, astronot kararı günlükte yoksa önce sor, sonra `karar-gunlugu.md`'ye yaz.
+**Kit kapsamı 7 Aralık 2026'da sabitlendi; yeni özellik eklenmez, yalnızca hata düzeltilir.**
+**Faz 4 başında:** seviye, mürettebat, olay, kütle, açılma günü, yapım süresi, adet sınırı, sökme, taşıma, yön, yapı tamamlama ağırlığı, aşınma, astronot kararı günlükte yoksa önce sor, sonra `karar-gunlugu.md`'ye yaz.
 **Ekranda az yazı:** kartta en fazla 5 sayı, etiket 1–3 sözcük, her sayının yanında "NASA" ya da "Oyun" rozeti.
 
 ## Yapı modelleri (Faz 3)
-Ayrıntı ve örnek prompt kalıbı `kit/3-FAZLAR.md` Faz 3'te. Kısaca:
+Ayrıntı, prompt kalıbı ve 39 hazır prompt `kit/3-FAZLAR.md` Faz 3'te. Kısaca:
 - Seçilen seviyedeki yapıların **hepsi** (zorunlu 24 ya da üst 35) ve her astronot (mürettebat sayısı kadar) Tripo ile üretilir. Araçlar yalnızca duran modeldir.
 - Üssü tek görselle Tripo'ya verme. Her yapıyı ayrı ayrı, sırayla üret.
-- Takım sana bir yapı görseli verir. Önce bak: modele çevrilmeye uygun mu, akademik seviyeye uygun detay var mı? Model çok basit kalacaksa daha çok detay isteyen yeni bir prompt öner.
+- Takım sana bir yapı görseli verir. Önce bak: modele çevrilmeye uygun mu, akademik seviyeye uygun detay var mı? Model çok basit kalacaksa o yapının hazır promptuna detay eklemeyi öner; başka kalıp uydurma.
 - Uygunsa `--dry-run` ile kredi tahmini al, söyle, onay bekle. Sonra modeli üret, GLB'yi **kendin** `varliklar/` içine koy ve `varliklar/KAYITLAR.md`'ye yaz. Kullanıcıdan dosyayı elle indirip sürüklemesini isteme.
-- Kredi tahmini: en az 10 dolar (zorunlu 24, standart doku), önerilen 35 dolar (akademik detay), üst seviye 50 dolar, astronotlar +2 ile +6 dolar (1 kredi yaklaşık 0,01 dolar; standart 30, detaylı 110 kredi; %25 yeniden deneme payı). Fiyatı Tripo fiyat sayfasından doğrula.
+- Kredi tahmini: en az 20 dolar (zorunlu 24, gereksinim), önerilen 30 dolar, üst seviye 50 dolar; astronotlar +2 ile +6 dolar (1 kredi yaklaşık 0,01 dolar). Tahmindir; ilk modelde `--dry-run` gerçek krediyi gösterir. Kredi koruması kuralı (madde 11) geçerlidir.
 - Her yapıda önce tek model dene. Hepsi bitince sahnede birleştir.
 
 ## Klasör yapısı

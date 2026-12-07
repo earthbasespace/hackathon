@@ -134,6 +134,35 @@
       '</div>';
   }
 
+  // Hazır promptlar: grup başına açılır kutu, her prompt ayrı kutucuk + kopyala düğmesi.
+  function promptlar(p) {
+    if (!p || !(p.gruplar || []).length) return '';
+    return '<h3 class="kucuk-baslik">Hazır promptlar</h3>' + p.gruplar.map(function (g) {
+      return '<details class="prompt-grup"><summary>' + Y.esc(g.baslik) + ' (' + (g.ogeler || []).length + ')</summary>' +
+        (p.aciklama ? '<p class="karar-not">' + Y.fmt(p.aciklama) + '</p>' : '') +
+        (g.ogeler || []).map(function (o) {
+          return '<div class="prompt-kutu"><div class="prompt-ust"><strong>' + Y.esc(o.ad) + '</strong>' +
+            '<button type="button" class="prompt-kopyala">Kopyala</button></div>' +
+            '<pre><code>' + Y.esc(o.metin) + '</code></pre></div>';
+        }).join('') + '</details>';
+    }).join('');
+  }
+
+  function kopyala(btn) {
+    var metin = btn.closest('.prompt-kutu').querySelector('code').textContent;
+    function tamam() { btn.textContent = 'Kopyalandı'; setTimeout(function () { btn.textContent = 'Kopyala'; }, 1500); }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(metin).then(tamam, function () { eski(); });
+    } else { eski(); }
+    function eski() {
+      var t = document.createElement('textarea');
+      t.value = metin; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); tamam(); } catch (e) { /* sessiz */ }
+      document.body.removeChild(t);
+    }
+  }
+
   function panelIcerik(f, sekme) {
     if (sekme === 'anlatim') {
       var kartlar = (f.kartlar || []).length
@@ -144,7 +173,7 @@
         '<h3 class="kucuk-baslik">Amaç</h3><p>' + Y.fmt(f.amac) + '</p>' +
         (f.kontrol ? '<p class="kutu kutu-not">' + Y.fmt(f.kontrol) + '</p>' : '') +
         '<h3 class="kucuk-baslik">Yapılacaklar</h3>' + liste(f.yapilacaklar, 'liste') +
-        kartlar + (f.semalar || []).map(sema).join('') +
+        kartlar + (f.semalar || []).map(sema).join('') + promptlar(f.promptlar) +
         '<h3 class="kucuk-baslik">Bitti sayılır</h3>' + liste(f.bitti_sayilir, 'kontrol') +
         fazSonu(f.faz_sonu);
     }
@@ -226,7 +255,11 @@
 
     d.querySelector('.kapat').addEventListener('click', modalKapat);
     // Dışına (arka plana) tıklayınca kapat.
-    d.addEventListener('click', function (e) { if (e.target === d) modalKapat(); });
+    d.addEventListener('click', function (e) {
+      if (e.target === d) { modalKapat(); return; }
+      var k = e.target.closest && e.target.closest('.prompt-kopyala');
+      if (k) kopyala(k);
+    });
     d.addEventListener('close', modalKapandi);
 
     el.sekmeler.forEach(function (b, i) {

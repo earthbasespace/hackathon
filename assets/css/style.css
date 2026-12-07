@@ -590,3 +590,14 @@ tbody th { font-weight: 650; }
 /* Telif ve iletişim (alt bilgi) */
 .telif { font-size: .75rem; line-height: 1.5; color: var(--regolit); max-width: 60rem; }
 .iletisim { font-size: .8rem; }
+
+/* Hazır promptlar (Faz 3) */
+.prompt-grup { border: 1px solid #3A2F27; border-radius: var(--kose); padding: .6rem 1rem; margin: .6rem 0; background: #0B0908; }
+.prompt-grup summary { cursor: pointer; font-weight: 600; color: var(--gun-isigi); }
+.prompt-grup[open] summary { margin-bottom: .4rem; }
+.prompt-kutu { margin: .7rem 0; }
+.prompt-ust { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin-bottom: .3rem; }
+.prompt-kopyala { font: inherit; font-size: .8rem; padding: .2rem .7rem; border: 1px solid var(--kum); border-radius: 999px; background: transparent; color: var(--kum); cursor: pointer; }
+.prompt-kopyala:hover, .prompt-kopyala:focus-visible { background: var(--kum); color: var(--zemin); }
+.prompt-kutu pre { margin: 0; padding: .7rem .8rem; background: var(--toz); border-radius: 8px; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--mono); font-size: .8rem; line-height: 1.5; color: var(--gun-isigi); }
+.prompt-kutu pre code { padding: 0; background: none; border: 0; font-size: inherit; color: inherit; }

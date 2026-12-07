@@ -108,25 +108,30 @@ Hepsi **Oyun** değeridir; takım Faz 2'de karar kartıyla değiştirir.
 | 1 | İniş alanı, reaktör, koridor, hava kilidi, yaşam desteği, uyku alanı, yol |
 | 2 | Batarya, elektrik rölesi, su geri kazanım, mutfak ve gıda deposu, hijyen ve egzersiz, kargo deposu, merkez yapı |
 | 3 | Sera, revir, sıvı deposu, araç park, rover garajı, soğutma, radyasyon sığınağı, bilim istasyonu |
-| 4 | Su rafinerisi, menzil genişletici |
-| 4–6 | Üst seviye yapılar |
+| 4 | Su rafinerisi, menzil genişletici, maden sahası (üst), kargo iniş aracı (üst), sensör dizisi (üst) |
+| 5 | Dozer, ekskavatör, kamyon, forklift (üst) |
+| 6 | Buggy, keşif rover, mobil 3D yazıcı, tarayıcı (üst) |
 
-**Yapım süresi** (2 saat ile 3 gün arası; öneri):
+14 günlük oyunda açılma günleri aynı kalır.
+
+**Yapım süresi** (Oyun değeri):
 
 | Süre | Yapılar |
 |---|---|
 | 2 saat | Koridor, yol, araç park |
-| 6 saat – 1 gün | Hava kilidi, batarya, elektrik rölesi, kargo deposu, sıvı deposu |
-| 2 gün | Sera, radyasyon sığınağı |
-| 3 gün | Reaktör, su rafinerisi |
+| 6 saat | Hava kilidi, elektrik rölesi, kargo deposu, sıvı deposu · üst: sensör dizisi, buggy, keşif rover, forklift, tarayıcı |
+| 12 saat | Batarya, su geri kazanım, hijyen ve egzersiz, soğutma, menzil genişletici · üst: dozer, ekskavatör, kamyon, mobil 3D yazıcı |
+| 1 gün | Yaşam desteği, uyku alanı, mutfak ve gıda deposu, revir, sera, iniş alanı, rover garajı, merkez yapı, bilim istasyonu, radyasyon sığınağı · üst: maden sahası, kargo iniş aracı |
+| 2 gün | Reaktör, su rafinerisi |
 
-Diğer yapıların süresini takım karar kartıyla belirler.
-
+- **Bir tur = 1 gün = 24 saat.** Kısa inşaatlar aynı gün içinde sırayla bitebilir.
 - **Tur tabanlı inşaat:** yapı inşaat kuyruğuna girer, süre dolunca çalışır. İnşaat sırasında yer kaplar, çalışmaz.
 - **İnşaat kapasitesi:** aynı anda en fazla 2 inşaat. Üst seviyede ekskavatör ve dozer **her biri** kapasiteyi +1 artırır; ikisi birlikte en çok +2, yani toplam 4 inşaat (araçlar yine duran modeldir).
-- **Süre seçimi (7 / 10 / 14 gün) bir zorluk ayarıdır.** Hangi süre seçilirse seçilsin zorunlu 24 yapı sığabilmeli; Faz 4 denge testinde kontrol edilir.
+- **Süre seçimi (10 ya da 14 gün) bir zorluk ayarıdır:** 10 gün zor, 14 gün rahat. İki sürede de zorunlu 24 yapı sığabilmeli; Faz 4 denge testinde kontrol edilir. (Zorunlu 24'ün toplam yapım süresi yaklaşık 18 inşaat-günüdür; 2 inşaatla 10 günde yaklaşık 9. günde biter.)
 - **Adet sınırı:** koridor ve yol sınırsız (bedeli alan ve kütle). İniş alanı 1, merkez yapı 1, revir 1; reaktör, su rafinerisi, radyasyon sığınağı, bilim istasyonu 1–2. Diğerlerini mürettebat sayısı ve kütle bütçesi sınırlar.
-- **Yön ve sökme:** yapı 90 derece döner, taşınır, sökülür. Sökünce kütlenin ve kaynağın bir kısmı geri gelir (oran Oyun değeri). Geri alma cezasızdır; bedeli zamandır.
+- **Sökme ve taşıma ayrı kurallardır, ikisi de süre alır:** sökme yapım süresinin dörtte biri, taşıma yapım süresinin yarısı. Sökülen yapıyı yeniden kurmak için gereken malzeme yarıya iner (%50 geri gelir).
+- **Yön:** yapı 90 derece döner; süre almaz.
+- **Oyun sonu:** seçilen süre (10 ya da 14 gün) dolunca biter. Oksijen, su ya da gıda sıfırlanırsa erken biter (başarısız). Bitişte kısa rapor: "Zorunlu 24'ten X yapı tamamlandı", eksik yapıların listesi ve kaybettirdiği puan.
 - **Aşınma:** yerleşim trafikle ve iniş alanının kaldırdığı toz ve kayayla aşınır; bu yüzden iniş alanı yaşam alanından uzak durur. NASA: Apollo 12'nin inişinde savrulan toz ve taş, yaklaşık 160 m ötedeki Surveyor 3'ü aşındırdı. Yapı aşınması ve bakım: üst seviyede isteğe bağlı kart.
 - **Zorunlu 24'te ayrıca kartla sorulur:** depolama kapasitesi (batarya, kargo deposu, sıvı deposu) · gece-gündüz döngüsü (NASA: Ay'da çoğu yerde gece yaklaşık 14 gün sürer, kutuplarda değişir; oyundaki süre Oyun) · yerleştirilemez alan (çukur, eğim).
 
@@ -147,8 +152,9 @@ Temiz alan: uyku, mutfak ve gıda deposu, bilim. Kirli alan: hijyen ve egzersiz.
 
 ### Başarı yüzdesi (örnek formül)
 
-Yaşam desteği (oksijen/su/yiyecek karşılanma) %40 + mürettebat kapasitesi %20 + enerji dengesi %20 +
-az ikmal %20. Hedef: sürenin sonunda %80. Bu **örnektir**, gerçek bir sabit gibi sunulmaz.
+Yaşam desteği (oksijen/su/yiyecek karşılanma) %30 + yapı tamamlama (kurulan / 24 × %30) + mürettebat kapasitesi %15 +
+enerji dengesi %15 + az ikmal %10. Örnek: 12/24 yapı kuruluysa tamamlama bileşeni 15 puan; sonuç sık sık %40–50 civarı çıkabilir.
+Hedef: sürenin sonunda %80. Oyun puanıdır. Bu **örnektir**, takım değiştirebilir; gerçek bir sabit gibi sunulmaz.
 
 > **Önemli:** Çarpanlar ve yüzdeler **oyun kuralıdır**, NASA verisi değildir; arayüzde
 > "oyun kuralı" diye yazılır. Yüzdeler oyun puanıdır. Gerçek veri yalnızca
@@ -162,7 +168,7 @@ az ikmal %20. Hedef: sürenin sonunda %80. Bu **örnektir**, gerçek bir sabit g
 - **Yerleştirme önizlemesi:** modülü koymadan önce "önce → sonra" etkisi görünür (yeşil +, kırmızı −).
 - **Zaman kontrolü:** duraklat / 1x / 2x; yanında "Gün geçir" düğmesi. Olay seçildiyse geri sayımlı uyarı şeridi.
 - **Az yazı, az sayı:** bir kartta en fazla 5 sayı, etiket 1–3 sözcük, her sayının yanında "NASA" ya da "Oyun" rozeti. Ekranı yazıya boğma.
-- **Başarısızlıkta** kısa bir rapor (ne bitti, neden) ve "tekrar dene" düğmesi.
+- **Oyun bitince** kısa bir rapor (zorunlu 24'ten kaçı tamamlandı, eksikler ve kaybettirdiği puan; erken bittiyse ne bitti, neden) ve "tekrar dene" düğmesi.
 - Harita ya işe yarar ya da yoktur. Mümkünse gerçek bir Ay ya da Mars bölgesi kullanılır.
 
 ## 7. Karar noktaları (hangi fazda ne sorulur)
@@ -171,15 +177,16 @@ az ikmal %20. Hedef: sürenin sonunda %80. Bu **örnektir**, gerçek bir sabit g
 |---|---|---|
 | 1 | Bölge ve kısa hikâye | 1 bölge seç; Mars ovası ya da Ay kutbu |
 | 2 | **Seviye** | Zorunlu 24 (üst 35 isteğe bağlı, ek puan) |
-| 2 | **Simülasyon süresi (zorluk)** | **10 gün** (7 ya da 14 de olur). Her süre için zorunlu 24 sığmalı |
+| 2 | **Simülasyon süresi (zorluk)** | **10 gün** (zor) ya da 14 gün (rahat). İki sürede de zorunlu 24 sığmalı |
 | 2 | Mürettebat · olaylar · kütle bütçesi (isteğe bağlı) | 4 kişi · güneş patlaması · kütle bütçesi kapalı |
 | 2 | Yapı listesi | Zorunlu 24 (yukarıdaki tablodan başla) |
 | 2 | Açılma günü, yapım süresi, inşaat kapasitesi | Yukarıdaki öneri; aynı anda 2 inşaat |
-| 2 | Adet sınırı, yön ve sökme | Yukarıdaki öneri |
+| 2 | Adet sınırı; sökme, taşıma ve yön | Yukarıdaki öneri (sökme 1/4, taşıma 1/2 süre, %50 malzeme geri) |
 | 2 | Depolama, gece-gündüz, yerleştirilemez alan | Ekip seçer |
 | 2 | Aşınma ve bakım (üst seviye, isteğe bağlı) | Kapalı |
 | 2 | Bağlanma, komşuluk ve mesafe | Yukarıdaki tablolardan başla |
 | 2 | Başarı formülü ve kaybetme koşulu | Yukarıdaki örnek formül |
+| 2 | Yapı tamamlama ağırlığı | %30 |
 | 3 | Yapı görselleri ve stil | Her modül için ayrı görsel (Flow / Gemini ya da kendi eskizi) |
 | 3 | Tripo ile üretim | Seçilen seviyedeki yapıların hepsi; akademik seviyeye uygun detay |
 | 3 | Astronot modelleri | Mürettebat sayısı kadar, her biri ayrı model |
@@ -194,7 +201,8 @@ az ikmal %20. Hedef: sürenin sonunda %80. Bu **örnektir**, gerçek bir sabit g
 Yükseltme seviyeleri, personel ve vardiya ataması, kargo roketi paketleme oyunu, sürülebilen araç
 (bütün araçlar yalnızca duran 3D modeldir; dozer ve ekskavatör yalnızca inşaat kapasitesini artırır),
 onarım mini oyunu, elektrik ve boru için ayrı ağlar (tek bağlantı ağı yeterli),
-Unity ve Blender. Zaman kalırsa sonradan eklenir.
+Unity ve Blender.
+Kit kapsamı 7 Aralık 2026'da sabitlendi; yeni özellik eklenmez, yalnızca hata düzeltilir.
 
 ## 9. Teslim (taslak; resmî biçim teyit bekliyor)
 

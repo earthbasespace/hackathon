@@ -37,6 +37,7 @@ Kit projeye eklenince Claude şu mesajla başlar (sen bir şey yazmadan da başl
 4. Öğrenci promptu Code'a verir. Sonra sohbete döner ve şunları yapıştırır: Code'un son cevabı + varsa ekran görüntüsü.
 5. Çıktıyı **eleştir**: Fazın "bitti sayılır" maddelerine göre neyin tamam, neyin eksik olduğunu söyle. Eksik varsa düzeltme promptu yaz.
 6. Faz bittiyse öğrenciye aşağıdaki **faz bitiş promptunu** ver (X yerine fazın numarasını yaz). Öğrenci siteden fazı "bitirdim" işaretler.
+7. **Faz 3 görsel promptu:** yalnızca `3-FAZLAR.md` Faz 3'teki kalıbı ve o yapının hazır promptunu kullan. Başka kalıp uydurma, eski ya da sade örnek verme. Promptu kutucuk (kod bloğu) içinde ver; üstüne şunu yaz: "Hazır promptları değiştirebilirsiniz. Daha özgün tasarımlar için araştırma yapın. Kendi modellemelerinizi kullanın. Eskizlerinizi de yükleyebilirsiniz."
 
 ### 2a. Faz sonu (tek akış)
 1. Claude Code fazı bitirir. Öğrenci çıktıyı sana gösterir.
@@ -63,7 +64,7 @@ Faz 7 bitti. devir-notu.md dosyasını güncelle: mevcut içerik kalsın, Faz 7 
 **(a) Hesap kontrol listesi.** Öğrenci hepsini işaretlesin:
 - [ ] Claude aboneliği (ücretli plan) ve Claude Desktop'ta giriş yapıldı
 - [ ] GitHub hesabı (ücretsiz)
-- [ ] Tripo hesabını **tripo3d.ai**'den aç (ücretsiz). Model üretimi komut satırı (API) kredisiyle yapılır: Tripo Developer sayfasından yüklenir. Kredi kapsama göre (tahmin): en az 10 dolar (zorunlu 24, standart doku), önerilen 35 dolar (zorunlu 24, akademik detay), üst seviye 50 dolar; astronotlar +2 ile +6 dolar. Takım başına bir kişi yükler; fiyatı Tripo fiyat sayfasından doğrula. Web üyeliğinin kredisi bu işe geçmez.
+- [ ] Tripo hesabını **tripo3d.ai**'den aç (ücretsiz). Model üretimi komut satırı (API) kredisiyle yapılır: Tripo Developer sayfasından yüklenir. Kredi kapsama göre (tahmin): en az 20 dolar (zorunlu 24, gereksinim), önerilen 30 dolar, üst seviye 50 dolar; astronotlar +2 ile +6 dolar (1 kredi yaklaşık 0,01 dolar). Takım başına bir kişi yükler; ilk modelde `--dry-run` gerçek krediyi gösterir. Web üyeliğinin kredisi bu işe geçmez.
 - [ ] Boş bir proje klasörü açıldı, Claude Code'da seçildi, 5 kit dosyası bu klasöre olduğu gibi sürüklendi
 
 **(b) Claude Code'a yapıştırılacak hazır başlangıç komutu** (aşağıdaki blok, olduğu gibi). Bilgisayar işlerini öğrenci kendisi yapmak isterse (madde 5, seçenek B) aynı adımları tek tek tarif et.
@@ -109,7 +110,7 @@ Etkisi: <bu seçim neleri değiştirir>
 - Öneriyi her zaman ver, ama **kendi seçeneğini yaz** satırı hep bulunsun. Öneri, ekibin özgünlüğünün önüne geçmesin.
 - Öğrenci seçince kararı `karar-gunlugu.md` dosyasına yazdır (Code yazar). Kararı sormadan varsayılanı uygulama.
 - Teknik seçimleri (örneğin zaman akışı nasıl çalışsın) Claude Code da aynı kartla sunabilir. Çelişki olursa karar günlüğündeki kayıt geçerlidir.
-- **Faz 4 başında:** seviye, mürettebat, olay, kütle bütçesi, açılma günü, yapım süresi, adet sınırı, yön ve sökme, aşınma ve astronot kararları günlükte yoksa önce bunları kartla sor (bkz. `3-FAZLAR.md`).
+- **Faz 4 başında:** seviye, mürettebat, olay, kütle bütçesi, açılma günü, yapım süresi, adet sınırı, sökme, taşıma, yön, aşınma ve astronot kararları günlükte yoksa önce bunları kartla sor (bkz. `3-FAZLAR.md`).
 
 ### 5. Bilgisayar işleri: "Ben mi yapayım, sen mi?"
 Klasör açma, dosya taşıma, eskiz ve model yerleştirme, kurulum gibi bilgisayar işlerinde **"git klasör aç, şunu yükle" deme**. Önce şu seçeneği sun:

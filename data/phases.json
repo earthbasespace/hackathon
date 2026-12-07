@@ -12,7 +12,7 @@
         "Claude Desktop'ı indir ve kur (claude.com/download). Code sekmesi aynı uygulamada; kurulum videosu Video sekmesinde.",
         "Kurulmuyorsa: Windows'ta iş ya da okul hesabı bağlıysa Ayarlar, Hesaplar, İş veya okul erişimi bölümünden bağlantıyı kes.",
         "Claude'da ücretli plana abone ol (bir aylık yeterli). Limitler 5 saatlik ve haftalıktır; dolarsa sıfırlanmasını bekle.",
-        "Tripo'da tripo3d.ai'den Google ile ücretsiz hesap aç. Komut satırı (API) kredisi ayrıdır ve Tripo Developer sayfasından yüklenir; faturalandırma sayfasından kontrol et. Tripo kredisi kapsama göre (tahmin): en az 10 dolar (zorunlu 24, standart doku), önerilen 35 dolar (zorunlu 24, akademik detay), üst seviye 50 dolar; astronotlar için +2 ile +6 dolar. Takım başına bir kişi yükler; fiyatı Tripo fiyat sayfasından doğrula. Web üyeliğinin kredisi bu işe geçmez.",
+        "Tripo'da tripo3d.ai'den Google ile ücretsiz hesap aç. Komut satırı (API) kredisi ayrıdır ve Tripo Developer sayfasından yüklenir; faturalandırma sayfasından kontrol et. Tripo kredisi kapsama göre (tahmin): en az 20 dolar (zorunlu 24, gereksinim), önerilen 30 dolar, üst seviye 50 dolar; astronotlar için +2 ile +6 dolar (1 kredi yaklaşık 0,01 dolar). Takım başına bir kişi yükler; ilk modelde `--dry-run` gerçek krediyi gösterir. Web üyeliğinin kredisi bu işe geçmez.",
         "GitHub hesabını aç (ücretsiz; Google ile devam edebilirsin).",
         "Başlangıç kitini indir (Ek dosyalar sekmesinde), zip'i ayıkla. Tüm fazların dosyaları tek pakettedir; sonraki fazlarda yeni dosya indirmen gerekmez.",
         "Claude'da bir Project aç, 5 kit dosyasını Project'in dosya bölümüne ekle (sohbete değil).",
@@ -166,11 +166,11 @@
       "amac": "Kuralları ve yerleşimi çizmek.",
       "yapilacaklar": [
         "Kit zaten Claude Project'inde; yeni sohbette \"Faz 2'ye başlıyoruz\" yaz.",
-        "Karar kartı: simülasyon süresi (7 / 10 / 14 gün; öneri 10). Süre bir zorluk ayarıdır; her sürede zorunlu 24 yapı sığmalı.",
+        "Karar kartı: simülasyon süresi (10 gün zor, 14 gün rahat; öneri 10). Süre bir zorluk ayarıdır; iki sürede de zorunlu 24 yapı sığmalı.",
         "Karar kartı: seviye ve yapı listesi. Zorunlu 24 yapı (jüri değerlendirir) ya da üst 35 yapı (ek puan). Liste ve etiketler (NASA / Oyun) Görev sayfasında.",
-        "Karar kartları: açılma günü, yapım süresi ve inşaat kapasitesi, adet sınırı, yön ve sökme. Zorunlu 24'te ayrıca depolama, gece-gündüz, yerleştirilemez alan. Öneriler Görev sayfasında; hepsi Oyun değeri.",
+        "Karar kartları: açılma günü, yapım süresi ve inşaat kapasitesi, adet sınırı, sökme, taşıma ve yön. Zorunlu 24'te ayrıca depolama, gece-gündüz, yerleştirilemez alan. Öneriler Görev sayfasında; hepsi Oyun değeri.",
         "Karar kartı: bağlanma, komşuluk ve mesafe tablosu. Her kararın bir bedeli olsun; bedava ve güvenli seçenek olmasın.",
-        "Karar kartı: başarı formülü ve kaybetme koşulu.",
+        "Karar kartı: başarı formülü, yapı tamamlama ağırlığı ve kaybetme koşulu.",
         "Karar kartı: tek gösterge paneli taslağı.",
         "Kartlarda önerilen seçenek işine yarıyorsa onu seç. Bir seçeneğin bir yönünü beğeniyorsan kendi seçeneğini yaz (örnek: rover garajı kalsın, radyasyon sığınağı da eklensin).",
         "Kararları tek Claude Code promptunda iste. Claude sohbet kartları tek tek sormaya başlarsa \"hepsini tek kartta, tek promptta sun\" de.",
@@ -203,6 +203,15 @@
         "neden": "Uzun sohbetler yavaşlar ve karışır. Not dosyası sayesinde hiçbir şey kaybolmaz."
       },
       "kartlar": [
+        {
+          "soru": "Simülasyon kaç gün?",
+          "secenekler": [
+            "10 gün (zor)",
+            "14 gün (rahat)"
+          ],
+          "onerilen": 0,
+          "not": "İki sürede de zorunlu 24 sığar."
+        },
         {
           "soru": "Hangi seviye?",
           "secenekler": [
@@ -247,11 +256,11 @@
         {
           "soru": "Yapılar hangi gün açılsın?",
           "secenekler": [
-            "Kitteki öneri (1–4. gün)",
+            "Kitteki öneri (1–6. gün)",
             "Kendi takvimimiz"
           ],
           "onerilen": 0,
-          "not": "Üst seviye yapılar 4–6. gün."
+          "not": "Üst seviye yapılar 4–6. gün; 14 günde de aynı."
         },
         {
           "soru": "Aynı anda kaç inşaat?",
@@ -262,6 +271,25 @@
           ],
           "onerilen": 1,
           "not": "Üst seviyede ekskavatör ve dozer her biri +1 (en çok 4)."
+        },
+        {
+          "soru": "Sökme ve taşıma ne kadar sürsün?",
+          "secenekler": [
+            "Sökme 1/4, taşıma 1/2 süre",
+            "Kendi oranımız"
+          ],
+          "onerilen": 0,
+          "not": "Sökünce %50 malzeme geri gelir. Yön 90°, süre almaz."
+        },
+        {
+          "soru": "Yapı tamamlama ağırlığı?",
+          "secenekler": [
+            "%20",
+            "%30",
+            "%40"
+          ],
+          "onerilen": 1,
+          "not": "Kurulan / 24 × ağırlık."
         },
         {
           "soru": "Aşınma ve bakım olsun mu?",
@@ -308,7 +336,7 @@
         "6. Sıradaki modüle geçilir. Her modülde önce tek model denenir ve kaç kredi harcanacağı söylenir; sonucu tarayıcıda birlikte görürsünüz. Tüm modüller bitince sahnede birleştirilir.",
         "Hızlanmak için: beğendiğin görselleri `eskizler/` klasöründe topla, önce tek model dene, sonra toplu üretim iste (8 modül yaklaşık 20 dakika).",
         "Modeller fazla basit çıkarsa \"akademik seviyeye uygun, daha detaylı\" iste. Detay arttıkça kredi artar.",
-        "Kredi (tahmin): en az 10 dolar (zorunlu 24, standart doku), önerilen 35 dolar (akademik detay), üst seviye 50 dolar, astronotlar +2 ile +6 dolar. Tripo fiyat sayfasından doğrula; sınırı siz seçersiniz, karar günlüğüne yazılır.",
+        "Kredi (tahmin): en az 20 dolar (zorunlu 24, gereksinim), önerilen 30 dolar, üst seviye 50 dolar, astronotlar +2 ile +6 dolar; 1 kredi yaklaşık 0,01 dolar (https://www.tripo3d.ai/blog/what-3d-model-generation-api-can-convert-images-or-text-into). İlk modelde `--dry-run` gerçek krediyi gösterir; sınırı siz seçersiniz, karar günlüğüne yazılır.",
         "Her modelin nasıl üretildiği bir kayıt dosyasına işlenir.",
         "Yedek plan: model beklendiği gibi çıkmazsa nedenini söyle ve yeni promptla yeniden üret. O sırada sahnede geçici basit blok durabilir, ama sonunda seçilen seviyedeki yapıların hepsi tamamlanır.",
         "Karar kartları: seviye (zorunlu 24 / üst 35), detay (standart / akademik), stil (gerçekçi / stilize), ek modeller (isteğe bağlı: regolit kaya, güneş paneli direği, iletişim anteni).",
@@ -348,9 +376,205 @@
             "Akademik detay"
           ],
           "onerilen": 1,
-          "not": "Tahmin: 24 yapı için 10 dolar ya da 35 dolar."
+          "not": "Tahmin: zorunlu 24 için en az 20, önerilen 30 dolar."
         }
-      ]
+      ],
+      "promptlar": {
+        "aciklama": "Hazır promptları değiştirebilirsiniz. Daha özgün tasarımlar için araştırma yapın. Kendi modellemelerinizi kullanın. Eskizlerinizi de yükleyebilirsiniz.",
+        "gruplar": [
+          {
+            "baslik": "Güç",
+            "ogeler": [
+              {
+                "ad": "Reaktör",
+                "metin": "Tek bir reaktör, izometrik görünüm, dikey silindir, mat beyaz-gri metal, işlevini gösteren 3-4 detay (üstte radyatör kanatları, taban tankları), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok."
+              },
+              {
+                "ad": "Elektrik rölesi",
+                "metin": "Tek bir elektrik rölesi, izometrik görünüm, kısa direk, mat beyaz-gri metal, işlevini gösteren 3-4 detay (alıcı çanak, taban plakası), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok."
+              },
+              {
+                "ad": "Batarya",
+                "metin": "Tek bir batarya, izometrik görünüm, 3-4 hücre, mat beyaz-gri metal, işlevini gösteren 3-4 detay (ısı kanatları, bağlantı rafı), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok."
+              },
+              {
+                "ad": "Menzil genişletici",
+                "metin": "Tek bir menzil genişletici, izometrik görünüm, uzun ince kule, mat beyaz-gri metal, işlevini gösteren 3-4 detay (ışık başlığı, anten, üç ayaklı taban), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok."
+              }
+            ]
+          },
+          {
+            "baslik": "Yaşam alanı",
+            "ogeler": [
+              {
+                "ad": "Uyku alanı",
+                "metin": "Tek bir uyku alanı, izometrik görünüm, yuvarlak kapsül, mat beyaz-gri metal, işlevini gösteren 3-4 detay (yuvarlak pencereler), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok."
+              },
+              {
+                "ad": "Sera",
+                "metin": "Tek bir sera, izometrik görünüm, camlı çerçeve, mat beyaz-gri metal, işlevini gösteren 3-4 detay (bitki yatakları), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok."
+              },
+              {
+                "ad": "Mutfak ve gıda deposu",
+                "metin": "Tek bir mutfak ve gıda deposu, izometrik görünüm, uzun konteyner, mat beyaz-gri metal, işlevini gösteren 3-4 detay (rampa), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok."
+              },
+              {
+                "ad": "Hijyen ve egzersiz",
+                "metin": "Tek bir hijyen ve egzersiz, izometrik görünüm, kutu gövde, mat beyaz-gri metal, işlevini gösteren 3-4 detay (borular, yan kapı), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok."
+              },
+              {
+                "ad": "Koridor",
+                "metin": "Tek bir koridor, izometrik görünüm, silindirik tünel, mat beyaz-gri metal, işlevini gösteren 3-4 detay (düz / köşe / T parça, halka flanş), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok."
+              },
+              {
+                "ad": "Hava kilidi",
+                "metin": "Tek bir hava kilidi, izometrik görünüm, kısa silindir, mat beyaz-gri metal, işlevini gösteren 3-4 detay (çift kapı, basınç kolu), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok."
+              },
+              {
+                "ad": "Revir",
+                "metin": "Tek bir revir, izometrik görünüm, beyaz kapsül, mat beyaz-gri metal, işlevini gösteren 3-4 detay (geniş kapı, tıbbi cihaz rafı), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok."
+              },
+              {
+                "ad": "Yaşam desteği",
+                "metin": "Tek bir yaşam desteği, izometrik görünüm, kutu gövde, mat beyaz-gri metal, işlevini gösteren 3-4 detay (mavi silindir tanklar), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok."
+              }
+            ]
+          },
+          {
+            "baslik": "Lojistik",
+            "ogeler": [
+              {
+                "ad": "İniş alanı",
+                "metin": "Tek bir iniş alanı, izometrik görünüm, yuvarlak platform, mat beyaz-gri metal, işlevini gösteren 3-4 detay (merkez halka, rampa), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok."
+              },
+              {
+                "ad": "Rover garajı",
+                "metin": "Tek bir rover garajı, izometrik görünüm, kavisli hangar, mat beyaz-gri metal, işlevini gösteren 3-4 detay (açılır rampa), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok."
+              },
+              {
+                "ad": "Araç park",
+                "metin": "Tek bir araç park, izometrik görünüm, açık platform, mat beyaz-gri metal, işlevini gösteren 3-4 detay (şarj direkleri, çizgili yuvalar), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok."
+              },
+              {
+                "ad": "Yol",
+                "metin": "Tek bir yol, izometrik görünüm, düz ve köşe parça, mat beyaz-gri metal, işlevini gösteren 3-4 detay (kenar işaretleri), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok."
+              },
+              {
+                "ad": "Kargo deposu",
+                "metin": "Tek bir kargo deposu, izometrik görünüm, konteyner yığını, mat beyaz-gri metal, işlevini gösteren 3-4 detay (kafes raf), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok."
+              },
+              {
+                "ad": "Sıvı deposu",
+                "metin": "Tek bir sıvı deposu, izometrik görünüm, yalıtımlı tank, mat beyaz-gri metal, işlevini gösteren 3-4 detay (borular, vana), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok."
+              },
+              {
+                "ad": "Kargo iniş aracı",
+                "metin": "Tek bir kargo iniş aracı, izometrik görünüm, geniş gövde, mat beyaz-gri metal, işlevini gösteren 3-4 detay (bacaklar, kargo kapısı), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok."
+              }
+            ]
+          },
+          {
+            "baslik": "Sanayi",
+            "ogeler": [
+              {
+                "ad": "Su geri kazanım",
+                "metin": "Tek bir su geri kazanım, izometrik görünüm, tank sırası, mat beyaz-gri metal, işlevini gösteren 3-4 detay (borular, platform), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok."
+              },
+              {
+                "ad": "Su rafinerisi",
+                "metin": "Tek bir su rafinerisi, izometrik görünüm, eritme kazanı, mat beyaz-gri metal, işlevini gösteren 3-4 detay (ısıtıcı, boru, toplama tankı), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok."
+              },
+              {
+                "ad": "Merkez yapı",
+                "metin": "Tek bir merkez yapı, izometrik görünüm, yuvarlak düğüm, mat beyaz-gri metal, işlevini gösteren 3-4 detay (4-6 koridor ağzı, anten), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok."
+              },
+              {
+                "ad": "Soğutma",
+                "metin": "Tek bir soğutma, izometrik görünüm, katlanır radyatör panelleri, mat beyaz-gri metal, işlevini gösteren 3-4 detay (borular, gömülü ısı kanalı), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok."
+              },
+              {
+                "ad": "Maden sahası",
+                "metin": "Tek bir maden sahası, izometrik görünüm, çukur, mat beyaz-gri metal, işlevini gösteren 3-4 detay (sondaj kulesi, konveyör, cevher yığını), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok."
+              }
+            ]
+          },
+          {
+            "baslik": "Koruma ve bilim",
+            "ogeler": [
+              {
+                "ad": "Radyasyon sığınağı",
+                "metin": "Tek bir radyasyon sığınağı, izometrik görünüm, kalın gövde, mat beyaz-gri metal, işlevini gösteren 3-4 detay (rampa), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok."
+              },
+              {
+                "ad": "Bilim istasyonu",
+                "metin": "Tek bir bilim istasyonu, izometrik görünüm, sekizgen taban, mat beyaz-gri metal, işlevini gösteren 3-4 detay (çanak anten, kol), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok."
+              },
+              {
+                "ad": "Sensör dizisi",
+                "metin": "Tek bir sensör dizisi, izometrik görünüm, üç ayaklı çanak, mat beyaz-gri metal, işlevini gösteren 3-4 detay (direk dizisi), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok."
+              }
+            ]
+          },
+          {
+            "baslik": "Araçlar",
+            "ogeler": [
+              {
+                "ad": "Buggy",
+                "metin": "Tek bir buggy, izometrik görünüm, açık 4 tekerlekli şasi, mat beyaz-gri metal, işlevini gösteren 3-4 detay, düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok."
+              },
+              {
+                "ad": "Keşif rover",
+                "metin": "Tek bir keşif rover, izometrik görünüm, 6 tekerlek, mat beyaz-gri metal, işlevini gösteren 3-4 detay (anten, kamera direği), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok."
+              },
+              {
+                "ad": "Dozer",
+                "metin": "Tek bir dozer, izometrik görünüm, palet, mat beyaz-gri metal, işlevini gösteren 3-4 detay (ön bıçak), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok."
+              },
+              {
+                "ad": "Forklift",
+                "metin": "Tek bir forklift, izometrik görünüm, palet, mat beyaz-gri metal, işlevini gösteren 3-4 detay (çatal, kabin), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok."
+              },
+              {
+                "ad": "Mobil 3D yazıcı",
+                "metin": "Tek bir mobil 3D yazıcı, izometrik görünüm, tekerlekli taban, mat beyaz-gri metal, işlevini gösteren 3-4 detay (robot kol), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok."
+              },
+              {
+                "ad": "Tarayıcı",
+                "metin": "Tek bir tarayıcı, izometrik görünüm, küçük araç, mat beyaz-gri metal, işlevini gösteren 3-4 detay (çanak), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok."
+              },
+              {
+                "ad": "Ekskavatör",
+                "metin": "Tek bir ekskavatör, izometrik görünüm, palet, mat beyaz-gri metal, işlevini gösteren 3-4 detay (mafsallı kol, kepçe), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok."
+              },
+              {
+                "ad": "Kamyon",
+                "metin": "Tek bir kamyon, izometrik görünüm, büyük kasa, mat beyaz-gri metal, işlevini gösteren 3-4 detay (6 tekerlek), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok."
+              }
+            ]
+          },
+          {
+            "baslik": "Astronot ve ek modeller",
+            "ogeler": [
+              {
+                "ad": "Astronot",
+                "metin": "Tek bir astronot figürü, izometrik görünüm, uzay giysisi, mat beyaz-gri, işlevini gösteren 3-4 detay (kask, sırt çantası), düz açık gri arka plan, gölge yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok."
+              },
+              {
+                "ad": "Regolit kaya",
+                "metin": "Tek bir regolit kaya, izometrik görünüm, düzensiz gri kaya, mat gri taş, işlevini gösteren 3-4 detay (pürüzlü yüzey, küçük ve büyük iki boy), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok."
+              },
+              {
+                "ad": "Güneş paneli direği",
+                "metin": "Tek bir güneş paneli direği, izometrik görünüm, uzun dikey direk, mat beyaz-gri metal, işlevini gösteren 3-4 detay (üstte eğik panel, taban plakası), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok."
+              },
+              {
+                "ad": "İletişim anteni",
+                "metin": "Tek bir iletişim anteni, izometrik görünüm, kafes direk, mat beyaz-gri metal, işlevini gösteren 3-4 detay (çanak anten, taban plakası), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": 4,
@@ -363,7 +587,7 @@
         "Modüller koridor ya da hava kilidiyle bağlanmadan çalışmaz; bağlı olmayan modül gri görünür.",
         "Yan yana gelen modüller, mesafe (güç yaşam alanından uzak) ve seçilen bölge verimi etkiler.",
         "Oksijen, su, yiyecek ve güç her gün yeniden hesaplanır; zaman ilerler (duraklat / 1x / 2x).",
-        "Başarısızlıkta kısa bir rapor ve \"tekrar dene\" düğmesi çıkar.",
+        "Süre dolunca oyun biter; oksijen, su ya da gıda sıfırlanırsa erken biter. Rapor: \"Zorunlu 24'ten X yapı tamamlandı\", eksikler ve kaybettirdiği puan; \"tekrar dene\" düğmesi.",
         "Başarı yüzdesi her an görünür.",
         "Karar kartı: denge sayıları.",
         "\"Gün geçir\" modu: tur tabanlı; duraklat / 1x / 2x'in yanına gelir.",
@@ -372,8 +596,8 @@
         "İkmal: iniş alanı varsa belli bir günde gelir.",
         "Bilim puanı: bilim istasyonu ve rover garajı üretir; Görev grubuna girer.",
         "Kütle bütçesi açıksa toplam sınır kontrol edilir.",
-        "Açılma günü, inşaat kuyruğu (aynı anda en fazla 2), adet sınırı, döndür / taşı / sök: Faz 2 kartlarına göre.",
-        "Denge testi: seçilen sürede (7 / 10 / 14 gün) zorunlu 24 yapının hepsi açılıp kurulabiliyor mu?"
+        "Açılma günü, inşaat kuyruğu (aynı anda en fazla 2), adet sınırı, döndür (süresiz) / taşı (1/2 süre) / sök (1/4 süre, %50 geri): Faz 2 kartlarına göre.",
+        "Denge testi: seçilen sürede (10 ya da 14 gün) zorunlu 24 yapının hepsi açılıp kurulabiliyor mu?"
       ],
       "bitti_sayilir": [
         "Yerleşim değişince sayılar değişiyor.",
@@ -396,7 +620,7 @@
         "neden": "Uzun sohbetler yavaşlar ve karışır. Not dosyası sayesinde hiçbir şey kaybolmaz."
       },
       "guncelleme": "Kit güncellendi: Faz 4'ten itibaren yeni kartlar var.",
-      "kontrol": "Başlarken: seviye, mürettebat, olay, kütle bütçesi, açılma günü, yapım süresi, adet sınırı, yön ve sökme, aşınma ya da astronot kararı günlükte yoksa önce sor ve `karar-gunlugu.md`'ye yaz.",
+      "kontrol": "Başlarken: seviye, mürettebat, olay, kütle bütçesi, açılma günü, yapım süresi, adet sınırı, sökme, taşıma, yön, aşınma ya da astronot kararı günlükte yoksa önce sor ve `karar-gunlugu.md`'ye yaz.",
       "semalar": [
         {
           "src": "assets/img/sema-dongu.svg",

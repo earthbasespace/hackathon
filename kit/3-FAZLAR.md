@@ -8,7 +8,7 @@
 > **"Faz bitti"** adımlarını uygula → siteden fazı işaretle.
 
 > **Kit güncellendi:** Faz 2'de yapı listesi seviyeli (zorunlu 24 / üst 35); yeni kartlar: açılma günü,
-> yapım süresi, adet sınırı, yön ve sökme, aşınma. Faz 0 maliyeti kapsama göre 10–50 dolar.
+> yapım süresi, adet sınırı, sökme, taşıma, yön, aşınma. Faz 0 maliyeti kapsama göre 20–50 dolar.
 > Faz 0–2 videoları eski listeyi gösterir; çelişkide bu kit geçerlidir.
 
 Tripo komutları sürüme göre değişebilir. Kaynak: Tripo CLI resmî belgesi
@@ -21,7 +21,7 @@ Tripo komutları sürüme göre değişebilir. Kaynak: Tripo CLI resmî belgesi
 **Amaç:** Araçlar çalışsın, bir kez bile bozulmasın.
 **Zaten yapıldı (video 1):** Claude Desktop ve Claude Code kurulumu.
 **Yapılacaklar**
-1. GitHub hesabı aç (ücretsiz). Tripo hesabını **tripo3d.ai**'den aç (ücretsiz). Model üretimi komut satırı (API) kredisiyle yapılır; Tripo Developer sayfasından yüklenir. Tripo kredisi kapsama göre (tahmin): en az 10 dolar (zorunlu 24, standart doku), önerilen 35 dolar (zorunlu 24, akademik detay), üst seviye 50 dolar; astronotlar için +2 ile +6 dolar. Takım başına bir kişi yükler; fiyatı Tripo fiyat sayfasından doğrula. Web üyeliğinin kredisi bu işe geçmez.
+1. GitHub hesabı aç (ücretsiz). Tripo hesabını **tripo3d.ai**'den aç (ücretsiz). Model üretimi komut satırı (API) kredisiyle yapılır; Tripo Developer sayfasından yüklenir. Tripo kredisi kapsama göre (tahmin): en az 20 dolar (zorunlu 24, gereksinim), önerilen 30 dolar, üst seviye 50 dolar; astronotlar için +2 ile +6 dolar (1 kredi yaklaşık 0,01 dolar; ilk modelde `--dry-run` gerçek krediyi gösterir). Takım başına bir kişi yükler; fiyatı Tripo fiyat sayfasından doğrula. Web üyeliğinin kredisi bu işe geçmez.
 2. Claude **Project** oluştur ve 5 kit dosyasını Project'in **dosya (knowledge) bölümüne** ekle; sohbete değil (bkz. 1-DANISMAN-TALIMATI.md).
 3. Boş bir proje klasörü aç, Code'da seç, aynı 5 dosyayı klasöre olduğu gibi sürükle. Claude sohbetin verdiği başlangıç promptunu Code'a ver. Dosyaları düzenlemeyi Code yapar (`5-CLAUDE.md` → kökte `CLAUDE.md`, diğerleri → `kit/`).
 4. **Eksik programları Claude Code kendisi kurar** (Node.js 20+, Git, GitHub CLI; Windows'ta `winget` ile). Python gerekmez. Kurulumdan sonra Claude Desktop'ı kapatıp yeniden aç, Code aynı klasörde devam eder.
@@ -54,12 +54,14 @@ Tripo komutları sürüme göre değişebilir. Kaynak: Tripo CLI resmî belgesi
 
 ## Faz 2 · Planlama
 **Amaç:** Kuralları ve yerleşimi çizmek.
-**Karar kartları (sırayla):** seviye (zorunlu 24 / üst 35, öneri zorunlu 24) · simülasyon süresi (7/10/14 gün, öneri 10; zorluk ayarıdır, her sürede zorunlu 24 sığmalı) · mürettebat (1–4 kişi, öneri 4) · yapı listesi (bkz. 2-GOREV-VE-CEKIRDEK.md §4) · bağlanma, komşuluk ve mesafe tablosu · başarı formülü ve kaybetme koşulu · tek gösterge paneli taslağı.
+**Karar kartları (sırayla):** seviye (zorunlu 24 / üst 35, öneri zorunlu 24) · simülasyon süresi (10 gün zor, 14 gün rahat; öneri 10; iki sürede de zorunlu 24 sığmalı) · mürettebat (1–4 kişi, öneri 4) · yapı listesi (bkz. 2-GOREV-VE-CEKIRDEK.md §4) · bağlanma, komşuluk ve mesafe tablosu · başarı formülü ve kaybetme koşulu · tek gösterge paneli taslağı.
 **Zaman, sınır ve yerleşim kartları** (öneriler `2-GOREV-VE-CEKIRDEK.md` §5'te; hepsi Oyun değeri):
-- **Açılma günü:** her yapı hangi gün açılır. Önerilen: kitteki 1–4. gün tablosu.
-- **Yapım süresi ve kapasite:** 2 saat – 3 gün; aynı anda en fazla 2 inşaat (önerilen). Üst seviyede ekskavatör ve dozer her biri +1; ikisi birlikte en çok 4 inşaat.
+- **Açılma günü:** her yapı hangi gün açılır. Önerilen: kitteki 1–6. gün tablosu.
+- **Yapım süresi ve kapasite:** 2 saat – 2 gün (bir tur = 1 gün = 24 saat); aynı anda en fazla 2 inşaat (önerilen). Üst seviyede ekskavatör ve dozer her biri +1; ikisi birlikte en çok 4 inşaat.
 - **Adet sınırı:** koridor ve yol sınırsız; iniş alanı, merkez yapı, revir 1; bazıları 1–2.
-- **Yön ve sökme:** 90 derece döner, taşınır, sökülür; sökünce bir kısmı geri gelir.
+- **Sökme:** yapım süresinin dörtte biri (önerilen). Yeniden kurmak için malzemenin yarısı yeter (%50 geri gelir).
+- **Taşıma:** yapım süresinin yarısı (önerilen). **Yön:** 90 derece döner, süre almaz.
+- **Yapı tamamlama ağırlığı:** başarı formülünde %30 (önerilen; kurulan / 24 × %30).
 - **Depolama · gece-gündüz · yerleştirilemez alan:** zorunlu 24'te ayrı kartlarla sorulur.
 - **Aşınma ve bakım:** yalnızca üst seviyede, isteğe bağlı. Önerilen: kapalı.
 **Not:** Gerçek veriden gelen kuralı ve takımın uydurduğu oyun kuralını ayrı sütunlarda yaz.
@@ -86,63 +88,247 @@ Tripo komutları sürüme göre değişebilir. Kaynak: Tripo CLI resmî belgesi
 
 **Adım adım (kim ne sorar, kim ne yapar)**
 1. **Yapı listesi (Claude sohbet sorar).** Claude sohbet Faz 2'de seçilen seviyeyi ve listeyi kartla onaylatır (bkz. 2-GOREV-VE-CEKIRDEK.md §4). Liste karar günlüğüne işlenir.
-2. **Görsel promptu (Claude sohbet verir).** Sıradaki yapı için Claude sohbet aşağıdaki kalıpla bir görsel promptu yazar. Takım olduğu gibi kullanır ya da düzenler.
+2. **Görsel promptu (Claude sohbet verir).** Sıradaki yapının aşağıdaki hazır promptunu kutucuk içinde, üstündeki açıklamayla verir. Takım olduğu gibi kullanır ya da düzenler.
 3. **Görseli üret (takım yapar).** Takım promptu görsel üretim aracına (Flow; isteyen Gemini) verir ve çıkan görseli Claude Code'a verir. Kendi çizdikleri bir eskiz de olur (kara kalem, boyalı kalem). Claude Code görseli `eskizler/` içine kendisi kaydeder.
 4. **Görseli incele (Claude Code yapar).** Claude Code görsele bakar ve sade bir cümleyle söyler: modele çevrilmeye uygun mu, akademik seviyeye uygun detay var mı? Model çok basit kalacaksa daha çok detay isteyen yeni bir prompt önerir; takım yeni görseli üretir ve 3. adıma dönülür.
 5. **Modele çevir (Claude Code yapar).** Tripo CLI **görselden model üretmeyi** destekler (örneğin `tripo make eskizler/sera.png`); Code komutun güncel biçimini `tripo docs --topic commands/make` ile doğrular. Önce `--dry-run` ile kredi tahmini alır, takıma söyler ve onay ister. Onay gelince modeli üretir, GLB olarak **kendisi** `varliklar/` içine koyar; takımdan dosyayı elle indirip sürüklemesini istemez. Poligonu yaklaşık **25 bin üçgen** civarında tutar (tarayıcı yavaşlamasın). **İpucu:** önce standart doku; HD doku yalnızca son modellerde (Code seçeneğin güncel adını `tripo docs` ile doğrular). Modeli tarayıcıda takıma gösterir.
 6. **Kaydet, sıradakine geç (Claude Code yapar).** Her dosyayı `varliklar/KAYITLAR.md` içine yazar: ad, nasıl üretildi, tarih, görsel ve prompt. Sonra sıradaki modül için 2. adıma dönülür. Her modülde önce tek model denenir.
 7. **Birleştir (Claude Code yapar).** Tüm modüller bitince hepsini three.js sahnesinde bir araya getirir.
 
-**Örnek prompt kalıbı:**
+**Prompt kalıbı:**
 ```
 Tek bir [YAPI], izometrik görünüm, [ŞEKİL], mat beyaz-gri metal, işlevini gösteren 3-4 detay ([DETAY]),
 düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
 ```
 
-| Yapı | Şekil ve detay |
-|---|---|
-| Reaktör | Dikey silindir, üstte radyatör kanatları, taban tankları |
-| Elektrik rölesi | Kısa direk, alıcı çanak, taban plakası |
-| Batarya | 3-4 hücre, ısı kanatları, bağlantı rafı |
-| Menzil genişletici | Uzun ince kule, ışık başlığı, anten, üç ayaklı taban |
-| Uyku alanı | Yuvarlak kapsül, yuvarlak pencereler |
-| Sera | Camlı çerçeve, bitki yatakları |
-| Mutfak ve gıda deposu | Uzun konteyner, rampa |
-| Hijyen ve egzersiz | Kutu gövde, borular, yan kapı |
-| Koridor | Silindirik tünel, düz / köşe / T parça, halka flanş |
-| Hava kilidi | Kısa silindir, çift kapı, basınç kolu |
-| Revir | Beyaz kapsül, geniş kapı, tıbbi cihaz rafı |
-| İniş alanı | Yuvarlak platform, merkez halka, rampa |
-| Rover garajı | Kavisli hangar, açılır rampa |
-| Araç park | Açık platform, şarj direkleri, çizgili yuvalar |
-| Yol | Düz ve köşe parça, kenar işaretleri |
-| Kargo deposu | Konteyner yığını, kafes raf |
-| Sıvı deposu | Yalıtımlı tank, borular, vana |
-| Su geri kazanım | Tank sırası, borular, platform |
-| Su rafinerisi | Eritme kazanı, ısıtıcı, boru, toplama tankı |
-| Merkez yapı | Yuvarlak düğüm, 4-6 koridor ağzı, anten |
-| Soğutma | Katlanır radyatör panelleri, borular, gömülü ısı kanalı |
-| Radyasyon sığınağı | Kalın gövde, rampa |
-| Bilim istasyonu | Sekizgen taban, çanak anten, kol |
-| Yaşam desteği | Kutu gövde, mavi silindir tanklar |
-| Maden sahası | Çukur, sondaj kulesi, konveyör, cevher yığını |
-| Kargo iniş aracı | Geniş gövde, bacaklar, kargo kapısı |
-| Sensör dizisi | Üç ayaklı çanak, direk dizisi |
-| Buggy | Açık 4 tekerlekli şasi |
-| Keşif rover | 6 tekerlek, anten, kamera direği |
-| Dozer | Palet, ön bıçak |
-| Forklift | Palet, çatal, kabin |
-| Mobil 3D yazıcı | Tekerlekli taban, robot kol |
-| Tarayıcı | Küçük araç, çanak |
-| Ekskavatör | Palet, mafsallı kol, kepçe |
-| Kamyon | Büyük kasa, 6 tekerlek |
-| Astronot | Uzay giysisi, kask, sırt çantası |
-| Regolit kaya (ek) | Düzensiz gri kaya, pürüzlü yüzey; küçük ve büyük iki boy |
-| Güneş paneli direği (ek) | Uzun dikey direk, üstte eğik panel, taban plakası |
-| İletişim anteni (ek) | Kafes direk, çanak anten, taban plakası |
+**Hazır promptlar** (39 adet; kalıp ve şekil listesinden doldurulmuş). Claude sohbet yalnızca bunları kullanır.
 
-**Kredi (tahmin):** en az 10 dolar (zorunlu 24, standart doku) · önerilen 35 dolar (zorunlu 24, akademik detay) · üst seviye 50 dolar · astronotlar +2 ile +6 dolar.
-Varsayım: 1 kredi yaklaşık 0,01 dolar; standart model 30, detaylı 110 kredi; %25 yeniden deneme payı. Tripo fiyat sayfasından doğrula. Takım başına bir kişi yükler. Takım bir sınır seçer; Code bunu karar günlüğüne yazar ve sınırı aşmaz.
+#### Güç
+
+> Hazır promptları değiştirebilirsiniz. Daha özgün tasarımlar için araştırma yapın. Kendi modellemelerinizi kullanın. Eskizlerinizi de yükleyebilirsiniz.
+
+**Reaktör**
+```
+Tek bir reaktör, izometrik görünüm, dikey silindir, mat beyaz-gri metal, işlevini gösteren 3-4 detay (üstte radyatör kanatları, taban tankları), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+**Elektrik rölesi**
+```
+Tek bir elektrik rölesi, izometrik görünüm, kısa direk, mat beyaz-gri metal, işlevini gösteren 3-4 detay (alıcı çanak, taban plakası), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+**Batarya**
+```
+Tek bir batarya, izometrik görünüm, 3-4 hücre, mat beyaz-gri metal, işlevini gösteren 3-4 detay (ısı kanatları, bağlantı rafı), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+**Menzil genişletici**
+```
+Tek bir menzil genişletici, izometrik görünüm, uzun ince kule, mat beyaz-gri metal, işlevini gösteren 3-4 detay (ışık başlığı, anten, üç ayaklı taban), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+#### Yaşam alanı
+
+> Hazır promptları değiştirebilirsiniz. Daha özgün tasarımlar için araştırma yapın. Kendi modellemelerinizi kullanın. Eskizlerinizi de yükleyebilirsiniz.
+
+**Uyku alanı**
+```
+Tek bir uyku alanı, izometrik görünüm, yuvarlak kapsül, mat beyaz-gri metal, işlevini gösteren 3-4 detay (yuvarlak pencereler), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+**Sera**
+```
+Tek bir sera, izometrik görünüm, camlı çerçeve, mat beyaz-gri metal, işlevini gösteren 3-4 detay (bitki yatakları), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+**Mutfak ve gıda deposu**
+```
+Tek bir mutfak ve gıda deposu, izometrik görünüm, uzun konteyner, mat beyaz-gri metal, işlevini gösteren 3-4 detay (rampa), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+**Hijyen ve egzersiz**
+```
+Tek bir hijyen ve egzersiz, izometrik görünüm, kutu gövde, mat beyaz-gri metal, işlevini gösteren 3-4 detay (borular, yan kapı), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+**Koridor**
+```
+Tek bir koridor, izometrik görünüm, silindirik tünel, mat beyaz-gri metal, işlevini gösteren 3-4 detay (düz / köşe / T parça, halka flanş), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+**Hava kilidi**
+```
+Tek bir hava kilidi, izometrik görünüm, kısa silindir, mat beyaz-gri metal, işlevini gösteren 3-4 detay (çift kapı, basınç kolu), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+**Revir**
+```
+Tek bir revir, izometrik görünüm, beyaz kapsül, mat beyaz-gri metal, işlevini gösteren 3-4 detay (geniş kapı, tıbbi cihaz rafı), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+**Yaşam desteği**
+```
+Tek bir yaşam desteği, izometrik görünüm, kutu gövde, mat beyaz-gri metal, işlevini gösteren 3-4 detay (mavi silindir tanklar), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+#### Lojistik
+
+> Hazır promptları değiştirebilirsiniz. Daha özgün tasarımlar için araştırma yapın. Kendi modellemelerinizi kullanın. Eskizlerinizi de yükleyebilirsiniz.
+
+**İniş alanı**
+```
+Tek bir iniş alanı, izometrik görünüm, yuvarlak platform, mat beyaz-gri metal, işlevini gösteren 3-4 detay (merkez halka, rampa), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+**Rover garajı**
+```
+Tek bir rover garajı, izometrik görünüm, kavisli hangar, mat beyaz-gri metal, işlevini gösteren 3-4 detay (açılır rampa), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+**Araç park**
+```
+Tek bir araç park, izometrik görünüm, açık platform, mat beyaz-gri metal, işlevini gösteren 3-4 detay (şarj direkleri, çizgili yuvalar), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+**Yol**
+```
+Tek bir yol, izometrik görünüm, düz ve köşe parça, mat beyaz-gri metal, işlevini gösteren 3-4 detay (kenar işaretleri), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+**Kargo deposu**
+```
+Tek bir kargo deposu, izometrik görünüm, konteyner yığını, mat beyaz-gri metal, işlevini gösteren 3-4 detay (kafes raf), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+**Sıvı deposu**
+```
+Tek bir sıvı deposu, izometrik görünüm, yalıtımlı tank, mat beyaz-gri metal, işlevini gösteren 3-4 detay (borular, vana), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+**Kargo iniş aracı**
+```
+Tek bir kargo iniş aracı, izometrik görünüm, geniş gövde, mat beyaz-gri metal, işlevini gösteren 3-4 detay (bacaklar, kargo kapısı), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+#### Sanayi
+
+> Hazır promptları değiştirebilirsiniz. Daha özgün tasarımlar için araştırma yapın. Kendi modellemelerinizi kullanın. Eskizlerinizi de yükleyebilirsiniz.
+
+**Su geri kazanım**
+```
+Tek bir su geri kazanım, izometrik görünüm, tank sırası, mat beyaz-gri metal, işlevini gösteren 3-4 detay (borular, platform), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+**Su rafinerisi**
+```
+Tek bir su rafinerisi, izometrik görünüm, eritme kazanı, mat beyaz-gri metal, işlevini gösteren 3-4 detay (ısıtıcı, boru, toplama tankı), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+**Merkez yapı**
+```
+Tek bir merkez yapı, izometrik görünüm, yuvarlak düğüm, mat beyaz-gri metal, işlevini gösteren 3-4 detay (4-6 koridor ağzı, anten), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+**Soğutma**
+```
+Tek bir soğutma, izometrik görünüm, katlanır radyatör panelleri, mat beyaz-gri metal, işlevini gösteren 3-4 detay (borular, gömülü ısı kanalı), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+**Maden sahası**
+```
+Tek bir maden sahası, izometrik görünüm, çukur, mat beyaz-gri metal, işlevini gösteren 3-4 detay (sondaj kulesi, konveyör, cevher yığını), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+#### Koruma ve bilim
+
+> Hazır promptları değiştirebilirsiniz. Daha özgün tasarımlar için araştırma yapın. Kendi modellemelerinizi kullanın. Eskizlerinizi de yükleyebilirsiniz.
+
+**Radyasyon sığınağı**
+```
+Tek bir radyasyon sığınağı, izometrik görünüm, kalın gövde, mat beyaz-gri metal, işlevini gösteren 3-4 detay (rampa), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+**Bilim istasyonu**
+```
+Tek bir bilim istasyonu, izometrik görünüm, sekizgen taban, mat beyaz-gri metal, işlevini gösteren 3-4 detay (çanak anten, kol), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+**Sensör dizisi**
+```
+Tek bir sensör dizisi, izometrik görünüm, üç ayaklı çanak, mat beyaz-gri metal, işlevini gösteren 3-4 detay (direk dizisi), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+#### Araçlar
+
+> Hazır promptları değiştirebilirsiniz. Daha özgün tasarımlar için araştırma yapın. Kendi modellemelerinizi kullanın. Eskizlerinizi de yükleyebilirsiniz.
+
+**Buggy**
+```
+Tek bir buggy, izometrik görünüm, açık 4 tekerlekli şasi, mat beyaz-gri metal, işlevini gösteren 3-4 detay, düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+**Keşif rover**
+```
+Tek bir keşif rover, izometrik görünüm, 6 tekerlek, mat beyaz-gri metal, işlevini gösteren 3-4 detay (anten, kamera direği), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+**Dozer**
+```
+Tek bir dozer, izometrik görünüm, palet, mat beyaz-gri metal, işlevini gösteren 3-4 detay (ön bıçak), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+**Forklift**
+```
+Tek bir forklift, izometrik görünüm, palet, mat beyaz-gri metal, işlevini gösteren 3-4 detay (çatal, kabin), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+**Mobil 3D yazıcı**
+```
+Tek bir mobil 3D yazıcı, izometrik görünüm, tekerlekli taban, mat beyaz-gri metal, işlevini gösteren 3-4 detay (robot kol), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+**Tarayıcı**
+```
+Tek bir tarayıcı, izometrik görünüm, küçük araç, mat beyaz-gri metal, işlevini gösteren 3-4 detay (çanak), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+**Ekskavatör**
+```
+Tek bir ekskavatör, izometrik görünüm, palet, mat beyaz-gri metal, işlevini gösteren 3-4 detay (mafsallı kol, kepçe), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+**Kamyon**
+```
+Tek bir kamyon, izometrik görünüm, büyük kasa, mat beyaz-gri metal, işlevini gösteren 3-4 detay (6 tekerlek), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+#### Astronot ve ek modeller
+
+> Hazır promptları değiştirebilirsiniz. Daha özgün tasarımlar için araştırma yapın. Kendi modellemelerinizi kullanın. Eskizlerinizi de yükleyebilirsiniz.
+
+**Astronot**
+```
+Tek bir astronot figürü, izometrik görünüm, uzay giysisi, mat beyaz-gri, işlevini gösteren 3-4 detay (kask, sırt çantası), düz açık gri arka plan, gölge yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+**Regolit kaya**
+```
+Tek bir regolit kaya, izometrik görünüm, düzensiz gri kaya, mat gri taş, işlevini gösteren 3-4 detay (pürüzlü yüzey, küçük ve büyük iki boy), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+**Güneş paneli direği**
+```
+Tek bir güneş paneli direği, izometrik görünüm, uzun dikey direk, mat beyaz-gri metal, işlevini gösteren 3-4 detay (üstte eğik panel, taban plakası), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+**İletişim anteni**
+```
+Tek bir iletişim anteni, izometrik görünüm, kafes direk, mat beyaz-gri metal, işlevini gösteren 3-4 detay (çanak anten, taban plakası), düz açık gri arka plan, gölge yok, insan yok, yazı yok, logo yok, bayrak yok, çevresinde arazi yok.
+```
+
+
+**Kredi (tahmin):** en az 20 dolar (zorunlu 24, gereksinim) · önerilen 30 dolar · üst seviye 50 dolar · astronotlar +2 ile +6 dolar.
+1 kredi yaklaşık 0,01 dolar (Tripo API blogu: https://www.tripo3d.ai/blog/what-3d-model-generation-api-can-convert-images-or-text-into). Tahmindir; ilk modelde `--dry-run` gerçek krediyi gösterir. Takım başına bir kişi yükler. Takım bir sınır seçer; Code bunu karar günlüğüne yazar ve sınırı aşmaz.
 **Yedek plan:** Model beklenen gibi çıkmazsa nedenini söyle (şekil, detay, malzeme) ve yeni promptla yeniden üret. O sırada sahnede geçici basit blok (küp, silindir) durabilir, ama sonunda seçilen seviyedeki yapıların hepsi tamamlanır.
 **Karar kartları:** seviye (zorunlu 24 / üst 35) · detay (standart / akademik, önerilen akademik) · stil (gerçekçi / stilize) · ek modeller (isteğe bağlı).
 **Astronotlar:** mürettebat sayısı kadar, her biri ayrı model; diğer modellerle birlikte Tripo ile üretilir.
@@ -160,7 +346,7 @@ Varsayım: 1 kredi yaklaşık 0,01 dolar; standart model 30, detaylı 110 kredi;
 
 ## Faz 4 · Çekirdek
 **Amaç:** Simülasyon mantığı.
-**Başlarken (kontrol):** Seviye, mürettebat, olay, kütle bütçesi, açılma günü, yapım süresi, adet sınırı, yön ve sökme, aşınma ya da astronot kararı günlükte yoksa önce sor, `karar-gunlugu.md`'ye yaz. Astronot modeli eksikse o an üretilir.
+**Başlarken (kontrol):** Seviye, mürettebat, olay, kütle bütçesi, açılma günü, yapım süresi, adet sınırı, sökme, taşıma, yön, aşınma ya da astronot kararı günlükte yoksa önce sor, `karar-gunlugu.md`'ye yaz. Astronot modeli eksikse o an üretilir.
 **Yapılacaklar:** Modül yerleştirme (ızgara, yeşil/kırmızı önizleme, "önce → sonra" etkisi) · koridor / hava kilidiyle bağlanma kontrolü · komşuluk, mesafe ve bölge çarpanları · günlük kaynak dengesi · zaman ilerlemesi (duraklat / 1x / 2x) · başarı yüzdesi · başarısızlıkta kısa rapor ve "tekrar dene".
 **Ek (yeni kartlara göre):**
 - "Gün geçir" modu: tur tabanlı; duraklat / 1x / 2x'in yerine değil, yanına gelir.
@@ -170,7 +356,8 @@ Varsayım: 1 kredi yaklaşık 0,01 dolar; standart model 30, detaylı 110 kredi;
 - Bilim puanı: bilim istasyonu ve rover garajı üretir; Görev grubuna girer.
 - Kütle bütçesi açıksa toplam ağırlık sınırı kontrol edilir.
 - Açılma günü, inşaat kuyruğu (aynı anda en fazla 2), adet sınırı, döndür / taşı / sök: Faz 2 kartlarına göre.
-- **Denge testi:** seçilen süre (7 / 10 / 14 gün) içinde zorunlu 24 yapının hepsi açılıp kurulabiliyor mu?
+- **Denge testi:** seçilen süre (10 ya da 14 gün) içinde zorunlu 24 yapının hepsi açılıp kurulabiliyor mu?
+- **Oyun sonu:** süre dolunca ya da oksijen, su, gıda sıfırlanınca biter; rapor: "Zorunlu 24'ten X yapı tamamlandı", eksikler ve kaybettirdiği puan.
 **Karar kartları:** denge sayıları.
 **Bitti sayılır:** Yerleşim değişince sayılar değişiyor · bağlantısız yapı gri ve çalışmıyor · seçilen sürede kazanma/kaybetme durumu var · seçilen olaylar ön uyarıyla geliyor · seçilen sürede zorunlu 24 yapı sığıyor.
 
