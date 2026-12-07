@@ -4,7 +4,7 @@
   "kurumlar": [
     {
       "id": "earth-base",
-      "grup": "ev-sahibi",
+      "grup": "organizator",
       "ad": { "tr": "Earth Base", "en": "Earth Base" },
       "tanitim": {
         "tr": "2026'da kurulan bir girişim. Zorlu koşullardaki bölgeler için hızla kurulabilen, modüler ve kendi kendine yeten habitat kapsülleri tasarlıyor.",
@@ -55,7 +55,7 @@
     {
       "id": "tusas",
       "grup": "paydas",
-      "ad": { "tr": "TUSAŞ", "en": "Turkish Aerospace (TUSAŞ)" },
+      "ad": { "tr": "TUSAŞ (TAI)", "en": "Turkish Aerospace (TUSAŞ / TAI)" },
       "tanitim": {
         "tr": "Havacılık ve uzay sistemlerinin tasarım, üretim ve entegrasyon merkezi.",
         "en": "Design, production and integration center for aviation and space systems."

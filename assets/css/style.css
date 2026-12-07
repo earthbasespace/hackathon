@@ -675,3 +675,34 @@ thead th { background: var(--panel-koyu); }
   .logo-ad { min-width: 0; }
   .logo-ad small { display: none; }
 }
+
+/* ---------- İç katman üst bölümü: logo · Merkez · Herkese açık site · TR/EN; altta 10 öğelik kaydırılabilir menü ---------- */
+.bas--ic .bas-ic { flex-wrap: nowrap; gap: .5rem 1rem; }
+.bas--ic .logo { flex: 0 1 auto; }
+.ust-baglar { display: flex; align-items: center; gap: .15rem; margin-left: auto; flex: none; }
+.ust-bag { display: inline-block; padding: .4rem .6rem; border-radius: 4px; color: var(--metin); text-decoration: none; font-size: .88rem; white-space: nowrap; border: 1px solid transparent; }
+.ust-bag:hover { background: rgba(95, 227, 255, .08); color: var(--metin); }
+.ust-bag[aria-current="page"] { border-color: var(--cizgi-guclu); box-shadow: inset 0 -2px 0 var(--cyan); }
+.bas--ic .dil { flex: none; }
+.ic-menu { border-top: 1px solid var(--cizgi); }
+.ic-sekmeler { gap: .1rem; scroll-padding-inline: 1rem; -webkit-overflow-scrolling: touch; }
+.ic-sekmeler a { padding: .65rem .75rem; font-size: .9rem; }
+@media (max-width: 719px) {
+  .bas--ic .logo-ad { display: none; }
+  .bas--ic .logo { margin-right: 0; }
+}
+@media (max-width: 379px) {
+  .ust-bag { padding: .35rem .4rem; font-size: .8rem; }
+  .bas--ic .bas-ic { gap: .35rem; }
+}
+.sekme-serit { background: rgba(4, 7, 12, .45); }
+.sekme-serit .sekme-liste a { font-size: .85rem; padding: .55rem .7rem; }
+.sekme-liste { position: relative; }
+.kaynak-secim { margin-bottom: 2rem; }
+.kart-belirgin { padding: 1.5rem; }
+.kart-belirgin h2 { font-size: clamp(1.2rem, 3vw, 1.5rem); margin: .25rem 0 .4rem; }
+.kart-belirgin[aria-current="page"] { border-color: var(--cizgi-guclu); background: rgba(95, 227, 255, .07); }
+.ayrintilar { border: 1px solid var(--cizgi); border-radius: var(--kose); background: var(--panel); padding: 0 1.25rem; }
+.ayrintilar > summary { cursor: pointer; padding: 1rem 0; font-family: var(--baslik); font-stretch: 115%; font-weight: 700; font-size: 1.15rem; text-transform: uppercase; letter-spacing: .04em; }
+.ayrintilar[open] > summary { border-bottom: 1px solid var(--cizgi); margin-bottom: 1rem; }
+.ayrintilar[open] { padding-bottom: 1rem; }

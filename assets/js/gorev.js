@@ -31,10 +31,9 @@
 
   Y.site.then(function (d) {
     var g = d.gorev || {};
-    // Teslim, değerlendirme, takvim ve roller artık Brief altında kendi sayfalarında.
-    var AYRI = ['teslim', 'degerlendirme', 'takvim', 'calisma-duzeni'];
-    var bol = (g.bolumler || []).filter(function (b) { return AYRI.indexOf(b.id) < 0; });
-    var h = '<header class="sayfa-bas"><p class="etiket">Görev</p><h1>' + Y.fmt(g.baslik) + '</h1><p class="giris">' + Y.fmt(g.giris) + '</p></header>';
+    var bol = g.bolumler || [];
+    // Brief sayfasında "Ayrıntılar" (details) içinde durur; sayfa başlığı HTML'dedir.
+    var h = '<p class="giris">' + Y.fmt(g.giris) + '</p>';
     h += '<nav class="icindekiler" aria-label="Bu sayfada"><p class="etiket">Bu sayfada</p><ol>' +
       bol.map(function (b) { return '<li><a href="#' + Y.esc(b.id) + '">' + Y.fmt(b.baslik) + '</a></li>'; }).join('') +
       '</ol></nav>';
@@ -46,7 +45,11 @@
     hedef.innerHTML = h;
     if (location.hash) {
       var el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-      if (el) el.scrollIntoView();
+      if (el) {
+        var d = el.closest('details');
+        if (d) d.open = true;
+        el.scrollIntoView();
+      }
     }
   }).catch(function () { Y.hataGoster(hedef); });
 })();

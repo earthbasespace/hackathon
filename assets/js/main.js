@@ -57,6 +57,15 @@
     });
   }
 
+  /* ---------- İç menü: aktif sekme görünür alana kaysın ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.sekme-liste'), function (liste) {
+    var aktif = liste.querySelector('[aria-current="page"]');
+    if (!aktif || liste.scrollWidth <= liste.clientWidth) return;
+    var lr = liste.getBoundingClientRect(), ar = aktif.getBoundingClientRect();
+    var hedef = liste.scrollLeft + (ar.left - lr.left) - (liste.clientWidth - ar.width) / 2;
+    liste.scrollLeft = Math.max(0, Math.min(hedef, liste.scrollWidth - liste.clientWidth));
+  });
+
   /* ---------- Dil düğmeleri ---------- */
   hepsi('[data-dil]').forEach(function (b) {
     b.setAttribute('aria-pressed', b.getAttribute('data-dil') === I.dil ? 'true' : 'false');

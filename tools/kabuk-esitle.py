@@ -16,114 +16,123 @@ SITE_TR = "Millî Ay Üssü Hackathon Tasarım Yarışması"
 ACIKLAMA_TR = ("Millî Ay Üssü Hackathon Tasarım Yarışması: lisans ve lisansüstü öğrenciler, "
                "NASA verisine dayanan, tarayıcıda çalışan 3D bir Ay üssü simülasyonu tasarlar.")
 
-# id: (katman, grup, TR başlık, ek betikler)
+# id: (katman, aktif iç menü öğesi, TR başlık, ek betikler)
 SAYFALAR = {
-    "index":                  ("dis", None,          "Ana sayfa", []),
-    "hakkinda":               ("dis", None,          "Hakkında", []),
-    "juri":                   ("dis", None,          "Jüri ve kadro", []),
-    "takimlar":               ("dis", None,          "Takımlar", []),
-    "oduller":                ("dis", None,          "Ödüller", []),
-    "ic":                     ("ic",  None,          "Merkez", []),
-    "gorev":                  ("ic",  "brief",       "Görev", ["ortak.js", "gorev.js"]),
-    "nihai-sonuc":            ("ic",  "brief",       "Nihai sonuç", []),
-    "degerlendirme":          ("ic",  "brief",       "Değerlendirme", []),
-    "teslim":                 ("ic",  "brief",       "Teslim", []),
-    "takvim":                 ("ic",  "brief",       "Takvim", ["calendar.js"]),
-    "takim-rolleri":          ("ic",  "brief",       "Takım rolleri", []),
-    "adimlar":                ("ic",  None,          "Adımlar", []),
-    "kaynaklar":              ("ic",  "kaynak",      "Veri ve araçlar", ["ortak.js", "kaynaklar.js"]),
-    "vaka-analizleri":        ("ic",  "kaynak",      "Vaka analizleri", []),
-    "yol-haritasi":           ("ic",  None,          "Eğitimler", ["ortak.js", "yol-haritasi.js"]),
-    "ic-takimlar":            ("ic",  None,          "Takımlar", []),
-    "referanslar":            ("ic",  "referans",    "Referanslar", []),
-    "referanslar-yazilimlar": ("ic",  "referans",    "Yazılımlar", []),
-    "referanslar-ajanslar":   ("ic",  "referans",    "Uzay ajansları", []),
-    "referanslar-vaka":       ("ic",  "referans",    "Uzay mimarlığı", []),
+    "index":                  ("dis", None,            "Ana sayfa", []),
+    "hakkinda":               ("dis", None,            "Hakkında", []),
+    "juri":                   ("dis", None,            "Jüri ve kadro", []),
+    "takimlar":               ("dis", None,            "Takımlar", []),
+    "oduller":                ("dis", None,            "Ödüller", []),
+    "ic":                     ("ic",  None,            "Merkez", []),
+    "gorev":                  ("ic",  "gorev",         "Brief", ["ortak.js", "gorev.js"]),
+    "kaynaklar":              ("ic",  "kaynaklar",     "Kaynaklar", ["ortak.js", "kaynaklar.js"]),
+    "vaka-analizleri":        ("ic",  "kaynaklar",     "Vaka analizleri", []),
+    "ic-takimlar":            ("ic",  "ic-takimlar",   "Takımlar", []),
+    "adimlar":                ("ic",  "adimlar",       "Adımlar", []),
+    "takvim":                 ("ic",  "takvim",        "Takvim", ["calendar.js"]),
+    "teslim":                 ("ic",  "teslim",        "Teslim", []),
+    "degerlendirme":          ("ic",  "degerlendirme", "Değerlendirme", []),
+    "takim-rolleri":          ("ic",  "takim-rolleri", "Takım rolleri", []),
+    "yol-haritasi":           ("ic",  "yol-haritasi",  "Eğitimler", ["ortak.js", "yol-haritasi.js"]),
+    "referanslar":            ("ic",  "referanslar",   "Referanslar", []),
+    "referanslar-yazilimlar": ("ic",  "referanslar",   "Yazılımlar", []),
+    "referanslar-ajanslar":   ("ic",  "referanslar",   "Uzay ajansları", []),
+    "referanslar-vaka":       ("ic",  "referanslar",   "Uzay mimarlığı", []),
 }
+# nihai-sonuc.html artık Brief'e (gorev.html#nihai-sonuc) yönlendiren ayrı, kabuksuz bir sayfadır.
 
-# Üst menü: (hedef sayfa, i18n anahtarı, TR etiket, grup)
+# Herkese açık menü: (hedef, i18n anahtarı, TR etiket)
 MENU_DIS = [
-    ("index", "nav.index", "Ana sayfa", None),
-    ("hakkinda", "nav.hakkinda", "Hakkında", None),
-    ("juri", "nav.juri", "Jüri", None),
-    ("takimlar", "nav.takimlar", "Takımlar", None),
-    ("oduller", "nav.oduller", "Ödüller", None),
+    ("index", "nav.index", "Ana sayfa"),
+    ("hakkinda", "nav.hakkinda", "Hakkında"),
+    ("juri", "nav.juri", "Jüri"),
+    ("takimlar", "nav.takimlar", "Takımlar"),
+    ("oduller", "nav.oduller", "Ödüller"),
 ]
+# İç menü: hepsi eşit seviyede (hocanın Canva haritası)
 MENU_IC = [
-    ("ic", "nav.ic", "Merkez", None),
-    ("gorev", "nav.brief", "Brief", "brief"),
-    ("adimlar", "nav.adimlar", "Adımlar", None),
-    ("kaynaklar", "nav.kaynaklar", "Kaynaklar", "kaynak"),
-    ("yol-haritasi", "nav.yol-haritasi", "Eğitimler", None),
-    ("ic-takimlar", "nav.ic-takimlar", "Takımlar", None),
-    ("referanslar", "nav.referanslar", "Referanslar", "referans"),
+    ("gorev", "nav.brief", "Brief"),
+    ("kaynaklar", "nav.kaynaklar", "Kaynaklar"),
+    ("ic-takimlar", "nav.ic-takimlar", "Takımlar"),
+    ("adimlar", "nav.adimlar", "Adımlar"),
+    ("takvim", "nav.takvim", "Takvim"),
+    ("teslim", "nav.teslim", "Teslim"),
+    ("degerlendirme", "nav.degerlendirme", "Değerlendirme"),
+    ("takim-rolleri", "nav.takim-rolleri", "Takım rolleri"),
+    ("yol-haritasi", "nav.yol-haritasi", "Eğitimler"),
+    ("referanslar", "nav.referanslar", "Referanslar"),
 ]
-SEKMELER = {
-    "brief": [("gorev", "Görev"), ("nihai-sonuc", "Nihai sonuç"), ("degerlendirme", "Değerlendirme"),
-              ("teslim", "Teslim"), ("takvim", "Takvim"), ("takim-rolleri", "Takım rolleri")],
-    "kaynak": [("kaynaklar", "Veri ve araçlar"), ("vaka-analizleri", "Vaka analizleri")],
-    "referans": [("referanslar", "Özet"), ("referanslar-yazilimlar", "Yazılımlar"),
-                 ("referanslar-ajanslar", "Uzay ajansları"), ("referanslar-vaka", "Uzay mimarlığı")],
-}
-SEKME_ETIKET = {"brief": "Brief", "kaynak": "Kaynaklar", "referans": "Referanslar"}
+# Referanslar'ın alt sayfaları (yalnız o sayfalarda küçük bir şerit)
+REFERANS = [("referanslar", "NASA Space Apps Challenge"), ("referanslar-yazilimlar", "Yazılımlar"),
+            ("referanslar-ajanslar", "Uzay ajansları"), ("referanslar-vaka", "Uzay mimarlığı vaka çalışmaları")]
+
+LOGO = '<img src="assets/img/logo.svg" alt="" width="32" height="32"><span class="logo-ad"><span data-i18n="site.logo">Millî Ay Üssü</span><small data-i18n="site.logo-alt">Hackathon Tasarım Yarışması</small></span>'
+DIL = """      <div class="dil" role="group" aria-label="Dil / Language">
+        <button type="button" class="dil-dugme" data-dil="tr" lang="tr" aria-pressed="true">TR</button>
+        <button type="button" class="dil-dugme" data-dil="en" lang="en" aria-pressed="false">EN</button>
+      </div>"""
 
 
-def li(hedef, anahtar, etiket, aktif, grup_aktif=False, sinif=""):
+def li(hedef, anahtar, etiket, aktif, sinif=""):
     cur = ' aria-current="page"' if aktif else ""
-    cls = []
-    if grup_aktif and not aktif:
-        cls.append("grup-aktif")
-    if sinif:
-        cls.append(sinif)
-    c = ' class="%s"' % " ".join(cls) if cls else ""
+    c = ' class="%s"' % sinif if sinif else ""
     return '        <li><a href="%s.html"%s%s data-i18n="%s">%s</a></li>' % (hedef, c, cur, anahtar, etiket)
 
 
-def ust(sid, katman, grup):
-    satir = []
+def ust(sid, katman, aktif):
     if katman == "dis":
-        for h, k, e, _ in MENU_DIS:
-            satir.append(li(h, k, e, h == sid))
+        satir = [li(h, k, e, h == sid) for h, k, e in MENU_DIS]
         satir.append(li("ic", "nav.giris", "Giriş / Login", False, sinif="nav-giris"))
-        logo_href = "index.html"
-    else:
-        for h, k, e, g in MENU_IC:
-            satir.append(li(h, k, e, h == sid, grup_aktif=(g is not None and g == grup)))
-        satir.append(li("index", "nav.dis-site", "Herkese açık site", False))
-        logo_href = "ic.html"
-    return """  <header class="bas">
+        return """  <header class="bas">
     <div class="kap bas-ic">
-      <a class="logo" href="%s"><img src="assets/img/logo.svg" alt="" width="32" height="32"><span class="logo-ad"><span data-i18n="site.logo">Millî Ay Üssü</span><small data-i18n="site.logo-alt">Hackathon Tasarım Yarışması</small></span></a>
+      <a class="logo" href="index.html">%s</a>
       <nav class="nav" id="ana-menu" aria-label="Ana menü" data-i18n-attr="aria-label:nav.ana">
         <ul class="nav-liste">
 %s
         </ul>
       </nav>
-      <div class="dil" role="group" aria-label="Dil / Language">
-        <button type="button" class="dil-dugme" data-dil="tr" lang="tr" aria-pressed="true">TR</button>
-        <button type="button" class="dil-dugme" data-dil="en" lang="en" aria-pressed="false">EN</button>
-      </div>
+%s
       <button type="button" class="menu-dugme" aria-expanded="false" aria-controls="ana-menu" data-i18n="nav.menu">Menü</button>
     </div>
   </header>
-""" % (logo_href, "\n".join(satir))
+""" % (LOGO, "\n".join(satir), DIL)
+    sekmeler = [li(h, k, e, h == aktif) for h, k, e in MENU_IC]
+    merkez_cur = ' aria-current="page"' if sid == "ic" else ""
+    return """  <header class="bas bas--ic">
+    <div class="kap bas-ic">
+      <a class="logo" href="ic.html">%s</a>
+      <div class="ust-baglar">
+        <a class="ust-bag" href="ic.html"%s data-i18n="nav.ic">Merkez</a>
+        <a class="ust-bag" href="index.html" data-i18n="nav.dis-site">Herkese açık site</a>
+      </div>
+%s
+    </div>
+    <nav class="ic-menu" aria-label="İç menü" data-i18n-attr="aria-label:nav.ic-menu">
+      <div class="kap">
+        <ul class="sekme-liste ic-sekmeler">
+%s
+        </ul>
+      </div>
+    </nav>
+  </header>
+""" % (LOGO, merkez_cur, DIL, "\n".join(sekmeler))
 
 
-def serit(sid, grup):
-    if not grup:
+def serit(sid, aktif):
+    if aktif != "referanslar":
         return ""
     lis = []
-    for h, e in SEKMELER[grup]:
+    for h, e in REFERANS:
         cur = ' aria-current="page"' if h == sid else ""
         lis.append('        <li><a href="%s.html"%s data-i18n="sekme.%s">%s</a></li>' % (h, cur, h, e))
-    return """  <nav class="sekme-serit" aria-label="%s alt sayfaları" data-i18n-attr="aria-label:sekme-grup.%s">
+    return """  <nav class="sekme-serit" aria-label="Referanslar alt sayfaları" data-i18n-attr="aria-label:sekme-grup.referans">
     <div class="kap">
       <ul class="sekme-liste">
 %s
       </ul>
     </div>
   </nav>
-""" % (SEKME_ETIKET[grup], grup, "\n".join(lis))
+""" % "\n".join(lis)
 
 
 def arka(sid):
@@ -144,7 +153,7 @@ def arka(sid):
 
 def alt():
     dis = " ".join(
-        '<li><a href="%s.html" data-i18n="%s">%s</a></li>' % (h, k, e) for h, k, e, _ in MENU_DIS)
+        '<li><a href="%s.html" data-i18n="%s">%s</a></li>' % (h, k, e) for h, k, e in MENU_DIS)
     return """  <footer class="son">
     <div class="kap son-ic">
       <nav aria-label="Alt menü" data-i18n-attr="aria-label:nav.alt">

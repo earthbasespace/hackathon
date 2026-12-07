@@ -3,33 +3,55 @@
   "kisiler": [
     {
       "ad": "Prof. Dr. Arzuhan Burcu Aydın",
-      "roller": { "tr": "Hoca", "en": "Faculty advisor" },
-      "sayfalar": ["hakkinda"]
+      "roller": {
+        "tr": "Hoca",
+        "en": "Faculty advisor"
+      },
+      "sayfalar": [
+        "hakkinda"
+      ]
     },
     {
       "ad": "Sait Aynacı",
-      "roller": { "tr": "Organizatör · Jüri · Teknik mentor", "en": "Organizer · Jury · Technical mentor" },
-      "sayfalar": ["hakkinda", "juri"]
+      "roller": {
+        "tr": "Organizatör · Jüri · Teknik mentor",
+        "en": "Organizer · Jury · Technical mentor"
+      },
+      "sayfalar": [
+        "hakkinda",
+        "juri"
+      ]
     },
     {
       "ad": "Said Bilal Darıyemez",
-      "roller": { "tr": "Bağımsız jüri · Teknik mentor · Konsorsiyum üyesi", "en": "Independent jury · Technical mentor · Consortium member" },
-      "sayfalar": ["hakkinda", "juri"]
+      "roller": {
+        "tr": "Bağımsız jüri · Teknik mentor · Konsorsiyum üyesi",
+        "en": "Independent jury · Technical mentor · Consortium member"
+      },
+      "sayfalar": [
+        "hakkinda",
+        "juri"
+      ]
     },
     {
       "ad": "Cem Yurtlak",
-      "roller": { "tr": "Bağımsız jüri · Teknik mentor", "en": "Independent jury · Technical mentor" },
-      "sayfalar": ["juri"]
+      "roller": {
+        "tr": "Bağımsız jüri · Teknik mentor",
+        "en": "Independent jury · Technical mentor"
+      },
+      "sayfalar": [
+        "juri"
+      ]
     },
     {
       "ad": "",
-      "roller": { "tr": "Devlet kurumu temsilcisi (bağımsız jüri)", "en": "Government agency representative (independent jury)" },
-      "sayfalar": ["juri"]
-    },
-    {
-      "ad": "İsmail Coşkun",
-      "roller": { "tr": "Ev sahibi", "en": "Host" },
-      "sayfalar": ["hakkinda"]
+      "roller": {
+        "tr": "Devlet kurumu temsilcisi (bağımsız jüri)",
+        "en": "Government agency representative (independent jury)"
+      },
+      "sayfalar": [
+        "juri"
+      ]
     }
   ]
 }

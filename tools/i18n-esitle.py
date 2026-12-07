@@ -70,8 +70,9 @@ en = oku("i18n/en.json")
 yeni_tr = OrderedDict()
 for k, v in html_anahtar.items():
     yeni_tr[k] = v
+gerekli_on = set(html_anahtar) | js_anahtar
 for k, v in tr.items():
-    if k not in yeni_tr:
+    if k not in yeni_tr and k in gerekli_on:   # yalnızca JS'de kullanılan anahtarlar korunur; artık kullanılmayanlar silinir
         yeni_tr[k] = v
 os.makedirs("i18n", exist_ok=True)
 with open("i18n/tr.json", "w", encoding="utf-8") as f:
