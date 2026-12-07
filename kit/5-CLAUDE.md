@@ -6,7 +6,7 @@
 
 ## Okuma sırası
 1. Bu dosya: **nasıl** çalışırız.
-2. `kit/2-GOREV-VE-CEKIRDEK.md`: **ne** yapıyoruz (10 modül, çekirdek kurallar, ekran, karar noktaları).
+2. `kit/2-GOREV-VE-CEKIRDEK.md`: **ne** yapıyoruz (yapı listesi: zorunlu 24 / üst 35, çekirdek kurallar, ekran, karar noktaları).
 3. `kit/3-FAZLAR.md`: hangi fazdayız, "bitti sayılır" maddeleri.
 4. `kit/4-VERI-KAYNAKLARI.md`: veri kaynakları ve dürüstlük kuralı.
 5. `karar-gunlugu.md` ve `devir-notu.md`: ekibin verdiği kararlar ve kaldığımız yer. **Her oturumun başında** `devir-notu.md`'yi oku ve nerede kalındığını kısaca söyle.
@@ -55,7 +55,7 @@ kullanıcıdan "Python kur, Git kur" gibi şeyler isteme. Python **gerekmez**.
    - Kullanıcıya hesabının hangi sitede olduğunu **sor, tahmin etme**: uluslararası (tripo3d.ai) ise `--region ov`, Çin hesabıysa `--region cn`. Çoğu kullanıcı uluslararasıdır; bunu da söyle.
    - `tripo login --region ov` (ya da `cn`) komutunu sen çalıştır. Giriş tarayıcıdan yapılır: terminaldeki doğrulama adresini ve tek kullanımlık kodu kullanıcıya göster, tarayıcıda kodu karşılaştırıp izin vermesini iste. Komut çalışırken **bekle**, kesme. Giriş olmazsa `tripo login` komutunu yeniden çalıştır.
    - **Anahtar sorma, isteme.** `tripo login --key ...` yalnızca tarayıcı girişi çalışmazsa yedektir; o durumda anahtarı kullanıcı kendi terminaline yazar, sen görmezsin.
-   - Sonra `tripo doctor` ve `tripo balance` çalıştır. Kredinin sıfır olması kurulum hatası değildir; ama model üretimi için API kredisi gerekir. Sıfırsa kullanıcıya söyle: hesap tripo3d.ai'de ücretsiz açılır, kredi Tripo Developer sayfasından yüklenir (başlangıç için yaklaşık 10 dolar, takım başına bir kişi yeter); web üyeliğinin kredisi buraya geçmez.
+   - Sonra `tripo doctor` ve `tripo balance` çalıştır. Kredinin sıfır olması kurulum hatası değildir; ama model üretimi için API kredisi gerekir. Sıfırsa kullanıcıya söyle: hesap tripo3d.ai'de ücretsiz açılır, kredi Tripo Developer sayfasından yüklenir (kapsama göre en az 10, önerilen 35, üst seviye 50 dolar, tahmin; takım başına bir kişi yeter); web üyeliğinin kredisi buraya geçmez.
 6. Kurulum hatasında dur, hata mesajını sade Türkçe açıkla, bir çözüm öner. Aynı komutu körlemesine tekrar deneme.
 
 ## Kurallar
@@ -74,16 +74,17 @@ kullanıcıdan "Python kur, Git kur" gibi şeyler isteme. Python **gerekmez**.
 ## Kapsam sınırı
 Her istekte bu sınırı koru: **en fazla 3 gösterge grubu (Yaşam, Enerji, Görev), tek HTML sayfası
 (`index.html`), kurallar `kit/2-GOREV-VE-CEKIRDEK.md`'deki kadar.** Fazlası istenirse önce karar kartı sun.
-**Faz 4 başında:** mürettebat, olay, kütle bütçesi, astronot kararı günlükte yoksa önce sor, sonra `karar-gunlugu.md`'ye yaz.
+**Faz 4 başında:** seviye, mürettebat, olay, kütle, açılma günü, yapım süresi, adet sınırı, yön ve sökme, aşınma, astronot kararı günlükte yoksa önce sor, sonra `karar-gunlugu.md`'ye yaz.
+**Ekranda az yazı:** kartta en fazla 5 sayı, etiket 1–3 sözcük, her sayının yanında "NASA" ya da "Oyun" rozeti.
 
-## Modül modelleri (Faz 3)
-Ayrıntı `kit/3-FAZLAR.md` Faz 3'te. Kısaca:
-- Tam 10 modül: 3 zorunlu, 5 isteğe bağlı, 2 ek. **Hepsi** Tripo ile üretilir; oyuncu simülasyonda istediğini ekler.
-- Üssü tek görselle Tripo'ya verme. Her modülü ayrı ayrı, sırayla üret.
-- Takım sana bir modül görseli verir. Önce bak: modele çevrilmeye uygun mu? Fazla karmaşıksa sade bir cümleyle söyle ve daha basit yeni bir görsel promptu öner.
+## Yapı modelleri (Faz 3)
+Ayrıntı ve örnek prompt kalıbı `kit/3-FAZLAR.md` Faz 3'te. Kısaca:
+- Seçilen seviyedeki yapıların **hepsi** (zorunlu 24 ya da üst 35) ve her astronot (mürettebat sayısı kadar) Tripo ile üretilir. Araçlar yalnızca duran modeldir.
+- Üssü tek görselle Tripo'ya verme. Her yapıyı ayrı ayrı, sırayla üret.
+- Takım sana bir yapı görseli verir. Önce bak: modele çevrilmeye uygun mu, akademik seviyeye uygun detay var mı? Model çok basit kalacaksa daha çok detay isteyen yeni bir prompt öner.
 - Uygunsa `--dry-run` ile kredi tahmini al, söyle, onay bekle. Sonra modeli üret, GLB'yi **kendin** `varliklar/` içine koy ve `varliklar/KAYITLAR.md`'ye yaz. Kullanıcıdan dosyayı elle indirip sürüklemesini isteme.
-- Önce standart doku; HD doku yalnızca son modellerde. 10 model yaklaşık 300–400 kredi tutar, 10 dolarlık API kredisi yeter.
-- Her modülde önce tek model dene. Tüm modüller bitince sahnede birleştir.
+- Kredi tahmini: en az 10 dolar (zorunlu 24, standart doku), önerilen 35 dolar (akademik detay), üst seviye 50 dolar, astronotlar +2 ile +6 dolar (1 kredi yaklaşık 0,01 dolar; standart 30, detaylı 110 kredi; %25 yeniden deneme payı). Fiyatı Tripo fiyat sayfasından doğrula.
+- Her yapıda önce tek model dene. Hepsi bitince sahnede birleştir.
 
 ## Klasör yapısı
 ```

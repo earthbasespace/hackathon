@@ -12,6 +12,10 @@
 5. Bilgi emin değilsen kaynağını yaz ya da "doğrulanmadı" de.
 6. NASA logosu, bayrağı ya da görev yaması kullanılmaz. Kurum adı yalnızca veri kaynağı olarak geçer.
 7. Arayüzde her sayının yanında kısa kaynak adı (örneğin "NASA kütle dengesi") ya da "örnek oyun değeri" yazar. Yüzdeler oyun puanıdır.
+8. **Her sayı iki türden biridir:** kaynaklı NASA / uzay verisi ya da "Oyun" etiketli değer. Başka tür yoktur.
+9. **Oyun değeri gerçek veriyle çelişemez.** Çelişirse gerçek veri geçerlidir.
+10. **Doğrulanamayan sayı gösterilmez;** yalnızca yön gösterilir (örneğin "artar", "azalır").
+11. **Her yapının tek etiketi vardır:** NASA ya da Oyun (liste `2-GOREV-VE-CEKIRDEK.md` §4'te). Açılma günü, yapım süresi ve adet sınırı Oyun'dur.
 
 ## Kullanılacak NASA sayıları (yalnızca bunlar)
 
@@ -29,6 +33,26 @@
 - **Hijyen suyu** için NASA sabit bir sayı vermez: oyunda **örnek oyun değeri** olarak yazılır.
 - **NASA-STD-3001** güncel sürümü: Cilt 2, Rev F (2026). Hacim sayısı kullanılmaz.
 - Temiz / kirli bölge ayrımı NASA NextSTEP habitat çalışmalarından gelir (ilke olarak, sayı olmadan).
+
+## Yapıların NASA dayanağı
+
+| Yapı(lar) | Dayanak | Kaynak |
+|---|---|---|
+| Reaktör, soğutma | Fisyon yüzey gücü; radyatörle ısı atımı | https://www.nasa.gov/exploration-systems-development-mission-directorate/fission-surface-power/ |
+| Batarya, elektrik rölesi | Enerji depolama; kablo ya da kablosuz güç iletimi (çalışma aşamasında) | https://ntrs.nasa.gov/citations/20220005105 |
+| Yaşam desteği, su geri kazanım | ISS yaşam destek sistemi; su yaklaşık %98 geri kazanılır | https://www.nasa.gov/missions/station/iss-research/nasa-achieves-water-recovery-milestone-on-international-space-station/ |
+| Uyku alanı, mutfak, hijyen ve egzersiz, revir | Uyku yeri, beslenme, egzersiz ve tıbbi sistem gereklilikleri | NASA-STD-3001 Cilt 2 |
+| Radyasyon sığınağı | Güneş patlaması için sığınak tasarımları | https://ntrs.nasa.gov/citations/20150001237 |
+| Koridor, hava kilidi | Modüller birbirine bağlanır; hava kilitleri | https://www.nasa.gov/moonbase-systems/ |
+| İniş alanı, kargo iniş aracı | Hazırlanmış iniş yüzeyleri; kargo iniş araçları | https://www.nasa.gov/moonbase-systems/ |
+| Keşif rover, kamyon, dozer | Ay araçları; lojistik taşıma; yüzey hazırlama ve setler | https://www.nasa.gov/moonbase-systems/ |
+| Ekskavatör | Regolit kazan robot (IPEx) | https://www.nasa.gov/infrastructure-pilot-excavator/ |
+| Su rafinerisi, maden sahası | Kutuptaki buzdan su çıkarma; maden sahası çalışmaları | https://ntrs.nasa.gov/citations/20205008303 |
+| Bilim istasyonu | Ay üssünde bilim istasyonları | https://www.nasa.gov/wp-content/uploads/2026/03/building-the-moon-base.pdf |
+
+**İki NASA bilgisi (kural için):**
+- İnişte roketin kaldırdığı toz ve taş yakındaki donanıma zarar verir: Apollo 12 inişi yaklaşık 160 m ötedeki Surveyor 3'ü aşındırdı. https://ntrs.nasa.gov/citations/20120008741
+- Ay'da çoğu yerde gece yaklaşık 14 Dünya günü sürer; kutuplara yakın yerlerde süre değişir. https://ntrs.nasa.gov/citations/20080034478
 
 ## Ay ve su: iki kısa not
 - Ay'da yaklaşık 14 gün gündüz, 14 gün gece olur; gece güneş enerjisi kesilir.

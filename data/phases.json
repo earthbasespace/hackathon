@@ -12,7 +12,7 @@
         "Claude Desktop'ı indir ve kur (claude.com/download). Code sekmesi aynı uygulamada; kurulum videosu Video sekmesinde.",
         "Kurulmuyorsa: Windows'ta iş ya da okul hesabı bağlıysa Ayarlar, Hesaplar, İş veya okul erişimi bölümünden bağlantıyı kes.",
         "Claude'da ücretli plana abone ol (bir aylık yeterli). Limitler 5 saatlik ve haftalıktır; dolarsa sıfırlanmasını bekle.",
-        "Tripo'da tripo3d.ai'den Google ile ücretsiz hesap aç. Komut satırı (API) kredisi ayrıdır: Tripo Developer sayfasından en az yaklaşık 10 dolar yükle (yaklaşık 1000 kredi) ve faturalandırma sayfasından kontrol et. Takım başına bir kişi yükleyebilir; web üyeliğinin kredisi bu işe geçmez.",
+        "Tripo'da tripo3d.ai'den Google ile ücretsiz hesap aç. Komut satırı (API) kredisi ayrıdır ve Tripo Developer sayfasından yüklenir; faturalandırma sayfasından kontrol et. Tripo kredisi kapsama göre (tahmin): en az 10 dolar (zorunlu 24, standart doku), önerilen 35 dolar (zorunlu 24, akademik detay), üst seviye 50 dolar; astronotlar için +2 ile +6 dolar. Takım başına bir kişi yükler; fiyatı Tripo fiyat sayfasından doğrula. Web üyeliğinin kredisi bu işe geçmez.",
         "GitHub hesabını aç (ücretsiz; Google ile devam edebilirsin).",
         "Başlangıç kitini indir (Ek dosyalar sekmesinde), zip'i ayıkla. Tüm fazların dosyaları tek pakettedir; sonraki fazlarda yeni dosya indirmen gerekmez.",
         "Claude'da bir Project aç, 5 kit dosyasını Project'in dosya bölümüne ekle (sohbete değil).",
@@ -100,7 +100,7 @@
         {
           "ad": "2-GOREV-VE-CEKIRDEK.md",
           "url": "./kit/2-GOREV-VE-CEKIRDEK.md",
-          "not": "Görev, 10 modül ve çekirdek kurallar"
+          "not": "Görev, yapı listesi ve çekirdek kurallar"
         },
         {
           "ad": "3-FAZLAR.md",
@@ -166,8 +166,9 @@
       "amac": "Kuralları ve yerleşimi çizmek.",
       "yapilacaklar": [
         "Kit zaten Claude Project'inde; yeni sohbette \"Faz 2'ye başlıyoruz\" yaz.",
-        "Karar kartı: simülasyon süresi (7 / 10 / 14 gün; öneri 10).",
-        "Karar kartı: modül listesi. Tam 10 modül: 3 zorunlu (yaşam desteği, güç, uyku / özel yaşam alanı), 5 isteğe bağlı verim modülü (örneğin sera, su geri kazanım), 2 ek bağlam modülü (örneğin rover garajı, iniş alanı). Ayrıntı Görev sayfasında.",
+        "Karar kartı: simülasyon süresi (7 / 10 / 14 gün; öneri 10). Süre bir zorluk ayarıdır; her sürede zorunlu 24 yapı sığmalı.",
+        "Karar kartı: seviye ve yapı listesi. Zorunlu 24 yapı (jüri değerlendirir) ya da üst 35 yapı (ek puan). Liste ve etiketler (NASA / Oyun) Görev sayfasında.",
+        "Karar kartları: açılma günü, yapım süresi ve inşaat kapasitesi, adet sınırı, yön ve sökme. Zorunlu 24'te ayrıca depolama, gece-gündüz, yerleştirilemez alan. Öneriler Görev sayfasında; hepsi Oyun değeri.",
         "Karar kartı: bağlanma, komşuluk ve mesafe tablosu. Her kararın bir bedeli olsun; bedava ve güvenli seçenek olmasın.",
         "Karar kartı: başarı formülü ve kaybetme koşulu.",
         "Karar kartı: tek gösterge paneli taslağı.",
@@ -203,6 +204,15 @@
       },
       "kartlar": [
         {
+          "soru": "Hangi seviye?",
+          "secenekler": [
+            "Zorunlu 24 yapı",
+            "Üst 35 yapı"
+          ],
+          "onerilen": 0,
+          "not": "Jüri 24'e bakar; 35 ek puan."
+        },
+        {
           "soru": "Habitatta kaç kişi yaşayacak?",
           "secenekler": [
             "1",
@@ -233,6 +243,34 @@
           ],
           "onerilen": 0,
           "not": "Açıksa her modülün ağırlığı ve toplam sınırı olur."
+        },
+        {
+          "soru": "Yapılar hangi gün açılsın?",
+          "secenekler": [
+            "Kitteki öneri (1–4. gün)",
+            "Kendi takvimimiz"
+          ],
+          "onerilen": 0,
+          "not": "Üst seviye yapılar 4–6. gün."
+        },
+        {
+          "soru": "Aynı anda kaç inşaat?",
+          "secenekler": [
+            "1",
+            "2",
+            "3"
+          ],
+          "onerilen": 1,
+          "not": "Yapım süresi 2 saat – 3 gün."
+        },
+        {
+          "soru": "Aşınma ve bakım olsun mu?",
+          "secenekler": [
+            "Kapalı",
+            "Açık"
+          ],
+          "onerilen": 0,
+          "not": "Yalnızca üst seviyede."
         }
       ],
       "semalar": [
@@ -255,29 +293,30 @@
       "amac": "Kendi tasarladığınız modülleri 3D modele çevirmek.",
       "yapilacaklar": [
         "Kit zaten Claude Project'inde; yeni sohbette \"Faz 3'e başlıyoruz\" yaz.",
-        "Üssün tamamını tek görselle Tripo'ya verme. Her modül ayrı ayrı, sırayla üretilir. 10 modülün hepsi Tripo ile üretilir (bağlam modülleri dahil); oyuncu simülasyonda istediğini ekler.",
-        "1. Karar kartı (Claude sohbet sorar): 10 modüllük liste onaylanır: 3 zorunlu, 5 isteğe bağlı, 2 ek. Adları ve isteğe bağlı / ek modülleri takım değiştirebilir; sayı 10 kalır. Her modülün amacı kısaca yazılır.",
-        "2. Claude sohbet her modül için (örneğin Sera) örnek bir görsel promptu verir. Olduğu gibi kullanabilir ya da düzenleyebilirsiniz.",
+        "Üssün tamamını tek görselle Tripo'ya verme. Her yapı ayrı ayrı, sırayla üretilir. Seçilen seviyedeki yapıların hepsi (zorunlu 24 ya da üst 35) ve her astronot ayrı model olarak (mürettebat sayısı kadar) Tripo ile üretilir.",
+        "1. Claude sohbet Faz 2'de seçilen seviyeyi ve yapı listesini onaylatır. Liste karar günlüğüne yazılır.",
+        "2. Claude sohbet her yapı için bir görsel promptu verir. Kalıp: tek yapı, izometrik görünüm, mat beyaz-gri metal, işlevini gösteren 3-4 detay, düz açık gri arka plan, insan, yazı, logo ve bayrak yok. Şekil listesi kitte.",
         "Prompt İngilizceyse ve okuyamıyorsan \"Türkçe sun\" de. Düzenleyip tekrar İngilizceye çevirt.",
         "3. Promptu görsel üretim aracına (Flow, ya da isterseniz Gemini) götürün ve çıkan görseli Claude Code'a verin. Kendi çizdiğiniz bir eskiz de olur.",
         "Görsel hoşuna gitmediyse nedenini söyle (örnek: \"cam sera olsun, bitki olsun\"); prompt yeniden yazılsın.",
         "İnternette örnek görsel aramak için Claude'dan arama kelimeleri iste. Beğendiğin görseli Claude'a ver.",
         "Claude tarayıcıda Flow'a kendisi girerse \"robot değilim\" kutusunu sen işaretle ve \"devam\" de.",
-        "4. Claude Code görseli inceler. Fazla karmaşıksa \"bunu sadeleştirelim\" der ve daha basit yeni bir prompt önerir; yeni görseli üretirsiniz.",
+        "4. Claude Code görseli inceler: modele uygun mu, akademik seviyeye uygun detay var mı? Model çok basit kalacaksa daha çok detay isteyen yeni bir prompt önerir.",
         "5. Görsel uygunsa Claude Code Tripo ile 3D modele çevirir ve dosyayı kendisi `varliklar/` klasörüne koyar. Elle indirip sürüklemeniz gerekmez. İpucu: önce standart doku, HD doku yalnızca son modellerde.",
         "Model gelince tarayıcıda kontrol et (kopuk, delik, cam). Telefondan ekran fotoğrafı ya da video çekip Claude'a gönder, değerlendirsin.",
         "Kusurlar (örnek: cam şeffaflığı) hemen düzeltilmez; kayda geçer ve sonraki adımda ele alınır.",
         "6. Sıradaki modüle geçilir. Her modülde önce tek model denenir ve kaç kredi harcanacağı söylenir; sonucu tarayıcıda birlikte görürsünüz. Tüm modüller bitince sahnede birleştirilir.",
         "Hızlanmak için: beğendiğin görselleri `eskizler/` klasöründe topla, önce tek model dene, sonra toplu üretim iste (8 modül yaklaşık 20 dakika).",
         "Modeller fazla basit çıkarsa \"akademik seviyeye uygun, daha detaylı\" iste. Detay arttıkça kredi artar.",
-        "Kredi: 10 model yaklaşık 300–400 kredi tutar; 10 dolarlık API kredisi yeter. Sınırı siz seçersiniz, karar günlüğüne yazılır.",
+        "Kredi (tahmin): en az 10 dolar (zorunlu 24, standart doku), önerilen 35 dolar (akademik detay), üst seviye 50 dolar, astronotlar +2 ile +6 dolar. Tripo fiyat sayfasından doğrula; sınırı siz seçersiniz, karar günlüğüne yazılır.",
         "Her modelin nasıl üretildiği bir kayıt dosyasına işlenir.",
-        "Yedek plan: model beklendiği gibi çıkmazsa görsel sadeleştirilip yeniden üretilir. O sırada sahnede geçici basit blok durabilir, ama sonunda 10 modelin hepsi tamamlanır.",
-        "Karar kartları: 10 modüllük liste (zorunlu / isteğe bağlı / ek), stil (gerçekçi / stilize).",
-        "Not: Modüller hareketsizdir, animasyon gerekmez. İç mekân modellenmez; plan ve alan mantığıyla çözülür."
+        "Yedek plan: model beklendiği gibi çıkmazsa nedenini söyle ve yeni promptla yeniden üret. O sırada sahnede geçici basit blok durabilir, ama sonunda seçilen seviyedeki yapıların hepsi tamamlanır.",
+        "Karar kartları: seviye (zorunlu 24 / üst 35), detay (standart / akademik), stil (gerçekçi / stilize), ek modeller (isteğe bağlı: regolit kaya, güneş paneli direği, iletişim anteni).",
+        "Not: Yapılar ve araçlar hareketsizdir, animasyon gerekmez. İç mekân modellenmez; plan ve alan mantığıyla çözülür."
       ],
       "bitti_sayilir": [
-        "10 modülün hepsi model olarak üretildi.",
+        "Zorunlu 24 yapı (üst seviyede 35) model olarak üretildi.",
+        "Mürettebat modelleri üretildi.",
         "Modüller 3D olarak sahnede görünüyor.",
         "Modellerin kaydı tutuldu.",
         "Harcanan kredi not edildi.",
@@ -303,14 +342,13 @@
       },
       "kartlar": [
         {
-          "soru": "Astronot figürü olsun mu?",
+          "soru": "Model detayı ne olsun?",
           "secenekler": [
-            "Hiç yok",
-            "1 temsilci",
-            "Mürettebat sayısı kadar"
+            "Standart doku",
+            "Akademik detay"
           ],
           "onerilen": 1,
-          "not": "1 temsilci: aynı model çoğaltılır, rengi değişir; ek kredi yok. Sonradan da eklenebilir."
+          "not": "Tahmin: 24 yapı için 10 dolar ya da 35 dolar."
         }
       ]
     },
@@ -333,13 +371,16 @@
         "Seçilen olaylar geri sayımlı ön uyarıyla gelir.",
         "İkmal: iniş alanı varsa belli bir günde gelir.",
         "Bilim puanı: bilim istasyonu ve rover garajı üretir; Görev grubuna girer.",
-        "Kütle bütçesi açıksa toplam sınır kontrol edilir."
+        "Kütle bütçesi açıksa toplam sınır kontrol edilir.",
+        "Açılma günü, inşaat kuyruğu (aynı anda en fazla 2), adet sınırı, döndür / taşı / sök: Faz 2 kartlarına göre.",
+        "Denge testi: seçilen sürede (7 / 10 / 14 gün) zorunlu 24 yapının hepsi açılıp kurulabiliyor mu?"
       ],
       "bitti_sayilir": [
         "Yerleşim değişince sayılar değişiyor.",
         "Bağlantısız modül gri ve çalışmıyor.",
         "Seçilen sürede kazanma / kaybetme durumu var.",
-        "Seçilen olaylar ön uyarıyla geliyor."
+        "Seçilen olaylar ön uyarıyla geliyor.",
+        "Seçilen sürede zorunlu 24 yapı sığıyor."
       ],
       "video": "",
       "dosyalar": [],
@@ -355,7 +396,7 @@
         "neden": "Uzun sohbetler yavaşlar ve karışır. Not dosyası sayesinde hiçbir şey kaybolmaz."
       },
       "guncelleme": "Kit güncellendi: Faz 4'ten itibaren yeni kartlar var.",
-      "kontrol": "Başlarken: mürettebat, olay, kütle bütçesi ya da astronot kararı günlükte yoksa önce sor ve `karar-gunlugu.md`'ye yaz.",
+      "kontrol": "Başlarken: seviye, mürettebat, olay, kütle bütçesi, açılma günü, yapım süresi, adet sınırı, yön ve sökme, aşınma ya da astronot kararı günlükte yoksa önce sor ve `karar-gunlugu.md`'ye yaz.",
       "semalar": [
         {
           "src": "assets/img/sema-dongu.svg",

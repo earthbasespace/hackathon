@@ -11,7 +11,7 @@ Bir uzay habitatı simülasyonu tasarlayıp **tarayıcıda çalışan 3D bir uyg
 yerleşim kararlarının sonuçlarını gösteren bir **simülasyon / tasarım test aracı**. Puan, süre
 ve hikâye gibi oyun öğeleri istenirse eklenir, zorunlu değildir.
 
-**Temel fikir:** Oyuncu (mimar) 10 modülden istediklerini bir ızgaraya yerleştirir. Yerleşim sonucu
+**Temel fikir:** Oyuncu (mimar) yapı listesinden istediklerini bir ızgaraya yerleştirir. Yerleşim sonucu
 değiştirir: koridorla bağlanan modül çalışır, yan yana gelenler birbirinin verimini etkiler, kaynaklar
 her gün hesaplanır, **görev başarı yüzdesi** yerleşimin kalitesini gösterir.
 
@@ -27,28 +27,62 @@ Her fazda sohbet size karar kartları sorar. Önerisi hazır olur, ama kendi se�
 ve yer kaplar, her yerleşim bir şey kazandırıp bir şey kaybettirir.
 **Basit ama doğru, güzel ama yanlıştan iyidir.**
 
-## 4. Modüller: tam 10 tane
+## 4. Yapılar: iki seviye
 
-Takım 10 modülün **hepsini** Tripo ile hazırlar (bağlam modülleri dahil). Oyuncu simülasyonda
-istediğini ekler. Adlar ve sayılar başlangıçtır; takım karar kartıyla değiştirebilir.
-Sayıların yanında kaynak yazar; kaynak yoksa **örnek oyun değeri, değiştirebilirsiniz**.
+- **Zorunlu: 24 yapı.** Jüri değerlendirmesine girer (ağırlık jüriyle netleşecek, teyit bekliyor).
+- **Üst: 35 yapı** (24 + aşağıdaki 11). Ek puan getirir. Başka seviye yoktur.
+- Takım seçtiği seviyedeki yapıların **hepsini** Tripo ile hazırlar; oyuncu simülasyonda istediğini yerleştirir.
+- **Etiket:** NASA = resmî NASA kaynağında karşılığı var (`4-VERI-KAYNAKLARI.md`). Oyun = takımın oyun kuralı.
+- Sayılar bu tabloda yoktur: NASA sayıları `4-VERI-KAYNAKLARI.md`'de, oyun değerleri karar kartlarında.
 
-| # | Modül | Tür | Ne yapar | Sayı |
+### Zorunlu 24
+
+| # | Yapı | Kategori | Ne yapar | Etiket |
 |---|---|---|---|---|
-| 1 | Yaşam desteği (oksijen) | zorunlu | Oksijen üretir, CO2 temizler | Kişi başı günde 0,89 kg O2, 1,08 kg CO2 (NASA kütle dengesi) |
-| 2 | Güç | zorunlu | Tüm modüllere enerji verir | Yaşam desteği ve en büyük tüketici yerinde kaynak üretimi (ISRU) en çok enerjiyi harcar; oyunda güç, modül sayısı ve ekip sayısıyla ölçeklenir (örnek oyun değeri, değiştirebilirsiniz). |
-| 3 | Uyku / özel yaşam alanı | zorunlu | Mürettebatı barındırır (temiz alan) | 4 kişi (örnek oyun değeri, değiştirebilirsiniz) |
-| 4 | Sera | isteğe bağlı | Yiyecek üretir, ikmali azaltır | Kişi başı günde 1,76 kg yiyecek gerekir (NASA kütle dengesi); sera bunun %30'unu karşılar (örnek oyun değeri, değiştirebilirsiniz) |
-| 5 | Su geri kazanım | isteğe bağlı | Kullanılmış suyu geri kazanır | Kişi başı günde 2,79 kg içme suyu (NASA kütle dengesi); hijyen suyu örnek oyun değeri |
-| 6 | Mutfak ve gıda deposu | isteğe bağlı | Yiyecek israfını azaltır (temiz alan) | Kişi başı günde 3.035 kcal (NASA-STD-3001) |
-| 7 | Hijyen ve egzersiz | isteğe bağlı | Sağlık ve konforu artırır (kirli alan) | Verim +%10 (örnek oyun değeri, değiştirebilirsiniz) |
-| 8 | Bilim ve veri ölçüm istasyonu | isteğe bağlı | Görev başarısını artırır (temiz alan) | Başarı +%10 (örnek oyun değeri, değiştirebilirsiniz) |
-| 9 | Rover garajı | ek | Bağlam katar; bilime küçük katkı | Başarı +%2 (örnek oyun değeri, değiştirebilirsiniz) |
-| 10 | İniş alanı (uzay mekiği) | ek | Bağlam katar; ikmal noktası | Yaşam alanından uzak durur (örnek oyun değeri) |
+| 1 | Reaktör | Güç | Sürekli elektrik üretir; yaşam alanından uzak durur | NASA |
+| 2 | Batarya | Güç | Enerjiyi depolar, gece ve kesintide verir | NASA |
+| 3 | Elektrik rölesi | Güç | Elektriği uzaktaki yapılara iletir | NASA |
+| 4 | Menzil genişletici | Güç | Güç ve bağlantı menzilini uzatır | Oyun |
+| 5 | Yaşam desteği | Yaşam alanı | Oksijen üretir, CO2 temizler | NASA |
+| 6 | Uyku alanı | Yaşam alanı | Mürettebatın özel uyku yeri (temiz alan) | NASA |
+| 7 | Mutfak ve gıda deposu | Yaşam alanı | Yemek hazırlar, yiyeceği saklar (temiz alan) | NASA |
+| 8 | Hijyen ve egzersiz | Yaşam alanı | Sağlık ve kondisyonu korur (kirli alan) | NASA |
+| 9 | Sera | Yaşam alanı | Yiyecek üretir, ikmali azaltır | Oyun |
+| 10 | Revir | Yaşam alanı | Sağlık bakımı verir | NASA |
+| 11 | Koridor | Yaşam alanı | Basınçlı yapıları birbirine bağlar | NASA |
+| 12 | Hava kilidi | Yaşam alanı | İç ile dış arasında güvenli geçiş | NASA |
+| 13 | İniş alanı | Lojistik | Mekik iner, ikmal gelir; yaşam alanından uzak durur | NASA |
+| 14 | Rover garajı | Lojistik | Araçları korur ve şarj eder | Oyun |
+| 15 | Araç park | Lojistik | Araçların açık park ve şarj yeri | Oyun |
+| 16 | Yol | Lojistik | Yapıları dışarıdan bağlar, trafiği taşır | Oyun |
+| 17 | Kargo deposu | Lojistik | Katı malzeme ve yedek parçayı saklar | Oyun |
+| 18 | Sıvı deposu | Lojistik | Su ve sıvıları saklar | Oyun |
+| 19 | Su geri kazanım | Sanayi | Kullanılmış suyu geri kazanır | NASA |
+| 20 | Su rafinerisi | Sanayi | Buzlu regolitten su çıkarır | NASA |
+| 21 | Merkez yapı | Sanayi | Üssün ana düğümü ve kontrol merkezi | Oyun |
+| 22 | Soğutma | Sanayi | Fazla ısıyı radyatörle atar | NASA |
+| 23 | Radyasyon sığınağı | Koruma ve bilim | Güneş patlamasında mürettebatı korur | NASA |
+| 24 | Bilim istasyonu | Koruma ve bilim | Ölçüm yapar, bilim puanı üretir | NASA |
 
-- **Zorunlu** üç modülden biri eksikse üs kurulamaz.
-- **İsteğe bağlı** modül konursa verim artar; konmazsa simülasyon yine oynanır.
-- **Ek** modüller oyuna ve mimariye bağlam katar; verime katkısı küçüktür.
+### Yalnızca üst seviyede olan 11
+
+| # | Yapı | Kategori | Ne yapar | Etiket |
+|---|---|---|---|---|
+| 25 | Maden sahası | Sanayi | Regolit ve buz çıkarır | NASA |
+| 26 | Kargo iniş aracı | Lojistik | Büyük yük indirir | NASA |
+| 27 | Sensör dizisi | Koruma ve bilim | Çevreyi ve olayları izler | Oyun |
+| 28 | Buggy | Araç | Kısa mesafe hızlı ulaşım | Oyun |
+| 29 | Keşif rover | Araç | Uzak bölgeleri keşfeder | NASA |
+| 30 | Dozer | Araç | Zemini düzler, set yapar; inşaat kapasitesi +1 | NASA |
+| 31 | Forklift | Araç | Kargoyu taşır ve istifler | Oyun |
+| 32 | Mobil 3D yazıcı | Araç | Yerinde parça basar | Oyun |
+| 33 | Tarayıcı | Araç | Araziyi tarar | Oyun |
+| 34 | Ekskavatör | Araç | Regolit kazar; inşaat kapasitesi +1 | NASA |
+| 35 | Kamyon | Araç | Malzeme ve kargo taşır | NASA |
+
+- **Araçlar** yalnızca duran 3D modeldir, sürülmez.
+- **Mürettebat:** Faz 2'de kartla seçilir (1–4 kişi, öneri 4). Her astronot ayrı 3D modeldir (sayı kadar).
+- **Ek modeller** (24 ve 35'e sayılmaz, isteğe bağlı): regolit kaya (küçük ve büyük), güneş paneli direği, iletişim anteni.
 
 ## 5. Çekirdek kurallar
 
@@ -62,6 +96,39 @@ Sayıların yanında kaynak yazar; kaynak yoksa **örnek oyun değeri, değişti
    - **Mars ekvator ovası:** toz güneşi düşürür, CO2'den oksijen üretilebilir.
 6. **Moral (0–100).** Uyku / özel alan, egzersiz ve hijyen varsa her gün artar, yoksa düşer; düşük moral verimi düşürür.
 7. **Seçilirse:** olaylar (geri sayımlı ön uyarıyla), ikmal (iniş alanı varsa), bilim puanı, kütle bütçesi. Ayrıntı: `3-FAZLAR.md` Faz 2 ve 4.
+
+### Zaman, sınır ve yerleşim
+
+Hepsi **Oyun** değeridir; takım Faz 2'de karar kartıyla değiştirir.
+
+**Açılma günü** (her yapı belli bir günde açılır; 10 günlük oyun için öneri):
+
+| Gün | Açılan yapılar |
+|---|---|
+| 1 | İniş alanı, reaktör, koridor, hava kilidi, yaşam desteği, uyku alanı, yol |
+| 2 | Batarya, elektrik rölesi, su geri kazanım, mutfak ve gıda deposu, hijyen ve egzersiz, kargo deposu, merkez yapı |
+| 3 | Sera, revir, sıvı deposu, araç park, rover garajı, soğutma, radyasyon sığınağı, bilim istasyonu |
+| 4 | Su rafinerisi, menzil genişletici |
+| 4–6 | Üst seviye yapılar |
+
+**Yapım süresi** (2 saat ile 3 gün arası; öneri):
+
+| Süre | Yapılar |
+|---|---|
+| 2 saat | Koridor, yol, araç park |
+| 6 saat – 1 gün | Hava kilidi, batarya, elektrik rölesi, kargo deposu, sıvı deposu |
+| 2 gün | Sera, radyasyon sığınağı |
+| 3 gün | Reaktör, su rafinerisi |
+
+Diğer yapıların süresini takım karar kartıyla belirler.
+
+- **Tur tabanlı inşaat:** yapı inşaat kuyruğuna girer, süre dolunca çalışır. İnşaat sırasında yer kaplar, çalışmaz.
+- **İnşaat kapasitesi:** aynı anda en fazla 2 inşaat. Üst seviyede ekskavatör ve dozer kapasiteyi +1 artırır (araç yine duran modeldir).
+- **Süre seçimi (7 / 10 / 14 gün) bir zorluk ayarıdır.** Hangi süre seçilirse seçilsin zorunlu 24 yapı sığabilmeli; Faz 4 denge testinde kontrol edilir.
+- **Adet sınırı:** koridor ve yol sınırsız (bedeli alan ve kütle). İniş alanı 1, merkez yapı 1, revir 1; reaktör, su rafinerisi, radyasyon sığınağı, bilim istasyonu 1–2. Diğerlerini mürettebat sayısı ve kütle bütçesi sınırlar.
+- **Yön ve sökme:** yapı 90 derece döner, taşınır, sökülür. Sökünce kütlenin ve kaynağın bir kısmı geri gelir (oran Oyun değeri). Geri alma cezasızdır; bedeli zamandır.
+- **Aşınma:** yerleşim trafikle ve iniş alanının kaldırdığı toz ve kayayla aşınır; bu yüzden iniş alanı yaşam alanından uzak durur. NASA: Apollo 12'nin inişinde savrulan toz ve taş, yaklaşık 160 m ötedeki Surveyor 3'ü aşındırdı. Yapı aşınması ve bakım: üst seviyede isteğe bağlı kart.
+- **Zorunlu 24'te ayrıca kartla sorulur:** depolama kapasitesi (batarya, kargo deposu, sıvı deposu) · gece-gündüz döngüsü (NASA: Ay'da çoğu yerde gece yaklaşık 14 gün sürer, kutuplarda değişir; oyundaki süre Oyun) · yerleştirilemez alan (çukur, eğim).
 
 ### Komşuluk tablosu (hepsi örnek oyun değeri, ±%20)
 
@@ -94,6 +161,7 @@ az ikmal %20. Hedef: sürenin sonunda %80. Bu **örnektir**, gerçek bir sabit g
 - Kaynak **%20'nin altına** inince göstergesi kırmızı yanıp söner; sorunlu modülün üstünde ikon belirir.
 - **Yerleştirme önizlemesi:** modülü koymadan önce "önce → sonra" etkisi görünür (yeşil +, kırmızı −).
 - **Zaman kontrolü:** duraklat / 1x / 2x; yanında "Gün geçir" düğmesi. Olay seçildiyse geri sayımlı uyarı şeridi.
+- **Az yazı, az sayı:** bir kartta en fazla 5 sayı, etiket 1–3 sözcük, her sayının yanında "NASA" ya da "Oyun" rozeti. Ekranı yazıya boğma.
 - **Başarısızlıkta** kısa bir rapor (ne bitti, neden) ve "tekrar dene" düğmesi.
 - Harita ya işe yarar ya da yoktur. Mümkünse gerçek bir Ay ya da Mars bölgesi kullanılır.
 
@@ -102,24 +170,29 @@ az ikmal %20. Hedef: sürenin sonunda %80. Bu **örnektir**, gerçek bir sabit g
 | Faz | Karar | Başlangıç önerisi |
 |---|---|---|
 | 1 | Bölge ve kısa hikâye | 1 bölge seç; Mars ovası ya da Ay kutbu |
-| 2 | **Simülasyon süresi** | **10 gün** (7 ya da 14 de olur). Günde 1–1,5 dk, toplam 10–15 dk |
+| 2 | **Seviye** | Zorunlu 24 (üst 35 isteğe bağlı, ek puan) |
+| 2 | **Simülasyon süresi (zorluk)** | **10 gün** (7 ya da 14 de olur). Her süre için zorunlu 24 sığmalı |
 | 2 | Mürettebat · olaylar · kütle bütçesi (isteğe bağlı) | 4 kişi · güneş patlaması · kütle bütçesi kapalı |
-| 2 | Modül listesi | Tam 10 modül: 3 zorunlu, 5 isteğe bağlı, 2 ek (yukarıdaki tablodan başla) |
+| 2 | Yapı listesi | Zorunlu 24 (yukarıdaki tablodan başla) |
+| 2 | Açılma günü, yapım süresi, inşaat kapasitesi | Yukarıdaki öneri; aynı anda 2 inşaat |
+| 2 | Adet sınırı, yön ve sökme | Yukarıdaki öneri |
+| 2 | Depolama, gece-gündüz, yerleştirilemez alan | Ekip seçer |
+| 2 | Aşınma ve bakım (üst seviye, isteğe bağlı) | Kapalı |
 | 2 | Bağlanma, komşuluk ve mesafe | Yukarıdaki tablolardan başla |
 | 2 | Başarı formülü ve kaybetme koşulu | Yukarıdaki örnek formül |
 | 3 | Yapı görselleri ve stil | Her modül için ayrı görsel (Flow / Gemini ya da kendi eskizi) |
-| 3 | Tripo ile üretim | 10 modülün hepsi Tripo ile üretilir; önce standart doku, HD doku yalnızca son modellerde |
-| 3 | Astronot figürü (isteğe bağlı) | 1 temsilci (çoğaltılır, rengi değişir) |
-| 4 | Başta: eksik kart kontrolü | Mürettebat, olay, kütle, astronot günlükte yoksa sor |
-| 4 | Denge sayıları | Ekip test edip ayarlar |
+| 3 | Tripo ile üretim | Seçilen seviyedeki yapıların hepsi; akademik seviyeye uygun detay |
+| 3 | Astronot modelleri | Mürettebat sayısı kadar, her biri ayrı model |
+| 4 | Başta: eksik kart kontrolü | Seviye, mürettebat, olay, kütle, açılma, süre, sınır, yön, aşınma, astronot günlükte yoksa sor |
+| 4 | Denge sayıları | Ekip test eder; seçilen sürede zorunlu 24 sığıyor mu bakar |
 | 5 | Göstergeler ve uyarı biçimi | 3 grup: Yaşam, Enerji, Görev |
 | 6 | Neyin sadeleşeceği | Test notlarına göre |
 | 7 | Sunumda öne çıkacak kısım | Ekip seçer |
 
 ## 8. Bu hafta yapılmayacaklar
 
-Personel ve vardiya ataması, kargo roketi paketleme oyunu, araç simülasyonu (dozer, tarayıcı; rover
-garajı yalnızca duran bir modeldir, sürülmez),
+Yükseltme seviyeleri, personel ve vardiya ataması, kargo roketi paketleme oyunu, sürülebilen araç
+(bütün araçlar yalnızca duran 3D modeldir; dozer ve ekskavatör yalnızca inşaat kapasitesini artırır),
 onarım mini oyunu, elektrik ve boru için ayrı ağlar (tek bağlantı ağı yeterli),
 Unity ve Blender. Zaman kalırsa sonradan eklenir.
 
@@ -133,10 +206,11 @@ Unity ve Blender. Zaman kalırsa sonradan eklenir.
 
 ## 10. Değerlendirme (taslak)
 
-Bilimsel doğruluk (veriyi doğru kullanma), mimari ve mekânsal kurgu, kullanıcı deneyimi (gösterge, uyarılar), özgünlük, sunum. Ağırlıklar ve nihai ölçütler jüri ile netleşecek (teyit bekliyor).
+Jüri **zorunlu 24 yapı** seviyesine bakar; üst seviye (35 yapı) ek puan getirir. Seviye ağırlığı jüriyle netleşecek (teyit bekliyor).
+Başlıklar: bilimsel doğruluk (veriyi doğru kullanma), mimari ve mekânsal kurgu, kullanıcı deneyimi (gösterge, uyarılar), özgünlük, sunum. Ağırlıklar ve nihai ölçütler jüri ile netleşecek (teyit bekliyor).
 
 ## 11. Takvim
 
-8 Aralık 2026 başlangıç. 15 Aralık'ta ilk saat eleştiri, ardından 3 saatlik revizyon, son saat tekrar eleştiri; sıralama açıklanmaz. Final jüri Ocak 2027 (tarih teyit bekliyor).
+15 Aralık 2026 başlangıç. Bir hafta sonra (22 Aralık 2026, teyit bekliyor) ilk saat eleştiri, ardından 3 saatlik revizyon, son saat tekrar eleştiri; sıralama açıklanmaz. Final jüri Ocak 2027 (tarih teyit bekliyor).
 
 © 2026 Said Bilal Darıyemez · Tüm hakları saklıdır
