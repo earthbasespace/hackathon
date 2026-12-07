@@ -57,7 +57,7 @@ Tripo komutları sürüme göre değişebilir. Kaynak: Tripo CLI resmî belgesi
 **Karar kartları (sırayla):** seviye (zorunlu 24 / üst 35, öneri zorunlu 24) · simülasyon süresi (7/10/14 gün, öneri 10; zorluk ayarıdır, her sürede zorunlu 24 sığmalı) · mürettebat (1–4 kişi, öneri 4) · yapı listesi (bkz. 2-GOREV-VE-CEKIRDEK.md §4) · bağlanma, komşuluk ve mesafe tablosu · başarı formülü ve kaybetme koşulu · tek gösterge paneli taslağı.
 **Zaman, sınır ve yerleşim kartları** (öneriler `2-GOREV-VE-CEKIRDEK.md` §5'te; hepsi Oyun değeri):
 - **Açılma günü:** her yapı hangi gün açılır. Önerilen: kitteki 1–4. gün tablosu.
-- **Yapım süresi ve kapasite:** 2 saat – 3 gün; aynı anda en fazla 2 inşaat (önerilen).
+- **Yapım süresi ve kapasite:** 2 saat – 3 gün; aynı anda en fazla 2 inşaat (önerilen). Üst seviyede ekskavatör ve dozer her biri +1; ikisi birlikte en çok 4 inşaat.
 - **Adet sınırı:** koridor ve yol sınırsız; iniş alanı, merkez yapı, revir 1; bazıları 1–2.
 - **Yön ve sökme:** 90 derece döner, taşınır, sökülür; sökünce bir kısmı geri gelir.
 - **Depolama · gece-gündüz · yerleştirilemez alan:** zorunlu 24'te ayrı kartlarla sorulur.

@@ -123,7 +123,7 @@ Hepsi **Oyun** değeridir; takım Faz 2'de karar kartıyla değiştirir.
 Diğer yapıların süresini takım karar kartıyla belirler.
 
 - **Tur tabanlı inşaat:** yapı inşaat kuyruğuna girer, süre dolunca çalışır. İnşaat sırasında yer kaplar, çalışmaz.
-- **İnşaat kapasitesi:** aynı anda en fazla 2 inşaat. Üst seviyede ekskavatör ve dozer kapasiteyi +1 artırır (araç yine duran modeldir).
+- **İnşaat kapasitesi:** aynı anda en fazla 2 inşaat. Üst seviyede ekskavatör ve dozer **her biri** kapasiteyi +1 artırır; ikisi birlikte en çok +2, yani toplam 4 inşaat (araçlar yine duran modeldir).
 - **Süre seçimi (7 / 10 / 14 gün) bir zorluk ayarıdır.** Hangi süre seçilirse seçilsin zorunlu 24 yapı sığabilmeli; Faz 4 denge testinde kontrol edilir.
 - **Adet sınırı:** koridor ve yol sınırsız (bedeli alan ve kütle). İniş alanı 1, merkez yapı 1, revir 1; reaktör, su rafinerisi, radyasyon sığınağı, bilim istasyonu 1–2. Diğerlerini mürettebat sayısı ve kütle bütçesi sınırlar.
 - **Yön ve sökme:** yapı 90 derece döner, taşınır, sökülür. Sökünce kütlenin ve kaynağın bir kısmı geri gelir (oran Oyun değeri). Geri alma cezasızdır; bedeli zamandır.

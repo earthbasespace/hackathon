@@ -547,7 +547,7 @@
             "tur": "liste",
             "ogeler": [
               "Yapım süresi 2 saat ile 3 gün: koridor, yol, araç park 2 saat; reaktör ve su rafinerisi 3 gün. Yapı inşaat kuyruğuna girer, süre dolunca çalışır.",
-              "Aynı anda en fazla 2 inşaat; üst seviyede ekskavatör ve dozer +1.",
+              "Aynı anda en fazla 2 inşaat. Üst seviyede ekskavatör ve dozer her biri +1; ikisi birlikte en çok 4 inşaat.",
               "Adet sınırı: koridor ve yol sınırsız; iniş alanı, merkez yapı, revir 1; reaktör, su rafinerisi, radyasyon sığınağı, bilim istasyonu 1–2.",
               "Yapı 90 derece döner, taşınır, sökülür; sökünce bir kısmı geri gelir. Bedeli zamandır.",
               "Aşınma: iniş alanının kaldırdığı toz ve taş yakındaki yapılara zarar verir (NASA: Apollo 12 inişi yaklaşık 160 m ötedeki Surveyor 3'ü aşındırdı). Bakım kartı yalnızca üst seviyede."
