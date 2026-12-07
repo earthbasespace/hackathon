@@ -31,7 +31,9 @@
 
   Y.site.then(function (d) {
     var g = d.gorev || {};
-    var bol = g.bolumler || [];
+    // Teslim, değerlendirme, takvim ve roller artık Brief altında kendi sayfalarında.
+    var AYRI = ['teslim', 'degerlendirme', 'takvim', 'calisma-duzeni'];
+    var bol = (g.bolumler || []).filter(function (b) { return AYRI.indexOf(b.id) < 0; });
     var h = '<header class="sayfa-bas"><p class="etiket">Görev</p><h1>' + Y.fmt(g.baslik) + '</h1><p class="giris">' + Y.fmt(g.giris) + '</p></header>';
     h += '<nav class="icindekiler" aria-label="Bu sayfada"><p class="etiket">Bu sayfada</p><ol>' +
       bol.map(function (b) { return '<li><a href="#' + Y.esc(b.id) + '">' + Y.fmt(b.baslik) + '</a></li>'; }).join('') +

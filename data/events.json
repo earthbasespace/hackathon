@@ -1,0 +1,37 @@
+{
+  "not": "kesin: true olan olaylarda Google Takvim ve .ics düğmeleri görünür. Tarih kesinleşince tarih/bitis alanlarını yazıp kesin: true yap.",
+  "olaylar": [
+    {
+      "id": "baslangic-2026-12-15",
+      "kesin": true,
+      "tarih": "2026-12-15",
+      "gorunen": { "tr": "15 Aralık 2026", "en": "December 15, 2026" },
+      "baslik": { "tr": "Başlangıç", "en": "Kick-off" },
+      "aciklama": { "tr": "Yarışma başlar.", "en": "The challenge begins." }
+    },
+    {
+      "id": "hackathon-2026-12-22",
+      "kesin": false,
+      "tarih": "2026-12-22",
+      "gorunen": { "tr": "22 Aralık 2026", "en": "December 22, 2026" },
+      "baslik": { "tr": "Hackathon günü", "en": "Hackathon day" },
+      "aciklama": { "tr": "Ayrıntılar hazırlanıyor.", "en": "Details coming soon." }
+    },
+    {
+      "id": "bitis-2026-12-26",
+      "kesin": true,
+      "tarih": "2026-12-26",
+      "gorunen": { "tr": "26 Aralık 2026", "en": "December 26, 2026" },
+      "baslik": { "tr": "Bitiş", "en": "Closing" },
+      "aciklama": { "tr": "Yarışma süresi sona erer.", "en": "The challenge period ends." }
+    },
+    {
+      "id": "final-juri-2027-01",
+      "kesin": false,
+      "tarih": "2027-01-01",
+      "gorunen": { "tr": "Ocak 2027", "en": "January 2027" },
+      "baslik": { "tr": "Final jüri", "en": "Final jury" },
+      "aciklama": { "tr": "Gün hazırlanıyor.", "en": "Date coming soon." }
+    }
+  ]
+}

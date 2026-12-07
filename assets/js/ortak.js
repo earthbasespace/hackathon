@@ -90,29 +90,7 @@
     }
   };
 
-  // Yenileme notu: sayfanın üstünde küçük, kapatılabilir bir not.
-  // Kapatılınca sürüm localStorage'a yazılır; sürüm değişince (stamp-version.sh) yeniden görünür.
-  (function yenilemeNotu() {
-    var surum = '';
-    var s = document.querySelector('script[src*="assets/js/ortak.js"]');
-    var m = s && /[?&]v=([^&]+)/.exec(s.getAttribute('src'));
-    if (m) surum = m[1];
-    var ANAHTAR = 'yenileme-notu-kapali';
-    if (Y.depo.oku(ANAHTAR) === surum) return;
-    var not = document.createElement('div');
-    not.className = 'yenile-notu';
-    not.setAttribute('role', 'note');
-    not.innerHTML = '<div class="kap yenile-ic"><p>Güncel görmüyorsan sayfayı yenile: ' +
-      'Windows <kbd>Ctrl+Shift+R</kbd> (ya da <kbd>Ctrl+F5</kbd>), Mac <kbd>Cmd+Shift+R</kbd>.</p>' +
-      '<button type="button" class="yenile-kapat" aria-label="Notu kapat">×</button></div>';
-    not.querySelector('button').addEventListener('click', function () {
-      Y.depo.yaz(ANAHTAR, surum);
-      not.remove();
-    });
-    var atla = document.querySelector('.atla');
-    if (atla && atla.nextSibling) atla.parentNode.insertBefore(not, atla.nextSibling);
-    else document.body.insertBefore(not, document.body.firstChild);
-  })();
+  // Yenileme notu artık her sayfanın alt bilgisinde sabit (tools/kabuk-esitle.py).
 
   // site.json bir kez yüklenir; alt bilgi ve data-site alanları doldurulur.
   Y.site = Y.veri('data/site.json').then(function (d) {

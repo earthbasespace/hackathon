@@ -1,48 +1,69 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Yol haritası · Uzay Habitatı Yol Haritası</title>
-  <meta name="description" content="Mimarlık öğrencileri için NASA verisine dayanan 3D uzay habitatı simülasyonu rehberi.">
+  <title data-i18n="baslik.yol-haritasi">Eğitimler · Millî Ay Üssü Hackathon Tasarım Yarışması</title>
+  <meta name="description" content="Millî Ay Üssü Hackathon Tasarım Yarışması: lisans ve lisansüstü öğrenciler, NASA verisine dayanan, tarayıcıda çalışan 3D bir Ay üssü simülasyonu tasarlar." data-i18n-attr="content:meta.aciklama">
+  <meta property="og:title" content="Millî Ay Üssü Hackathon Tasarım Yarışması">
+  <meta property="og:description" content="Millî Ay Üssü Hackathon Tasarım Yarışması: lisans ve lisansüstü öğrenciler, NASA verisine dayanan, tarayıcıda çalışan 3D bir Ay üssü simülasyonu tasarlar.">
   <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#04070c">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261207-2203">
+  <link rel="preload" href="assets/fonts/saira-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261208-0202">
+  <script>document.documentElement.className = 'js';</script>
 </head>
-<body data-sayfa="yol">
-  <a class="atla" href="#icerik">İçeriğe geç</a>
-  <header class="ust">
-    <div class="kap ust-ic">
-      <a class="logo" href="./index.html"><img src="assets/img/favicon.svg" alt="" width="28" height="28"><span>Uzay Habitatı Yol Haritası</span></a>
-      <nav aria-label="Ana menü">
-        <ul class="menu">
-          <li><a href="./index.html">Ana sayfa</a></li>
-          <li><a href="./gorev.html">Görev</a></li>
-          <li><a href="./kaynaklar.html">Kaynaklar</a></li>
-          <li><a href="./yol-haritasi.html" aria-current="page">Yol haritası</a></li>
+<body data-sayfa="yol-haritasi" data-katman="ic">
+  <a class="atla" href="#icerik" data-i18n="genel.atla">İçeriğe geç</a>
+  <div class="arka" aria-hidden="true">
+    <picture>
+      <img class="arka-medya" src="assets/img/ay-yuzeyi-1382.webp" srcset="assets/img/ay-yuzeyi-800.webp 800w, assets/img/ay-yuzeyi-1382.webp 1382w" sizes="100vw" width="1384" height="752" alt="">
+    </picture>
+  </div>
+  <header class="bas">
+    <div class="kap bas-ic">
+      <a class="logo" href="ic.html"><img src="assets/img/logo.svg" alt="" width="32" height="32"><span class="logo-ad"><span data-i18n="site.logo">Millî Ay Üssü</span><small data-i18n="site.logo-alt">Hackathon Tasarım Yarışması</small></span></a>
+      <nav class="nav" id="ana-menu" aria-label="Ana menü" data-i18n-attr="aria-label:nav.ana">
+        <ul class="nav-liste">
+        <li><a href="ic.html" data-i18n="nav.ic">Merkez</a></li>
+        <li><a href="gorev.html" data-i18n="nav.brief">Brief</a></li>
+        <li><a href="adimlar.html" data-i18n="nav.adimlar">Adımlar</a></li>
+        <li><a href="kaynaklar.html" data-i18n="nav.kaynaklar">Kaynaklar</a></li>
+        <li><a href="yol-haritasi.html" aria-current="page" data-i18n="nav.yol-haritasi">Eğitimler</a></li>
+        <li><a href="ic-takimlar.html" data-i18n="nav.ic-takimlar">Takımlar</a></li>
+        <li><a href="referanslar.html" data-i18n="nav.referanslar">Referanslar</a></li>
+        <li><a href="index.html" data-i18n="nav.dis-site">Herkese açık site</a></li>
         </ul>
       </nav>
+      <div class="dil" role="group" aria-label="Dil / Language">
+        <button type="button" class="dil-dugme" data-dil="tr" lang="tr" aria-pressed="true">TR</button>
+        <button type="button" class="dil-dugme" data-dil="en" lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button type="button" class="menu-dugme" aria-expanded="false" aria-controls="ana-menu" data-i18n="nav.menu">Menü</button>
     </div>
   </header>
   <main id="icerik" tabindex="-1">
+<!-- icerik -->
+    <div class="kap"><p class="not-kutu sadece-tr-notu" data-sadece-tr hidden data-i18n="genel.sadece-tr">This page is available in Turkish only.</p></div>
     <div class="kap sayfa" id="yol-icerik" aria-live="polite"></div>
+<!-- /icerik -->
   </main>
-  <footer class="alt">
-    <div class="kap alt-ic">
-      <ul class="menu menu-alt" aria-label="Alt menü">
-          <li><a href="./index.html">Ana sayfa</a></li>
-          <li><a href="./gorev.html">Görev</a></li>
-          <li><a href="./kaynaklar.html">Kaynaklar</a></li>
-          <li><a href="./yol-haritasi.html" aria-current="page">Yol haritası</a></li>
-      </ul>
-      <p data-site="altbilgi">Uzay Habitatı Yol Haritası</p>
-      <p class="soluk" data-site="altbilgi_not"></p>
-      <p class="telif" data-site="telif"></p>
-      <p class="iletisim" data-iletisim></p>
-      <p class="soluk surum">Sürüm: 2026-12-07 22:03</p>
+  <footer class="son">
+    <div class="kap son-ic">
+      <nav aria-label="Alt menü" data-i18n-attr="aria-label:nav.alt">
+        <ul class="son-menu"><li><a href="index.html" data-i18n="nav.index">Ana sayfa</a></li> <li><a href="hakkinda.html" data-i18n="nav.hakkinda">Hakkında</a></li> <li><a href="juri.html" data-i18n="nav.juri">Jüri</a></li> <li><a href="takimlar.html" data-i18n="nav.takimlar">Takımlar</a></li> <li><a href="oduller.html" data-i18n="nav.oduller">Ödüller</a></li> <li><a href="ic.html" data-i18n="nav.giris">Giriş / Login</a></li></ul>
+      </nav>
+      <p data-i18n="alt.metin">Bu site Said Bilal Darıyemez tarafından hazırlanmıştır. Etkinliğin hakları EarthBase (Kanada) ve Mimar Sait Aynacı'ya aittir; Said Bilal Darıyemez konsorsiyum üyesidir. Öğrenci projelerinin hakları sahiplerine aittir; organizatörler projeleri sosyal medya platformlarında sunma hakkını saklı tutar.</p>
+      <p data-i18n="alt.kvkk">KVKK aydınlatma metni: Hazırlanıyor.</p>
+      <p class="yenile" data-i18n="alt.yenile" data-i18n-html>Güncel görünmüyorsa sayfayı yenile: Windows <kbd>Ctrl+Shift+R</kbd>, Mac <kbd>Cmd+Shift+R</kbd>.</p>
+      <p class="soluk surum">Sürüm: 2026-12-08 02:02</p>
     </div>
   </footer>
-  <script src="assets/js/ortak.js?v=20261207-2203"></script>
-  <script src="assets/js/yol-haritasi.js?v=20261207-2203"></script>
+  <script src="assets/js/i18n.js?v=20261208-0202"></script>
+  <script src="assets/js/auth.js?v=20261208-0202"></script>
+  <script src="assets/js/main.js?v=20261208-0202"></script>
+  <script src="assets/js/ortak.js?v=20261208-0202"></script>
+  <script src="assets/js/yol-haritasi.js?v=20261208-0202"></script>
 </body>
 </html>

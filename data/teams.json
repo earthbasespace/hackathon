@@ -1,0 +1,5 @@
+{
+  "not": "Öğrenci adı yazılmaz. Takım bilgisi gelince takimlar listesine { \"no\": 1, \"proje\": { \"tr\": \"...\", \"en\": \"...\" } } biçiminde ekle.",
+  "adet": 12,
+  "takimlar": []
+}
