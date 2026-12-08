@@ -168,8 +168,7 @@
     });
     h += '<ul class="po-notlar">' + (p.notlar || []).map(function (n) { return '<li>' + Y.esc(sec(n)) + '</li>'; }).join('') + '</ul>';
     h += '<p class="po-alt">' + yeniSekmeBag(video, t('kaynak.po-video-tamami', 'Videonun tamamı'), '', '') +
-      ' <span aria-hidden="true">·</span> ' + yeniSekmeBag(p.steam, t('kaynak.po-steam', 'Steam sayfası'), '', '') +
-      (siteIci(p.pdf) ? ' <span aria-hidden="true">·</span> ' + Y.baglanti(p.pdf, t('kaynak.po-pdf', 'Döküm (PDF, İngilizce)'), 'indir', true) : '') + '</p>';
+      ' <span aria-hidden="true">·</span> ' + yeniSekmeBag(p.steam, t('kaynak.po-steam', 'Steam sayfası'), '', '') + '</p>';
     d.querySelector('#po-govde').innerHTML = h;
   }
 
