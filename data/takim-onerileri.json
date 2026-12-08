@@ -62,6 +62,7 @@
   "k12": {
     "not": "Yalnızca toplu sayılar. Ad, telefon ve şehir-kişi eşleşmesi yok (reşit olmayan öğrenciler, KVKK).",
     "tarih": "8 Aralık 2026 sabahı itibarıyla",
+    "gorsel": "assets/img/takim-onerileri/k12/sayfa-01.webp",
     "basvuru": 11,
     "lise": 9,
     "universite": 2,

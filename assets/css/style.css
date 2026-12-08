@@ -784,8 +784,6 @@ html.menu-kilit, html.menu-kilit body { overflow: hidden; }
 .sayfa-no[aria-current="true"] { background: var(--cyan); border-color: var(--cyan); color: var(--uzay); font-weight: 700; }
 
 .k12 { margin-top: 1.5rem; max-width: 46rem; }
-.k12-sayilar { list-style: none; margin: .5rem 0; padding: 0; display: grid; gap: .35rem; }
-.k12-sayi { display: inline-block; min-width: 2ch; font-family: var(--baslik); font-stretch: 125%; font-weight: 700; font-size: 1.2rem; color: var(--cyan); }
 .k12 .not-kutu { margin: 1rem 0 0; }
 
 @media print {

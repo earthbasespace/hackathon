@@ -51,15 +51,12 @@ for yol in glob.glob("assets/js/*.js"):
     # I.t('k') ya da yerel sarmalayıcı t('k') (takim-onerileri.js)
     for m in re.finditer(r"(?:I\.|(?<![\w.]))t\('([^']+)'", open(yol, encoding="utf-8").read()):
         k = m.group(1)
-        if not k.endswith((".", "-")):
+        if not k.endswith("."):
             js_anahtar.add(k)
 # Dinamik anahtarlar (main.js: 'adim.' + id + '.baslik' vb.)
 for aid in ("giris", "takim", "faz", "teslim"):
     for son in ("baslik", "metin", "bag"):
         js_anahtar.add("adim.%s.%s" % (aid, son))
-# takim-onerileri.js: 'oneri.k12-' + katılım şekli
-for ks in ("var-olan-takima", "fikir-ve-takim", "kendi-takimini-getirir"):
-    js_anahtar.add("oneri.k12-" + ks)
 
 
 def oku(yol):

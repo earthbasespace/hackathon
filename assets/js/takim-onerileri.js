@@ -86,22 +86,19 @@
       '</article>';
   }
 
+  // K-12: tek sayfalık özet görüntüsü (adsız, telefonsuz). Gezinme yok; sayı alanları JSON'da kalır, gösterilmez.
   function k12Blok(k) {
-    if (!k) return '';
-    var ks = k.katilim_sekli || {};
-    var katilim = Object.keys(ks).map(function (a) {
-      return '<li><span class="k12-sayi">' + Y.esc(ks[a]) + '</span> ' + Y.esc(t('oneri.k12-' + a)) + '</li>';
-    }).join('');
+    if (!k || !k.gorsel || !Y.guvenliUrl(k.gorsel) || Y.disMi(k.gorsel)) return '';
     return '<section class="kart k12" aria-labelledby="k12-baslik">' +
       '<h3 id="k12-baslik">' + Y.esc(t('oneri.k12-baslik')) + '</h3>' +
-      '<p class="soluk kucuk">' + tr(k.tarih) + '</p>' +
-      '<ul class="k12-sayilar">' +
-      '<li><span class="k12-sayi">' + Y.esc(k.basvuru) + '</span> ' + Y.esc(t('oneri.k12-basvuru')) +
-      ' <span class="soluk">(' + Y.esc(t('oneri.k12-dagilim', { lise: k.lise, uni: k.universite })) + ')</span></li>' +
-      '<li><span class="k12-sayi">' + Y.esc(k.sehir_sayisi) + '</span> ' + Y.esc(t('oneri.k12-sehir')) + '</li>' +
-      '</ul>' +
-      (katilim ? '<p class="oneri-ara">' + Y.esc(t('oneri.k12-katilim')) + '</p><ul class="k12-sayilar">' + katilim + '</ul>' : '') +
-      '<p class="not-kutu" lang="tr">' + Y.fmt(k.aciklama) + '</p>' +
+      (k.tarih ? '<p class="soluk kucuk">' + tr(k.tarih) + '</p>' : '') +
+      '<div class="goruntuleyici goruntuleyici--tek">' +
+      '<div class="goruntu-cerceve">' +
+      '<img src="' + Y.esc(k.gorsel) + '" alt="' + Y.esc(t('oneri.k12-alt')) + '" width="' + GEN + '" height="' + YUK + '"' +
+      ' loading="lazy" decoding="async" draggable="false">' +
+      '<p class="yazdirma-notu">' + Y.esc(t('oneri.yazdirilamaz')) + '</p>' +
+      '</div></div>' +
+      (k.aciklama ? '<p class="not-kutu" lang="tr">' + Y.fmt(k.aciklama) + '</p>' : '') +
       '</section>';
   }
 

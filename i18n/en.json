@@ -351,11 +351,5 @@
   "oneri.alt-koord": "Proposal {no}, doctoral coordinators page",
   "oneri.yazdirilamaz": "This content cannot be printed.",
   "oneri.k12-baslik": "K-12 students",
-  "oneri.k12-basvuru": "applications",
-  "oneri.k12-dagilim": "{lise} high school, {uni} university",
-  "oneri.k12-sehir": "cities",
-  "oneri.k12-katilim": "How they want to take part",
-  "oneri.k12-var-olan-takima": "want to join an existing team",
-  "oneri.k12-fikir-ve-takim": "want to take part with their own idea and team",
-  "oneri.k12-kendi-takimini-getirir": "bring their own team"
+  "oneri.k12-alt": "K-12 students summary page"
 }
