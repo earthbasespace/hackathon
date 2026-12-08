@@ -35,7 +35,7 @@
   "nav.juri": "Jury",
   "nav.takimlar": "Teams",
   "nav.oduller": "Awards",
-  "nav.giris": "Giriş / Login",
+  "nav.giris": "<span lang=\"tr\">Giriş</span> / <span lang=\"en\">Login</span>",
   "alt.metin": "This site was prepared by Said Bilal Darıyemez. The event rights belong to EarthBase (Canada) and Architect Sait Aynacı; Said Bilal Darıyemez is a consortium member. Student projects belong to their authors; the organizers reserve the right to present the projects on social media platforms.",
   "alt.kvkk": "Privacy notice (KVKK): Coming soon.",
   "alt.yenile": "Not up to date? Hard refresh: Windows <kbd>Ctrl+Shift+R</kbd>, Mac <kbd>Cmd+Shift+R</kbd>.",
@@ -114,7 +114,6 @@
   "index.afis1": "NATIONAL LUNAR BASE",
   "index.afis2": "HACKATHON",
   "index.afis3": "DESIGN CHALLENGE",
-  "index.afis4": "MİLLİ AY ÜSSÜ HACKATHON TASARIM YARIŞMASI",
   "index.nedir.etiket": "What is it?",
   "index.nedir.baslik": "Design a lunar base. Simulate it.",
   "index.nedir.metin": "Undergraduate and graduate students design a lunar base in teams. The design becomes a browser-based 3D simulation built on NASA data.",
@@ -325,5 +324,7 @@
   "cip.yakinda": "Later",
   "site.kisa-ad": "National Lunar Base Hackathon",
   "takvim.google": "Add to Google Calendar",
-  "takvim.ics": "Download .ics"
+  "takvim.ics": "Download .ics",
+  "index.slogan": "INNOVATE. BUILD. CONQUER.",
+  "index.tarih": "DECEMBER 15<sup>th</sup>–26<sup>th</sup>, 2026"
 }

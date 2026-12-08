@@ -7,19 +7,34 @@
 Tam metin: [LICENSE](./LICENSE) (kaynağı `data/site.json` → `telif`).
 <!-- /telif -->
 
-**Siteyi aç:** [https://earthbasespace.github.io/hackathon/](https://earthbasespace.github.io/hackathon/)
+**Siteyi aç:** [https://earthbasespace.github.io/milliayussu/](https://earthbasespace.github.io/milliayussu/)
+(Repo yeniden adlandırılana kadar site eski adreste, `/hackathon/` altında yayında kalır.)
 
 Lisans ve lisansüstü öğrencilerin NASA verisine dayanan, tarayıcıda çalışan 3D bir Ay üssü simülasyonu tasarladığı yarışmanın statik sitesi. TR/EN.
 
 ## Yapı
 
 - Herkese açık: `index.html`, `hakkinda.html`, `juri.html`, `takimlar.html`, `oduller.html`
-- İç katman (`ic.html` merkez): Brief (`gorev`, `nihai-sonuc`, `degerlendirme`, `teslim`, `takvim`, `takim-rolleri`), `adimlar`, Kaynaklar (`kaynaklar`, `vaka-analizleri`), Eğitimler (`yol-haritasi`), `ic-takimlar`, Referanslar (`referanslar`, `referanslar-yazilimlar`, `referanslar-ajanslar`, `referanslar-vaka`)
+- İç katman (`ic.html` merkez), menü sırası: Brief (`gorev`), Kaynaklar (`kaynaklar`, `vaka-analizleri`), Takımlar (`ic-takimlar`), `adimlar`, `takvim`, `teslim`, `degerlendirme`, `takim-rolleri`, Eğitimler (`yol-haritasi`), Referanslar (`referanslar`, `referanslar-yazilimlar`, `referanslar-ajanslar`, `referanslar-vaka`). `nihai-sonuc.html` Brief'e yönlendirir.
 - `assets/css/style.css`, `assets/js/` (`i18n.js`, `main.js`, `auth.js`, `calendar.js`; eski sayfa betikleri `ortak.js`, `gorev.js`, `kaynaklar.js`, `yol-haritasi.js`)
 - `i18n/tr.json`, `i18n/en.json` — sözlükler; HTML'de `data-i18n="anahtar"`
 - `data/` — `site.json` (görev metni, telif), `phases.json` (fazlar), `kaynaklar.json`, `events.json` (takvim), `teams.json`, `people.json`, `links.json` (kurumlar, `form_url`)
 - `assets/fonts/` — Saira ve Inter (SIL OFL), yerelde barındırılır
 - `kit/` — başlangıç kiti (5 dosya + `baslangic-kiti.zip`)
+
+## Adres ve alan adı
+
+Site hiçbir yola bağlı değildir: tüm bağlantılar, görseller, fontlar, CSS, JS, `data/` ve `i18n/` yolları görelidir.
+Bu yüzden `/hackathon/`, `/milliayussu/` ya da bir özel alan adının kökünde aynen çalışır.
+
+Mutlak adres gereken tek yerler (canonical, `og:url`, takvim `.ics` ve Google Takvim bağlantılarındaki sayfa adresi)
+tek bir yerden okunur: `data/site.json` → `site.site_url` (sonu `/` ile biter). Şimdiki değer: `https://earthbasespace.github.io/milliayussu/`.
+Adres değişirse yalnızca bu değeri güncelle, sonra `python3 tools/kabuk-esitle.py` ve `sh tools/stamp-version.sh` çalıştır.
+
+**Repoyu yeniden adlandırma (elle yapılır):** GitHub'da repo sayfası → Settings → General → Repository name: `milliayussu` → Rename.
+GitHub Pages adresi `https://earthbasespace.github.io/milliayussu/` olur. Eski `/hackathon/` adresleri Pages tarafından yönlendirilmez;
+paylaşılmış bağlantılar varsa duyur. Yerel klonlarda uzak adresi yeni adla güncelle (`git remote set-url <uzak> <yeni adres>`).
+Özel alan adı gelirse: Settings → Pages → Custom domain; ardından `site_url` değerini yeni adresle değiştir.
 
 ## Araçlar
 

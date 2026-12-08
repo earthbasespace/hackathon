@@ -41,20 +41,41 @@
   }
 
   /* ---------- Menü ---------- */
+  /* Herkese açık sitede #ana-menu, iç sayfalarda #ic-acilir (1100 px ve altı).
+     Esc ve dışarı tıklama kapatır; açıkken odak listeye geçer, sayfa kaydırması kilitlenir. */
   var menuDugme = document.querySelector('.menu-dugme');
-  var nav = document.getElementById('ana-menu');
+  var nav = menuDugme && document.getElementById(menuDugme.getAttribute('aria-controls'));
   if (menuDugme && nav) {
-    menuDugme.addEventListener('click', function () {
-      var acik = nav.classList.toggle('acik');
-      menuDugme.setAttribute('aria-expanded', acik ? 'true' : 'false');
-    });
+    var genis = window.matchMedia(document.querySelector('.bas--ic') ? '(min-width: 1101px)' : '(min-width: 1100px)');
+    var menuAcik = function () { return nav.classList.contains('acik'); };
+    var menuKapat = function (odakDon) {
+      if (!menuAcik()) return;
+      nav.classList.remove('acik');
+      menuDugme.setAttribute('aria-expanded', 'false');
+      document.documentElement.classList.remove('menu-kilit');
+      if (odakDon) menuDugme.focus();
+    };
+    var menuAc = function () {
+      nav.classList.add('acik');
+      menuDugme.setAttribute('aria-expanded', 'true');
+      document.documentElement.classList.add('menu-kilit');
+      var hedef = nav.querySelector('[aria-current="page"]') || nav.querySelector('a');
+      if (hedef) hedef.focus({ preventScroll: true });
+      if (hedef && hedef.scrollIntoView) hedef.scrollIntoView({ block: 'nearest' });
+    };
+    menuDugme.addEventListener('click', function () { if (menuAcik()) menuKapat(false); else menuAc(); });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && nav.classList.contains('acik')) {
-        nav.classList.remove('acik');
-        menuDugme.setAttribute('aria-expanded', 'false');
-        menuDugme.focus();
-      }
+      if (e.key === 'Escape' && menuAcik()) { e.preventDefault(); menuKapat(true); }
     });
+    document.addEventListener('click', function (e) {
+      if (menuAcik() && !nav.contains(e.target) && !menuDugme.contains(e.target)) menuKapat(false);
+    });
+    /* Odak listeden çıkarsa (Tab ile) menü kapanır. */
+    nav.addEventListener('focusout', function (e) {
+      if (menuAcik() && e.relatedTarget && !nav.contains(e.relatedTarget) && e.relatedTarget !== menuDugme) menuKapat(false);
+    });
+    var genisDegisti = function () { if (genis.matches) menuKapat(false); };
+    if (genis.addEventListener) genis.addEventListener('change', genisDegisti); else genis.addListener(genisDegisti);
   }
 
   /* ---------- İç menü: aktif sekme görünür alana kaysın ---------- */
@@ -211,9 +232,9 @@
     takimlariCiz();
   }
 
-  if (document.querySelector('[data-kisiler]')) veri('data/people.json').then(function (d) { kisiVerisi = d; kisileriCiz(); }).catch(function (e) { console.warn(e.message); });
-  if (document.querySelector('[data-kurumlar],[data-form-dugme]')) veri('data/links.json').then(function (d) { kurumVerisi = d; kurumlariCiz(); }).catch(function (e) { console.warn(e.message); });
-  if (document.querySelector('[data-takimlar]')) veri('data/teams.json').then(function (d) { takimVerisi = d; takimlariCiz(); }).catch(function (e) { console.warn(e.message); });
+  if (document.querySelector('[data-kisiler]')) veri('data/people.json').then(function (d) { kisiVerisi = d; return I.hazir; }).then(kisileriCiz).catch(function (e) { console.warn(e.message); });
+  if (document.querySelector('[data-kurumlar],[data-form-dugme]')) veri('data/links.json').then(function (d) { kurumVerisi = d; return I.hazir; }).then(kurumlariCiz).catch(function (e) { console.warn(e.message); });
+  if (document.querySelector('[data-takimlar]')) veri('data/teams.json').then(function (d) { takimVerisi = d; return I.hazir; }).then(takimlariCiz).catch(function (e) { console.warn(e.message); });
 
   document.addEventListener('dil-degisti', hepsiniCiz);
   (I.hazir || Promise.resolve()).then(hepsiniCiz);

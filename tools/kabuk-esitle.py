@@ -10,8 +10,11 @@ Kullanım:  python3 tools/kabuk-esitle.py
 import os
 import re
 import sys
+import json
 
 KOK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+# Mutlak adresin tek kaynağı: data/site.json → site.site_url (sonu "/" ile biter).
+SITE_URL = json.load(open(os.path.join(KOK, "data", "site.json"), encoding="utf-8"))["site"]["site_url"]
 SITE_TR = "Millî Ay Üssü Hackathon Tasarım Yarışması"
 ACIKLAMA_TR = ("Millî Ay Üssü Hackathon Tasarım Yarışması: lisans ve lisansüstü öğrenciler, "
                "NASA verisine dayanan, tarayıcıda çalışan 3D bir Ay üssü simülasyonu tasarlar.")
@@ -73,9 +76,20 @@ DIL = """      <div class="dil" role="group" aria-label="Dil / Language">
       </div>"""
 
 
+GIRIS_HTML = '<span lang="tr">Giriş</span> / <span lang="en">Login</span>'
+
+
+def menu_dugme(hedef):
+    return ('<button type="button" class="menu-dugme" aria-expanded="false" aria-controls="%s">'
+            '<svg class="ikon" aria-hidden="true" focusable="false"><use href="assets/img/ikonlar.svg#liste"></use></svg>'
+            '<span data-i18n="nav.menu">Menü</span></button>' % hedef)
+
+
 def li(hedef, anahtar, etiket, aktif, sinif=""):
     cur = ' aria-current="page"' if aktif else ""
     c = ' class="%s"' % sinif if sinif else ""
+    if anahtar == "nav.giris":   # büyük harfe çevrilince "LOGİN" olmasın: her sözcük kendi dilinde
+        return '        <li><a href="%s.html"%s%s data-i18n="%s" data-i18n-html>%s</a></li>' % (hedef, c, cur, anahtar, GIRIS_HTML)
     return '        <li><a href="%s.html"%s%s data-i18n="%s">%s</a></li>' % (hedef, c, cur, anahtar, etiket)
 
 
@@ -92,12 +106,15 @@ def ust(sid, katman, aktif):
         </ul>
       </nav>
 %s
-      <button type="button" class="menu-dugme" aria-expanded="false" aria-controls="ana-menu" data-i18n="nav.menu">Menü</button>
+      %s
     </div>
   </header>
-""" % (LOGO, "\n".join(satir), DIL)
+""" % (LOGO, "\n".join(satir), DIL, menu_dugme("ana-menu"))
     sekmeler = [li(h, k, e, h == aktif) for h, k, e in MENU_IC]
     merkez_cur = ' aria-current="page"' if sid == "ic" else ""
+    acilir = ([li("ic", "nav.ic", "Merkez", sid == "ic")]
+              + [li(h, k, e, h == aktif) for h, k, e in MENU_IC]
+              + [li("index", "nav.dis-site", "Herkese açık site", False, sinif="nav-giris")])
     return """  <header class="bas bas--ic">
     <div class="kap bas-ic">
       <a class="logo" href="ic.html">%s</a>
@@ -106,6 +123,7 @@ def ust(sid, katman, aktif):
         <a class="ust-bag" href="index.html" data-i18n="nav.dis-site">Herkese açık site</a>
       </div>
 %s
+      %s
     </div>
     <nav class="ic-menu" aria-label="İç menü" data-i18n-attr="aria-label:nav.ic-menu">
       <div class="kap">
@@ -114,8 +132,15 @@ def ust(sid, katman, aktif):
         </ul>
       </div>
     </nav>
+    <nav class="ic-acilir" id="ic-acilir" aria-label="İç menü" data-i18n-attr="aria-label:nav.ic-menu">
+      <div class="kap">
+        <ul class="nav-liste">
+%s
+        </ul>
+      </div>
+    </nav>
   </header>
-""" % (LOGO, merkez_cur, DIL, "\n".join(sekmeler))
+""" % (LOGO, merkez_cur, DIL, menu_dugme("ic-acilir"), "\n".join(sekmeler), "\n".join(acilir))
 
 
 def serit(sid, aktif):
@@ -157,7 +182,7 @@ def alt():
     return """  <footer class="son">
     <div class="kap son-ic">
       <nav aria-label="Alt menü" data-i18n-attr="aria-label:nav.alt">
-        <ul class="son-menu">%s <li><a href="ic.html" data-i18n="nav.giris">Giriş / Login</a></li></ul>
+        <ul class="son-menu">%s <li><a href="ic.html" data-i18n="nav.giris" data-i18n-html><span lang="tr">Giriş</span> / <span lang="en">Login</span></a></li></ul>
       </nav>
       <p data-i18n="alt.metin">Bu site Said Bilal Darıyemez tarafından hazırlanmıştır. Etkinliğin hakları EarthBase (Kanada) ve Mimar Sait Aynacı'ya aittir; Said Bilal Darıyemez konsorsiyum üyesidir. Öğrenci projelerinin hakları sahiplerine aittir; organizatörler projeleri sosyal medya platformlarında sunma hakkını saklı tutar.</p>
       <p data-i18n="alt.kvkk">KVKK aydınlatma metni: Hazırlanıyor.</p>
@@ -190,8 +215,11 @@ def sayfa_yaz(sid):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="baslik.%(sid)s">%(tam)s</title>
   <meta name="description" content="%(acik)s" data-i18n-attr="content:meta.aciklama">
-  <meta property="og:title" content="%(site)s">
-  <meta property="og:description" content="%(acik)s">
+  <meta property="og:title" content="%(tam)s" data-i18n-attr="content:baslik.%(sid)s">
+  <meta property="og:description" content="%(acik)s" data-i18n-attr="content:meta.aciklama">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="%(url)s">
+  <link rel="canonical" href="%(url)s">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#04070c">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -208,7 +236,7 @@ def sayfa_yaz(sid):
 </body>
 </html>
 """ % {
-        "sid": sid, "tam": tam_baslik, "acik": ACIKLAMA_TR, "site": SITE_TR, "v": v, "katman": katman,
+        "sid": sid, "tam": tam_baslik, "url": SITE_URL + ("" if sid == "index" else sid + ".html"), "acik": ACIKLAMA_TR, "site": SITE_TR, "v": v, "katman": katman,
         "arka": arka(sid), "ust": ust(sid, katman, grup), "serit": serit(sid, grup), "icerik": icerik,
         "alt": alt().replace("{{SURUM}}", surum), "betik": betik_html,
     }

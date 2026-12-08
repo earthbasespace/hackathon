@@ -92,10 +92,6 @@ a:hover { color: var(--cyan-acik); }
     linear-gradient(90deg, rgba(3, 6, 10, .94) 0%, rgba(3, 6, 10, .8) 32%, rgba(3, 6, 10, .25) 62%, rgba(3, 6, 10, 0) 80%),
     linear-gradient(0deg, rgba(3, 6, 10, .9) 0%, rgba(3, 6, 10, 0) 30%);
 }
-@media (max-width: 767px) {
-  .arka--sahne .arka-medya { object-position: 68% 50%; }
-  .arka--sahne::after { background: linear-gradient(180deg, rgba(3, 6, 10, .55) 0%, rgba(3, 6, 10, .82) 45%, rgba(3, 6, 10, .95) 100%); }
-}
 
 /* ---------- Üst bölüm ---------- */
 .bas { position: sticky; top: 0; z-index: 20; background: rgba(4, 7, 12, .82); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--cizgi); }
@@ -229,14 +225,12 @@ a.kart:hover, .kart-link:hover { border-color: var(--cizgi-guclu); color: inheri
   text-shadow: 0 0 10px rgba(95, 227, 255, .75), 0 0 28px rgba(95, 227, 255, .45); }
 .afis-hack { font-size: clamp(2.5rem, 9.6vw, 6.4rem); font-weight: 800; color: #fff; text-shadow: 0 0 18px rgba(95, 227, 255, .4), 0 0 2px rgba(255, 255, 255, .8); }
 .afis-tasarim { font-size: clamp(1.4rem, 4.6vw, 3.05rem); font-weight: 700; color: #fff; margin-top: .1em; }
-.afis-en { font-size: clamp(.82rem, 2.3vw, 1.45rem); font-weight: 500; color: var(--cyan); letter-spacing: .05em; margin-top: .45em; }
 @keyframes parla {
   from { text-shadow: 0 0 8px rgba(95, 227, 255, .6), 0 0 22px rgba(95, 227, 255, .3); }
   to { text-shadow: 0 0 14px rgba(95, 227, 255, .95), 0 0 40px rgba(95, 227, 255, .55); }
 }
 .slogan { font-family: var(--baslik); font-stretch: 118%; font-weight: 700; text-transform: uppercase; font-size: clamp(1.05rem, 3.1vw, 2rem); line-height: 1.2; margin: 0 0 .35rem; color: #fff; }
 .afis-tarih { font-family: var(--baslik); font-stretch: 112%; font-weight: 700; font-size: clamp(.95rem, 2.5vw, 1.45rem); margin: .9rem 0 2rem; color: #fff; }
-.afis-tarih span { font-weight: 500; font-size: .82em; color: var(--metin); }
 .afis .dugme { min-width: 14rem; font-size: 1rem; box-shadow: 0 0 18px rgba(95, 227, 255, .3); }
 
 /* Adım kartları */
@@ -653,7 +647,7 @@ thead th { background: var(--panel-koyu); }
 .afis-tarih sup { font-size: .55em; }
 .sahne-alti { position: relative; background: linear-gradient(180deg, rgba(3, 6, 10, .55) 0, rgba(3, 6, 10, .9) 12rem); padding: 1px 0 3rem; }
 .sahne-alti .bolum-blok:first-child { margin-top: 2.5rem; }
-.cip--metin { background: var(--panel-koyu); }
+.cip--metin { background: var(--panel-koyu); white-space: normal; max-width: 100%; text-align: left; }
 .bas-ic { flex-wrap: wrap; }
 .logo { min-width: 0; }
 @media (max-width: 479px) {
@@ -663,10 +657,6 @@ thead th { background: var(--panel-koyu); }
   .logo img { width: 26px; height: 26px; }
   .dil-dugme { min-width: 38px; padding: .3rem .45rem; }
   .menu-dugme { padding: .3rem .55rem; }
-}
-@media (max-width: 767px) {
-  .arka--sahne::after { background: linear-gradient(180deg, rgba(3, 6, 10, .3) 0%, rgba(3, 6, 10, .6) 35%, rgba(3, 6, 10, .92) 70%, rgba(3, 6, 10, .97) 100%); }
-  .giris-sahne { align-items: flex-end; }
 }
 @media (min-width: 760px) { .olay { grid-template-columns: 11rem 1fr auto; } }
 @media (max-width: 479px) {
@@ -706,3 +696,53 @@ thead th { background: var(--panel-koyu); }
 .ayrintilar > summary { cursor: pointer; padding: 1rem 0; font-family: var(--baslik); font-stretch: 115%; font-weight: 700; font-size: 1.15rem; text-transform: uppercase; letter-spacing: .04em; }
 .ayrintilar[open] > summary { border-bottom: 1px solid var(--cizgi); margin-bottom: 1rem; }
 .ayrintilar[open] { padding-bottom: 1rem; }
+
+/* ---------- Menü düğmesi (ikon + yazı) ve açılır liste; iç sayfalarda 1100 px ve altı ---------- */
+.menu-dugme .ikon { width: 1.15em; height: 1.15em; }
+html.menu-kilit, html.menu-kilit body { overflow: hidden; }
+.js .nav.acik, .js .ic-acilir.acik { max-height: calc(100svh - var(--ust-yuk)); overflow-y: auto; overscroll-behavior: contain; }
+.ic-acilir { display: none; border-top: 1px solid var(--cizgi); }
+.js .ic-acilir.acik { display: block; }
+.ic-acilir .nav-liste { padding-top: .5rem; }
+@media (max-width: 1100px) {
+  .js .bas--ic .ust-baglar, .js .bas--ic .ic-menu, .js .bas--ic .logo-ad { display: none; }
+  .js .bas--ic .logo { margin-right: auto; }
+}
+@media (max-width: 1100px) {
+  .js .bas--ic .menu-dugme { display: inline-flex; }
+}
+@media (min-width: 1101px) {
+  .ic-acilir, .js .ic-acilir.acik, .js .bas--ic .menu-dugme { display: none; }
+}
+
+/* ---------- Mobil görseller ----------
+   Açılış (768 px ve altı): afişin dikey düzeni. Başlık üstte, ortada metin yok (astronot ve üs görünür),
+   altta slogan, tarih ve düğme. Degrade yalnız üstte ve altta. */
+@media (max-width: 768px) {
+  .arka--sahne .arka-medya { top: var(--ust-yuk); height: calc(100% - var(--ust-yuk)); object-position: 61% 50%; transform: none; }
+  .arka--sahne::after {
+    background:
+      linear-gradient(180deg, rgba(3, 6, 10, .88) 0%, rgba(3, 6, 10, .55) 18%, rgba(3, 6, 10, 0) 34%),
+      linear-gradient(0deg, rgba(3, 6, 10, .95) 0%, rgba(3, 6, 10, .7) 20%, rgba(3, 6, 10, 0) 40%);
+  }
+  .giris-sahne { height: calc(100svh - var(--ust-yuk)); min-height: 30rem; align-items: stretch; padding: 1.1rem 0 1.6rem; }
+  .giris-sahne .kap { display: flex; width: 100%; }
+  .afis { display: flex; flex-direction: column; align-items: center; text-align: center; width: 100%; max-width: none; }
+  .afis h1 { margin: 0 auto auto; }
+  .afis-milli { font-size: clamp(1.7rem, 8.4vw, 3.4rem); }
+  .afis-hack { font-size: clamp(2.2rem, 11.5vw, 4.6rem); }
+  .afis-tasarim { font-size: clamp(1.2rem, 5.6vw, 2.3rem); }
+  .slogan { font-size: clamp(1rem, 4.6vw, 1.6rem); }
+  .afis-tarih { margin: .4rem 0 1.1rem; font-size: clamp(.9rem, 3.8vw, 1.3rem); }
+  .afis .dugme { min-width: 12rem; }
+  .cizgili { display: none; }
+  html[lang="en"] .afis-milli { font-size: clamp(1.25rem, 6.3vw, 2.9rem); }
+  html[lang="en"] .afis-tasarim { font-size: clamp(1.1rem, 5.4vw, 2.3rem); }
+}
+/* İç ve diğer sayfalar (dikey ekran ve 1100 px altı): görselin sağındaki Dünya üst sağda görünsün; üstte katman hafif. */
+@media (max-width: 1099px) and (max-aspect-ratio: 1/1) {
+  .arka:not(.arka--sahne) .arka-medya { top: var(--ust-yuk); height: calc(100% - var(--ust-yuk)); object-position: 70% 0; transform: none; }
+  .arka:not(.arka--sahne)::after {
+    background: linear-gradient(180deg, rgba(3, 6, 10, .3) 0%, rgba(3, 6, 10, .45) 22%, rgba(3, 6, 10, .76) 42%, rgba(3, 6, 10, .8) 100%);
+  }
+}
