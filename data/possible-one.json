@@ -1,0 +1,251 @@
+{
+  "not": "Possible One: Lunar Industries pop-up tablosu (kaynaklar.html, esin kaynakları). Dakikalar ObsidianAnt videosunun otomatik transkriptinden anahtar kelimeyle eşleştirildi; yaklaşıktır. Uydurma dakika ekleme.",
+  "baslik": "Possible One: Lunar Industries",
+  "video": {
+    "kimlik": "-pNFXAIcpyQ",
+    "url": "https://www.youtube.com/watch?v=-pNFXAIcpyQ"
+  },
+  "steam": "https://store.steampowered.com/app/2276770/Possible_One_Lunar_Industries/",
+  "pdf": "assets/dosyalar/possible-one-breakdown.pdf",
+  "notlar": [
+    {
+      "tr": "Dakikalar yaklaşıktır: videonun otomatik transkriptinden anahtar kelimeyle eşleştirildi.",
+      "en": "Times are approximate: matched by keyword in the video's automatic transcript."
+    },
+    {
+      "tr": "Video: ObsidianAnt, 38 dk, 24 Şubat 2026. Upstairs Games sponsorlu ön sürüm demosu; Early Access sürümünden farklı olabilir.",
+      "en": "Video: ObsidianAnt, 38 min, 24 February 2026. A pre-release demo sponsored by Upstairs Games; it may differ from the Early Access version."
+    },
+    {
+      "tr": "Kaynak: Sait hoca'nın paylaştığı özet.",
+      "en": "Source: a summary shared by our instructor Sait."
+    }
+  ],
+  "kategoriler": [
+    {
+      "id": "sistem",
+      "baslik": {
+        "tr": "Sistem / Nasıl çalışır",
+        "en": "System / How it works"
+      },
+      "satirlar": [
+        {
+          "oge": {
+            "tr": "Ekip",
+            "en": "Crew"
+          },
+          "aciklama": {
+            "tr": "Meslekler: tamirci, mühendis, bilim insanı. Doğru meslek atanmalı. Demoda kadro sınırı sekiz, yataklar sınırlı.",
+            "en": "Trades: mechanic, engineer, scientist. The right trade must be assigned. Demo roster cap is eight; beds are limited."
+          },
+          "saniye": 1680
+        },
+        {
+          "oge": {
+            "tr": "Isı",
+            "en": "Thermal"
+          },
+          "aciklama": {
+            "tr": "Atmosfer yok, ısı birikir. %46 aşırı ısınmada keşif istasyonu ve su rafinerisi, soğutma kurulup görevlendirilene kadar kapanır.",
+            "en": "No atmosphere, so heat builds. At 46% overheating, the scout bay and water refinery shut down until cooling is built and staffed."
+          },
+          "saniye": 1528
+        },
+        {
+          "oge": {
+            "tr": "Hayatta kalma",
+            "en": "Survival"
+          },
+          "aciklama": {
+            "tr": "Radyasyon ve düşük yerçekimi etkileri, stres, kazalar, revir ziyaretleri.",
+            "en": "Radiation and low-gravity effects, stress, accidents, infirmary visits."
+          },
+          "saniye": 2227,
+          "steam": true
+        },
+        {
+          "oge": {
+            "tr": "İkmal",
+            "en": "Supply"
+          },
+          "aciklama": {
+            "tr": "Dünya'dan gelen teslimatların kargo ağırlık sınırı var; yiyecek ağır, depo hızla dolar. Elektronik, makine, metal ve işlenmiş cevher yerinde üretilebilir.",
+            "en": "Earth deliveries have a cargo weight limit; food is heavy, storage fills fast. Electronics, machinery, metals and processed ore can be made on site."
+          },
+          "saniye": 404
+        },
+        {
+          "oge": {
+            "tr": "Fonlama",
+            "en": "Funding"
+          },
+          "aciklama": {
+            "tr": "Yönetim kurulu fonu keser; madencilik geliri çok düşükse koloniyi kapatabilir.",
+            "en": "The board cuts funding and can shut the colony down if mining income is too low."
+          },
+          "saniye": 2243,
+          "steam": true
+        }
+      ]
+    },
+    {
+      "id": "tur",
+      "baslik": {
+        "tr": "Tür / Örnekler",
+        "en": "Type / Examples"
+      },
+      "satirlar": [
+        {
+          "oge": {
+            "tr": "İlk hedefler",
+            "en": "Early objectives"
+          },
+          "aciklama": {
+            "tr": "Su düğümünü incele, keşif istasyonu, habitat ve araç park alanı kur, su üretimini başlat, maden sahası yerleştir, sanayi seviye ikiye ulaş.",
+            "en": "Survey a water node, build a scout bay, habitat and vehicle parking, establish water production, place a mining site, reach industry level two."
+          },
+          "saniye": 558
+        },
+        {
+          "oge": {
+            "tr": "Anomaliler",
+            "en": "Anomalies"
+          },
+          "aciklama": {
+            "tr": "Ay girdabı gibi seçimler: itibar ve keşif puanı ile özel veri hakları arasında takas.",
+            "en": "Choices such as a lunar swirl: trade reputation and discovery points against exclusive data rights."
+          },
+          "saniye": 1170
+        },
+        {
+          "oge": {
+            "tr": "Grup sözleşmeleri",
+            "en": "Faction contracts"
+          },
+          "aciklama": {
+            "tr": "Pan-Pacific Cooperative'in Verdian Üssü taban plakaları için metal ister; Port Meridian su ister.",
+            "en": "Pan-Pacific Cooperative's Verdian Outpost needs metals for base plates; Port Meridian needs water."
+          },
+          "saniye": 1857
+        }
+      ]
+    },
+    {
+      "id": "kategori",
+      "baslik": {
+        "tr": "Kategori / Yapılar",
+        "en": "Category / Structures"
+      },
+      "satirlar": [
+        {
+          "oge": {
+            "tr": "Enerji",
+            "en": "Power"
+          },
+          "aciklama": {
+            "tr": "Mikro reaktör, elektrik rölesi, batarya.",
+            "en": "Micro reactor, electrical relay, battery."
+          },
+          "saniye": 283
+        },
+        {
+          "oge": {
+            "tr": "Aydınlatma ve menzil",
+            "en": "Lighting and range"
+          },
+          "aciklama": {
+            "tr": "Taşınabilir menzil genişletici; enerji gerektirir.",
+            "en": "Portable range extender; needs power."
+          },
+          "saniye": 232
+        },
+        {
+          "oge": {
+            "tr": "Barınma",
+            "en": "Habitation"
+          },
+          "aciklama": {
+            "tr": "Yatak bölmeli habitat, koridorlar, yemekhane, sera, revir.",
+            "en": "Habitat with sleeping pods, corridors, cafeteria, greenhouse, infirmary."
+          },
+          "saniye": 1771
+        },
+        {
+          "oge": {
+            "tr": "Lojistik",
+            "en": "Logistics"
+          },
+          "aciklama": {
+            "tr": "İniş pisti, yollar, görünüşe göre indüksiyonla şarj eden araç parkı, keşif istasyonu, küçük kargo ve sıvı deposu.",
+            "en": "Landing pad, roads, vehicle parking with apparent induction charging, scout bay, small cargo and liquid storage."
+          },
+          "saniye": 342
+        },
+        {
+          "oge": {
+            "tr": "Sanayi",
+            "en": "Industry"
+          },
+          "aciklama": {
+            "tr": "Su rafinerisi, maden sahası, merkez hub, radyatörlü soğutma sistemi.",
+            "en": "Water refinery, mining site, central hub, cooling system with radiators."
+          },
+          "saniye": 1332
+        },
+        {
+          "oge": {
+            "tr": "Araçlar ve makineler",
+            "en": "Vehicles and machines"
+          },
+          "aciklama": {
+            "tr": "Buggy ve keşif araçları, dozer, forklift, mobil 3D yazıcı, tarayıcı, ekskavatör, kamyon.",
+            "en": "Buggy and scout rovers, dozer, forklift, mobile 3D printer, scanner, excavator, truck."
+          },
+          "saniye": 1267
+        }
+      ]
+    },
+    {
+      "id": "oge",
+      "baslik": {
+        "tr": "Öğe / Ayrıntı",
+        "en": "Element / Detail"
+      },
+      "satirlar": [
+        {
+          "oge": {
+            "tr": "Konum",
+            "en": "Location"
+          },
+          "aciklama": {
+            "tr": "Shackleton Krateri, kalıcı karanlık, büyük olasılıkla su buzu.",
+            "en": "Shackleton Crater, permanently dark, likely water ice."
+          },
+          "saniye": 72
+        },
+        {
+          "oge": {
+            "tr": "Bölgeler",
+            "en": "Regions"
+          },
+          "aciklama": {
+            "tr": "Beş bölge, keşifle açılır; genişleme veya yeni üs mümkün.",
+            "en": "Five regions, explored by scouting; expansion or new bases possible."
+          },
+          "saniye": 136
+        },
+        {
+          "oge": {
+            "tr": "Arazi",
+            "en": "Terrain"
+          },
+          "aciklama": {
+            "tr": "Regolit temizlenmeli; dozer küçük kayaları halleder, büyük bloklar başka yöntem ister.",
+            "en": "Regolith must be cleared; the dozer handles small rocks, large blocks need other means."
+          },
+          "saniye": 168
+        }
+      ]
+    }
+  ]
+}

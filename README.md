@@ -51,6 +51,7 @@ gibi bir alt yolda yayındayken arama motorları bu dosyaya bakmaz (özel alan a
 ## Dış bağımlılıklar
 
 - Örnek oyun Tarla Nöbeti (`oyunlar/tarla-nobeti/index.html`) internet ister: three.js'i CDN'den, veriyi NASA POWER, NASA GIBS ve Open-Meteo'dan çeker. Ay Üssü Komutanı önizleme videosu `assets/video/ay-ussu-komutani.mp4` (yaklaşık 8,7 MB), posteri `assets/img/ornek-ay-ussu-komutani-poster.jpg`.
+- Kaynaklar > Esin kaynağı: Possible One ve Surviving Mars: Relaunched kartlarının görseli YouTube video küçük resmidir (`img.youtube.com`, dış bağlantı; mağaza görselleri kopyalanmaz). Possible One pop-up tablosu (`data/possible-one.json`) YouTube'a dakikalı bağlantı verir. İndirilebilir derlemeler (Perplexity, İngilizce): `assets/dosyalar/`.
 
 ## Araçlar
 

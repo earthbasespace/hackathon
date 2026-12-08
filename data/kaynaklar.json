@@ -78,8 +78,154 @@
     {
       "id": "esin",
       "kod": "B",
-      "baslik": "Esin kaynağı",
+      "baslik": {
+        "tr": "Esin kaynağı",
+        "en": "Inspiration"
+      },
       "kartlar": [
+        {
+          "id": "possible-one",
+          "ad": "Possible One: Lunar Industries",
+          "ne_ise_yarar": {
+            "tr": "Gerçek teknolojilere dayanan bir Ay kolonisi yönetim oyunu: madencilik, Dünya'ya sevkiyat, barınma, gıda ve mürettebat psikolojisi.",
+            "en": "A lunar colony management game based on real technology: mining, shipping to Earth, housing, food and crew psychology."
+          },
+          "oyunda": {
+            "tr": "Mürettebat psikolojisi, radyasyon tehdidi, kurul baskısı. Modül, koridor, enerji ve ısı bağlantı mantığı bize en yakın.",
+            "en": "Crew psychology, radiation threat, board pressure. Its module, corridor, power and heat logic is the closest to ours."
+          },
+          "ozet": {
+            "tr": "Upstairs Games · Erken Erişim: 22 Mayıs 2026 · 24,99 USD · Tam sürüm hedefi: 2027 ilk çeyrek · Steam yorumları: karışık",
+            "en": "Upstairs Games · Early Access: 22 May 2026 · USD 24.99 · Full release target: Q1 2027 · Steam reviews: mixed"
+          },
+          "kaynak": {
+            "tr": "Kaynak: Sait hoca'nın paylaştığı özet.",
+            "en": "Source: a summary shared by our instructor Sait."
+          },
+          "popup": "data/possible-one.json",
+          "gorsel": "https://img.youtube.com/vi/-pNFXAIcpyQ/hqdefault.jpg",
+          "gorsel_alt": {
+            "tr": "ObsidianAnt'in Possible One videosunun küçük resmi",
+            "en": "Thumbnail of ObsidianAnt's Possible One video"
+          },
+          "url": "https://store.steampowered.com/app/2276770/Possible_One_Lunar_Industries/",
+          "url_metni": {
+            "tr": "Steam sayfası",
+            "en": "Steam page"
+          },
+          "ek_baglantilar": [
+            {
+              "url": "assets/dosyalar/possible-one-breakdown.pdf",
+              "metin": {
+                "tr": "Döküm (PDF, İngilizce)",
+                "en": "Breakdown (PDF)"
+              },
+              "indir": true
+            }
+          ]
+        },
+        {
+          "ad": "Surviving Mars: Relaunched",
+          "ne_ise_yarar": {
+            "tr": "En bilinen Mars koloni kurma oyununun yenilenmiş sürümü. Enerji, yaşam desteği, dronlar ve Dünya'dan gelen tedarik zinciri ayrıntılı işlenmiş.",
+            "en": "A remaster of the best-known Mars colony builder. Power, life support, drones and the supply chain from Earth are modelled in detail."
+          },
+          "oyunda": {
+            "tr": "İniş alanına bağlı ikmal. Kubbe ölçeği ve terraforming alınmadı.",
+            "en": "Resupply tied to the landing pad. Dome scale and terraforming were left out."
+          },
+          "gorsel": "https://img.youtube.com/vi/JsaYHmGVjdQ/hqdefault.jpg",
+          "gorsel_alt": {
+            "tr": "Raptor'un Surviving Mars: Relaunched videosunun küçük resmi",
+            "en": "Thumbnail of Raptor's Surviving Mars: Relaunched video"
+          },
+          "url": "https://store.steampowered.com/app/3215050/Surviving_Mars_Relaunched/",
+          "url_metni": {
+            "tr": "Steam sayfası",
+            "en": "Steam page"
+          },
+          "ek_baglantilar": [
+            {
+              "url": "https://www.youtube.com/watch?v=JsaYHmGVjdQ",
+              "metin": {
+                "tr": "Video (Raptor, 53 dk)",
+                "en": "Video (Raptor, 53 min)"
+              }
+            },
+            {
+              "url": "assets/dosyalar/surviving-mars-breakdown.pdf",
+              "metin": {
+                "tr": "Döküm (PDF, İngilizce)",
+                "en": "Breakdown (PDF)"
+              },
+              "indir": true
+            }
+          ]
+        },
+        {
+          "ad": "Per Aspera",
+          "ne_ise_yarar": {
+            "tr": "Oyuncuların en bilimsel Mars kolonizasyonu oyunu dediği yapım. Lojistik ve ekonomi yönetimi yoğun.",
+            "en": "Players call it the most scientific take on Mars colonization. Logistics and economy management are heavy."
+          },
+          "oyunda": {
+            "tr": "Periyodik ikmal ve lojistik baskısı.",
+            "en": "Periodic resupply and logistics pressure."
+          },
+          "url": "https://store.steampowered.com/app/803050/",
+          "url_metni": {
+            "tr": "Steam sayfası",
+            "en": "Steam page"
+          }
+        },
+        {
+          "ad": "The Crust",
+          "ne_ise_yarar": {
+            "tr": "Ay'da regolit çıkarma, yüzeyin üstünde ve altında konveyör ve drone fabrikaları, kolonist yönetimi ve Dünya gruplarıyla ticaret.",
+            "en": "Regolith mining on the Moon, conveyor and drone factories above and below ground, colonist management and trade with Earth factions."
+          },
+          "oyunda": {
+            "tr": "Regolit ve buz çıkaran maden sahası; ekskavatörle inşaat kapasitesi.",
+            "en": "Mining site for regolith and ice; excavator adds building capacity."
+          },
+          "url": "https://store.steampowered.com/app/1465470/The_Crust/",
+          "url_metni": {
+            "tr": "Steam sayfası",
+            "en": "Steam page"
+          }
+        },
+        {
+          "ad": "Planetbase",
+          "ne_ise_yarar": {
+            "tr": "Oksijen, su ve gıda döngüsü üzerine kurulu küçük bir koloni simülasyonu. Meteor, kum fırtınası ve güneş patlaması tehditleri var.",
+            "en": "A small colony sim built around oxygen, water and food, with meteors, sandstorms and solar flares as threats."
+          },
+          "oyunda": {
+            "tr": "Kaynak döngüsü; koridor ve hava kilidiyle bağlanma kuralı. Yapı olarak bize en yakını.",
+            "en": "Resource loop; connection rule via corridors and airlocks. The closest to our structure."
+          },
+          "url": "https://store.steampowered.com/app/403190/",
+          "url_metni": {
+            "tr": "Steam sayfası",
+            "en": "Steam page"
+          }
+        },
+        {
+          "ad": "Oxygen Not Included",
+          "ne_ise_yarar": {
+            "tr": "En derin yaşam destek simülasyonu; bir asteroidin içinde geçer.",
+            "en": "The deepest life-support simulation; it is set inside an asteroid."
+          },
+          "oyunda": {
+            "tr": "Oksijen, su, gıda göstergeleri. Derin modelleme alınmadı.",
+            "en": "Oxygen, water and food gauges. Deep modeling was left out."
+          },
+          "url": "https://store.steampowered.com/app/457140/",
+          "url_metni": {
+            "tr": "Steam sayfası",
+            "en": "Steam page"
+          }
+        },
         {
           "ad": "NASA Moonbase Alpha oyunu",
           "ne_ise_yarar": "NASA'nın Ay üssü temalı oyunu; nasıl bir oyun olabileceğini görmek için.",

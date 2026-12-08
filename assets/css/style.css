@@ -794,3 +794,30 @@ html.menu-kilit, html.menu-kilit body { overflow: hidden; }
   .goruntu-cerceve img, .sayfa-gezinti, .sayfa-nolar { display: none !important; }
   .yazdirma-notu { display: block; margin: 0; padding: 1rem; color: #000; }
 }
+
+/* ---------- Kaynaklar: ek bağlantılar ve Possible One pop-up tablosu ---------- */
+.ek-baglantilar { margin: .2rem 0 .4rem; display: flex; flex-wrap: wrap; gap: .25rem; font-size: .92rem; overflow-wrap: anywhere; }
+.popup-ac { margin: .4rem 0 .6rem; }
+.kart-popup .kart-gorsel { cursor: pointer; }
+.modal-genis { width: min(64rem, calc(100vw - 1.5rem)); background: #070d15; }
+.modal-genis::backdrop { background: rgba(2, 4, 8, .88); }
+.po-tablo { width: 100%; border-collapse: collapse; margin: 0 0 .75rem; font-size: .92rem; }
+.po-tablo th, .po-tablo td { text-align: left; vertical-align: top; padding: .55rem .6rem; border-bottom: 1px solid var(--toz-2); }
+.po-tablo thead th { font-family: var(--baslik); font-stretch: 112%; font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ikincil); }
+.po-tablo tbody th { width: 11rem; font-weight: 650; }
+.po-dk { width: 9.5rem; white-space: nowrap; }
+.po-sure { font-family: var(--mono); color: var(--ikincil); margin-right: .25rem; }
+.po-bag { font-weight: 650; }
+.po-notlar { margin: .75rem 0 .5rem; padding-left: 1.1rem; font-size: .88rem; color: var(--ikincil); }
+.po-alt { margin: .5rem 0 0; font-size: .92rem; }
+@media (max-width: 640px) {
+  .po-tablo thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .po-tablo, .po-tablo tbody, .po-tablo tr, .po-tablo th, .po-tablo td { display: block; width: auto; }
+  .po-tablo tr { padding: .55rem 0; border-bottom: 1px solid var(--toz-2); }
+  .po-tablo th, .po-tablo td { border: 0; padding: .1rem 0; }
+  .po-dk { white-space: normal; padding-top: .3rem !important; }
+  .po-tablo td + td::before { content: none; }
+  .po-tablo tr { padding-left: 0; padding-right: 0; }
+}
+.tablo-kap { overflow-x: auto; }
+.vaka-liste tbody th { width: 16rem; }
