@@ -719,13 +719,14 @@ html.menu-kilit, html.menu-kilit body { overflow: hidden; }
    Açılış (768 px ve altı): afişin dikey düzeni. Başlık üstte, ortada metin yok (astronot ve üs görünür),
    altta slogan, tarih ve düğme. Degrade yalnız üstte ve altta. */
 @media (max-width: 768px) {
-  .arka--sahne .arka-medya { top: var(--ust-yuk); height: calc(100% - var(--ust-yuk)); object-position: 61% 50%; transform: none; }
+  .arka--sahne .arka-medya { top: var(--ust-yuk); height: calc(100% - var(--ust-yuk)); object-position: 100% 50%; transform: none; }
   .arka--sahne::after {
     background:
       linear-gradient(180deg, rgba(3, 6, 10, .88) 0%, rgba(3, 6, 10, .55) 18%, rgba(3, 6, 10, 0) 34%),
       linear-gradient(0deg, rgba(3, 6, 10, .95) 0%, rgba(3, 6, 10, .7) 20%, rgba(3, 6, 10, 0) 40%);
   }
-  .giris-sahne { height: calc(100svh - var(--ust-yuk)); min-height: 30rem; align-items: stretch; padding: 1.1rem 0 1.6rem; }
+  .giris-sahne { --sahne-yuk: max(calc(100svh - var(--ust-yuk)), 30rem); height: var(--sahne-yuk); align-items: stretch;
+    padding: calc(12px + (var(--sahne-yuk) - 24px) * 16 / 600 + 1rem) 0 1.6rem; }
   .giris-sahne .kap { display: flex; width: 100%; }
   .afis { display: flex; flex-direction: column; align-items: center; text-align: center; width: 100%; max-width: none; }
   .afis h1 { margin: 0 auto auto; }
