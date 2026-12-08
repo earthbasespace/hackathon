@@ -16,9 +16,9 @@ Lisans ve lisansüstü öğrencilerin NASA verisine dayanan, tarayıcıda çalı
 
 - Herkese açık: `index.html`, `hakkinda.html`, `juri.html`, `takimlar.html`, `oduller.html`
 - İç katman (`ic.html` merkez), menü sırası: Brief (`gorev`), Kaynaklar (`kaynaklar`, `vaka-analizleri`), Takımlar (`ic-takimlar`), `adimlar`, `takvim`, `teslim`, `degerlendirme`, `takim-rolleri`, Eğitimler (`yol-haritasi`), Referanslar (`referanslar`, `referanslar-yazilimlar`, `referanslar-ajanslar`, `referanslar-vaka`). `nihai-sonuc.html` Brief'e yönlendirir.
-- `assets/css/style.css`, `assets/js/` (`i18n.js`, `main.js`, `auth.js`, `calendar.js`; eski sayfa betikleri `ortak.js`, `gorev.js`, `kaynaklar.js`, `yol-haritasi.js`)
+- `assets/css/style.css`, `assets/js/` (`i18n.js`, `main.js`, `auth.js`, `calendar.js`, `takim-onerileri.js`; eski sayfa betikleri `ortak.js`, `gorev.js`, `kaynaklar.js`, `yol-haritasi.js`)
 - `i18n/tr.json`, `i18n/en.json` — sözlükler; HTML'de `data-i18n="anahtar"`
-- `data/` — `site.json` (görev metni, telif), `phases.json` (fazlar), `kaynaklar.json`, `events.json` (takvim), `teams.json`, `people.json`, `links.json` (kurumlar, `form_url`)
+- `data/` — `site.json` (görev metni, telif), `phases.json` (fazlar), `kaynaklar.json`, `events.json` (takvim), `teams.json`, `people.json`, `links.json` (kurumlar, `form_url`), `takim-onerileri.json` (takım kurma önerileri ve oylama adresi)
 - `assets/fonts/` — Saira ve Inter (SIL OFL), yerelde barındırılır
 - `kit/` — başlangıç kiti (5 dosya + `baslangic-kiti.zip`)
 
@@ -35,6 +35,18 @@ Adres değişirse yalnızca bu değeri güncelle, sonra `python3 tools/kabuk-esi
 GitHub Pages adresi `https://earthbasespace.github.io/milliayussu/` olur. Eski `/hackathon/` adresleri Pages tarafından yönlendirilmez;
 paylaşılmış bağlantılar varsa duyur. Yerel klonlarda uzak adresi yeni adla güncelle (`git remote set-url <uzak> <yeni adres>`).
 Özel alan adı gelirse: Settings → Pages → Custom domain; ardından `site_url` değerini yeni adresle değiştir.
+
+## Takım kurma önerileri
+
+`takimlar.html` ve `ic-takimlar.html`'deki "Takım kurma önerileri" bölümünü `assets/js/takim-onerileri.js` çizer;
+veri `data/takim-onerileri.json`, sayfa görüntüleri `assets/img/takim-onerileri/oneri-N/sayfa-XX.webp`.
+Görüntülerden e-posta ve telefon sütunları çıkarılmıştır; K-12 için yalnızca toplu sayılar gösterilir.
+
+**İndirme koruması yoktur.** Sürükleme, sağ tık ve seçim kapalı, yazdırmada görüntüler gizlenir, iki sayfada
+`noindex` var ve `robots.txt` görüntü klasörünü kapatır. Bu önlemler yalnızca sıradan kaydetmeyi zorlaştırır:
+görüntüler herkese açık bir repodaki düz dosyalardır ve adresini bilen herkes açabilir. Gerçek koruma giriş
+(Supabase) gelince sağlanır. Ayrıca `robots.txt` yalnızca alan adının kökünde okunur; site `/milliayussu/`
+gibi bir alt yolda yayındayken arama motorları bu dosyaya bakmaz (özel alan adı gelince etkili olur).
 
 ## Araçlar
 

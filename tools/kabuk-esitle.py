@@ -24,13 +24,13 @@ SAYFALAR = {
     "index":                  ("dis", None,            "Ana sayfa", []),
     "hakkinda":               ("dis", None,            "Hakkında", []),
     "juri":                   ("dis", None,            "Jüri ve kadro", []),
-    "takimlar":               ("dis", None,            "Takımlar", []),
+    "takimlar":               ("dis", None,            "Takımlar", ["ortak.js", "takim-onerileri.js"]),
     "oduller":                ("dis", None,            "Ödüller", []),
     "ic":                     ("ic",  None,            "Merkez", []),
     "gorev":                  ("ic",  "gorev",         "Brief", ["ortak.js", "gorev.js"]),
     "kaynaklar":              ("ic",  "kaynaklar",     "Kaynaklar", ["ortak.js", "kaynaklar.js"]),
     "vaka-analizleri":        ("ic",  "kaynaklar",     "Vaka analizleri", []),
-    "ic-takimlar":            ("ic",  "ic-takimlar",   "Takımlar", []),
+    "ic-takimlar":            ("ic",  "ic-takimlar",   "Takımlar", ["ortak.js", "takim-onerileri.js"]),
     "adimlar":                ("ic",  "adimlar",       "Adımlar", []),
     "takvim":                 ("ic",  "takvim",        "Takvim", ["calendar.js"]),
     "teslim":                 ("ic",  "teslim",        "Teslim", []),
@@ -42,6 +42,8 @@ SAYFALAR = {
     "referanslar-ajanslar":   ("ic",  "referanslar",   "Uzay ajansları", []),
     "referanslar-vaka":       ("ic",  "referanslar",   "Uzay mimarlığı", []),
 }
+# Arama motorlarına kapalı sayfalar (takım önerisi sayfa görüntüleri içerir).
+NOINDEX = {"takimlar", "ic-takimlar"}
 # nihai-sonuc.html artık Brief'e (gorev.html#nihai-sonuc) yönlendiren ayrı, kabuksuz bir sayfadır.
 
 # Herkese açık menü: (hedef, i18n anahtarı, TR etiket)
@@ -220,7 +222,7 @@ def sayfa_yaz(sid):
   <meta property="og:type" content="website">
   <meta property="og:url" content="%(url)s">
   <link rel="canonical" href="%(url)s">
-  <meta name="color-scheme" content="dark">
+%(robots)s  <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#04070c">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/saira-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -239,6 +241,7 @@ def sayfa_yaz(sid):
         "sid": sid, "tam": tam_baslik, "url": SITE_URL + ("" if sid == "index" else sid + ".html"), "acik": ACIKLAMA_TR, "site": SITE_TR, "v": v, "katman": katman,
         "arka": arka(sid), "ust": ust(sid, katman, grup), "serit": serit(sid, grup), "icerik": icerik,
         "alt": alt().replace("{{SURUM}}", surum), "betik": betik_html,
+        "robots": '  <meta name="robots" content="noindex">\n' if sid in NOINDEX else "",
     }
     open(yol, "w", encoding="utf-8").write(html)
 
