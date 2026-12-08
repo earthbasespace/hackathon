@@ -112,17 +112,7 @@
           "url_metni": {
             "tr": "Steam sayfası",
             "en": "Steam page"
-          },
-          "ek_baglantilar": [
-            {
-              "url": "assets/dosyalar/possible-one-breakdown.pdf",
-              "metin": {
-                "tr": "Döküm (PDF, İngilizce)",
-                "en": "Breakdown (PDF)"
-              },
-              "indir": true
-            }
-          ]
+          }
         },
         {
           "ad": "Surviving Mars: Relaunched",
@@ -151,14 +141,6 @@
                 "tr": "Video (Raptor, 53 dk)",
                 "en": "Video (Raptor, 53 min)"
               }
-            },
-            {
-              "url": "assets/dosyalar/surviving-mars-breakdown.pdf",
-              "metin": {
-                "tr": "Döküm (PDF, İngilizce)",
-                "en": "Breakdown (PDF)"
-              },
-              "indir": true
             }
           ]
         },
