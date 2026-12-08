@@ -351,5 +351,8 @@
   "oneri.alt-koord": "Proposal {no}, doctoral coordinators page",
   "oneri.yazdirilamaz": "This content cannot be printed.",
   "oneri.k12-baslik": "K-12 students",
-  "oneri.k12-alt": "K-12 students summary page"
+  "oneri.k12-alt": "K-12 students summary page",
+  "kaynak.yapan": "Made by:",
+  "kaynak.ekran-goruntusu": "screenshot",
+  "kaynak.oyun-tr": "The game itself is in Turkish."
 }

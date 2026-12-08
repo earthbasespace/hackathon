@@ -591,6 +591,9 @@ tbody th { font-weight: 650; }
 .onemli { padding-left: 2.25rem; }
 .onemli li + li { margin-top: .5rem; }
 .kart-gorsel { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; border: 1px solid var(--toz-2); margin-bottom: .9rem; }
+/* Önizleme videosu: görselle aynı oran ve genişlik; videonun tamamı görünsün (16:9 içerik, siyah kenar). */
+.kart-video { max-width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: contain; background: #000; }
+.kunye { margin: -.15rem 0 .5rem; font-size: .85rem; color: var(--ikincil); }
 .grup-aciklama { margin-top: -.5rem; }
 .surum { font-family: var(--mono); font-size: .8rem; }
 

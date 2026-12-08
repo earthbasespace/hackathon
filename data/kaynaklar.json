@@ -99,14 +99,82 @@
           "ne_ise_yarar": "Daha önce yapılmış örnek bir oyun. Oynayıp karşılaştırabilirsin.",
           "url": "https://saidbilaldariyemez.github.io/seyirdefteri-oyun/",
           "url_metni": "Oyunu aç",
-          "gorsel": "assets/img/ornek-seyir-defteri-1.jpg"
+          "gorsel": "assets/img/ornek-seyir-defteri-1.jpg",
+          "yapan": "Said Bilal Darıyemez"
         },
         {
           "ad": "Seyir Defteri, versiyon 2",
           "ne_ise_yarar": "Daha önce yapılmış örnek bir oyun. Oynayıp karşılaştırabilirsin.",
           "url": "https://saidbilaldariyemez.github.io/seyir-defteri/",
           "url_metni": "Oyunu aç",
-          "gorsel": "assets/img/ornek-seyir-defteri-2.jpg"
+          "gorsel": "assets/img/ornek-seyir-defteri-2.jpg",
+          "yapan": "Said Bilal Darıyemez"
+        },
+        {
+          "ad": "Galactic Ace",
+          "ne_ise_yarar": {
+            "tr": "6. sınıf öğrencilerimizin yaptığı bir oyun. Yarışmada 6. oldu.",
+            "en": "A game made by our 6th-grade students. It placed 6th in the competition."
+          },
+          "yapan": {
+            "tr": "6. sınıf öğrencileri",
+            "en": "6th-grade students"
+          },
+          "not": {
+            "tr": "Unity ile yapıldığı için ilk açılış yavaş olabilir (yaklaşık 30 sn). Göstermeden önce bir kez açıp yüklenmesini bekle.",
+            "en": "It was made with Unity, so the first load can be slow (about 30 seconds). Open it once and let it load before you show it."
+          },
+          "oyun_tr": true,
+          "url": "https://cemyurtlak.github.io/galactic-ace/",
+          "url_metni": {
+            "tr": "Oyunu aç",
+            "en": "Open the game"
+          },
+          "gorsel": "assets/img/ornek-galactic-ace.jpg"
+        },
+        {
+          "ad": "Tarla Nöbeti",
+          "ne_ise_yarar": {
+            "tr": "NASA verileriyle hangi bölgeye ne zaman ne ekileceğini oyunla anlatan bir yazılım.",
+            "en": "Software that uses NASA data to show, as a game, what to plant where and when."
+          },
+          "not": {
+            "tr": "İnternet gerekir (NASA POWER, NASA GIBS, Open-Meteo, three.js CDN).",
+            "en": "Needs an internet connection (NASA POWER, NASA GIBS, Open-Meteo, three.js CDN)."
+          },
+          "url": "oyunlar/tarla-nobeti/index.html",
+          "yeni_sekme": true,
+          "url_metni": {
+            "tr": "Oyunu aç",
+            "en": "Open the game"
+          },
+          "gorsel": "assets/img/ornek-tarla-nobeti.jpg"
+        },
+        {
+          "ad": {
+            "tr": "Ay Üssü Komutanı",
+            "en": "Moon Base Commander"
+          },
+          "ne_ise_yarar": {
+            "tr": "Umut'un yaptığı bir Ay üssü oyunu. Videoda oyunun nasıl yapıldığı anlatılıyor (3 dk).",
+            "en": "A Moon base game made by Umut. The video shows how the game was made (3 min)."
+          },
+          "yapan": "Umut",
+          "oyun_tr": true,
+          "url": "https://cemyurtlak.github.io/moon-base-commander/",
+          "url_metni": {
+            "tr": "Oyunu aç",
+            "en": "Open the game"
+          },
+          "video": {
+            "src": "assets/video/ay-ussu-komutani.mp4",
+            "poster": "assets/img/ornek-ay-ussu-komutani-poster.jpg",
+            "etiket": {
+              "tr": "Ay Üssü Komutanı: oyunun nasıl yapıldığını anlatan video (3 dk)",
+              "en": "Moon Base Commander: video on how the game was made (3 min)"
+            }
+          },
+          "gorsel": "assets/img/ornek-moon-base-commander.jpg"
         }
       ],
       "kod": "C"

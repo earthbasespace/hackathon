@@ -351,5 +351,8 @@
   "oneri.alt-koord": "Öneri {no}, doktora koordinatörleri sayfası",
   "oneri.yazdirilamaz": "Bu içerik yazdırılamaz.",
   "oneri.k12-baslik": "K-12 öğrencileri",
-  "oneri.k12-alt": "K-12 öğrencileri özet sayfası"
+  "oneri.k12-alt": "K-12 öğrencileri özet sayfası",
+  "kaynak.yapan": "Yapan:",
+  "kaynak.ekran-goruntusu": "ekran görüntüsü",
+  "kaynak.oyun-tr": "Oyunun kendisi Türkçedir."
 }

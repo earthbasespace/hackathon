@@ -33,16 +33,18 @@
   };
 
   // indir: true ise göreli dosyaya download özniteliği eklenir.
-  Y.baglanti = function (url, metin, sinif, indir) {
+  // yeniSekme: true ise site içi bağlantı da yeni sekmede açılır (örn. oyunlar/…). Dış bağlantılar her zaman yeni sekmede.
+  Y.baglanti = function (url, metin, sinif, indir, yeniSekme) {
     var u = Y.guvenliUrl(url);
     if (!u) return '';
     var dis = Y.disMi(u);
+    var yeni = dis || !!yeniSekme;
     return (
       '<a class="' + (sinif || '') + '" href="' + Y.esc(u) + '"' +
-      (dis ? ' target="_blank" rel="noopener noreferrer"' : '') +
+      (yeni ? ' target="_blank" rel="noopener noreferrer"' : '') +
       (indir && !dis ? ' download' : '') + '>' +
       Y.esc(metin) +
-      (dis ? '<span class="gizli"> (yeni sekmede açılır)</span><span aria-hidden="true" class="ok"> ↗</span>' : '') +
+      (yeni ? '<span class="gizli"> (yeni sekmede açılır)</span><span aria-hidden="true" class="ok"> ↗</span>' : '') +
       '</a>'
     );
   };

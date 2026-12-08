@@ -48,6 +48,10 @@ görüntüler herkese açık bir repodaki düz dosyalardır ve adresini bilen he
 (Supabase) gelince sağlanır. Ayrıca `robots.txt` yalnızca alan adının kökünde okunur; site `/milliayussu/`
 gibi bir alt yolda yayındayken arama motorları bu dosyaya bakmaz (özel alan adı gelince etkili olur).
 
+## Dış bağımlılıklar
+
+- Örnek oyun Tarla Nöbeti (`oyunlar/tarla-nobeti/index.html`) internet ister: three.js'i CDN'den, veriyi NASA POWER, NASA GIBS ve Open-Meteo'dan çeker. Ay Üssü Komutanı önizleme videosu `assets/video/ay-ussu-komutani.mp4` (yaklaşık 8,7 MB), posteri `assets/img/ornek-ay-ussu-komutani-poster.jpg`.
+
 ## Araçlar
 
 ```bash
