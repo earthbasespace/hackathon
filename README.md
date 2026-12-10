@@ -38,9 +38,10 @@ Yerel klonlarda uzak adresi yeni adla güncelle (`git remote set-url <uzak> <yen
 Site statiktir; tarayıcı doğrudan Supabase'e bağlanır. Veriyi sayfadaki kod değil, veritabanı kuralları (RLS) ve özel Storage kovası korur.
 
 - **Hesaplar:** 11 takım hesabı ve bir jüri / organizatör hesabı. Yeni kayıt kapalıdır. Şifre listesi repoda tutulmaz.
-- **Sayfalar:** `giris.html` (giriş), `panel.html` (Hesabım: rol, şifre değiştirme), `teslim.html` (takım: bağlantılar ve faz; jüri: 11 takımın tablosu), `takimlar.html` / `ic-takimlar.html` (kartlar herkese açık, sayfa görüntüleri girişli). Girişten sonra `ic.html`, ya da `?donus=` ile gelinen site içi sayfa açılır.
+- **Sayfalar:** `giris.html` (giriş), `panel.html` (Hesabım: rol, şifre değiştirme), `teslim.html` (takım: bağlantılar ve faz; jüri: 11 takımın tablosu), `takimlar.html` / `ic-takimlar.html` (kartlar ve sayfa görüntüleri girişsiz açılır; arama motorlarına kapalıdır). Girişten sonra `ic.html`, ya da `?donus=` ile gelinen site içi sayfa açılır.
 - **Kod:** `assets/js/giris-ayar.js` (proje adresi ve herkese açık anahtar), `auth.js`, `giris.js`, `panel.js`, `teslim.js`, `takimlar.js`.
 - **Veritabanı:** `supabase/migrations/`. Bağlantı silinmez, boşaltılır; her değişiklik `teslim_gecmis` tablosuna düşer.
+- **Takım sayfalarını yeniden girişe bağlamak:** Supabase SQL Editor'da `drop policy takim_sayfalari_girissiz_oku on storage.objects;` çalıştır. Kova her zaman özeldir; görüntüler kısa süreli imzalı bağlantıyla açılır.
 - **Yerel scriptler** `.env.local` ister (`SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `BASLANGIC_SIFRESI`). Bu dosya ve `_gizli/` repoda yoktur. Yeni biçim anahtarlar kullanılır: `SUPABASE_ANON_KEY` = publishable (`sb_publishable_…`), `SUPABASE_SERVICE_ROLE_KEY` = secret.
 - **Supabase ayarı:** "Allow new users to sign up" kapalı, "Confirm email" açık olmalı (hesapları script onaylı açar; kapatılırsa kullanıcı ID'sini değiştirebilir).
 
@@ -48,7 +49,7 @@ Site statiktir; tarayıcı doğrudan Supabase'e bağlanır. Veriyi sayfadaki kod
 python3 scripts/hesap-olustur.py                                # 12 hesabı açar; tekrar çalıştırılabilir
 python3 scripts/sifre-sifirla.py 4                              # takım 4'ün şifresini başlangıca döndürür (ya da: juri)
 python3 scripts/takim-sayfalari-yukle.py PDF_YOLU --temizlendi  # takım sayfalarını yükler (PyMuPDF gerekir)
-python3 scripts/rls-test.py                                     # erişim kurallarını gerçek oturumlarla sınar
+python3 scripts/rls-test.py                                     # erişim kurallarını sınar (--yazmadan: takım verisine hiç yazmaz)
 ```
 
 ## Dış bağımlılıklar

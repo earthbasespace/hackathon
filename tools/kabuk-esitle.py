@@ -46,7 +46,7 @@ SAYFALAR = {
     "referanslar-vaka":       ("ic",  "referanslar",   "Uzay mimarlığı", []),
 }
 # Arama motorlarına kapalı sayfalar.
-NOINDEX = {"giris", "panel", "teslim"}
+NOINDEX = {"giris", "panel", "teslim", "takimlar", "ic-takimlar"}
 # Oturum isteyen sayfalar: head içindeki betik, içerik çizilmeden giriş ekranına yönlendirir.
 GIRISLI = {"panel", "teslim"}
 # nihai-sonuc.html artık Brief'e (gorev.html#nihai-sonuc) yönlendiren ayrı, kabuksuz bir sayfadır.
@@ -267,7 +267,7 @@ def sayfa_yaz(sid):
         "alt": alt().replace("{{SURUM}}", surum), "betik": betik_html,
         "kapi": kapi(sid),
         "girisli": " data-giris" if sid in GIRISLI else "",
-        "robots": '  <meta name="robots" content="noindex">\n' if sid in NOINDEX else "",
+        "robots": '  <meta name="robots" content="%s">\n' % ("noindex, noimageindex" if "takimlar.js" in ekler else "noindex") if sid in NOINDEX else "",
     }
     open(yol, "w", encoding="utf-8").write(html)
 

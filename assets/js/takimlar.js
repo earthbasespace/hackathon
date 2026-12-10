@@ -1,5 +1,6 @@
 /* Takım kartları ve takım sayfası pop-up'ı (takimlar.html, ic-takimlar.html).
-   Kartları herkes görür; sayfa görüntüleri özel kovadadır ve yalnızca girişli kullanıcıya kısa süreli imzalı bağlantıyla açılır. */
+   Kartlar ve sayfalar girişsiz de açılır. Görüntüler özel kovadadır; her açılışta kısa süreli imzalı bağlantı alınır
+   (Storage politikası: supabase/migrations/*_takim_sayfalari_girissiz.sql). */
 (function () {
   'use strict';
   var I = window.I18N, t = I.t, S = window.Site, A = window.Auth, G = window.GirisAyar;
@@ -116,7 +117,6 @@
   function durum(m) { var p = pop.el.querySelector('#ts-durum'); p.textContent = m; p.hidden = !m; }
 
   function ac(no, donus) {
-    if (!A.oturumVar()) { location.href = 'giris.html?donus=' + encodeURIComponent(document.body.getAttribute('data-sayfa') + '.html#' + (no === OZET ? 'ozet' : 'takim-' + no)); return; }
     if (!pop.el) kur();
     var sira = ++pop.istek;
     pop.no = no; pop.donus = donus || null; pop.olcek = 1;
@@ -125,10 +125,7 @@
     durum(t('genel.yukleniyor'));
     if (!pop.el.open) pop.el.showModal();
     pop.el.querySelector('#ts-kapat').focus();
-    A.profil().then(function (p) {
-      if (!p) { A.giriseGit(document.body.getAttribute('data-sayfa') + '.html'); throw new Error('oturum'); }
-      return A.istemci();
-    }).then(function (c) {
+    A.istemci().then(function (c) {
       return c.storage.from(G.kova).createSignedUrl('sayfa-' + iki(no === OZET ? 12 : no) + '.jpg', IMZA_SN);
     }).then(function (r) {
       if (sira !== pop.istek) return;
@@ -154,7 +151,7 @@
     ciz();
     var m = location.hash.match(/^#(?:takim-(\d{1,2})|(ozet))$/);
     var no = m && (m[2] ? OZET : Number(m[1]));
-    if (m && A.oturumVar() && no <= veri.adet && (m[2] || no >= 1)) ac(no);
+    if (m && no <= veri.adet && (m[2] || no >= 1)) ac(no);
   }).catch(function (e) { console.warn(e.message); });
   document.addEventListener('dil-degisti', ciz);
   void hazirSozu;

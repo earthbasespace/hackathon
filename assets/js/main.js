@@ -160,12 +160,8 @@
       var sayfaAdi = hedef.getAttribute('data-kisiler');
       var liste = (kisiVerisi.kisiler || []).filter(function (k) { return (k.sayfalar || []).indexOf(sayfaAdi) >= 0; });
       hedef.innerHTML = liste.map(function (k) {
-        var ad = k.ad ? esc(k.ad) : '';
-        var roller = I.sec(k.roller);
-        return '<li class="kart kisi"><span class="ikon-kutu">' + ikon(k.ad ? 'kisi' : 'kurum') + '</span><div>' +
-          (ad ? '<h3>' + ad + '</h3>' : '<h3>' + esc(roller) + '</h3>') +
-          (ad ? '<p class="roller">' + esc(roller) + '</p>' : '') +
-          '</div></li>';
+        return '<li class="kart kisi"><span class="ikon-kutu">' + ikon('kisi') + '</span><div>' +
+          '<h3>' + esc(k.ad) + '</h3><p class="roller">' + esc(I.sec(k.roller)) + '</p></div></li>';
       }).join('');
     });
   }
