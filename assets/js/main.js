@@ -1,4 +1,4 @@
-/* Ortak davranış: menü, dil düğmeleri, arka plan kayması, iç sayfa kapısı, adımlar, kişiler, kurumlar, takımlar. */
+/* Ortak davranış: menü, dil düğmeleri, arka plan kayması, adımlar, kişiler, kurumlar. */
 (function () {
   'use strict';
   var I = window.I18N;
@@ -33,12 +33,6 @@
       '<span class="gizli"> ' + esc(I.t('genel.yeni-sekme', '(yeni sekmede açılır)')) + '</span></a>';
   }
   window.Site = { esc: esc, ikon: ikon, veri: veri, cip: cip, disBag: disBag, guvenliUrl: guvenliUrl };
-
-  /* ---------- İç sayfa kapısı ---------- */
-  if (document.body.getAttribute('data-katman') === 'ic' && window.Auth && !window.Auth.requireLogin()) {
-    window.location.replace('index.html');
-    return;
-  }
 
   /* ---------- Menü ---------- */
   /* Herkese açık sitede #ana-menu, iç sayfalarda #ic-acilir (1100 px ve altı).
@@ -125,7 +119,7 @@
      Durum şimdilik localStorage'da (adim-durum-v1). İleride kişiye göre sunucuda tutulacaksa yalnızca
      AdimDeposu.oku / yaz değiştirilir; kartlar aynı kalır. */
   var ADIMLAR = [
-    { id: 'giris', ikon: 'giris', href: 'ic.html' },
+    { id: 'giris', ikon: 'giris', href: 'giris.html' },
     { id: 'takim', ikon: 'takim', href: 'ic-takimlar.html' },
     { id: 'faz', ikon: 'rota', href: 'yol-haritasi.html' },
     { id: 'teslim', ikon: 'teslim', href: 'teslim.html' }
@@ -136,7 +130,7 @@
     yaz: function (id, deger) { var d = this.oku(); d[id] = deger; depoYaz(this.ANAHTAR, d); }
   };
   var sayfa = document.body.getAttribute('data-sayfa');
-  if (sayfa === 'ic') AdimDeposu.yaz('giris', true);
+  if (window.Auth.oturumVar()) AdimDeposu.yaz('giris', true);
   if (sayfa === 'ic-takimlar') AdimDeposu.yaz('takim', true);
 
   function adimDurumlari() {
@@ -167,7 +161,7 @@
   }
 
   /* ---------- Kişiler (data/people.json) ---------- */
-  var kisiVerisi = null, kurumVerisi = null, takimVerisi = null;
+  var kisiVerisi = null, kurumVerisi = null;
   function kisileriCiz() {
     if (!kisiVerisi) return;
     hepsi('[data-kisiler]').forEach(function (hedef) {
@@ -204,37 +198,16 @@
     });
   }
 
-  /* ---------- Takımlar (data/teams.json) ---------- */
-  function takimlariCiz() {
-    if (!takimVerisi) return;
-    hepsi('[data-takimlar]').forEach(function (hedef) {
-      var adet = takimVerisi.adet || 12;
-      var kayit = {};
-      (takimVerisi.takimlar || []).forEach(function (t) { kayit[t.no] = t; });
-      var h = '';
-      for (var i = 1; i <= adet; i++) {
-        var t = kayit[i] || {};
-        var no = (i < 10 ? '0' : '') + i;
-        h += '<li class="kart takim"><span class="kart-ust"><span class="no-buyuk">' + no + '</span>' +
-          (t.proje ? '' : cip('hazir')) + '</span><h3>' + esc(I.t('takim.ad')) + ' ' + no + '</h3>' +
-          (t.proje ? '<p class="soluk-metin">' + esc(I.sec(t.proje)) + '</p>' : '') + '</li>';
-      }
-      hedef.innerHTML = h;
-    });
-  }
-
   function hepsiniCiz() {
     surumEtiketi();
     sadeceTr();
     adimlariCiz();
     kisileriCiz();
     kurumlariCiz();
-    takimlariCiz();
   }
 
   if (document.querySelector('[data-kisiler]')) veri('data/people.json').then(function (d) { kisiVerisi = d; return I.hazir; }).then(kisileriCiz).catch(function (e) { console.warn(e.message); });
   if (document.querySelector('[data-kurumlar],[data-form-dugme]')) veri('data/links.json').then(function (d) { kurumVerisi = d; return I.hazir; }).then(kurumlariCiz).catch(function (e) { console.warn(e.message); });
-  if (document.querySelector('[data-takimlar]')) veri('data/teams.json').then(function (d) { takimVerisi = d; return I.hazir; }).then(takimlariCiz).catch(function (e) { console.warn(e.message); });
 
   document.addEventListener('dil-degisti', hepsiniCiz);
   (I.hazir || Promise.resolve()).then(hepsiniCiz);

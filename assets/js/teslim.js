@@ -1,0 +1,132 @@
+/* Teslim: takım kendi bağlantılarını ve fazını kaydeder; jüri / organizatör 11 takımın tablosunu okur.
+   Yetki denetimi veritabanındadır (RLS); burada yalnızca görünüm vardır. */
+(function () {
+  'use strict';
+  var I = window.I18N, t = I.t, S = window.Site, A = window.Auth, esc = S.esc;
+  var hedef = document.querySelector('[data-teslim]');
+  if (!hedef || !A.oturumVar()) return;
+  var ALANLAR = ['simulasyon', 'yedek', 'veri', 'sunum', 'gunluk', 'diger1', 'diger2'];
+  var FAZ_EN = ['Setup', 'Understanding and research', 'Planning', 'Assets', 'Core', 'Interface', 'Testing and polish', 'Publishing and presentation'];
+  var db = null, profil = null, fazlar = [], satirlar = [], fazDurum = [], takimAd = {}, mesajlar = {}, taslak = {};
+
+  function alanAd(a) {
+    return { simulasyon: t('teslim.simulasyon'), yedek: t('teslim.yedek'), veri: t('teslim.veri'), sunum: t('teslim.sunum'),
+      gunluk: t('teslim.gunluk'), diger1: t('teslim.diger1'), diger2: t('teslim.diger2') }[a];
+  }
+  function fazAd(i) { return t('teslim.faz') + ' ' + i + ' · ' + I.sec({ tr: fazlar[i] && fazlar[i].ad, en: FAZ_EN[i] }); }
+  function tarih(z) {
+    return z ? new Date(z).toLocaleString(I.dil === 'en' ? 'en-GB' : 'tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' }) : '';
+  }
+  function gecerli(u) {
+    if (!/^https:\/\/[^\s<>"]+$/.test(u) || u.length > 2000) return false;
+    try { return new URL(u).protocol === 'https:'; } catch (e) { return false; }
+  }
+  function acBag(u, ad) {
+    return gecerli(u) ? '<a class="dis-bag" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(t('teslim.ac')) +
+      '<span class="gizli"> ' + esc(ad) + ' ' + esc(t('genel.yeni-sekme')) + '</span></a>' : '';
+  }
+  function bul(no, a) { return satirlar.filter(function (s) { return s.takim_no === no && s.alan === a; })[0] || { url: '', guncelleme: null }; }
+  function mesajHtml(k) { return '<p class="form-mesaj" role="status" id="m-' + k + '"></p>'; }
+  // Önce boş bölge çizilir, metin sonra yazılır: ekran okuyucu değişikliği duyurur.
+  function mesajYaz() {
+    Object.keys(mesajlar).forEach(function (k) {
+      var el = document.getElementById('m-' + k), m = mesajlar[k];
+      if (!el) return;
+      el.className = 'form-mesaj' + (m === 'tamam' ? ' form-mesaj--tamam' : '');
+      el.textContent = m === 'tamam' ? t('teslim.kaydedildi') : m === 'https' ? t('teslim.hata-https') : t('teslim.hata-kayit');
+    });
+  }
+
+  function takimHtml() {
+    var no = profil.takim_no, f = fazDurum[0] || {};
+    return '<h2 id="teslim-b">' + esc(t('teslim.baglantilar')) + ' · ' + esc(t('takim.ad')) + ' ' + no + '</h2>' +
+      '<p>' + esc(t('teslim.baglantilar-metin')) + '</p>' +
+      '<div class="kart alan-kart"><label for="faz-sec">' + esc(t('teslim.faz-sec')) + '</label><div class="alan-satir"><select id="faz-sec">' +
+      '<option value="">' + esc(t('teslim.faz-yok')) + '</option>' + fazlar.map(function (x, i) {
+        return '<option value="' + i + '"' + (f.faz === i ? ' selected' : '') + '>' + esc(fazAd(i)) + '</option>';
+      }).join('') + '</select></div><p class="alan-tarih">' + (f.guncelleme ? esc(t('teslim.guncelleme')) + ' ' + esc(tarih(f.guncelleme)) : '') + '</p>' + mesajHtml('faz') + '</div>' +
+      '<ul class="izgara izgara-2 alan-liste">' + ALANLAR.map(function (a) {
+        var s = bul(no, a), ad = alanAd(a), deger = taslak[a] != null ? taslak[a] : s.url;
+        return '<li class="kart alan-kart"><form data-alan="' + a + '" novalidate><label for="u-' + a + '">' + esc(ad) + '</label><div class="alan-satir">' +
+          '<input id="u-' + a + '" type="url" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://" maxlength="2000" value="' + esc(deger) + '" aria-describedby="m-' + a + '">' +
+          '<button id="k-' + a + '" class="dugme dugme-kucuk">' + esc(t('teslim.kaydet')) + '<span class="gizli"> ' + esc(ad) + '</span></button></div>' +
+          '<p class="alan-tarih">' + acBag(s.url, ad) + (s.guncelleme ? ' <span>' + esc(t('teslim.guncelleme')) + ' ' + esc(tarih(s.guncelleme)) + '</span>' : '') + '</p>' +
+          mesajHtml(a) + '</form></li>';
+      }).join('') + '</ul>';
+  }
+
+  function juriHtml() {
+    var yok = esc(t('teslim.yok')), h = '';
+    for (var no = 1; no <= 11; no++) {
+      var f = fazDurum.filter(function (x) { return x.takim_no === no; })[0] || {}, ad = takimAd[no] || '';
+      var genel = new RegExp('^Takım ' + no + '$').test(ad) || !ad;
+      h += '<tr><th scope="row">' + esc(t('takim.ad')) + ' ' + no + (genel ? '' : '<small>' + esc(ad) + '</small>') + '</th>' +
+        '<td data-etiket="' + esc(t('teslim.faz')) + '">' + (f.faz == null ? yok : esc(fazAd(f.faz))) + '</td>' +
+        ALANLAR.map(function (a) {
+          var s = bul(no, a), b = acBag(s.url, t('takim.ad') + ' ' + no + ' ' + alanAd(a));
+          return '<td data-etiket="' + esc(alanAd(a)) + '">' + (b ? b + ' <small>' + esc(tarih(s.guncelleme)) + '</small>' : yok) + '</td>';
+        }).join('') + '</tr>';
+    }
+    return '<h2 id="teslim-b">' + esc(t('teslim.juri-baslik')) + '</h2><div class="tablo-kap" tabindex="0" role="region" aria-labelledby="teslim-b"><table class="juri-tablo"><thead><tr><th scope="col">' +
+      esc(t('takim.ad')) + '</th><th scope="col">' + esc(t('teslim.faz')) + '</th>' + ALANLAR.map(function (a) { return '<th scope="col">' + esc(alanAd(a)) + '</th>'; }).join('') +
+      '</tr></thead><tbody>' + h + '</tbody></table></div>';
+  }
+
+  function ciz() {
+    if (!profil) return;
+    var odak = document.activeElement && hedef.contains(document.activeElement) ? document.activeElement.id : '';
+    hedef.innerHTML = profil.rol === 'juri' ? juriHtml() : takimHtml();
+    if (odak && document.getElementById(odak)) document.getElementById(odak).focus();
+    setTimeout(mesajYaz, 50);
+  }
+
+  function kaydet(anahtar, soz) {
+    soz.then(function (r) {
+      if (r.error || !r.data || r.data.length !== 1) throw new Error(r.error ? r.error.message : 'satır yok');
+      if (anahtar === 'faz') fazDurum = r.data;
+      else {
+        satirlar = satirlar.filter(function (s) { return s.alan !== anahtar; }).concat(r.data);
+        delete taslak[anahtar];
+      }
+      mesajlar[anahtar] = 'tamam';
+    }).catch(function (e) { mesajlar[anahtar] = 'kayit'; console.warn('[teslim] ' + e.message); }).then(ciz);
+  }
+
+  hedef.addEventListener('input', function (e) {
+    var f = e.target.closest('[data-alan]');
+    if (f) taslak[f.getAttribute('data-alan')] = e.target.value;
+  });
+  hedef.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var a = e.target.getAttribute('data-alan'), u = e.target.querySelector('input').value.trim();
+    mesajlar = {};
+    if (u && !gecerli(u)) { taslak[a] = u; mesajlar[a] = 'https'; ciz(); return; }
+    taslak[a] = u;
+    ciz();
+    kaydet(a, db.from('teslim_baglanti').update({ url: u }).eq('takim_no', profil.takim_no).eq('alan', a).select('takim_no,alan,url,guncelleme'));
+  });
+  hedef.addEventListener('change', function (e) {
+    if (e.target.id !== 'faz-sec') return;
+    mesajlar = {};
+    kaydet('faz', db.from('takim_faz').update({ faz: e.target.value === '' ? null : Number(e.target.value) }).eq('takim_no', profil.takim_no).select('takim_no,faz,guncelleme'));
+  });
+
+  function veri(r) { if (r.error) throw new Error(r.error.message); return r.data; }
+  A.profil().then(function (p) {
+    if (!p) return null;
+    return A.istemci().then(function (c) {
+      db = c;
+      return Promise.all([S.veri('data/phases.json'), db.from('teslim_baglanti').select('takim_no,alan,url,guncelleme').then(veri),
+        db.from('takim_faz').select('takim_no,faz,guncelleme').then(veri), db.from('takimlar').select('no,ad').then(veri), I.hazir]);
+    }).then(function (r) {
+      fazlar = r[0].fazlar; satirlar = r[1]; fazDurum = r[2];
+      r[3].forEach(function (x) { takimAd[x.no] = x.ad; });
+      profil = p;
+      ciz();
+    });
+  }).catch(function (e) {
+    console.warn('[teslim] ' + e.message);
+    I.hazir.then(function () { hedef.innerHTML = '<p class="not-kutu" role="alert">' + esc(t('giris.hata-ag')) + '</p>'; });
+  });
+  document.addEventListener('dil-degisti', ciz);
+})();

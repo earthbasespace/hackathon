@@ -15,7 +15,7 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/saira-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css?v=20261208-1508">
-  <script>document.documentElement.className = 'js';</script>
+  <script>document.documentElement.className = 'js'; try { if (localStorage.getItem('ayussu-oturum')) document.documentElement.className += ' oturum-var'; } catch (e) { /* yok say */ }</script>
 </head>
 <body data-sayfa="hakkinda" data-katman="dis">
   <a class="atla" href="#icerik" data-i18n="genel.atla">İçeriğe geç</a>
@@ -34,7 +34,9 @@
         <li><a href="juri.html" data-i18n="nav.juri">Jüri</a></li>
         <li><a href="takimlar.html" data-i18n="nav.takimlar">Takımlar</a></li>
         <li><a href="oduller.html" data-i18n="nav.oduller">Ödüller</a></li>
-        <li><a href="ic.html" class="nav-giris" data-i18n="nav.giris" data-i18n-html><span lang="tr">Giriş</span> / <span lang="en">Login</span></a></li>
+        <li class="oturum-yok"><a href="giris.html" class="nav-giris" data-i18n="nav.giris" data-i18n-html><span lang="tr">Giriş</span> / <span lang="en">Login</span></a></li>
+        <li class="oturum-ici"><a href="panel.html" data-i18n="nav.panel">Hesabım</a></li>
+        <li class="oturum-ici"><a href="index.html" data-cikis data-i18n="nav.cikis">Çıkış</a></li>
         </ul>
       </nav>
       <div class="dil" role="group" aria-label="Dil / Language">
@@ -78,7 +80,7 @@
   <footer class="son">
     <div class="kap son-ic">
       <nav aria-label="Alt menü" data-i18n-attr="aria-label:nav.alt">
-        <ul class="son-menu"><li><a href="index.html" data-i18n="nav.index">Ana sayfa</a></li> <li><a href="hakkinda.html" data-i18n="nav.hakkinda">Hakkında</a></li> <li><a href="juri.html" data-i18n="nav.juri">Jüri</a></li> <li><a href="takimlar.html" data-i18n="nav.takimlar">Takımlar</a></li> <li><a href="oduller.html" data-i18n="nav.oduller">Ödüller</a></li> <li><a href="ic.html" data-i18n="nav.giris" data-i18n-html><span lang="tr">Giriş</span> / <span lang="en">Login</span></a></li></ul>
+        <ul class="son-menu"><li><a href="index.html" data-i18n="nav.index">Ana sayfa</a></li> <li><a href="hakkinda.html" data-i18n="nav.hakkinda">Hakkında</a></li> <li><a href="juri.html" data-i18n="nav.juri">Jüri</a></li> <li><a href="takimlar.html" data-i18n="nav.takimlar">Takımlar</a></li> <li><a href="oduller.html" data-i18n="nav.oduller">Ödüller</a></li> <li class="oturum-yok"><a href="giris.html" data-i18n="nav.giris" data-i18n-html><span lang="tr">Giriş</span> / <span lang="en">Login</span></a></li></ul>
       </nav>
       <p data-i18n="alt.metin">Bu site Said Bilal Darıyemez tarafından hazırlanmıştır. Etkinliğin hakları EarthBase (Kanada) ve Mimar Sait Aynacı'ya aittir; Said Bilal Darıyemez konsorsiyum üyesidir. Öğrenci projelerinin hakları sahiplerine aittir; organizatörler projeleri sosyal medya platformlarında sunma hakkını saklı tutar.</p>
       <p data-i18n="alt.kvkk">KVKK aydınlatma metni: Hazırlanıyor.</p>
@@ -87,6 +89,7 @@
     </div>
   </footer>
   <script src="assets/js/i18n.js?v=20261208-1508"></script>
+  <script src="assets/js/giris-ayar.js?v=20261208-1508"></script>
   <script src="assets/js/auth.js?v=20261208-1508"></script>
   <script src="assets/js/main.js?v=20261208-1508"></script>
 </body>

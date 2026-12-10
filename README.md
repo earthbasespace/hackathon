@@ -14,11 +14,11 @@ Lisans ve lisansüstü öğrencilerin NASA verisine dayanan, tarayıcıda çalı
 
 ## Yapı
 
-- Herkese açık: `index.html`, `hakkinda.html`, `juri.html`, `takimlar.html`, `oduller.html`
-- İç katman (`ic.html` merkez), menü sırası: Brief (`gorev`), Kaynaklar (`kaynaklar`, `vaka-analizleri`), Takımlar (`ic-takimlar`), `adimlar`, `takvim`, `teslim`, `degerlendirme`, `takim-rolleri`, Eğitimler (`yol-haritasi`), Referanslar (`referanslar`, `referanslar-yazilimlar`, `referanslar-ajanslar`, `referanslar-vaka`). `nihai-sonuc.html` Brief'e yönlendirir.
-- `assets/css/style.css`, `assets/js/` (`i18n.js`, `main.js`, `auth.js`, `calendar.js`, `takim-onerileri.js`; eski sayfa betikleri `ortak.js`, `gorev.js`, `kaynaklar.js`, `yol-haritasi.js`)
+- Herkese açık: `index.html`, `hakkinda.html`, `juri.html`, `takimlar.html`, `oduller.html`, `giris.html`
+- İç katman (`ic.html` ana sayfa), menü sırası: Brief (`gorev`), Kaynaklar (`kaynaklar`, `vaka-analizleri`), Takımlar (`ic-takimlar`), `adimlar`, `takvim`, `degerlendirme`, `takim-rolleri`, Eğitimler (`yol-haritasi`), Referanslar (`referanslar`, `referanslar-yazilimlar`, `referanslar-ajanslar`, `referanslar-vaka`), Teslim (`teslim`, girişli). `nihai-sonuc.html` Brief'e yönlendirir.
+- `assets/css/style.css`, `assets/js/` (`i18n.js`, `main.js`, `auth.js`, `calendar.js`, `takimlar.js`, `teslim.js`; eski sayfa betikleri `ortak.js`, `gorev.js`, `kaynaklar.js`, `yol-haritasi.js`)
 - `i18n/tr.json`, `i18n/en.json` — sözlükler; HTML'de `data-i18n="anahtar"`
-- `data/` — `site.json` (görev metni, telif), `phases.json` (fazlar), `kaynaklar.json`, `events.json` (takvim), `teams.json`, `people.json`, `links.json` (kurumlar, `form_url`), `takim-onerileri.json` (takım kurma önerileri ve oylama adresi)
+- `data/` — `site.json` (görev metni, telif), `phases.json` (fazlar), `kaynaklar.json`, `events.json` (takvim), `teams.json`, `people.json`, `links.json` (kurumlar, `form_url`)
 - `assets/fonts/` — Saira ve Inter (SIL OFL), yerelde barındırılır
 - `kit/` — başlangıç kiti (5 dosya + `baslangic-kiti.zip`)
 
@@ -36,20 +36,26 @@ GitHub Pages adresi `https://earthbasespace.github.io/milliayussu/` olur. Eski `
 paylaşılmış bağlantılar varsa duyur. Yerel klonlarda uzak adresi yeni adla güncelle (`git remote set-url <uzak> <yeni adres>`).
 Özel alan adı gelirse: Settings → Pages → Custom domain; ardından `site_url` değerini yeni adresle değiştir.
 
-## Takım kurma önerileri
+## Giriş sistemi
 
-`takimlar.html` ve `ic-takimlar.html`'deki "Takım kurma önerileri" bölümünü `assets/js/takim-onerileri.js` çizer;
-veri `data/takim-onerileri.json`, sayfa görüntüleri `assets/img/takim-onerileri/oneri-N/sayfa-XX.webp`.
-Görüntülerden e-posta ve telefon sütunları çıkarılmıştır; K-12 için yalnızca toplu sayılar gösterilir.
+Site statiktir; tarayıcı doğrudan Supabase'e bağlanır. Veriyi sayfadaki kod değil, veritabanı kuralları (RLS) ve özel Storage kovası korur.
 
-**İndirme koruması yoktur.** Sürükleme, sağ tık ve seçim kapalı, yazdırmada görüntüler gizlenir, iki sayfada
-`noindex` var ve `robots.txt` görüntü klasörünü kapatır. Bu önlemler yalnızca sıradan kaydetmeyi zorlaştırır:
-görüntüler herkese açık bir repodaki düz dosyalardır ve adresini bilen herkes açabilir. Gerçek koruma giriş
-(Supabase) gelince sağlanır. Ayrıca `robots.txt` yalnızca alan adının kökünde okunur; site `/milliayussu/`
-gibi bir alt yolda yayındayken arama motorları bu dosyaya bakmaz (özel alan adı gelince etkili olur).
+- **Hesaplar:** 11 takım hesabı ve bir jüri / organizatör hesabı. Yeni kayıt kapalıdır. Şifre listesi repoda tutulmaz.
+- **Sayfalar:** `giris.html` (giriş), `panel.html` (rol, şifre değiştirme), `teslim.html` (takım: bağlantılar ve faz; jüri: 11 takımın tablosu), `takimlar.html` / `ic-takimlar.html` (kartlar herkese açık, sayfa görüntüleri girişli).
+- **Kod:** `assets/js/giris-ayar.js` (proje adresi ve herkese açık anahtar), `auth.js`, `giris.js`, `panel.js`, `teslim.js`, `takimlar.js`.
+- **Veritabanı:** `supabase/migrations/`. Bağlantı silinmez, boşaltılır; her değişiklik `teslim_gecmis` tablosuna düşer.
+- **Yerel scriptler** `.env.local` ister (`SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `BASLANGIC_SIFRESI`). Bu dosya ve `_gizli/` repoda yoktur.
+
+```bash
+python3 scripts/hesap-olustur.py                                # 12 hesabı açar; tekrar çalıştırılabilir
+python3 scripts/sifre-sifirla.py 4                              # takım 4'ün şifresini başlangıca döndürür (ya da: juri)
+python3 scripts/takim-sayfalari-yukle.py PDF_YOLU --temizlendi  # takım sayfalarını yükler (PyMuPDF gerekir)
+python3 scripts/rls-test.py                                     # erişim kurallarını gerçek oturumlarla sınar
+```
 
 ## Dış bağımlılıklar
 
+- `supabase-js` 2.120.0 (giriş, teslim verisi ve özel dosyalar için): jsDelivr CDN, sabit sürüm ve bütünlük özetiyle (SRI) `assets/js/giris-ayar.js` içinde. Yalnızca giriş yaparken ya da oturum varken yüklenir. Sürüm değişirse `ozet` de değişmelidir.
 - Örnek oyun Tarla Nöbeti (`oyunlar/tarla-nobeti/index.html`) internet ister: three.js'i CDN'den, veriyi NASA POWER, NASA GIBS ve Open-Meteo'dan çeker. Ay Üssü Komutanı önizleme videosu `assets/video/ay-ussu-komutani.mp4` (yaklaşık 8,7 MB), posteri `assets/img/ornek-ay-ussu-komutani-poster.jpg`.
 - Kaynaklar > Esin kaynağı: Possible One ve Surviving Mars: Relaunched kartlarının görseli YouTube video küçük resmidir (`img.youtube.com`, dış bağlantı; mağaza görselleri kopyalanmaz). Possible One pop-up tablosu (`data/possible-one.json`) YouTube'a dakikalı bağlantı verir. İndirilebilir derlemeler (Perplexity, İngilizce): `assets/dosyalar/`.
 
@@ -79,4 +85,4 @@ python3 -m http.server 8000
 
 Sonra `http://localhost:8000` adresini aç.
 
-Build adımı, framework, CDN ya da dış font yoktur. Tüm bağlantılar göreli olduğundan site başka bir hesaba/adrese taşınabilir.
+Build adımı, framework ya da dış font yoktur (CDN: yalnızca yukarıdaki dış bağımlılıklar). Tüm bağlantılar göreli olduğundan site başka bir hesaba/adrese taşınabilir.

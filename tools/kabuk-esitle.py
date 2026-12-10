@@ -24,16 +24,18 @@ SAYFALAR = {
     "index":                  ("dis", None,            "Ana sayfa", []),
     "hakkinda":               ("dis", None,            "Hakkında", []),
     "juri":                   ("dis", None,            "Jüri ve kadro", []),
-    "takimlar":               ("dis", None,            "Takımlar", ["ortak.js", "takim-onerileri.js"]),
+    "takimlar":               ("dis", None,            "Takımlar", ["takimlar.js"]),
     "oduller":                ("dis", None,            "Ödüller", []),
-    "ic":                     ("ic",  None,            "Merkez", []),
+    "giris":                  ("dis", None,            "Giriş", ["giris.js"]),
+    "panel":                  ("ic",  None,            "Hesabım", ["panel.js"]),
+    "ic":                     ("ic",  None,            "Ana sayfa", []),
     "gorev":                  ("ic",  "gorev",         "Brief", ["ortak.js", "gorev.js"]),
     "kaynaklar":              ("ic",  "kaynaklar",     "Kaynaklar", ["ortak.js", "kaynaklar.js"]),
     "vaka-analizleri":        ("ic",  "kaynaklar",     "Vaka analizleri", []),
-    "ic-takimlar":            ("ic",  "ic-takimlar",   "Takımlar", ["ortak.js", "takim-onerileri.js"]),
+    "ic-takimlar":            ("ic",  "ic-takimlar",   "Takımlar", ["takimlar.js"]),
     "adimlar":                ("ic",  "adimlar",       "Adımlar", []),
     "takvim":                 ("ic",  "takvim",        "Takvim", ["calendar.js"]),
-    "teslim":                 ("ic",  "teslim",        "Teslim", []),
+    "teslim":                 ("ic",  "teslim",        "Teslim", ["teslim.js"]),
     "degerlendirme":          ("ic",  "degerlendirme", "Değerlendirme", []),
     "takim-rolleri":          ("ic",  "takim-rolleri", "Takım rolleri", []),
     "yol-haritasi":           ("ic",  "yol-haritasi",  "Eğitimler", ["ortak.js", "yol-haritasi.js"]),
@@ -42,8 +44,10 @@ SAYFALAR = {
     "referanslar-ajanslar":   ("ic",  "referanslar",   "Uzay ajansları", []),
     "referanslar-vaka":       ("ic",  "referanslar",   "Uzay mimarlığı", []),
 }
-# Arama motorlarına kapalı sayfalar (takım önerisi sayfa görüntüleri içerir).
-NOINDEX = {"takimlar", "ic-takimlar"}
+# Arama motorlarına kapalı sayfalar.
+NOINDEX = {"giris", "panel", "teslim"}
+# Oturum isteyen sayfalar: auth.js oturum yoksa giriş ekranına yönlendirir.
+GIRISLI = {"panel", "teslim"}
 # nihai-sonuc.html artık Brief'e (gorev.html#nihai-sonuc) yönlendiren ayrı, kabuksuz bir sayfadır.
 
 # Herkese açık menü: (hedef, i18n anahtarı, TR etiket)
@@ -61,11 +65,11 @@ MENU_IC = [
     ("ic-takimlar", "nav.ic-takimlar", "Takımlar"),
     ("adimlar", "nav.adimlar", "Adımlar"),
     ("takvim", "nav.takvim", "Takvim"),
-    ("teslim", "nav.teslim", "Teslim"),
     ("degerlendirme", "nav.degerlendirme", "Değerlendirme"),
     ("takim-rolleri", "nav.takim-rolleri", "Takım rolleri"),
     ("yol-haritasi", "nav.yol-haritasi", "Eğitimler"),
     ("referanslar", "nav.referanslar", "Referanslar"),
+    ("teslim", "nav.teslim", "Teslim"),   # mavi düğme
 ]
 # Referanslar'ın alt sayfaları (yalnız o sayfalarda küçük bir şerit)
 REFERANS = [("referanslar", "NASA Space Apps Challenge"), ("referanslar-yazilimlar", "Yazılımlar"),
@@ -90,15 +94,25 @@ def menu_dugme(hedef):
 def li(hedef, anahtar, etiket, aktif, sinif=""):
     cur = ' aria-current="page"' if aktif else ""
     c = ' class="%s"' % sinif if sinif else ""
+    if anahtar == "nav.teslim":
+        return '        <li><a class="sekme-teslim" href="%s.html"%s data-i18n="%s">%s</a></li>' % (hedef, cur, anahtar, etiket)
     if anahtar == "nav.giris":   # büyük harfe çevrilince "LOGİN" olmasın: her sözcük kendi dilinde
         return '        <li><a href="%s.html"%s%s data-i18n="%s" data-i18n-html>%s</a></li>' % (hedef, c, cur, anahtar, GIRIS_HTML)
     return '        <li><a href="%s.html"%s%s data-i18n="%s">%s</a></li>' % (hedef, c, cur, anahtar, etiket)
 
 
+def hesap_li(sid):
+    """Oturuma göre görünen öğeler (CSS: .oturum-yok / .oturum-ici, html.oturum-var)."""
+    cur = ' aria-current="page"' if sid == "panel" else ""
+    return ['        <li class="oturum-yok"><a href="giris.html" class="nav-giris"%s data-i18n="nav.giris" data-i18n-html>%s</a></li>' % (' aria-current="page"' if sid == "giris" else "", GIRIS_HTML),
+            '        <li class="oturum-ici"><a href="panel.html"%s data-i18n="nav.panel">Hesabım</a></li>' % cur,
+            '        <li class="oturum-ici"><a href="index.html" data-cikis data-i18n="nav.cikis">Çıkış</a></li>']
+
+
 def ust(sid, katman, aktif):
     if katman == "dis":
         satir = [li(h, k, e, h == sid) for h, k, e in MENU_DIS]
-        satir.append(li("ic", "nav.giris", "Giriş / Login", False, sinif="nav-giris"))
+        satir += hesap_li(sid)
         return """  <header class="bas">
     <div class="kap bas-ic">
       <a class="logo" href="index.html">%s</a>
@@ -114,15 +128,18 @@ def ust(sid, katman, aktif):
 """ % (LOGO, "\n".join(satir), DIL, menu_dugme("ana-menu"))
     sekmeler = [li(h, k, e, h == aktif) for h, k, e in MENU_IC]
     merkez_cur = ' aria-current="page"' if sid == "ic" else ""
-    acilir = ([li("ic", "nav.ic", "Merkez", sid == "ic")]
+    acilir = ([li("ic", "nav.ic", "Ana sayfa", sid == "ic")]
               + [li(h, k, e, h == aktif) for h, k, e in MENU_IC]
-              + [li("index", "nav.dis-site", "Herkese açık site", False, sinif="nav-giris")])
+              + hesap_li(sid) + [li("index", "nav.dis-site", "Herkese açık site", False)])
     return """  <header class="bas bas--ic">
     <div class="kap bas-ic">
       <a class="logo" href="ic.html">%s</a>
       <div class="ust-baglar">
-        <a class="ust-bag" href="ic.html"%s data-i18n="nav.ic">Merkez</a>
+        <a class="ust-bag" href="ic.html"%s data-i18n="nav.ic">Ana sayfa</a>
         <a class="ust-bag" href="index.html" data-i18n="nav.dis-site">Herkese açık site</a>
+        <a class="ust-bag oturum-yok" href="giris.html" data-i18n="nav.giris" data-i18n-html>%s</a>
+        <a class="ust-bag oturum-ici" href="panel.html"%s data-i18n="nav.panel">Hesabım</a>
+        <a class="ust-bag oturum-ici" href="index.html" data-cikis data-i18n="nav.cikis">Çıkış</a>
       </div>
 %s
       %s
@@ -142,7 +159,7 @@ def ust(sid, katman, aktif):
       </div>
     </nav>
   </header>
-""" % (LOGO, merkez_cur, DIL, menu_dugme("ic-acilir"), "\n".join(sekmeler), "\n".join(acilir))
+""" % (LOGO, merkez_cur, GIRIS_HTML, ' aria-current="page"' if sid == "panel" else "", DIL, menu_dugme("ic-acilir"), "\n".join(sekmeler), "\n".join(acilir))
 
 
 def serit(sid, aktif):
@@ -184,7 +201,7 @@ def alt():
     return """  <footer class="son">
     <div class="kap son-ic">
       <nav aria-label="Alt menü" data-i18n-attr="aria-label:nav.alt">
-        <ul class="son-menu">%s <li><a href="ic.html" data-i18n="nav.giris" data-i18n-html><span lang="tr">Giriş</span> / <span lang="en">Login</span></a></li></ul>
+        <ul class="son-menu">%s <li class="oturum-yok"><a href="giris.html" data-i18n="nav.giris" data-i18n-html><span lang="tr">Giriş</span> / <span lang="en">Login</span></a></li></ul>
       </nav>
       <p data-i18n="alt.metin">Bu site Said Bilal Darıyemez tarafından hazırlanmıştır. Etkinliğin hakları EarthBase (Kanada) ve Mimar Sait Aynacı'ya aittir; Said Bilal Darıyemez konsorsiyum üyesidir. Öğrenci projelerinin hakları sahiplerine aittir; organizatörler projeleri sosyal medya platformlarında sunma hakkını saklı tutar.</p>
       <p data-i18n="alt.kvkk">KVKK aydınlatma metni: Hazırlanıyor.</p>
@@ -208,7 +225,7 @@ def sayfa_yaz(sid):
     s = re.search(r"Sürüm: ([^<]*)</p>", eski)
     surum = s.group(1) if s else "-"
     tam_baslik = SITE_TR if sid == "index" else "%s · %s" % (baslik, SITE_TR)
-    betikler = ["i18n.js", "auth.js", "main.js"] + ekler
+    betikler = ["i18n.js", "giris-ayar.js", "auth.js", "main.js"] + ekler
     betik_html = "\n".join('  <script src="assets/js/%s?v=%s"></script>' % (b, v) for b in betikler)
     html = """<!DOCTYPE html>
 <html lang="tr" class="no-js">
@@ -227,9 +244,9 @@ def sayfa_yaz(sid):
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/saira-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css?v=%(v)s">
-  <script>document.documentElement.className = 'js';</script>
+  <script>document.documentElement.className = 'js'; try { if (localStorage.getItem('ayussu-oturum')) document.documentElement.className += ' oturum-var'; } catch (e) { /* yok say */ }</script>
 </head>
-<body data-sayfa="%(sid)s" data-katman="%(katman)s">
+<body data-sayfa="%(sid)s" data-katman="%(katman)s"%(girisli)s>
   <a class="atla" href="#icerik" data-i18n="genel.atla">İçeriğe geç</a>
 %(arka)s%(ust)s%(serit)s  <main id="icerik" tabindex="-1">
 %(icerik)s
@@ -241,6 +258,7 @@ def sayfa_yaz(sid):
         "sid": sid, "tam": tam_baslik, "url": SITE_URL + ("" if sid == "index" else sid + ".html"), "acik": ACIKLAMA_TR, "site": SITE_TR, "v": v, "katman": katman,
         "arka": arka(sid), "ust": ust(sid, katman, grup), "serit": serit(sid, grup), "icerik": icerik,
         "alt": alt().replace("{{SURUM}}", surum), "betik": betik_html,
+        "girisli": " data-giris" if sid in GIRISLI else "",
         "robots": '  <meta name="robots" content="noindex">\n' if sid in NOINDEX else "",
     }
     open(yol, "w", encoding="utf-8").write(html)

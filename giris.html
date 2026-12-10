@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="baslik.giris">Giriş · Millî Ay Üssü Hackathon Tasarım Yarışması</title>
+  <meta name="description" content="Millî Ay Üssü Hackathon Tasarım Yarışması: lisans ve lisansüstü öğrenciler, NASA verisine dayanan, tarayıcıda çalışan 3D bir Ay üssü simülasyonu tasarlar." data-i18n-attr="content:meta.aciklama">
+  <meta property="og:title" content="Giriş · Millî Ay Üssü Hackathon Tasarım Yarışması" data-i18n-attr="content:baslik.giris">
+  <meta property="og:description" content="Millî Ay Üssü Hackathon Tasarım Yarışması: lisans ve lisansüstü öğrenciler, NASA verisine dayanan, tarayıcıda çalışan 3D bir Ay üssü simülasyonu tasarlar." data-i18n-attr="content:meta.aciklama">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://earthbasespace.github.io/milliayussu/giris.html">
+  <link rel="canonical" href="https://earthbasespace.github.io/milliayussu/giris.html">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#04070c">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/saira-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css?v=0">
+  <script>document.documentElement.className = 'js'; try { if (localStorage.getItem('ayussu-oturum')) document.documentElement.className += ' oturum-var'; } catch (e) { /* yok say */ }</script>
+</head>
+<body data-sayfa="giris" data-katman="dis">
+  <a class="atla" href="#icerik" data-i18n="genel.atla">İçeriğe geç</a>
+  <div class="arka" aria-hidden="true">
+    <picture>
+      <img class="arka-medya" src="assets/img/ay-yuzeyi-1382.webp" srcset="assets/img/ay-yuzeyi-800.webp 800w, assets/img/ay-yuzeyi-1382.webp 1382w" sizes="100vw" width="1384" height="752" alt="">
+    </picture>
+  </div>
+  <header class="bas">
+    <div class="kap bas-ic">
+      <a class="logo" href="index.html"><img src="assets/img/logo.svg" alt="" width="32" height="32"><span class="logo-ad"><span data-i18n="site.logo">Millî Ay Üssü</span><small data-i18n="site.logo-alt">Hackathon Tasarım Yarışması</small></span></a>
+      <nav class="nav" id="ana-menu" aria-label="Ana menü" data-i18n-attr="aria-label:nav.ana">
+        <ul class="nav-liste">
+        <li><a href="index.html" data-i18n="nav.index">Ana sayfa</a></li>
+        <li><a href="hakkinda.html" data-i18n="nav.hakkinda">Hakkında</a></li>
+        <li><a href="juri.html" data-i18n="nav.juri">Jüri</a></li>
+        <li><a href="takimlar.html" data-i18n="nav.takimlar">Takımlar</a></li>
+        <li><a href="oduller.html" data-i18n="nav.oduller">Ödüller</a></li>
+        <li class="oturum-yok"><a href="giris.html" class="nav-giris" aria-current="page" data-i18n="nav.giris" data-i18n-html><span lang="tr">Giriş</span> / <span lang="en">Login</span></a></li>
+        <li class="oturum-ici"><a href="panel.html" data-i18n="nav.panel">Hesabım</a></li>
+        <li class="oturum-ici"><a href="index.html" data-cikis data-i18n="nav.cikis">Çıkış</a></li>
+        </ul>
+      </nav>
+      <div class="dil" role="group" aria-label="Dil / Language">
+        <button type="button" class="dil-dugme" data-dil="tr" lang="tr" aria-pressed="true">TR</button>
+        <button type="button" class="dil-dugme" data-dil="en" lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button type="button" class="menu-dugme" aria-expanded="false" aria-controls="ana-menu"><svg class="ikon" aria-hidden="true" focusable="false"><use href="assets/img/ikonlar.svg#liste"></use></svg><span data-i18n="nav.menu">Menü</span></button>
+    </div>
+  </header>
+  <main id="icerik" tabindex="-1">
+<!-- icerik -->
+    <div class="kap sayfa giris-sayfa">
+      <header class="sayfa-bas">
+        <h1 data-i18n="giris.baslik">Giriş</h1>
+      </header>
+      <div class="kart giris-kart">
+        <div class="giris-sekmeler" role="tablist" aria-label="Giriş türü" data-i18n-attr="aria-label:giris.tur">
+          <button type="button" role="tab" id="s-takim" data-sekme="takim" aria-selected="true" aria-controls="giris-form" data-i18n="giris.katilimci">Katılımcı</button>
+          <button type="button" role="tab" id="s-juri" data-sekme="juri" aria-selected="false" aria-controls="giris-form" tabindex="-1" data-i18n="giris.juri">Jüri / Organizatör</button>
+        </div>
+        <form id="giris-form" class="form" role="tabpanel" aria-labelledby="s-takim">
+          <label id="giris-id-etiket" for="giris-id" data-i18n="giris.takim-id">Takım ID</label>
+          <input id="giris-id" name="username" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+          <label for="giris-sifre" data-i18n="giris.sifre">Şifre</label>
+          <input id="giris-sifre" name="password" type="password" autocomplete="current-password" required aria-describedby="giris-mesaj">
+          <label class="onay"><input type="checkbox" id="sifre-goster"> <span data-i18n="giris.goster">Şifreyi göster</span></label>
+          <p class="form-mesaj" id="giris-mesaj" role="alert"></p>
+          <button type="submit" class="dugme dugme-ana" data-i18n="giris.dugme">Giriş yap</button>
+        </form>
+      </div>
+      <p class="giris-alt"><a href="ic.html" data-i18n="giris.girissiz">Giriş yapmadan yarışma sayfalarına git</a></p>
+    </div>
+<!-- /icerik -->
+  </main>
+  <footer class="son">
+    <div class="kap son-ic">
+      <nav aria-label="Alt menü" data-i18n-attr="aria-label:nav.alt">
+        <ul class="son-menu"><li><a href="index.html" data-i18n="nav.index">Ana sayfa</a></li> <li><a href="hakkinda.html" data-i18n="nav.hakkinda">Hakkında</a></li> <li><a href="juri.html" data-i18n="nav.juri">Jüri</a></li> <li><a href="takimlar.html" data-i18n="nav.takimlar">Takımlar</a></li> <li><a href="oduller.html" data-i18n="nav.oduller">Ödüller</a></li> <li class="oturum-yok"><a href="giris.html" data-i18n="nav.giris" data-i18n-html><span lang="tr">Giriş</span> / <span lang="en">Login</span></a></li></ul>
+      </nav>
+      <p data-i18n="alt.metin">Bu site Said Bilal Darıyemez tarafından hazırlanmıştır. Etkinliğin hakları EarthBase (Kanada) ve Mimar Sait Aynacı'ya aittir; Said Bilal Darıyemez konsorsiyum üyesidir. Öğrenci projelerinin hakları sahiplerine aittir; organizatörler projeleri sosyal medya platformlarında sunma hakkını saklı tutar.</p>
+      <p data-i18n="alt.kvkk">KVKK aydınlatma metni: Hazırlanıyor.</p>
+      <p class="yenile" data-i18n="alt.yenile" data-i18n-html>Güncel görünmüyorsa sayfayı yenile: Windows <kbd>Ctrl+Shift+R</kbd>, Mac <kbd>Cmd+Shift+R</kbd>.</p>
+      <p class="soluk surum">Sürüm: -</p>
+    </div>
+  </footer>
+  <script src="assets/js/i18n.js?v=0"></script>
+  <script src="assets/js/giris-ayar.js?v=0"></script>
+  <script src="assets/js/auth.js?v=0"></script>
+  <script src="assets/js/main.js?v=0"></script>
+  <script src="assets/js/giris.js?v=0"></script>
+</body>
+</html>

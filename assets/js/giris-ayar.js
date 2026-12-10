@@ -1,0 +1,11 @@
+/* Supabase bağlantı ayarları. Buradaki anahtar herkese açık (publishable/anon) anahtardır; veriyi RLS kuralları korur.
+   service_role / secret anahtar buraya ASLA yazılmaz. */
+window.GirisAyar = {
+  url: '',
+  anahtar: '',
+  alan: 'giris.invalid',
+  kova: 'takim-sayfalari',
+  // Sabit sürüm ve bütünlük özeti birlikte değişir (README: Dış bağımlılıklar).
+  kutuphane: 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js',
+  ozet: 'sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV'
+};

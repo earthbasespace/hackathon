@@ -1,0 +1,161 @@
+/* Takım kartları ve takım sayfası pop-up'ı (takimlar.html, ic-takimlar.html).
+   Kartları herkes görür; sayfa görüntüleri özel kovadadır ve yalnızca girişli kullanıcıya kısa süreli imzalı bağlantıyla açılır. */
+(function () {
+  'use strict';
+  var I = window.I18N, t = I.t, S = window.Site, A = window.Auth, G = window.GirisAyar;
+  var hedef = document.querySelector('[data-takimlar]');
+  if (!hedef) return;
+  var OZET = 0, IMZA_SN = 300, EN_COK = 6;
+  var veri = null, hazir = {};
+  var pop = { el: null, no: null, olcek: 1, donus: null, istek: 0 };
+
+  function iki(n) { return (n < 10 ? '0' : '') + n; }
+  function ad(no) { return no === OZET ? t('takimlar.ozet') : t('takim.ad') + ' ' + iki(no); }
+
+  function ciz() {
+    if (!veri) return;
+    var kayit = {}, h = '';
+    (veri.takimlar || []).forEach(function (x) { kayit[x.no] = x; });
+    for (var i = 1; i <= veri.adet; i++) {
+      var k = kayit[i] || {};
+      h += '<li class="kart takim"><span class="kart-ust"><span class="no-buyuk">' + iki(i) + '</span>' +
+        (hazir[i] ? '' : S.cip('hazir')) + '</span><h3><button type="button" class="takim-ac" data-takim="' + i + '" aria-haspopup="dialog">' +
+        S.esc(ad(i)) + '</button></h3>' + (k.proje ? '<p class="soluk-metin">' + S.esc(I.sec(k.proje)) + '</p>' : '') + '</li>';
+    }
+    hedef.innerHTML = h;
+    if (pop.el && pop.el.open) metinler();
+  }
+
+  /* ---------- Pop-up ---------- */
+  function kur() {
+    var d = document.createElement('dialog');
+    d.className = 'modal sayfa-modal';
+    d.setAttribute('aria-modal', 'true');
+    d.setAttribute('aria-labelledby', 'ts-baslik');
+    d.innerHTML = '<div class="modal-ic"><div class="sayfa-modal-bas"><h2 id="ts-baslik"></h2><div class="yakinlik" role="group">' +
+      '<button type="button" class="kapat" data-yakin="-1">−</button><output id="ts-oran" aria-live="polite">%100</output>' +
+      '<button type="button" class="kapat" data-yakin="1">+</button></div>' +
+      '<button type="button" class="kapat" id="ts-kapat">×</button></div>' +
+      '<div class="sayfa-alan" tabindex="0"><p id="ts-durum" role="status"></p><img alt="" hidden draggable="false"></div></div>';
+    document.body.appendChild(d);
+    pop.el = d;
+    pop.alan = d.querySelector('.sayfa-alan');
+    pop.img = d.querySelector('img');
+    d.querySelector('#ts-kapat').addEventListener('click', function () { d.close(); });
+    d.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-yakin]');
+      if (b) olcekle(pop.olcek * (b.getAttribute('data-yakin') === '1' ? 1.4 : 1 / 1.4));
+      else if (e.target === d) d.close();
+    });
+    d.addEventListener('close', function () {
+      pop.istek++;
+      pop.img.removeAttribute('src');
+      var b = pop.donus && document.contains(pop.donus) ? pop.donus : pop.no === OZET ? document.querySelector('[data-ozet]') : hedef.querySelector('[data-takim="' + pop.no + '"]');
+      if (b) b.focus();
+    });
+    d.addEventListener('keydown', function (e) {
+      if (e.key === '+' || e.key === '=') { e.preventDefault(); olcekle(pop.olcek * 1.4); return; }
+      if (e.key === '-') { e.preventDefault(); olcekle(pop.olcek / 1.4); return; }
+      if (e.key !== 'Tab') return;
+      var odak = Array.prototype.slice.call(d.querySelectorAll('button:not([disabled]), [tabindex="0"]'));
+      var ilk = odak[0], son = odak[odak.length - 1];
+      if (e.shiftKey && document.activeElement === ilk) { e.preventDefault(); son.focus(); }
+      else if (!e.shiftKey && document.activeElement === son) { e.preventDefault(); ilk.focus(); }
+    });
+    // İki parmakla çimdikleme; tek parmak kaydırması tarayıcının kendi kaydırmasıdır.
+    var ilkUzaklik = 0, ilkOlcek = 1;
+    function uzaklik(ds) { return Math.hypot(ds[0].clientX - ds[1].clientX, ds[0].clientY - ds[1].clientY); }
+    pop.alan.addEventListener('touchstart', function (e) {
+      if (e.touches.length === 2) { ilkUzaklik = uzaklik(e.touches); ilkOlcek = pop.olcek; }
+    }, { passive: true });
+    pop.alan.addEventListener('touchmove', function (e) {
+      if (e.touches.length !== 2 || !ilkUzaklik) return;
+      e.preventDefault();
+      olcekle(ilkOlcek * uzaklik(e.touches) / ilkUzaklik, (e.touches[0].clientX + e.touches[1].clientX) / 2, (e.touches[0].clientY + e.touches[1].clientY) / 2);
+    }, { passive: false });
+    ['gesturestart', 'gesturechange'].forEach(function (a) { pop.alan.addEventListener(a, function (e) { e.preventDefault(); }); });
+    // Dokunmatik yüzey çimdiklemesi ve Ctrl + tekerlek.
+    pop.alan.addEventListener('wheel', function (e) {
+      if (!e.ctrlKey) return;
+      e.preventDefault();
+      olcekle(pop.olcek * Math.exp(-e.deltaY / 200), e.clientX, e.clientY);
+    }, { passive: false });
+    window.addEventListener('resize', function () { if (d.open) olcekle(pop.olcek); });
+  }
+
+  /* Ölçek 1 = sayfanın tamamı görünür. Yakınlaştırma (x, y) noktasını yerinde tutar. */
+  function olcekle(o, x, y) {
+    var img = pop.img, alan = pop.alan;
+    pop.olcek = Math.max(1, Math.min(EN_COK, o));
+    if (Math.abs(pop.olcek - 1) < .02) pop.olcek = 1;
+    pop.el.querySelector('#ts-oran').textContent = (I.dil === 'en' ? '' : '%') + Math.round(pop.olcek * 100) + (I.dil === 'en' ? '%' : '');
+    pop.el.querySelector('[data-yakin="-1"]').disabled = pop.olcek === 1;
+    pop.el.querySelector('[data-yakin="1"]').disabled = pop.olcek === EN_COK;
+    if (img.hidden || !img.naturalWidth) return;
+    var r = alan.getBoundingClientRect(), onceki = img.getBoundingClientRect();
+    if (x == null) { x = r.left + r.width / 2; y = r.top + r.height / 2; }
+    var fx = onceki.width ? (x - onceki.left) / onceki.width : .5, fy = onceki.height ? (y - onceki.top) / onceki.height : .5;
+    var sigan = Math.min(r.width, r.height * img.naturalWidth / img.naturalHeight);
+    img.style.width = Math.floor(sigan * pop.olcek) + 'px';
+    var yeni = img.getBoundingClientRect();
+    alan.scrollLeft += yeni.left + fx * yeni.width - x;
+    alan.scrollTop += yeni.top + fy * yeni.height - y;
+  }
+
+  function metinler() {
+    var d = pop.el;
+    d.querySelector('#ts-baslik').textContent = ad(pop.no);
+    d.querySelector('.yakinlik').setAttribute('aria-label', t('takimlar.yakinlik'));
+    d.querySelector('[data-yakin="-1"]').setAttribute('aria-label', t('takimlar.uzaklas'));
+    d.querySelector('[data-yakin="1"]').setAttribute('aria-label', t('takimlar.yakinlas'));
+    d.querySelector('#ts-kapat').setAttribute('aria-label', t('genel.kapat'));
+    pop.alan.setAttribute('aria-label', t('takimlar.sayfa-alani'));
+    pop.img.alt = ad(pop.no) + ' · ' + t('takimlar.sayfa-alt');
+    olcekle(pop.olcek);
+  }
+  function durum(m) { var p = pop.el.querySelector('#ts-durum'); p.textContent = m; p.hidden = !m; }
+
+  function ac(no, donus) {
+    if (!A.oturumVar()) { location.href = 'giris.html?sonra=' + encodeURIComponent(document.body.getAttribute('data-sayfa') + '.html#' + (no === OZET ? 'ozet' : 'takim-' + no)); return; }
+    if (!pop.el) kur();
+    var sira = ++pop.istek;
+    pop.no = no; pop.donus = donus || null; pop.olcek = 1;
+    pop.img.hidden = true;
+    metinler();
+    durum(t('genel.yukleniyor'));
+    if (!pop.el.open) pop.el.showModal();
+    pop.el.querySelector('#ts-kapat').focus();
+    A.profil().then(function (p) {
+      if (!p) { A.giriseGit(document.body.getAttribute('data-sayfa') + '.html'); throw new Error('oturum'); }
+      return A.istemci();
+    }).then(function (c) {
+      return c.storage.from(G.kova).createSignedUrl('sayfa-' + iki(no === OZET ? 12 : no) + '.jpg', IMZA_SN);
+    }).then(function (r) {
+      if (sira !== pop.istek) return;
+      if (r.error) throw r.error;
+      pop.img.onload = function () { if (sira !== pop.istek) return; durum(''); pop.img.hidden = false; olcekle(1); };
+      pop.img.onerror = function () { if (sira === pop.istek) durum(t('takimlar.sayfa-hata')); };
+      pop.img.src = r.data.signedUrl;
+    }).catch(function (e) { if (sira === pop.istek) durum(t('takimlar.sayfa-hata')); console.warn('[takimlar] ' + e.message); });
+  }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-takim],[data-ozet]');
+    if (b) ac(b.hasAttribute('data-ozet') ? OZET : Number(b.getAttribute('data-takim')), b);
+  });
+
+  var hazirSozu = G.url ? fetch(G.url + '/rest/v1/takim_sayfa?select=no,hazir', { headers: { apikey: G.anahtar } })
+    .then(function (r) { if (!r.ok) throw new Error('takim_sayfa ' + r.status); return r.json(); })
+    .then(function (l) { l.forEach(function (x) { hazir[x.no] = x.hazir; }); ciz(); })
+    .catch(function (e) { console.warn('[takimlar] ' + e.message); }) : null;
+
+  Promise.all([S.veri('data/teams.json'), I.hazir]).then(function (r) {
+    veri = r[0];
+    ciz();
+    var m = location.hash.match(/^#(?:takim-(\d{1,2})|(ozet))$/);
+    var no = m && (m[2] ? OZET : Number(m[1]));
+    if (m && A.oturumVar() && no <= veri.adet && (m[2] || no >= 1)) ac(no);
+  }).catch(function (e) { console.warn(e.message); });
+  document.addEventListener('dil-degisti', ciz);
+  void hazirSozu;
+})();

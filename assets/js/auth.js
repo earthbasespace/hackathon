@@ -1,10 +1,144 @@
-/* Giriş katmanı. Şimdilik giriş formu ve kayıt yok: "Giriş / Login" düğmesi doğrudan ic.html'ye götürür.
-   Supabase buraya bağlanacak: requireLogin() oturumu denetleyip yoksa false döndürecek. */
+/* Giriş katmanı (Supabase Auth). Kitaplık yalnızca gerektiğinde yüklenir: oturum varken ya da giriş yapılırken.
+   Güvenlik burada değil, veritabanı kurallarındadır (supabase/migrations). */
 (function () {
   'use strict';
+  var A = window.GirisAyar, I = window.I18N;
+  var DEPO = 'ayussu-oturum';
+  var kok = document.documentElement;
+  var istemciSozu = null, profilSozu = null;
+
+  function oturumVar() { try { return !!localStorage.getItem(DEPO); } catch (e) { return false; } }
+  function isaretle() { kok.classList.toggle('oturum-var', oturumVar()); }
+
+  function istemci() {
+    if (istemciSozu) return istemciSozu;
+    istemciSozu = new Promise(function (tamam, hata) {
+      if (!A.url || !A.anahtar) { hata(new Error('ayar-yok')); return; }
+      var s = document.createElement('script');
+      s.src = A.kutuphane;
+      s.integrity = A.ozet;
+      s.crossOrigin = 'anonymous';
+      s.onload = function () {
+        tamam(window.supabase.createClient(A.url, A.anahtar, {
+          auth: { storageKey: DEPO, persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
+        }));
+      };
+      s.onerror = function () { hata(new Error('ag')); };
+      document.head.appendChild(s);
+    });
+    istemciSozu.catch(function () { istemciSozu = null; });
+    return istemciSozu;
+  }
+
+  function idDuzelt(id) {
+    return String(id || '').trim().replace(/[İIı]/g, 'i').toLowerCase().replace(/\s+/g, '');
+  }
+
+  /* Hata türleri: 'bilgi' (ID ya da şifre yanlış), 'cok' (çok deneme), 'ag' (bağlantı). */
+  function giris(id, sifre) {
+    id = idDuzelt(id);
+    if (!/^[a-z0-9-]+$/.test(id) || !sifre) return Promise.reject(new Error('bilgi'));
+    return istemci().then(function (c) {
+      return c.auth.signInWithPassword({ email: id + '@' + A.alan, password: sifre });
+    }).then(function (r) {
+      if (r.error) throw new Error(r.error.status === 400 ? 'bilgi' : r.error.status === 429 ? 'cok' : 'ag');
+      profilSozu = null;
+      isaretle();
+    });
+  }
+
+  /* Takımın tek hesabını birçok kişi kullanır: çıkış yalnızca bu cihazdaki oturumu kapatır (scope: local). */
+  function cikis() {
+    return istemci().then(function (c) { return c.auth.signOut({ scope: 'local' }); }).catch(function () {}).then(function () {
+      try { localStorage.removeItem(DEPO); } catch (e) { /* yok say */ }
+      profilSozu = null;
+      isaretle();
+    });
+  }
+
+  /* {rol, takim_no, baslangic} ya da oturum yoksa null. Bağlantı hatasında reddedilir. */
+  function profil() {
+    if (!oturumVar()) return Promise.resolve(null);
+    if (profilSozu) return profilSozu;
+    profilSozu = istemci().then(function (c) {
+      return c.auth.getSession().then(function (r) {
+        var o = r.data && r.data.session;
+        if (!o) {
+          if (r.error && r.error.name === 'AuthRetryableFetchError') throw new Error('ag');
+          try { localStorage.removeItem(DEPO); } catch (e) { /* yok say */ }
+          isaretle();
+          return null;
+        }
+        return c.from('profiller').select('rol,takim_no').eq('kullanici_id', o.user.id).single().then(function (p) {
+          if (p.error) throw new Error('ag');
+          return { rol: p.data.rol, takim_no: p.data.takim_no, baslangic: !!(o.user.user_metadata || {}).baslangic_sifresi };
+        });
+      });
+    });
+    profilSozu.catch(function () { profilSozu = null; });
+    return profilSozu;
+  }
+
+  function sifreDegistir(yeni) {
+    return istemci().then(function (c) {
+      return c.auth.updateUser({ password: yeni, data: { baslangic_sifresi: false } });
+    }).then(function (r) {
+      if (r.error) throw new Error(r.error.code === 'same_password' ? 'ayni' : r.error.code === 'weak_password' ? 'zayif' : 'ag');
+      profilSozu = null;
+      var b = document.getElementById('sifre-bandi');
+      if (b) b.remove();
+    });
+  }
+
+  function giriseGit(sonra) {
+    window.location.replace('giris.html' + (sonra ? '?sonra=' + encodeURIComponent(sonra) : ''));
+  }
+
   window.Auth = {
-    requireLogin: function () {
-      return true;
-    }
+    istemci: istemci, oturumVar: oturumVar, giris: giris, cikis: cikis, profil: profil,
+    sifreDegistir: sifreDegistir, giriseGit: giriseGit
   };
+
+  isaretle();
+  var sayfa = document.body.getAttribute('data-sayfa');
+
+  /* Girişli sayfalar (data-giris): oturum yoksa giriş ekranına. */
+  if (document.body.hasAttribute('data-giris') && !oturumVar()) { giriseGit(sayfa + '.html'); return; }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-cikis]');
+    if (!b) return;
+    e.preventDefault();
+    cikis().then(function () { window.location.href = 'index.html'; });
+  });
+
+  /* Başlangıç şifresi hâlâ duruyorsa kapatılabilir bant. */
+  var BANT = 'sifre-bandi-kapandi';
+  function bant() {
+    var bas = document.querySelector('.bas');
+    if (!bas || document.getElementById('sifre-bandi')) return;
+    try { if (sessionStorage.getItem(BANT)) return; } catch (e) { /* yok say */ }
+    var d = document.createElement('div');
+    d.id = 'sifre-bandi';
+    d.className = 'sifre-bandi';
+    d.setAttribute('role', 'status');
+    d.innerHTML = '<div class="kap"><p><strong data-i18n="bant.metin"></strong> <a href="panel.html#sifre" data-i18n="bant.bag"></a></p>' +
+      '<button type="button" class="kapat" data-i18n-attr="aria-label:bant.kapat">×</button></div>';
+    d.querySelector('button').addEventListener('click', function () {
+      try { sessionStorage.setItem(BANT, '1'); } catch (e) { /* yok say */ }
+      d.remove();
+    });
+    bas.insertAdjacentElement('afterend', d);
+    d.querySelector('strong').textContent = I.t('bant.metin');
+    d.querySelector('a').textContent = I.t('bant.bag');
+    d.querySelector('button').setAttribute('aria-label', I.t('bant.kapat'));
+  }
+
+  if (oturumVar() && sayfa !== 'giris') {
+    Promise.all([profil(), I.hazir]).then(function (r) {
+      var p = r[0];
+      if (!p && document.body.hasAttribute('data-giris')) { giriseGit(sayfa + '.html'); return; }
+      if (p && p.baslangic) bant();
+    }).catch(function (e) { console.warn('[giris] ' + e.message); });
+  }
 })();
