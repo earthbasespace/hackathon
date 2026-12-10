@@ -7,8 +7,7 @@
 Tam metin: [LICENSE](./LICENSE) (kaynağı `data/site.json` → `telif`).
 <!-- /telif -->
 
-**Siteyi aç:** [https://earthbasespace.github.io/milliayussu/](https://earthbasespace.github.io/milliayussu/)
-(Repo yeniden adlandırılana kadar site eski adreste, `/hackathon/` altında yayında kalır.)
+**Siteyi aç:** <!-- site-adresi -->[https://earthbasespace.github.io/hackathon/](https://earthbasespace.github.io/hackathon/)<!-- /site-adresi -->
 
 Lisans ve lisansüstü öğrencilerin NASA verisine dayanan, tarayıcıda çalışan 3D bir Ay üssü simülasyonu tasarladığı yarışmanın statik sitesi. TR/EN.
 
@@ -25,15 +24,13 @@ Lisans ve lisansüstü öğrencilerin NASA verisine dayanan, tarayıcıda çalı
 ## Adres ve alan adı
 
 Site hiçbir yola bağlı değildir: tüm bağlantılar, görseller, fontlar, CSS, JS, `data/` ve `i18n/` yolları görelidir.
-Bu yüzden `/hackathon/`, `/milliayussu/` ya da bir özel alan adının kökünde aynen çalışır.
+Bu yüzden repo adı değişse de, özel alan adı gelse de aynen çalışır. Takvim `.ics` ve Google Takvim kayıtlarındaki bağlantı, sayfanın o an açık olduğu adresten üretilir.
 
-Mutlak adres gereken tek yerler (canonical, `og:url`, takvim `.ics` ve Google Takvim bağlantılarındaki sayfa adresi)
-tek bir yerden okunur: `data/site.json` → `site.site_url` (sonu `/` ile biter). Şimdiki değer: `https://earthbasespace.github.io/milliayussu/`.
+Mutlak adres yalnızca canonical, `og:url`, `sitemap.xml` ve bu dosyanın başındaki bağlantıda gerekir. Tek kaynağı `data/site.json` → `site.site_url` değeridir (sonu `/` ile biter); ötekileri `tools/kabuk-esitle.py` üretir.
 Adres değişirse yalnızca bu değeri güncelle, sonra `python3 tools/kabuk-esitle.py` ve `sh tools/stamp-version.sh` çalıştır.
 
-**Repoyu yeniden adlandırma (elle yapılır):** GitHub'da repo sayfası → Settings → General → Repository name: `milliayussu` → Rename.
-GitHub Pages adresi `https://earthbasespace.github.io/milliayussu/` olur. Eski `/hackathon/` adresleri Pages tarafından yönlendirilmez;
-paylaşılmış bağlantılar varsa duyur. Yerel klonlarda uzak adresi yeni adla güncelle (`git remote set-url <uzak> <yeni adres>`).
+**Repo adı değişirse:** GitHub Pages adresi de değişir ve eski adres yönlendirilmez; `site_url` değerini güncelle, paylaşılmış bağlantıları duyur.
+Yerel klonlarda uzak adresi yeni adla güncelle (`git remote set-url <uzak> <yeni adres>`).
 Özel alan adı gelirse: Settings → Pages → Custom domain; ardından `site_url` değerini yeni adresle değiştir.
 
 ## Giriş sistemi

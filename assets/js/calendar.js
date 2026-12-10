@@ -6,8 +6,8 @@
   var I = window.I18N;
   var S = window.Site;
   var veri = null;
-  var siteUrl = '';   /* data/site.json → site.site_url (mutlak adresin tek kaynağı) */
-  function takvimSayfasi() { return siteUrl ? siteUrl + 'takvim.html' : ''; }
+  /* Takvim kaydı site dışında açılır, mutlak adres ister: sayfanın yayınlandığı adresten üretilir. */
+  function takvimSayfasi() { return new URL('takvim.html', location.href).href; }
   function ayrinti(o) { return [o.dipnot ? I.sec(veri.dipnot) : '', takvimSayfasi()].filter(Boolean).join('\n\n'); }
 
   function utc(tarih, saat) { return new Date(tarih + 'T' + saat + ':00+03:00').toISOString().replace(/[-:]|\.\d+/g, ''); }
@@ -33,7 +33,7 @@
       'DTSTART:' + bas(o),
       'SUMMARY:' + icsKacis(I.sec(o.baslik) + ' · ' + I.t('site.kisa-ad')),
       'DESCRIPTION:' + icsKacis(ayrinti(o)),
-    ].concat(o.bit ? ['DTEND:' + bit(o)] : [], o.yer ? ['LOCATION:' + icsKacis(I.sec(o.yer))] : [], takvimSayfasi() ? ['URL:' + takvimSayfasi()] : []).concat([
+    ].concat(o.bit ? ['DTEND:' + bit(o)] : [], o.yer ? ['LOCATION:' + icsKacis(I.sec(o.yer))] : [], ['URL:' + takvimSayfasi()]).concat([
       'END:VEVENT', 'END:VCALENDAR'
     ]);
     return 'data:text/calendar;charset=utf-8,' + encodeURIComponent(satirlar.join('\r\n'));
@@ -56,8 +56,7 @@
   }
 
   if (document.querySelector('[data-takvim]')) {
-    Promise.all([S.veri('data/events.json'), S.veri('data/site.json').catch(function () { return {}; })])
-      .then(function (d) { veri = d[0]; siteUrl = (d[1].site && d[1].site.site_url) || ''; return I.hazir; }).then(ciz).catch(function (e) { console.warn(e.message); });
+    S.veri('data/events.json').then(function (d) { veri = d; return I.hazir; }).then(ciz).catch(function (e) { console.warn(e.message); });
     document.addEventListener('dil-degisti', ciz);
   }
 })();

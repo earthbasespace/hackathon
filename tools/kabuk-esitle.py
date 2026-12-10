@@ -14,6 +14,7 @@ import json
 
 KOK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 # Mutlak adresin tek kaynağı: data/site.json → site.site_url (sonu "/" ile biter).
+# canonical, og:url, sitemap.xml ve README bağlantısı buradan üretilir.
 SITE_URL = json.load(open(os.path.join(KOK, "data", "site.json"), encoding="utf-8"))["site"]["site_url"]
 SITE_TR = "Millî Ay Üssü Hackathon Tasarım Yarışması"
 ACIKLAMA_TR = ("Millî Ay Üssü Hackathon Tasarım Yarışması: lisans ve lisansüstü öğrenciler, "
@@ -271,7 +272,27 @@ def sayfa_yaz(sid):
     open(yol, "w", encoding="utf-8").write(html)
 
 
+def site_haritasi():
+    """sitemap.xml: arama motorlarına açık sayfalar."""
+    adresler = "".join("  <url><loc>%s</loc></url>\n" % (SITE_URL + ("" if s == "index" else s + ".html"))
+                       for s in SAYFALAR if s not in NOINDEX)
+    with open(os.path.join(KOK, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n' % adresler)
+
+
+def benioku():
+    """README.md içindeki site bağlantısı."""
+    yol = os.path.join(KOK, "README.md")
+    eski = open(yol, encoding="utf-8").read()
+    yeni, n = re.subn(r"(<!-- site-adresi -->).*?(<!-- /site-adresi -->)", r"\g<1>[%s](%s)\g<2>" % (SITE_URL, SITE_URL), eski)
+    if n != 1:
+        sys.exit("README.md: site-adresi işareti bulunamadı")
+    open(yol, "w", encoding="utf-8").write(yeni)
+
+
 if __name__ == "__main__":
     for sid in SAYFALAR:
         sayfa_yaz(sid)
+    site_haritasi()
+    benioku()
     print("Kabuk eşitlendi: %d sayfa" % len(SAYFALAR))
