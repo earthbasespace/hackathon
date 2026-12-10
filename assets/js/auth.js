@@ -103,7 +103,7 @@
   var sayfa = document.body.getAttribute('data-sayfa');
 
   /* Girişli sayfalar (data-giris): oturum yoksa giriş ekranına. */
-  if (document.body.hasAttribute('data-giris') && !oturumVar()) { giriseGit(sayfa + '.html'); return; }
+  if (document.body.hasAttribute('data-giris') && !oturumVar()) { giriseGit(sayfa + '.html' + location.hash); return; }
 
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-cikis]');
@@ -134,11 +134,15 @@
     d.querySelector('button').setAttribute('aria-label', I.t('bant.kapat'));
   }
 
+  /* Girişli sayfanın içeriği oturum doğrulanınca görünür (CSS: body[data-giris]). Bağlantı hatasında sayfa kendi iletisini gösterir. */
+  function goster() { document.body.classList.add('oturum-tamam'); }
+
   if (oturumVar() && sayfa !== 'giris') {
     Promise.all([profil(), I.hazir]).then(function (r) {
       var p = r[0];
-      if (!p && document.body.hasAttribute('data-giris')) { giriseGit(sayfa + '.html'); return; }
-      if (p && p.baslangic) bant();
-    }).catch(function (e) { console.warn('[giris] ' + e.message); });
+      if (!p && document.body.hasAttribute('data-giris')) { giriseGit(sayfa + '.html' + location.hash); return; }
+      goster();
+      if (p && p.rol === 'takim' && p.baslangic) bant();   // jüri hesabında bant yok
+    }).catch(function (e) { goster(); console.warn('[giris] ' + e.message); });
   }
 })();

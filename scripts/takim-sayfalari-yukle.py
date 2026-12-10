@@ -46,12 +46,17 @@ if gercek:
     belge = pymupdf.open(yollar[0])
     if len(belge) != SAYFA:
         sys.exit("Beklenen %d sayfa, bulunan %d. Sayfa 1-11 takımlar, 12 özet olmalı." % (SAYFA, len(belge)))
-    for n in range(1, SAYFA):
-        yazilar = [(p["size"], p["text"]) for b in belge[n - 1].get_text("dict")["blocks"] for l in b.get("lines", []) for p in l["spans"]]
-        baslik = max(yazilar)[1] if yazilar else ""
-        m = re.search(r"Takım\s*(\d+)", baslik)
-        if not m or int(m.group(1)) != n:
-            sys.exit("Sayfa %d'in başlığı 'Takım %d' değil. Sıralamayı denetle; hiçbir şey yüklenmedi." % (n, n))
+    metinler = [sayfa.get_text() for sayfa in belge]
+    if any("Neden?" in m or "Dikkat edilecekler" in m for m in metinler):
+        sys.exit("Durdu: bu PDF iç notlar içeriyor (temizlenmemiş sürüm). Hiçbir şey yüklenmedi.")
+    if not any(m.strip() for m in metinler):
+        print("Not: PDF'te metin katmanı yok; sayfa sırası otomatik denetlenemedi, gözle denetle.")
+    else:
+        for n in range(1, SAYFA):
+            yazilar = [(p["size"], p["text"]) for b in belge[n - 1].get_text("dict")["blocks"] for l in b.get("lines", []) for p in l["spans"]]
+            m = re.search(r"Takım\s*(\d+)", max(yazilar)[1] if yazilar else "")
+            if not m or int(m.group(1)) != n:
+                sys.exit("Sayfa %d'in başlığı 'Takım %d' değil. Sıralamayı denetle; hiçbir şey yüklenmedi." % (n, n))
 else:
     belge = yer_tutucu_belge()
 

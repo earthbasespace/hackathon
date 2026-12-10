@@ -45,9 +45,9 @@ SAYFALAR = {
     "referanslar-vaka":       ("ic",  "referanslar",   "Uzay mimarlığı", []),
 }
 # Arama motorlarına kapalı sayfalar.
-NOINDEX = {"giris", "panel", "teslim"}
-# Oturum isteyen sayfalar: auth.js oturum yoksa giriş ekranına yönlendirir.
-GIRISLI = {"panel", "teslim"}
+NOINDEX = {"giris", "panel", "teslim", "ic-takimlar"}
+# Oturum isteyen sayfalar: head içindeki betik, içerik çizilmeden giriş ekranına yönlendirir.
+GIRISLI = {"panel", "teslim", "ic-takimlar"}
 # nihai-sonuc.html artık Brief'e (gorev.html#nihai-sonuc) yönlendiren ayrı, kabuksuz bir sayfadır.
 
 # Herkese açık menü: (hedef, i18n anahtarı, TR etiket)
@@ -183,13 +183,13 @@ def arka(sid):
     if sid == "index":
         return """  <div class="arka arka--sahne">
     <picture>
-      <img class="arka-medya" src="assets/img/ay-ussu-1382.webp" srcset="assets/img/ay-ussu-800.webp 800w, assets/img/ay-ussu-1382.webp 1382w" sizes="100vw" width="1382" height="768" alt="Ay yüzeyinde astronotlar, bir gezici araç ve modüler bir Ay üssü; gökyüzünde Dünya." data-i18n-attr="alt:index.gorsel-alt" fetchpriority="high">
+      <img class="arka-medya" src="assets/img/ay-ussu-1382.webp" srcset="assets/img/ay-ussu-800.webp 800w, assets/img/ay-ussu-1382.webp 1382w" sizes="max(100vw, 195vh)" width="1382" height="768" alt="Ay yüzeyinde astronotlar, bir gezici araç ve modüler bir Ay üssü; gökyüzünde Dünya." data-i18n-attr="alt:index.gorsel-alt" fetchpriority="high">
     </picture>
   </div>
 """
     return """  <div class="arka" aria-hidden="true">
     <picture>
-      <img class="arka-medya" src="assets/img/ay-yuzeyi-1382.webp" srcset="assets/img/ay-yuzeyi-800.webp 800w, assets/img/ay-yuzeyi-1382.webp 1382w" sizes="100vw" width="1384" height="752" alt="">
+      <img class="arka-medya" src="assets/img/ay-yuzeyi-1382.webp" srcset="assets/img/ay-yuzeyi-800.webp 800w, assets/img/ay-yuzeyi-1382.webp 1382w, assets/img/ay-yuzeyi-2560.webp 2560w" sizes="max(100vw, 195vh)" width="1384" height="752" alt="">
     </picture>
   </div>
 """
@@ -210,6 +210,13 @@ def alt():
     </div>
   </footer>
 """ % dis
+
+
+def kapi(sid):
+    """Gövdeden önce: oturum sınıfı; girişli sayfada oturum yoksa hemen yönlendir."""
+    git = (" else location.replace('giris.html?sonra=' + encodeURIComponent('%s.html' + location.hash));" % sid) if sid in GIRISLI else ""
+    return ("  <script>document.documentElement.className = 'js'; try { if (localStorage.getItem('ayussu-oturum')) "
+            "document.documentElement.className += ' oturum-var';%s } catch (e) { /* yok say */ }</script>\n" % git)
 
 
 def sayfa_yaz(sid):
@@ -244,8 +251,7 @@ def sayfa_yaz(sid):
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/saira-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css?v=%(v)s">
-  <script>document.documentElement.className = 'js'; try { if (localStorage.getItem('ayussu-oturum')) document.documentElement.className += ' oturum-var'; } catch (e) { /* yok say */ }</script>
-</head>
+%(kapi)s</head>
 <body data-sayfa="%(sid)s" data-katman="%(katman)s"%(girisli)s>
   <a class="atla" href="#icerik" data-i18n="genel.atla">İçeriğe geç</a>
 %(arka)s%(ust)s%(serit)s  <main id="icerik" tabindex="-1">
@@ -258,6 +264,7 @@ def sayfa_yaz(sid):
         "sid": sid, "tam": tam_baslik, "url": SITE_URL + ("" if sid == "index" else sid + ".html"), "acik": ACIKLAMA_TR, "site": SITE_TR, "v": v, "katman": katman,
         "arka": arka(sid), "ust": ust(sid, katman, grup), "serit": serit(sid, grup), "icerik": icerik,
         "alt": alt().replace("{{SURUM}}", surum), "betik": betik_html,
+        "kapi": kapi(sid),
         "girisli": " data-giris" if sid in GIRISLI else "",
         "robots": '  <meta name="robots" content="noindex">\n' if sid in NOINDEX else "",
     }

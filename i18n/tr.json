@@ -69,7 +69,6 @@
   "giris.sifre": "Şifre",
   "giris.goster": "Şifreyi göster",
   "giris.dugme": "Giriş yap",
-  "giris.girissiz": "Giriş yapmadan yarışma sayfalarına git",
   "nav.ana": "Ana menü",
   "giris.tur": "Giriş türü",
   "baslik.gorev": "Brief · Millî Ay Üssü Hackathon Tasarım Yarışması",
@@ -105,7 +104,7 @@
   "baslik.ic-takimlar": "Takımlar · Millî Ay Üssü Hackathon Tasarım Yarışması",
   "ic-takimlar.etiket": "Takımlar",
   "ic-takimlar.baslik": "11 takım",
-  "ic-takimlar.giris": "Takımının sayfasını görmek için karta bas. Sayfalar giriş yapınca açılır.",
+  "ic-takimlar.giris": "Takım sayfasını görmek için karta bas.",
   "takimlar.ozet-dugme": "Özet ve kurallar",
   "takim.ad": "Takım",
   "baslik.ic": "Ana sayfa · Millî Ay Üssü Hackathon Tasarım Yarışması",
@@ -419,5 +418,13 @@
   "teslim.hata-https": "Bağlantı https:// ile başlamalı ve boşluk içermemeli.",
   "teslim.hata-kayit": "Kaydedilemedi. Bağlantını denetleyip yeniden dene.",
   "teslim.yok": "yok",
-  "teslim.juri-baslik": "Takımların teslimleri"
+  "teslim.juri-baslik": "Takımların teslimleri",
+  "teslim.simulasyon-not": "GitHub Pages adresi (https://kullanici-adi.github.io/proje/) veya oyunun tarayıcıda açıldığı başka bir adres.",
+  "teslim.yedek-not": "YouTube (listelenmemiş) veya Google Drive video bağlantısı.",
+  "teslim.veri-not": "Google Drive'daki PDF veya GitHub'daki dosyanın bağlantısı.",
+  "teslim.sunum-not": "Google Slides, Drive'daki sunum veya PDF ya da YouTube'daki sunum videosu bağlantısı.",
+  "teslim.gunluk-not": "GitHub'daki dosya veya Google Drive'daki belge bağlantısı.",
+  "teslim.diger-not": "İstediğin başka bir bağlantı (YouTube, Drive, GitHub vb.).",
+  "teslim.paylasim": "Drive veya Slides bağlantısı paylaşırken 'Bağlantıya sahip olan herkes görüntüleyebilir' seçilmeli, yoksa jüri açamaz.",
+  "teslim.hata-alan": "Bu alanda kabul edilen alan adları:"
 }

@@ -13,6 +13,10 @@
     return { simulasyon: t('teslim.simulasyon'), yedek: t('teslim.yedek'), veri: t('teslim.veri'), sunum: t('teslim.sunum'),
       gunluk: t('teslim.gunluk'), diger1: t('teslim.diger1'), diger2: t('teslim.diger2') }[a];
   }
+  function alanNot(a) {
+    return { simulasyon: t('teslim.simulasyon-not'), yedek: t('teslim.yedek-not'), veri: t('teslim.veri-not'), sunum: t('teslim.sunum-not'),
+      gunluk: t('teslim.gunluk-not') }[a] || t('teslim.diger-not');
+  }
   function fazAd(i) { return t('teslim.faz') + ' ' + i + ' · ' + I.sec({ tr: fazlar[i] && fazlar[i].ad, en: FAZ_EN[i] }); }
   function tarih(z) {
     return z ? new Date(z).toLocaleString(I.dil === 'en' ? 'en-GB' : 'tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' }) : '';
@@ -20,6 +24,14 @@
   function gecerli(u) {
     if (!/^https:\/\/[^\s<>"]+$/.test(u) || u.length > 2000) return false;
     try { return new URL(u).protocol === 'https:'; } catch (e) { return false; }
+  }
+  // Simülasyon ve "Diğer" alanları her https adresini alır; ötekiler yalnızca bu alan adlarını (alt alan adları dahil).
+  var ALAN_ADLARI = ['github.com', 'github.io', 'drive.google.com', 'docs.google.com', 'youtube.com', 'youtu.be', 'vimeo.com'];
+  var KISITLI = ['yedek', 'veri', 'sunum', 'gunluk'];
+  function alanAdiUygun(a, u) {
+    if (KISITLI.indexOf(a) < 0) return true;
+    var h = new URL(u).hostname.toLowerCase();
+    return ALAN_ADLARI.some(function (d) { return h === d || h.slice(-d.length - 1) === '.' + d; });
   }
   function acBag(u, ad) {
     return gecerli(u) ? '<a class="dis-bag" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(t('teslim.ac')) +
@@ -33,22 +45,23 @@
       var el = document.getElementById('m-' + k), m = mesajlar[k];
       if (!el) return;
       el.className = 'form-mesaj' + (m === 'tamam' ? ' form-mesaj--tamam' : '');
-      el.textContent = m === 'tamam' ? t('teslim.kaydedildi') : m === 'https' ? t('teslim.hata-https') : t('teslim.hata-kayit');
+      el.textContent = m === 'tamam' ? t('teslim.kaydedildi') : m === 'kayit' ? t('teslim.hata-kayit')
+        : (m === 'https' ? t('teslim.hata-https') : '') + (KISITLI.indexOf(k) >= 0 ? ' ' + t('teslim.hata-alan') + ' ' + ALAN_ADLARI.join(', ') + '.' : '');
     });
   }
 
   function takimHtml() {
     var no = profil.takim_no, f = fazDurum[0] || {};
     return '<h2 id="teslim-b">' + esc(t('teslim.baglantilar')) + ' · ' + esc(t('takim.ad')) + ' ' + no + '</h2>' +
-      '<p>' + esc(t('teslim.baglantilar-metin')) + '</p>' +
+      '<p>' + esc(t('teslim.baglantilar-metin')) + ' ' + esc(t('teslim.paylasim')) + '</p>' +
       '<div class="kart alan-kart"><label for="faz-sec">' + esc(t('teslim.faz-sec')) + '</label><div class="alan-satir"><select id="faz-sec">' +
       '<option value="">' + esc(t('teslim.faz-yok')) + '</option>' + fazlar.map(function (x, i) {
         return '<option value="' + i + '"' + (f.faz === i ? ' selected' : '') + '>' + esc(fazAd(i)) + '</option>';
       }).join('') + '</select></div><p class="alan-tarih">' + (f.guncelleme ? esc(t('teslim.guncelleme')) + ' ' + esc(tarih(f.guncelleme)) : '') + '</p>' + mesajHtml('faz') + '</div>' +
       '<ul class="izgara izgara-2 alan-liste">' + ALANLAR.map(function (a) {
         var s = bul(no, a), ad = alanAd(a), deger = taslak[a] != null ? taslak[a] : s.url;
-        return '<li class="kart alan-kart"><form data-alan="' + a + '" novalidate><label for="u-' + a + '">' + esc(ad) + '</label><div class="alan-satir">' +
-          '<input id="u-' + a + '" type="url" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://" maxlength="2000" value="' + esc(deger) + '" aria-describedby="m-' + a + '">' +
+        return '<li class="kart alan-kart"><form data-alan="' + a + '" novalidate><label for="u-' + a + '">' + esc(ad) + '</label><p class="alan-not" id="n-' + a + '">' + esc(alanNot(a)) + '</p><div class="alan-satir">' +
+          '<input id="u-' + a + '" type="url" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://" maxlength="2000" value="' + esc(deger) + '" aria-describedby="n-' + a + ' m-' + a + '">' +
           '<button id="k-' + a + '" class="dugme dugme-kucuk">' + esc(t('teslim.kaydet')) + '<span class="gizli"> ' + esc(ad) + '</span></button></div>' +
           '<p class="alan-tarih">' + acBag(s.url, ad) + (s.guncelleme ? ' <span>' + esc(t('teslim.guncelleme')) + ' ' + esc(tarih(s.guncelleme)) + '</span>' : '') + '</p>' +
           mesajHtml(a) + '</form></li>';
@@ -101,6 +114,7 @@
     var a = e.target.getAttribute('data-alan'), u = e.target.querySelector('input').value.trim();
     mesajlar = {};
     if (u && !gecerli(u)) { taslak[a] = u; mesajlar[a] = 'https'; ciz(); return; }
+    if (u && !alanAdiUygun(a, u)) { taslak[a] = u; mesajlar[a] = 'alan'; ciz(); return; }
     taslak[a] = u;
     ciz();
     kaydet(a, db.from('teslim_baglanti').update({ url: u }).eq('takim_no', profil.takim_no).eq('alan', a).select('takim_no,alan,url,guncelleme'));
