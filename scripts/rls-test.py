@@ -4,6 +4,7 @@ Hesaplar hâlâ başlangıç şifresindeyken çalıştır.
 
 Kullanım:  python3 scripts/rls-test.py
 """
+import secrets
 import sys
 
 from ortak import KOVA, Hata, alan_adi, ayarlar, baslangic, istek
@@ -58,15 +59,21 @@ IMZA = "/storage/v1/object/sign/%s/sayfa-01.jpg" % KOVA
 denetle("girişli kullanıcı sayfa için imzalı bağlantı alır", isinstance(cagir(t1, "POST", IMZA, {"expiresIn": 60}), dict))
 denetle("girişsiz kullanıcı alamaz", isinstance(cagir(ANON, "POST", IMZA, {"expiresIn": 60}), int))
 denetle("kova herkese açık adresten okunamaz", isinstance(cagir(ANON, "GET", "/storage/v1/object/public/%s/sayfa-01.jpg" % KOVA), int))
+
+# Yeni kayıt açık kalsa bile: profili olmayan bir hesap hiçbir şey görmemeli. Geçici hesap açılır ve silinir.
+gecici = "rls-test-%s" % secrets.token_hex(4)
+sifre = secrets.token_urlsafe(16)
+uid = istek(ayar, "POST", "/auth/v1/admin/users", {"email": "%s@%s" % (gecici, alan_adi()), "password": sifre, "email_confirm": True})["id"]
 try:
-    r = istek(ayar, "POST", "/auth/v1/signup", {"email": "deneme-kayit@%s" % alan_adi(), "password": "deneme-kayit-123"}, anahtar=ANON)
-    kapali = False
-    uid = (r.get("user") or r).get("id")
-    if uid:
-        istek(ayar, "DELETE", "/auth/v1/admin/users/" + uid)
-except Hata:
-    kapali = True
-denetle("yeni kayıt (sign up) kapalı", kapali)
+    j = istek(ayar, "POST", "/auth/v1/token?grant_type=password", {"email": "%s@%s" % (gecici, alan_adi()), "password": sifre}, anahtar=ANON)["access_token"]
+    denetle("profilsiz hesap teslim verisi, takım adı ve geçmiş göremez",
+            all(cagir(j, "GET", "/rest/v1/" + x) == [] for x in ("teslim_baglanti", "takim_faz", "takimlar", "teslim_gecmis", "profiller")))
+    denetle("profilsiz hesap takım sayfasını açamaz", isinstance(cagir(j, "POST", IMZA, {"expiresIn": 60}), int))
+    denetle("profilsiz hesap kendine profil açamaz", cagir(j, "POST", "/rest/v1/profiller", {"kullanici_id": uid, "rol": "juri"}) in (401, 403))
+finally:
+    istek(ayar, "DELETE", "/auth/v1/admin/users/" + uid)
+
+denetle("yeni kayıt (sign up) kapalı", istek(ayar, "GET", "/auth/v1/settings", anahtar=ANON)["disable_signup"] is True)
 
 # Geri al: bağlantı eski hâline, testin geçmiş satırları silinir.
 istek(ayar, "PATCH", T + "?takim_no=eq.1&alan=eq.diger2", {"url": onceki["url"]})

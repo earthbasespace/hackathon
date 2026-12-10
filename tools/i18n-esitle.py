@@ -48,7 +48,7 @@ for yol in sorted(glob.glob("*.html")):
 
 js_anahtar = set()
 for yol in glob.glob("assets/js/*.js"):
-    # I.t('k') ya da yerel sarmalayıcı t('k') (takim-onerileri.js)
+    # I.t('k') ya da yerel sarmalayıcı t('k')
     for m in re.finditer(r"(?:I\.|(?<![\w.]))t\('([^']+)'", open(yol, encoding="utf-8").read()):
         k = m.group(1)
         if not k.endswith("."):

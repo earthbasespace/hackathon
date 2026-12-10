@@ -44,7 +44,8 @@ Site statiktir; tarayıcı doğrudan Supabase'e bağlanır. Veriyi sayfadaki kod
 - **Sayfalar:** `giris.html` (giriş), `panel.html` (rol, şifre değiştirme), `teslim.html` (takım: bağlantılar ve faz; jüri: 11 takımın tablosu), `takimlar.html` / `ic-takimlar.html` (kartlar herkese açık, sayfa görüntüleri girişli).
 - **Kod:** `assets/js/giris-ayar.js` (proje adresi ve herkese açık anahtar), `auth.js`, `giris.js`, `panel.js`, `teslim.js`, `takimlar.js`.
 - **Veritabanı:** `supabase/migrations/`. Bağlantı silinmez, boşaltılır; her değişiklik `teslim_gecmis` tablosuna düşer.
-- **Yerel scriptler** `.env.local` ister (`SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `BASLANGIC_SIFRESI`). Bu dosya ve `_gizli/` repoda yoktur.
+- **Yerel scriptler** `.env.local` ister (`SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `BASLANGIC_SIFRESI`). Bu dosya ve `_gizli/` repoda yoktur. Yeni biçim anahtarlar kullanılır: `SUPABASE_ANON_KEY` = publishable (`sb_publishable_…`), `SUPABASE_SERVICE_ROLE_KEY` = secret.
+- **Supabase ayarı:** "Allow new users to sign up" kapalı, "Confirm email" açık olmalı (hesapları script onaylı açar; kapatılırsa kullanıcı ID'sini değiştirebilir).
 
 ```bash
 python3 scripts/hesap-olustur.py                                # 12 hesabı açar; tekrar çalıştırılabilir

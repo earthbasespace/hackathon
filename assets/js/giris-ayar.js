@@ -1,8 +1,8 @@
 /* Supabase bağlantı ayarları. Buradaki anahtar herkese açık (publishable/anon) anahtardır; veriyi RLS kuralları korur.
    service_role / secret anahtar buraya ASLA yazılmaz. */
 window.GirisAyar = {
-  url: '',
-  anahtar: '',
+  url: 'https://jtpopxzrlndhzctnaeex.supabase.co',
+  anahtar: 'sb_publishable_A3XgMMAuPYNzM6n3POoakQ_McEU9jik',
   alan: 'giris.invalid',
   kova: 'takim-sayfalari',
   // Sabit sürüm ve bütünlük özeti birlikte değişir (README: Dış bağımlılıklar).
