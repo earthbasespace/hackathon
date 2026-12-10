@@ -6,7 +6,7 @@
   var sekmeler = Array.prototype.slice.call(document.querySelectorAll('[data-sekme]'));
   var idAlan = document.getElementById('giris-id'), sifre = document.getElementById('giris-sifre');
   var mesaj = document.getElementById('giris-mesaj'), dugme = form.querySelector('[type=submit]');
-  var secili = 'takim', hata = null;
+  var secili = 'takim', hata = null, sozluk = false;
 
   // Yalnızca bilinen site içi sayfalara dön.
   function hedef() {
@@ -22,6 +22,7 @@
       b.tabIndex = ac ? 0 : -1;
       if (ac) form.setAttribute('aria-labelledby', b.id);
     });
+    if (!sozluk) return;   // sözlük gelince yeniden çizilir
     document.getElementById('giris-id-etiket').textContent = secili === 'takim' ? t('giris.takim-id') : t('giris.juri-id');
     mesaj.textContent = !hata ? '' : hata === 'bilgi' ? t('giris.hata-bilgi') : hata === 'cok' ? t('giris.hata-cok') : t('giris.hata-ag');
   }
@@ -54,6 +55,6 @@
     });
   });
 
-  I.hazir.then(ciz);
+  I.hazir.then(function () { sozluk = true; ciz(); });
   document.addEventListener('dil-degisti', ciz);
 })();
