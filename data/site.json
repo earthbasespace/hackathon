@@ -17,20 +17,6 @@
       }
     ]
   },
-  "tarihler": [
-    {
-      "tarih": "15 Aralık 2026",
-      "etiket": "Başlangıç"
-    },
-    {
-      "tarih": "22 Aralık 2026",
-      "etiket": "Hackathon + Çalıştay (Hackathon Kritik; tarih: TEYİT BEKLİYOR)"
-    },
-    {
-      "tarih": "Ocak 2027",
-      "etiket": "Final jüri (gün: TEYİT BEKLİYOR)"
-    }
-  ],
   "ana": {
     "tanitim": [
       "Bu çalışmada mimarlık alanından lisans ve lisansüstü öğrenciler, NASA verilerine dayanan bir uzay habitatını tarayıcıda çalışan 3D bir simülasyon olarak tasarlayacak ve kodlayacak.",
@@ -745,7 +731,7 @@
           },
           {
             "tur": "not",
-            "metin": "Resmî teslim formatı: TEYİT BEKLİYOR."
+            "metin": "Projeni bağlantı olarak teslim edersin. Son teslim: 26 Aralık 07.00."
           }
         ]
       },
@@ -805,37 +791,7 @@
         "baslik": "Takvim",
         "bloklar": [
           {
-            "tur": "tablo",
-            "basliklar": [
-              "Ne zaman",
-              "Ne olacak"
-            ],
-            "satirlar": [
-              [
-                "15 Aralık 2026",
-                "Çalışma başlar."
-              ],
-              [
-                "22 Aralık 2026 (TEYİT BEKLİYOR)",
-                "**Hackathon + Çalıştay (Hackathon Kritik).** Yüz yüze, tüm takımlar tek salonda çalışır. Bu gün notlama yoktur; amaç teşvik ve birlikte çalışmadır. Nihai ürünler daha sonra kısa sunulur ve değerlendirilir."
-              ],
-              [
-                "22 Aralık 2026 (TEYİT BEKLİYOR) · ilk saat",
-                "Eleştiri."
-              ],
-              [
-                "22 Aralık 2026 (TEYİT BEKLİYOR) · ardından",
-                "3 saatlik revizyon."
-              ],
-              [
-                "22 Aralık 2026 (TEYİT BEKLİYOR) · son saat",
-                "Tekrar eleştiri. Sıralama açıklanmaz."
-              ],
-              [
-                "Ocak 2027",
-                "Final jüri (gün: TEYİT BEKLİYOR)."
-              ]
-            ]
+            "tur": "takvim"
           },
           {
             "tur": "p",

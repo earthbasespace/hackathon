@@ -17,7 +17,8 @@
     dil: DESTEK.indexOf(depoOku()) >= 0 ? depoOku() : 'tr',
     sozluk: {}
   });
-  document.documentElement.setAttribute('lang', I.dil);
+  /* <html lang> burada değil, metinlerle birlikte (degistir) değişir: sayfa Türkçe metinle gelir ve
+     lang="en" iken büyük harfe çevrilirse "GIRIŞ" görünür. */
 
   I.t = function (k, yedek) {
     if (Object.prototype.hasOwnProperty.call(I.sozluk, k)) return I.sozluk[k];

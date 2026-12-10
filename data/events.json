@@ -1,37 +1,77 @@
 {
-  "not": "kesin: true olan olaylarda Google Takvim ve .ics düğmeleri görünür. Tarih kesinleşince tarih/bitis alanlarını yazıp kesin: true yap.",
+  "not": "Takvimin tek kaynağı: Takvim sayfası, Brief > Takvim tablosu ve 'Durumun' kartları buradan okur. Saatler Türkiye saatidir (SS:DD); bit yoksa olay tek andır. dipnot: true olan başlığa * eklenir. Son teslim saati değişirse i18n (teslim.giris, teslim.son-tarih, takvim.giris, adim.teslim.metin) ve data/site.json (gorev > teslim) metinlerini de güncelle.",
+  "dipnot": {
+    "tr": "Takımlar, 15 ve 22 Aralık'taki planlı çalışma oturumlarına ek olarak, üyelerinin uygun olduğu gün ve saatlerde yüz yüze veya çevrim içi bir araya gelerek projelerini geliştirebilir.",
+    "en": "In addition to the scheduled sessions on December 15 and 22, teams can meet in person or online to work on their projects at any time that suits their members."
+  },
   "olaylar": [
     {
-      "id": "baslangic-2026-12-15",
-      "kesin": true,
+      "id": "tanitim",
+      "tarih": "2026-12-08",
+      "bas": "13:30",
+      "bit": "15:20",
+      "baslik": {
+        "tr": "Tanıtım semineri",
+        "en": "Orientation seminar"
+      },
+      "yer": {
+        "tr": "Gazi Üniversitesi Mimarlık Bölümü, Maltepe",
+        "en": "Gazi University, Department of Architecture, Maltepe"
+      }
+    },
+    {
+      "id": "platform",
+      "tarih": "2026-12-11",
+      "bas": "09:00",
+      "baslik": {
+        "tr": "App platformunun erişime açılması",
+        "en": "App platform opens"
+      }
+    },
+    {
+      "id": "calisma-1",
       "tarih": "2026-12-15",
-      "gorunen": { "tr": "15 Aralık 2026", "en": "December 15, 2026" },
-      "baslik": { "tr": "Başlangıç", "en": "Kick-off" },
-      "aciklama": { "tr": "Yarışma başlar.", "en": "The challenge begins." }
+      "bas": "09:00",
+      "bit": "15:20",
+      "baslik": {
+        "tr": "Takım çalışmaları (yüz yüze ve/veya çevrim içi)",
+        "en": "Team working sessions (in person and/or online)"
+      },
+      "dipnot": true
     },
     {
-      "id": "hackathon-2026-12-22",
-      "kesin": false,
+      "id": "calisma-2",
       "tarih": "2026-12-22",
-      "gorunen": { "tr": "22 Aralık 2026", "en": "December 22, 2026" },
-      "baslik": { "tr": "Hackathon günü", "en": "Hackathon day" },
-      "aciklama": { "tr": "Ayrıntılar hazırlanıyor.", "en": "Details coming soon." }
+      "bas": "09:00",
+      "bit": "15:20",
+      "baslik": {
+        "tr": "Takım çalışmaları (yüz yüze ve/veya çevrim içi)",
+        "en": "Team working sessions (in person and/or online)"
+      },
+      "dipnot": true
     },
     {
-      "id": "bitis-2026-12-26",
-      "kesin": true,
+      "id": "son-teslim",
       "tarih": "2026-12-26",
-      "gorunen": { "tr": "26 Aralık 2026", "en": "December 26, 2026" },
-      "baslik": { "tr": "Bitiş", "en": "Closing" },
-      "aciklama": { "tr": "Yarışma süresi sona erer.", "en": "The challenge period ends." }
+      "bas": "07:00",
+      "baslik": {
+        "tr": "Projelerin son teslim saati",
+        "en": "Final submission deadline"
+      }
     },
     {
-      "id": "final-juri-2027-01",
-      "kesin": false,
-      "tarih": "2027-01-01",
-      "gorunen": { "tr": "Ocak 2027", "en": "January 2027" },
-      "baslik": { "tr": "Final jüri", "en": "Final jury" },
-      "aciklama": { "tr": "Gün hazırlanıyor.", "en": "Date coming soon." }
+      "id": "kolokyum",
+      "tarih": "2026-12-26",
+      "bas": "10:00",
+      "bit": "18:00",
+      "baslik": {
+        "tr": "Kolokyum",
+        "en": "Colloquium"
+      },
+      "yer": {
+        "tr": "TMMOB Mimarlar Odası Ankara Şubesi, Kızılay",
+        "en": "Chamber of Architects (TMMOB), Ankara Branch, Kızılay"
+      }
     }
   ]
 }

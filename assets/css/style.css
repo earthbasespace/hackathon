@@ -243,6 +243,8 @@ a.kart:hover, .kart-link:hover { border-color: var(--cizgi-guclu); color: inheri
 .olay { display: grid; gap: .75rem; }
 @media (min-width: 760px) { .olay { grid-template-columns: 9rem 1fr auto; align-items: center; } }
 .olay-tarih { font-family: var(--baslik); font-stretch: 118%; font-weight: 700; font-size: 1.15rem; color: var(--cyan); }
+.olay-saat { display: block; font-size: .95rem; font-weight: 600; color: var(--metin); }
+.takvim-dipnot { margin-top: 1.25rem; max-width: 60rem; }
 .olay h3 { margin: 0 0 .2rem; }
 .olay p { margin: 0; }
 
@@ -782,6 +784,7 @@ html.menu-kilit, html.menu-kilit body { overflow: hidden; }
 .oturum-ici, html.oturum-var .oturum-yok { display: none !important; }
 html.oturum-var .oturum-ici { display: revert !important; }
 html.oturum-var .ust-bag.oturum-ici { display: inline-block !important; }
+html.oturum-var .dugme.oturum-ici { display: inline-flex !important; }
 .sekme-liste .sekme-teslim, .nav-liste .sekme-teslim { background: #1f6feb; color: #fff; font-weight: 600; border-radius: 4px; }
 .sekme-liste .sekme-teslim { margin: .3rem 0 .3rem .5rem; padding: .35rem .9rem; border-bottom: 0; }
 .sekme-liste .sekme-teslim:hover, .nav-liste .sekme-teslim:hover { background: #1a5fcb; color: #fff; }
@@ -847,6 +850,9 @@ html.oturum-var .ust-bag.oturum-ici { display: inline-block !important; }
 .alan-satir .dugme { min-height: 46px; flex: none; }
 .alan-tarih { margin: .5rem 0 0; font-size: .88rem; color: var(--ikincil); min-height: 1.4em; }
 .alan-tarih .dis-bag { display: inline-block; padding: .3rem .6rem .3rem 0; font-size: 1rem; font-weight: 600; }
+.son-teslim { margin: 0 0 .5rem; font-family: var(--baslik); font-stretch: 118%; font-weight: 700; font-size: 1.3rem; color: var(--cyan); }
+.kisi .alan-not { margin: 0; }
+.kisi .ikon-kutu { flex: none; }
 .alan-kart .form-mesaj { margin: .3rem 0 0; }
 .alan-liste { margin-top: 1rem; }
 .juri-tablo { min-width: 70rem; background: var(--panel-koyu); }

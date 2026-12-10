@@ -1,5 +1,5 @@
 /* Takvim: data/events.json → olay kartları.
-   Kesin tarihli olaylarda "Google Takvim'e ekle" bağlantısı ve .ics indirme; "Hazırlanıyor" olaylarda düğme yok.
+   Her olayda "Google Takvim'e ekle" bağlantısı ve .ics indirme vardır. Saatler Türkiye saatidir (UTC+3).
    .ics dosyası tarayıcıda üretilir (dış istek yok). */
 (function () {
   'use strict';
@@ -8,20 +8,17 @@
   var veri = null;
   var siteUrl = '';   /* data/site.json → site.site_url (mutlak adresin tek kaynağı) */
   function takvimSayfasi() { return siteUrl ? siteUrl + 'takvim.html' : ''; }
-  function ayrinti(o) { return [I.sec(o.aciklama), takvimSayfasi()].filter(Boolean).join('\n\n'); }
+  function ayrinti(o) { return [o.dipnot ? I.sec(veri.dipnot) : '', takvimSayfasi()].filter(Boolean).join('\n\n'); }
 
-  function gun(tarih) { return tarih.replace(/-/g, ''); }
-  function sonrakiGun(tarih) {
-    var p = tarih.split('-').map(Number);
-    var d = new Date(Date.UTC(p[0], p[1] - 1, p[2] + 1));
-    return d.getUTCFullYear() + String(d.getUTCMonth() + 1).padStart(2, '0') + String(d.getUTCDate()).padStart(2, '0');
-  }
-  function bitis(o) { return sonrakiGun(o.bitis || o.tarih); }
+  function utc(tarih, saat) { return new Date(tarih + 'T' + saat + ':00+03:00').toISOString().replace(/[-:]|\.\d+/g, ''); }
+  function bas(o) { return utc(o.tarih, o.bas); }
+  function bit(o) { return utc(o.tarih, o.bit || o.bas); }
 
   function googleUrl(o) {
     return 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
       '&text=' + encodeURIComponent(I.sec(o.baslik) + ' · ' + I.t('site.kisa-ad')) +
-      '&dates=' + gun(o.tarih) + '/' + bitis(o) +
+      '&dates=' + bas(o) + '/' + bit(o) +
+      (o.yer ? '&location=' + encodeURIComponent(I.sec(o.yer)) : '') +
       '&details=' + encodeURIComponent(ayrinti(o));
   }
 
@@ -33,11 +30,10 @@
       'BEGIN:VEVENT',
       'UID:' + o.id + '@milli-ay-ussu-hackathon',
       'DTSTAMP:' + damga,
-      'DTSTART;VALUE=DATE:' + gun(o.tarih),
-      'DTEND;VALUE=DATE:' + bitis(o),
+      'DTSTART:' + bas(o),
       'SUMMARY:' + icsKacis(I.sec(o.baslik) + ' · ' + I.t('site.kisa-ad')),
       'DESCRIPTION:' + icsKacis(ayrinti(o)),
-    ].concat(takvimSayfasi() ? ['URL:' + takvimSayfasi()] : []).concat([
+    ].concat(o.bit ? ['DTEND:' + bit(o)] : [], o.yer ? ['LOCATION:' + icsKacis(I.sec(o.yer))] : [], takvimSayfasi() ? ['URL:' + takvimSayfasi()] : []).concat([
       'END:VEVENT', 'END:VCALENDAR'
     ]);
     return 'data:text/calendar;charset=utf-8,' + encodeURIComponent(satirlar.join('\r\n'));
@@ -47,17 +43,16 @@
     if (!veri) return;
     Array.prototype.forEach.call(document.querySelectorAll('[data-takvim]'), function (hedef) {
       hedef.innerHTML = (veri.olaylar || []).map(function (o) {
-        var dugmeler = o.kesin
-          ? '<div class="dugmeler">' +
-              '<a class="dugme dugme-kucuk" href="' + S.esc(googleUrl(o)) + '" target="_blank" rel="noopener noreferrer">' + S.esc(I.t('takvim.google')) + '<span class="gizli"> ' + S.esc(I.t('genel.yeni-sekme')) + '</span></a>' +
-              '<a class="dugme dugme-kucuk" href="' + S.esc(icsUrl(o)) + '" download="' + S.esc(o.id) + '.ics">' + S.esc(I.t('takvim.ics')).replace('.ics', '<span lang="en">.ics</span>') + '</a>' +
-            '</div>'
-          : S.cip('hazir');
-        return '<li class="kart olay"><span class="olay-tarih">' + S.esc(I.sec(o.gorunen)) + '</span>' +
-          '<div><h3>' + S.esc(I.sec(o.baslik)) + '</h3>' + (o.aciklama ? '<p class="soluk-metin">' + S.esc(I.sec(o.aciklama)) + '</p>' : '') + '</div>' +
-          dugmeler + '</li>';
+        var z = S.olayZamani(o, I.dil);
+        return '<li class="kart olay"><span class="olay-tarih">' + S.esc(z.gun) + '<span class="olay-saat">' + S.esc(z.saat) + '</span></span>' +
+          '<div><h3>' + S.esc(I.sec(o.baslik)) + (o.dipnot ? '*' : '') + '</h3>' + (o.yer ? '<p class="soluk-metin">' + S.esc(I.sec(o.yer)) + '</p>' : '') + '</div>' +
+          '<div class="dugmeler">' +
+            '<a class="dugme dugme-kucuk" href="' + S.esc(googleUrl(o)) + '" target="_blank" rel="noopener noreferrer">' + S.esc(I.t('takvim.google')) + '<span class="gizli"> ' + S.esc(I.t('genel.yeni-sekme')) + '</span></a>' +
+            '<a class="dugme dugme-kucuk" href="' + S.esc(icsUrl(o)) + '" download="' + S.esc(o.id) + '.ics">' + S.esc(I.t('takvim.ics')).replace('.ics', '<span lang="en">.ics</span>') + '</a>' +
+          '</div></li>';
       }).join('');
     });
+    document.querySelector('[data-takvim-dipnot]').textContent = '* ' + I.sec(veri.dipnot);
   }
 
   if (document.querySelector('[data-takvim]')) {

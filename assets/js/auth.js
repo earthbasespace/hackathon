@@ -8,7 +8,11 @@
   var istemciSozu = null, profilSozu = null;
 
   function oturumVar() { try { return !!localStorage.getItem(DEPO); } catch (e) { return false; } }
-  function isaretle() { kok.classList.toggle('oturum-var', oturumVar()); }
+  function isaretle() {
+    var once = kok.classList.contains('oturum-var'), simdi = oturumVar();
+    kok.classList.toggle('oturum-var', simdi);
+    if (once !== simdi) document.dispatchEvent(new CustomEvent('oturum-degisti'));
+  }
 
   function istemci() {
     if (istemciSozu) return istemciSozu;
@@ -90,8 +94,8 @@
     });
   }
 
-  function giriseGit(sonra) {
-    window.location.replace('giris.html' + (sonra ? '?sonra=' + encodeURIComponent(sonra) : ''));
+  function giriseGit(donus) {
+    window.location.replace('giris.html' + (donus ? '?donus=' + encodeURIComponent(donus) : ''));
   }
 
   window.Auth = {
@@ -100,6 +104,7 @@
   };
 
   isaretle();
+  window.addEventListener('pageshow', function (e) { if (e.persisted) isaretle(); });   // geri tuşuyla dönülen sayfa
   var sayfa = document.body.getAttribute('data-sayfa');
 
   /* Girişli sayfalar (data-giris): oturum yoksa giriş ekranına. */

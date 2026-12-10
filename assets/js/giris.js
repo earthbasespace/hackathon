@@ -8,10 +8,10 @@
   var mesaj = document.getElementById('giris-mesaj'), dugme = form.querySelector('[type=submit]');
   var secili = 'takim', hata = null, sozluk = false;
 
-  // Yalnızca bilinen site içi sayfalara dön.
+  // Yalnızca bilinen site içi sayfalara dön; yoksa iç ana sayfa.
   function hedef() {
-    var s = new URLSearchParams(location.search).get('sonra') || '';
-    return /^(panel|teslim|takimlar|ic-takimlar)\.html(#(takim-\d{1,2}|ozet))?$/.test(s) ? s : 'panel.html';
+    var s = new URLSearchParams(location.search).get('donus') || '';
+    return /^(panel|teslim|takimlar|ic-takimlar)\.html(#(takim-\d{1,2}|ozet))?$/.test(s) ? s : 'ic.html';
   }
   if (window.Auth.oturumVar()) { location.replace(hedef()); return; }
 

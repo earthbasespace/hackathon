@@ -1,5 +1,5 @@
 {
-  "not": "Öğrenci adı yazılmaz. sayfalar: hakkinda ve/veya juri. Adı henüz belli olmayan kişide ad boş bırakılır; kartta Hazırlanıyor görünür.",
+  "not": "Öğrenci adı yazılmaz. sayfalar: hakkinda ve/veya juri. Adı henüz belli olmayan kişide ad boş bırakılır; kartta yalnızca rol görünür.",
   "kisiler": [
     {
       "ad": "Prof. Dr. Arzuhan Burcu Aydın",

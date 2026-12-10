@@ -4,12 +4,9 @@ Sitede "TEYİT BEKLİYOR" olarak işaretli bilgiler. Teyit edilince ilgili JSON 
 
 | # | Dosya | Nerede görünür | Ne eksik |
 |---|-------|----------------|----------|
-| 1 | `data/site.json` → `tarihler[2]` | Ana sayfa, önemli tarihler şeridi | Ocak 2027 final jürisinin günü |
-| 2 | `data/site.json` → `gorev` / `teslim` | Görev › Ne teslim edilir? | Resmî teslim formatı (kit/2 §7 de teyit bekliyor diyor) |
-| 3 | `data/site.json` → `gorev` / `degerlendirme` | Görev › Değerlendirme | Değerlendirme ağırlıkları ve nihai ölçütler (kit/2 §8) |
-| 4 | `data/site.json` → `gorev` / `takvim` | Görev › Takvim | Final jürinin günü (Ocak 2027) |
-| 5 | `data/site.json` → `gorev` / `takvim` | Görev › Takvim | Ödül ayrıntısı (katılım sertifikası dışında; kitte geçmiyor) |
-| 6 | `data/kaynaklar.json` → RadLab kartı (`url`) ve `kit/4-VERI-KAYNAKLARI.md` | Kaynaklar › NASA verileri › RadLab | RadLab bağlantısı (kit: "OSDR içinde aranabilir") |
+| 1 | `data/site.json` → `gorev` / `degerlendirme` | Görev › Değerlendirme | Değerlendirme ağırlıkları ve nihai ölçütler (kit/2 §8) |
+| 2 | `data/site.json` → `gorev` / `takvim` | Görev › Takvim | Ödül ayrıntısı (katılım sertifikası dışında; kitte geçmiyor) |
+| 3 | `data/kaynaklar.json` → RadLab kartı (`url`) ve `kit/4-VERI-KAYNAKLARI.md` | Kaynaklar › NASA verileri › RadLab | RadLab bağlantısı (kit: "OSDR içinde aranabilir") |
 
 ## İşaretsiz ama dikkat
 

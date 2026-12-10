@@ -1,4 +1,4 @@
-/* Giriş sonrası sade açılış: rol, bağlantılar, şifre değiştirme. */
+/* Hesabım: rol, bağlantılar, şifre değiştirme. */
 (function () {
   'use strict';
   var I = window.I18N, t = I.t, A = window.Auth;

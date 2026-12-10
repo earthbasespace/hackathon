@@ -231,6 +231,7 @@
   function modalKur() {
     var d = document.createElement('dialog');
     d.className = 'modal';
+    d.lang = 'tr';   // eğitim içeriği yalnızca Türkçe
     d.setAttribute('aria-labelledby', 'modal-baslik');
     d.innerHTML =
       '<div class="modal-ic">' +

@@ -4,8 +4,18 @@
   var Y = window.Yuzey;
   var hedef = document.getElementById('gorev-icerik');
 
+  var takvim = null;   // data/events.json: takvimin tek kaynağı
+  function takvimBloklari() {
+    return [{ tur: 'tablo', basliklar: ['Ne zaman', 'Ne olacak'], satirlar: takvim.olaylar.map(function (o) {
+      var z = window.Site.olayZamani(o, 'tr');
+      return [z.gun + ' · ' + z.saat, o.baslik.tr + (o.dipnot ? '*' : '') + (o.yer ? ' (' + o.yer.tr + ')' : '')];
+    }) }, { tur: 'p', metin: '* ' + takvim.dipnot.tr }];
+  }
+
   function blok(b) {
     switch (b.tur) {
+      case 'takvim':
+        return takvimBloklari().map(blok).join('');
       case 'p':
         return '<p>' + Y.fmt(b.metin) + '</p>';
       case 'liste':
@@ -29,7 +39,9 @@
     }
   }
 
-  Y.site.then(function (d) {
+  Promise.all([Y.site, window.Site.veri('data/events.json')]).then(function (r) {
+    var d = r[0];
+    takvim = r[1];
     var g = d.gorev || {};
     var bol = g.bolumler || [];
     // Brief sayfasında "Ayrıntılar" (details) içinde durur; sayfa başlığı HTML'dedir.

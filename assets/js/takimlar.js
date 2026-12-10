@@ -19,7 +19,7 @@
     for (var i = 1; i <= veri.adet; i++) {
       var k = kayit[i] || {};
       h += '<li class="kart takim"><span class="kart-ust"><span class="no-buyuk">' + iki(i) + '</span>' +
-        (hazir[i] ? '' : S.cip('hazir')) + '</span><h3><button type="button" class="takim-ac" data-takim="' + i + '" aria-haspopup="dialog">' +
+        (hazir[i] === false ? S.cip('hazir') : '') + '</span><h3><button type="button" class="takim-ac" data-takim="' + i + '" aria-haspopup="dialog">' +
         S.esc(ad(i)) + '</button></h3>' + (k.proje ? '<p class="soluk-metin">' + S.esc(I.sec(k.proje)) + '</p>' : '') + '</li>';
     }
     hedef.innerHTML = h;
@@ -116,7 +116,7 @@
   function durum(m) { var p = pop.el.querySelector('#ts-durum'); p.textContent = m; p.hidden = !m; }
 
   function ac(no, donus) {
-    if (!A.oturumVar()) { location.href = 'giris.html?sonra=' + encodeURIComponent(document.body.getAttribute('data-sayfa') + '.html#' + (no === OZET ? 'ozet' : 'takim-' + no)); return; }
+    if (!A.oturumVar()) { location.href = 'giris.html?donus=' + encodeURIComponent(document.body.getAttribute('data-sayfa') + '.html#' + (no === OZET ? 'ozet' : 'takim-' + no)); return; }
     if (!pop.el) kur();
     var sira = ++pop.istek;
     pop.no = no; pop.donus = donus || null; pop.olcek = 1;

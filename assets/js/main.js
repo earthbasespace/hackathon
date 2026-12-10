@@ -20,8 +20,12 @@
       return r.json();
     });
   }
-  function depoOku(k) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
-  function depoYaz(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* yok say */ } }
+  /* Takvim olayının görünen günü ve saati (data/events.json). Takvim ve Brief sayfaları kullanır. */
+  function olayZamani(o, dil) {
+    var g = new Date(o.tarih + 'T12:00:00Z').toLocaleDateString(dil === 'en' ? 'en-US' : 'tr-TR', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+    var s = o.bas + (o.bit ? '–' + o.bit : '');
+    return { gun: g, saat: dil === 'en' ? s : s.replace(/:/g, '.') };
+  }
   function cip(durum) {
     var etiket = { tamam: I.t('cip.tamam', 'Tamam'), sirada: I.t('cip.sirada', 'Sırada'), yakinda: I.t('cip.yakinda', 'Yakında'), hazir: I.t('cip.hazir', 'Hazırlanıyor') }[durum] || durum;
     return '<span class="cip cip--' + esc(durum) + '">' + esc(etiket) + '</span>';
@@ -32,7 +36,7 @@
     return '<a class="dis-bag" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(metin) +
       '<span class="gizli"> ' + esc(I.t('genel.yeni-sekme', '(yeni sekmede açılır)')) + '</span></a>';
   }
-  window.Site = { esc: esc, ikon: ikon, veri: veri, cip: cip, disBag: disBag, guvenliUrl: guvenliUrl };
+  window.Site = { esc: esc, ikon: ikon, veri: veri, cip: cip, disBag: disBag, guvenliUrl: guvenliUrl, olayZamani: olayZamani };
 
   /* ---------- Menü ---------- */
   /* Herkese açık sitede #ana-menu, iç sayfalarda #ic-acilir (1100 px ve altı).
@@ -116,46 +120,34 @@
   }
 
   /* ---------- Adımlar ----------
-     Durum şimdilik localStorage'da (adim-durum-v1). İleride kişiye göre sunucuda tutulacaksa yalnızca
-     AdimDeposu.oku / yaz değiştirilir; kartlar aynı kalır. */
+     Durum oturuma ve takvime bağlıdır: girişsizken yalnızca giriş sırada; girişliyken takım sırada,
+     fazlar ilk çalışma gününden (data/events.json, id: calisma-1) itibaren sırada. */
   var ADIMLAR = [
     { id: 'giris', ikon: 'giris', href: 'giris.html' },
     { id: 'takim', ikon: 'takim', href: 'ic-takimlar.html' },
     { id: 'faz', ikon: 'rota', href: 'yol-haritasi.html' },
     { id: 'teslim', ikon: 'teslim', href: 'teslim.html' }
   ];
-  var AdimDeposu = window.AdimDeposu = {
-    ANAHTAR: 'adim-durum-v1',
-    oku: function () { return depoOku(this.ANAHTAR) || {}; },
-    yaz: function (id, deger) { var d = this.oku(); d[id] = deger; depoYaz(this.ANAHTAR, d); }
-  };
-  var sayfa = document.body.getAttribute('data-sayfa');
-  if (window.Auth.oturumVar()) AdimDeposu.yaz('giris', true);
-  if (sayfa === 'ic-takimlar') AdimDeposu.yaz('takim', true);
+  var fazBaslangici = Infinity;
 
   function adimDurumlari() {
-    var d = AdimDeposu.oku();
-    var yol = depoOku('yuzey-ilerleme-v1');
-    if (yol && Array.isArray(yol.bitenler) && yol.bitenler.length >= 8) d.faz = true;
-    var siradaVerildi = false;
-    return ADIMLAR.map(function (a) {
-      if (d[a.id]) return 'tamam';
-      if (!siradaVerildi) { siradaVerildi = true; return 'sirada'; }
-      return 'yakinda';
-    });
+    if (!window.Auth.oturumVar()) return ['sirada', 'yakinda', 'yakinda', 'yakinda'];
+    return ['tamam', 'sirada', Date.now() >= fazBaslangici ? 'sirada' : 'yakinda', 'yakinda'];
   }
 
   function adimlariCiz() {
     hepsi('[data-adimlar]').forEach(function (hedef) {
       var durumlar = adimDurumlari();
       var tam = hedef.getAttribute('data-adimlar') === 'tam';
+      var girisli = window.Auth.oturumVar();
       hedef.innerHTML = ADIMLAR.map(function (a, i) {
-        return '<li><a class="kart kart-link adim" href="' + a.href + '">' +
+        var hesap = girisli && a.id === 'giris';   // girişliyken giriş ekranı değil, Hesabım
+        return '<li><a class="kart kart-link adim" href="' + (hesap ? 'panel.html' : a.href) + '">' +
           '<span class="kart-ust"><span class="no-buyuk">0' + (i + 1) + '</span>' + cip(durumlar[i]) + '</span>' +
           '<span class="ikon-kutu">' + ikon(a.ikon) + '</span>' +
           '<h3>' + esc(I.t('adim.' + a.id + '.baslik')) + '</h3>' +
           (tam ? '<p>' + esc(I.t('adim.' + a.id + '.metin')) + '</p>' : '') +
-          '<span class="alt-bag">' + esc(I.t('adim.' + a.id + '.bag')) + ' →</span></a></li>';
+          '<span class="alt-bag">' + esc(hesap ? I.t('nav.panel') : I.t('adim.' + a.id + '.bag')) + ' →</span></a></li>';
       }).join('');
     });
   }
@@ -172,7 +164,7 @@
         var roller = I.sec(k.roller);
         return '<li class="kart kisi"><span class="ikon-kutu">' + ikon(k.ad ? 'kisi' : 'kurum') + '</span><div>' +
           (ad ? '<h3>' + ad + '</h3>' : '<h3>' + esc(roller) + '</h3>') +
-          (ad ? '<p class="roller">' + esc(roller) + '</p>' : '<p class="roller">' + cip('hazir') + '</p>') +
+          (ad ? '<p class="roller">' + esc(roller) + '</p>' : '') +
           '</div></li>';
       }).join('');
     });
@@ -209,6 +201,13 @@
   if (document.querySelector('[data-kisiler]')) veri('data/people.json').then(function (d) { kisiVerisi = d; return I.hazir; }).then(kisileriCiz).catch(function (e) { console.warn(e.message); });
   if (document.querySelector('[data-kurumlar],[data-form-dugme]')) veri('data/links.json').then(function (d) { kurumVerisi = d; return I.hazir; }).then(kurumlariCiz).catch(function (e) { console.warn(e.message); });
 
+  if (document.querySelector('[data-adimlar]')) veri('data/events.json').then(function (d) {
+    var o = d.olaylar.filter(function (x) { return x.id === 'calisma-1'; })[0];
+    if (o) fazBaslangici = Date.parse(o.tarih + 'T00:00:00+03:00');
+    return I.hazir;
+  }).then(adimlariCiz).catch(function (e) { console.warn(e.message); });
+
   document.addEventListener('dil-degisti', hepsiniCiz);
+  document.addEventListener('oturum-degisti', adimlariCiz);
   (I.hazir || Promise.resolve()).then(hepsiniCiz);
 })();

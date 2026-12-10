@@ -18,7 +18,7 @@ Lisans ve lisansüstü öğrencilerin NASA verisine dayanan, tarayıcıda çalı
 - İç katman (`ic.html` ana sayfa), menü sırası: Brief (`gorev`), Kaynaklar (`kaynaklar`, `vaka-analizleri`), Takımlar (`ic-takimlar`), `adimlar`, `takvim`, `degerlendirme`, `takim-rolleri`, Eğitimler (`yol-haritasi`), Referanslar (`referanslar`, `referanslar-yazilimlar`, `referanslar-ajanslar`, `referanslar-vaka`), Teslim (`teslim`, girişli). `nihai-sonuc.html` Brief'e yönlendirir.
 - `assets/css/style.css`, `assets/js/` (`i18n.js`, `main.js`, `auth.js`, `calendar.js`, `takimlar.js`, `teslim.js`; eski sayfa betikleri `ortak.js`, `gorev.js`, `kaynaklar.js`, `yol-haritasi.js`)
 - `i18n/tr.json`, `i18n/en.json` — sözlükler; HTML'de `data-i18n="anahtar"`
-- `data/` — `site.json` (görev metni, telif), `phases.json` (fazlar), `kaynaklar.json`, `events.json` (takvim), `teams.json`, `people.json`, `links.json` (kurumlar, `form_url`)
+- `data/` — `site.json` (görev metni, telif), `phases.json` (fazlar), `kaynaklar.json`, `events.json` (takvimin tek kaynağı: Takvim, Brief tablosu, "Durumun" kartları), `teams.json`, `people.json`, `links.json` (kurumlar, `form_url`)
 - `assets/fonts/` — Saira ve Inter (SIL OFL), yerelde barındırılır
 - `kit/` — başlangıç kiti (5 dosya + `baslangic-kiti.zip`)
 
@@ -41,7 +41,7 @@ paylaşılmış bağlantılar varsa duyur. Yerel klonlarda uzak adresi yeni adla
 Site statiktir; tarayıcı doğrudan Supabase'e bağlanır. Veriyi sayfadaki kod değil, veritabanı kuralları (RLS) ve özel Storage kovası korur.
 
 - **Hesaplar:** 11 takım hesabı ve bir jüri / organizatör hesabı. Yeni kayıt kapalıdır. Şifre listesi repoda tutulmaz.
-- **Sayfalar:** `giris.html` (giriş), `panel.html` (rol, şifre değiştirme), `teslim.html` (takım: bağlantılar ve faz; jüri: 11 takımın tablosu), `takimlar.html` / `ic-takimlar.html` (kartlar herkese açık, sayfa görüntüleri girişli).
+- **Sayfalar:** `giris.html` (giriş), `panel.html` (Hesabım: rol, şifre değiştirme), `teslim.html` (takım: bağlantılar ve faz; jüri: 11 takımın tablosu), `takimlar.html` / `ic-takimlar.html` (kartlar herkese açık, sayfa görüntüleri girişli). Girişten sonra `ic.html`, ya da `?donus=` ile gelinen site içi sayfa açılır.
 - **Kod:** `assets/js/giris-ayar.js` (proje adresi ve herkese açık anahtar), `auth.js`, `giris.js`, `panel.js`, `teslim.js`, `takimlar.js`.
 - **Veritabanı:** `supabase/migrations/`. Bağlantı silinmez, boşaltılır; her değişiklik `teslim_gecmis` tablosuna düşer.
 - **Yerel scriptler** `.env.local` ister (`SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `BASLANGIC_SIFRESI`). Bu dosya ve `_gizli/` repoda yoktur. Yeni biçim anahtarlar kullanılır: `SUPABASE_ANON_KEY` = publishable (`sb_publishable_…`), `SUPABASE_SERVICE_ROLE_KEY` = secret.

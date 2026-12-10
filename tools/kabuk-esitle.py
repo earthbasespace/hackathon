@@ -45,9 +45,9 @@ SAYFALAR = {
     "referanslar-vaka":       ("ic",  "referanslar",   "Uzay mimarlığı", []),
 }
 # Arama motorlarına kapalı sayfalar.
-NOINDEX = {"giris", "panel", "teslim", "ic-takimlar"}
+NOINDEX = {"giris", "panel", "teslim"}
 # Oturum isteyen sayfalar: head içindeki betik, içerik çizilmeden giriş ekranına yönlendirir.
-GIRISLI = {"panel", "teslim", "ic-takimlar"}
+GIRISLI = {"panel", "teslim"}
 # nihai-sonuc.html artık Brief'e (gorev.html#nihai-sonuc) yönlendiren ayrı, kabuksuz bir sayfadır.
 
 # Herkese açık menü: (hedef, i18n anahtarı, TR etiket)
@@ -214,7 +214,7 @@ def alt():
 
 def kapi(sid):
     """Gövdeden önce: oturum sınıfı; girişli sayfada oturum yoksa hemen yönlendir."""
-    git = (" else location.replace('giris.html?sonra=' + encodeURIComponent('%s.html' + location.hash));" % sid) if sid in GIRISLI else ""
+    git = (" else location.replace('giris.html?donus=' + encodeURIComponent('%s.html' + location.hash));" % sid) if sid in GIRISLI else ""
     return ("  <script>document.documentElement.className = 'js'; try { if (localStorage.getItem('ayussu-oturum')) "
             "document.documentElement.className += ' oturum-var';%s } catch (e) { /* yok say */ }</script>\n" % git)
 
