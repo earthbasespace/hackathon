@@ -1,10 +1,10 @@
-/* Geri bildirim: girişli sayfalarda sağ altta düğme ve kısa form. Mesajı yalnızca jüri / organizatör okur (panel.html).
-   Kimin yazdığını, zamanı ve günlük sınırı veritabanı belirler (supabase/migrations/*_geri_bildirim.sql). */
+/* Geri bildirim: yalnızca girişliyken. Sağ altta her sayfada düğme, ana sayfada (ic.html) ayrıca kutu; ikisi de aynı form.
+   Hesabı, zamanı ve günlük sınırı veritabanı belirler; okuma yetkisi de oradadır (supabase/migrations). Yetkili hesap formu değil, ana sayfada listeyi görür. */
 (function () {
   'use strict';
-  var I = window.I18N, t = I.t, A = window.Auth;
+  var I = window.I18N, t = I.t, A = window.Auth, S = window.Site;
   var EN_COK = 1000, GUNLUK = 10, DEPO = 'ayussu-geri';   // bu cihazdan günde en çok 10 mesaj
-  var dugme = null, pop = null, sonuc = null, gidiyor = false;
+  var profil = null, adet = 0, dugme = null, pop = null, formlar = [];
   if (document.body.getAttribute('data-sayfa') === 'giris') return;
 
   function gonderilen() {
@@ -12,73 +12,121 @@
   }
   function kaydet() { try { localStorage.setItem(DEPO, JSON.stringify(gonderilen().concat(Date.now()))); } catch (e) { /* yok say */ } }
 
-  function ciz() {
-    if (dugme) dugme.textContent = t('geri.dugme');
-    if (!pop) return;
-    var alan = pop.querySelector('textarea'), m = pop.querySelector('.form-mesaj');
-    pop.querySelector('h2').textContent = t('geri.baslik');
-    pop.querySelector('.kapat').setAttribute('aria-label', t('genel.kapat'));
-    pop.querySelector('label').textContent = t('geri.etiket');
-    pop.querySelector('#gb-not').textContent = t('geri.not');
-    pop.querySelector('[type=submit]').textContent = t('geri.gonder');
-    pop.querySelector('[type=submit]').disabled = gidiyor;
-    pop.querySelector('.gb-sayac').textContent = alan.value.length + ' / ' + EN_COK;
-    m.className = 'form-mesaj' + (sonuc === 'tamam' ? ' form-mesaj--tamam' : '');
-    m.textContent = !sonuc ? '' : sonuc === 'tamam' ? t('geri.tamam') : sonuc === 'bos' ? t('geri.bos-hata') : sonuc === 'sinir' ? t('geri.sinir') : t('geri.hata');
-  }
-
-  function kur() {
-    pop = document.createElement('dialog');
-    pop.className = 'modal metin-modal';
-    pop.setAttribute('aria-labelledby', 'gb-baslik');
-    pop.innerHTML = '<div class="modal-ic"><div class="modal-bas"><h2 id="gb-baslik"></h2><button type="button" class="kapat">×</button></div>' +
-      '<form class="form modal-govde" novalidate><label for="gb-mesaj"></label><textarea id="gb-mesaj" rows="6" maxlength="' + EN_COK + '" aria-describedby="gb-not gb-sonuc"></textarea>' +
-      '<p class="alan-not"><span class="gb-sayac"></span> · <span id="gb-not"></span></p><p class="form-mesaj" id="gb-sonuc" role="status"></p>' +
-      '<button type="submit" class="dugme dugme-ana"></button></form></div>';
-    document.body.appendChild(pop);
-    var alan = pop.querySelector('textarea');
-    pop.querySelector('.kapat').addEventListener('click', function () { pop.close(); });
-    pop.addEventListener('click', function (e) { if (e.target === pop) pop.close(); });
-    pop.addEventListener('close', function () { sonuc = null; if (dugme) dugme.focus(); });
-    alan.addEventListener('input', function () { sonuc = null; ciz(); });
-    pop.querySelector('form').addEventListener('submit', function (e) {
+  /* ---------- Form (pop-up ve ana sayfadaki kutu) ---------- */
+  function formKur(hedef, on) {
+    var f = { sonuc: null, gidiyor: false };
+    hedef.innerHTML = '<form class="form gb-form" novalidate><div class="gb-kim"><div><label for="' + on + '-takim"></label><select id="' + on + '-takim" required></select></div>' +
+      '<div><label for="' + on + '-ad"></label><input id="' + on + '-ad" type="text" maxlength="80" autocomplete="name" required></div></div>' +
+      '<label for="' + on + '-mesaj"></label><textarea id="' + on + '-mesaj" rows="5" maxlength="' + EN_COK + '" aria-describedby="' + on + '-sayac" required></textarea>' +
+      '<p class="alan-not" id="' + on + '-sayac"></p><p class="form-mesaj" role="status"></p><button type="submit" class="dugme dugme-ana"></button></form>';
+    var form = hedef.firstChild, takim = form.querySelector('select'), ad = form.querySelector('input'), alan = form.querySelector('textarea');
+    var h = '<option value=""></option>';
+    for (var i = 1; i <= adet; i++) h += '<option value="' + i + '"></option>';
+    takim.innerHTML = h + '<option value="juri"></option>';
+    takim.value = profil.rol === 'takim' ? String(profil.takim_no) : 'juri';
+    f.ilk = function () { (takim.value ? ad : takim).focus(); };
+    f.temizle = function () { f.sonuc = null; f.ciz(); };
+    f.ciz = function () {
+      var e = form.querySelectorAll('label'), m = form.querySelector('.form-mesaj'), d = form.querySelector('[type=submit]');
+      e[0].textContent = t('geri.takim'); e[1].textContent = t('geri.ad'); e[2].textContent = t('geri.etiket');
+      Array.prototype.forEach.call(takim.options, function (o) {
+        o.textContent = !o.value ? t('geri.takim-sec') : o.value === 'juri' ? t('panel.juri') : t('takim.ad') + ' ' + o.value;
+      });
+      d.textContent = t('geri.gonder'); d.disabled = f.gidiyor;
+      form.querySelector('.alan-not').textContent = alan.value.length + ' / ' + EN_COK;
+      m.className = 'form-mesaj' + (f.sonuc === 'tamam' ? ' form-mesaj--tamam' : '');
+      m.textContent = !f.sonuc ? '' : f.sonuc === 'tamam' ? t('geri.tamam') : f.sonuc === 'eksik' ? t('geri.eksik') : f.sonuc === 'sinir' ? t('geri.sinir') : t('geri.hata');
+    };
+    form.addEventListener('input', f.temizle);
+    form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var mesaj = alan.value.trim();
-      if (gidiyor) return;
-      if (!mesaj) { sonuc = 'bos'; ciz(); alan.focus(); return; }
-      if (gonderilen().length >= GUNLUK) { sonuc = 'sinir'; ciz(); return; }
-      gidiyor = true; sonuc = null; ciz();
-      A.istemci().then(function (c) { return c.from('geri_bildirim').insert({ mesaj: mesaj.slice(0, EN_COK) }); }).then(function (r) {
+      if (f.gidiyor) return;
+      var kim = ad.value.trim(), mesaj = alan.value.trim();
+      var eksik = !takim.value ? takim : kim.length < 2 ? ad : !mesaj ? alan : null;
+      if (eksik) { f.sonuc = 'eksik'; f.ciz(); eksik.focus(); return; }
+      if (gonderilen().length >= GUNLUK) { f.sonuc = 'sinir'; f.ciz(); return; }
+      f.gidiyor = true; f.sonuc = null; f.ciz();
+      A.istemci().then(function (c) {
+        return c.from('geri_bildirim').insert({ ad: kim, secilen_takim: takim.value === 'juri' ? null : Number(takim.value), mesaj: mesaj });
+      }).then(function (r) {
         if (r.error) throw new Error(/gunluk-sinir/.test(r.error.message) ? 'sinir' : r.error.message);
         kaydet();
         alan.value = '';
-        sonuc = 'tamam';
-        document.dispatchEvent(new CustomEvent('geri-bildirim-gitti'));
-      }).catch(function (er) { sonuc = er.message === 'sinir' ? 'sinir' : 'hata'; console.warn('[geri-bildirim] ' + er.message); })
-        .then(function () { gidiyor = false; ciz(); });
+        f.sonuc = 'tamam';
+      }).catch(function (er) { f.sonuc = er.message === 'sinir' ? 'sinir' : 'hata'; console.warn('[geri-bildirim] ' + er.message); })
+        .then(function () { f.gidiyor = false; f.ciz(); });
     });
+    f.ciz();
+    formlar.push(f);
+    return f;
+  }
+
+  function popAc() {
+    if (!pop) {
+      pop = document.createElement('dialog');
+      pop.className = 'modal metin-modal';
+      pop.setAttribute('aria-labelledby', 'gb-baslik');
+      pop.innerHTML = '<div class="modal-ic"><div class="modal-bas"><h2 id="gb-baslik"></h2><button type="button" class="kapat">×</button></div><div class="modal-govde"></div></div>';
+      document.body.appendChild(pop);
+      pop.form = formKur(pop.querySelector('.modal-govde'), 'gb');
+      pop.querySelector('.kapat').addEventListener('click', function () { pop.close(); });
+      pop.addEventListener('click', function (e) { if (e.target === pop) pop.close(); });
+      pop.addEventListener('close', function () { pop.form.temizle(); if (dugme) dugme.focus(); });
+    }
+    metinler();
+    pop.showModal();
+    pop.form.ilk();
+  }
+
+  function metinler() {
+    if (dugme) dugme.textContent = t('geri.dugme');
+    if (pop) { pop.querySelector('h2').textContent = t('geri.baslik'); pop.querySelector('.kapat').setAttribute('aria-label', t('genel.kapat')); }
+    formlar.forEach(function (f) { f.ciz(); });
+    listeCiz();
+  }
+
+  /* ---------- Okuma listesi (ic.html, yalnızca yetkili hesap; yeniden eskiye, en çok 500) ---------- */
+  var liste = null, listeHata = false;
+  function adi(no) { return no ? t('takim.ad') + ' ' + no : t('panel.juri'); }
+  function listeCiz() {
+    var hedef = document.getElementById('gl-liste');
+    if (!hedef || !profil || !profil.geriOkur) return;
+    var durum = document.getElementById('gl-durum');
+    document.getElementById('geri-bildirimler').hidden = false;
+    durum.textContent = listeHata ? t('giris.hata-ag') : !liste ? t('genel.yukleniyor') : liste.length ? '' : t('geri.yok');
+    durum.hidden = !durum.textContent;
+    hedef.innerHTML = (liste || []).map(function (g) {
+      var zaman = new Date(g.zaman).toLocaleString(I.dil === 'en' ? 'en-GB' : 'tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' });
+      return '<li class="kart"><p class="gb-ust"><strong>' + S.esc(adi(g.secilen_takim)) + ' · ' + S.esc(g.ad) + '</strong> · ' + S.esc(zaman) +
+        (g.secilen_takim !== g.takim_no ? ' · ' + S.esc(t('geri.hesap')) + ': ' + S.esc(adi(g.takim_no)) : '') + '</p><p class="gb-metin">' + S.esc(g.mesaj) + '</p></li>';
+    }).join('');
+  }
+  function listeAl() {
+    listeCiz();
+    A.istemci().then(function (c) { return c.from('geri_bildirim').select('takim_no,secilen_takim,ad,mesaj,zaman').order('zaman', { ascending: false }).limit(500); })
+      .then(function (r) { if (r.error) throw new Error(r.error.message); liste = r.data; listeHata = false; })
+      .catch(function (e) { listeHata = true; console.warn('[geri-bildirim] ' + e.message); }).then(listeCiz);
   }
 
   function durum() {
     if (!A.oturumVar()) { if (dugme) { dugme.remove(); dugme = null; } return; }
-    A.profil().then(function (p) {
-      if (!p || dugme) return;
+    Promise.all([A.profil(), S.veri('data/teams.json')]).then(function (r) {
+      if (!r[0] || dugme) return;
+      profil = r[0]; adet = r[1].adet;
+      if (profil.geriOkur) { if (document.getElementById('gl-liste')) listeAl(); return; }
       dugme = document.createElement('button');
       dugme.type = 'button';
       dugme.className = 'geri-dugme';
       dugme.setAttribute('aria-haspopup', 'dialog');
-      dugme.addEventListener('click', function () {
-        if (!pop) kur();
-        ciz();
-        pop.showModal();
-        pop.querySelector('textarea').focus();
-      });
+      dugme.addEventListener('click', popAc);
       document.body.appendChild(dugme);
-      ciz();
+      var kutu = document.querySelector('[data-geri-kutu]');
+      if (kutu) { formKur(kutu, 'gk'); document.getElementById('geri-bildirim').hidden = false; }
+      metinler();
     }).catch(function () { /* bağlantı yok: düğme çıkmaz */ });
   }
 
   I.hazir.then(durum);
   document.addEventListener('oturum-degisti', durum);
-  document.addEventListener('dil-degisti', ciz);
+  document.addEventListener('dil-degisti', metinler);
 })();

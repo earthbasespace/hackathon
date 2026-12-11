@@ -49,7 +49,7 @@ SAYFALAR = {
     "giris":                  ("dis", None,            "Giriş", ["giris.js"]),
     "404":                    ("dis", None,            "Sayfa bulunamadı", []),
     "panel":                  ("ic",  None,            "Hesabım", ["panel.js"]),
-    "ic":                     ("ic",  None,            "Ana sayfa", []),
+    "ic":                     ("ic",  None,            "Ana sayfa", ["rehber.js"]),
     "gorev":                  ("ic",  "gorev",         "Brief", ["ortak.js", "gorev.js"]),
     "kaynaklar":              ("ic",  "kaynaklar",     "Kaynaklar", ["ortak.js", "kaynaklar.js"]),
     "vaka-analizleri":        ("ic",  "kaynaklar",     "Vaka analizleri", []),
@@ -96,8 +96,20 @@ MENU_IC = [
 REFERANS = [("referanslar", "NASA Space Apps Challenge"), ("referanslar-yazilimlar", "Yazılımlar"),
             ("referanslar-ajanslar", "Uzay ajansları"), ("referanslar-vaka", "Uzay mimarlığı vaka çalışmaları")]
 
-LOGO = ('<img src="assets/img/earthbase-kare.png" alt="EarthBase" width="40" height="40"><span class="logo-ad"><span data-i18n="site.logo">%s</span>'
-        '<small data-i18n="site.logo-alt">%s</small></span>' % (TR["site.logo"], TR["site.logo-alt"]))
+KURUM = next(k for k in json.load(open(os.path.join(KOK, "data", "links.json"), encoding="utf-8"))["kurumlar"] if k["id"] == "earth-base")
+# Alt bilgideki ikonlar ve üst çubuktaki simge: data/links.json → earth-base
+SOSYAL = [(b["ad"], b["url"], b["ikon"]) for b in KURUM["baglantilar"]] + [("Web", KURUM["url"], "web")]
+INSTAGRAM = next(u for _, u, i in SOSYAL if i == "instagram")
+
+
+def logo(hedef):
+    """Simge Instagram hesabını, ad sitenin ana sayfasını açar."""
+    return ('<div class="logo"><a class="logo-simge" href="%s" target="_blank" rel="noopener noreferrer">'
+            '<img src="assets/img/earthbase-kare.png" alt="EarthBase Instagram" width="40" height="40"></a>'
+            '<a class="logo-ad" href="%s.html"><span data-i18n="site.logo">%s</span><small data-i18n="site.logo-alt">%s</small></a></div>'
+            % (INSTAGRAM, hedef, TR["site.logo"], TR["site.logo-alt"]))
+
+
 SIMGE = """  <link rel="icon" href="assets/img/favicon.ico" sizes="32x32 48x48">
   <link rel="icon" href="assets/img/simge-192.png" type="image/png" sizes="192x192">
   <link rel="icon" href="assets/img/simge-512.png" type="image/png" sizes="512x512">
@@ -142,7 +154,7 @@ def ust(sid, katman, aktif):
         satir += hesap_li(sid)
         return """  <header class="bas">
     <div class="kap bas-ic">
-      <a class="logo" href="index.html">%s</a>
+      %s
       <nav class="nav" id="ana-menu" aria-label="Ana menü" data-i18n-attr="aria-label:nav.ana">
         <ul class="nav-liste">
 %s
@@ -152,15 +164,16 @@ def ust(sid, katman, aktif):
       %s
     </div>
   </header>
-""" % (LOGO, "\n".join(satir), DIL, menu_dugme("ana-menu"))
-    sekmeler = [li(h, k, e, h == aktif) for h, k, e in MENU_IC]
+""" % (logo("index"), "\n".join(satir), DIL, menu_dugme("ana-menu"))
+    rehber = '        <li class="oturum-ici"><a href="ic.html#rehber" data-i18n="nav.rehber">Rehber</a></li>'   # yalnızca girişliyken
+    sekmeler = [rehber] + [li(h, k, e, h == aktif) for h, k, e in MENU_IC]
     merkez_cur = ' aria-current="page"' if sid == "ic" else ""
-    acilir = ([li("ic", "nav.ic", "Ana sayfa", sid == "ic")]
+    acilir = ([li("ic", "nav.ic", "Ana sayfa", sid == "ic"), rehber]
               + [li(h, k, e, h == aktif) for h, k, e in MENU_IC]
               + hesap_li(sid) + [li("index", "nav.dis-site", "Herkese açık site", False)])
     return """  <header class="bas bas--ic">
     <div class="kap bas-ic">
-      <a class="logo" href="ic.html">%s</a>
+      %s
       <div class="ust-baglar">
         <a class="ust-bag" href="ic.html"%s data-i18n="nav.ic">Ana sayfa</a>
         <a class="ust-bag" href="index.html" data-i18n="nav.dis-site">Herkese açık site</a>
@@ -186,7 +199,7 @@ def ust(sid, katman, aktif):
       </div>
     </nav>
   </header>
-""" % (LOGO, merkez_cur, GIRIS_HTML, ' aria-current="page"' if sid == "panel" else "", DIL, menu_dugme("ic-acilir"), "\n".join(sekmeler), "\n".join(acilir))
+""" % (logo("ic"), merkez_cur, GIRIS_HTML, ' aria-current="page"' if sid == "panel" else "", DIL, menu_dugme("ic-acilir"), "\n".join(sekmeler), "\n".join(acilir))
 
 
 def serit(sid, aktif):
@@ -223,20 +236,16 @@ def arka(sid):
 
 
 def alt():
-    dis = " ".join(
-        '<li><a href="%s.html" data-i18n="%s">%s</a></li>' % (h, k, e) for h, k, e in MENU_DIS)
+    ikonlar = "".join(
+        '<li><a href="%s" target="_blank" rel="noopener noreferrer"><svg class="ikon" aria-hidden="true" focusable="false"><use href="assets/img/ikonlar.svg#%s"></use></svg>'
+        '<span class="gizli">EarthBase %s <span data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></span></a></li>' % (u, i, ad) for ad, u, i in SOSYAL)
     return """  <footer class="son">
     <div class="kap son-ic">
-      <nav aria-label="Alt menü" data-i18n-attr="aria-label:nav.alt">
-        <ul class="son-menu">%s <li class="oturum-yok"><a href="giris.html" data-i18n="nav.giris" data-i18n-html><span lang="tr">Giriş</span> / <span lang="en">Login</span></a></li></ul>
-      </nav>
+      <ul class="son-sosyal">%s</ul>
       <p data-i18n="alt.metin">Bu site Said Bilal Darıyemez tarafından hazırlanmıştır. Etkinliğin hakları EarthBase (Kanada) ve Mimar Sait Aynacı'ya aittir; Said Bilal Darıyemez konsorsiyum üyesidir. Öğrenci projelerinin hakları sahiplerine aittir; organizatörler projeleri sosyal medya platformlarında sunma hakkını saklı tutar.</p>
-      <p data-i18n="alt.kvkk">KVKK aydınlatma metni: Hazırlanıyor.</p>
-      <p class="yenile" data-i18n="alt.yenile" data-i18n-html>Güncel görünmüyorsa sayfayı yenile: Windows <kbd>Ctrl+Shift+R</kbd>, Mac <kbd>Cmd+Shift+R</kbd>.</p>
-      <p class="soluk surum">Sürüm: {{SURUM}}</p>
     </div>
   </footer>
-""" % dis
+""" % ikonlar
 
 
 def kapi(sid):
@@ -273,8 +282,6 @@ def sayfa_yaz(sid):
         icerik = re.sub(r'(data-i18n="%s">)[^<]*' % re.escape(k), lambda x: x.group(1) + d, icerik)
     v = re.search(r"\?v=([0-9-]+)", eski)
     v = v.group(1) if v else "0"
-    s = re.search(r"Sürüm: ([^<]*)</p>", eski)
-    surum = s.group(1) if s else "-"
     tam_baslik = SITE_TR if sid == "index" else "%s · %s" % (baslik, SITE_TR)
     betikler = ["i18n.js", "giris-ayar.js", "auth.js", "main.js", "geri-bildirim.js"] + ekler
     betik_html = "\n".join('  <script src="assets/js/%s?v=%s"></script>' % (b, v) for b in betikler)
@@ -306,7 +313,7 @@ def sayfa_yaz(sid):
         "adres": "" if sid == "404" else '  <meta property="og:url" content="%s">\n  <link rel="canonical" href="%s">\n' % ((SITE_URL + ("" if sid == "index" else sid + ".html"),) * 2),
         "atla": "404.html#icerik" if sid == "404" else "#icerik", "acik": ACIKLAMA_TR, "site": SITE_TR, "v": v, "katman": katman,
         "arka": arka(sid), "ust": ust(sid, katman, grup), "serit": serit(sid, grup), "icerik": icerik,
-        "alt": alt().replace("{{SURUM}}", surum), "betik": betik_html,
+        "alt": alt(), "betik": betik_html,
         "kapi": kapi(sid),
         "girisli": " data-giris" if sid in GIRISLI else "",
         "robots": '  <meta name="robots" content="%s">\n' % ("noindex, noimageindex" if "takimlar.js" in ekler else "noindex") if sid in NOINDEX else "",

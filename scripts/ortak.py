@@ -65,9 +65,11 @@ def alan_adi():
     return re.search(r"alan:\s*'([^']+)'", s).group(1)
 
 
-def hesaplar():
+def hesaplar(ayar):
     liste = [{"id": "earthbase-takim%d" % n, "rol": "takim", "takim_no": n} for n in TAKIMLAR]
     liste.append({"id": "earthbase-juri", "rol": "juri", "takim_no": None})
+    if ayar.get("GERI_OKUR_ID"):   # isteğe bağlı: geri bildirimleri okuyan hesap. Kimliği yalnızca .env.local'de durur.
+        liste.append({"id": ayar["GERI_OKUR_ID"], "rol": "juri", "takim_no": None, "geri_okur": True})
     return liste
 
 

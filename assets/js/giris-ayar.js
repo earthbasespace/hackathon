@@ -5,6 +5,7 @@ window.GirisAyar = {
   anahtar: 'sb_publishable_A3XgMMAuPYNzM6n3POoakQ_McEU9jik',
   alan: 'giris.invalid',
   kova: 'takim-sayfalari',              // girişsiz küme
+  kovaRehber: 'rehber',                 // bilgilendirme rehberi (girişli)
   kovaGiris: 'takim-sayfalari-giris',   // girişli küme: gerekçeler ve notlar
   // Sabit sürüm ve bütünlük özeti birlikte değişir (README: Dış bağımlılıklar).
   kutuphane: 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js',

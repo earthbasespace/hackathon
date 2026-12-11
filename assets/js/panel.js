@@ -1,4 +1,4 @@
-/* Hesabım: rol, bağlantılar, şifre değiştirme; jüri hesabında geri bildirim listesi. */
+/* Hesabım: rol, bağlantılar, şifre değiştirme. */
 (function () {
   'use strict';
   var I = window.I18N, t = I.t, A = window.Auth;
@@ -27,38 +27,6 @@
   if (location.hash === '#sifre') document.getElementById('sifre').open = true;
   window.addEventListener('hashchange', function () { if (location.hash === '#sifre') document.getElementById('sifre').open = true; });
 
-  /* Jüri / organizatör: gelen geri bildirimler (yeniden eskiye, en çok 500). Erişimi veritabanı kuralı belirler. */
-  var gb = null, gbHata = false;
-  function gbCiz() {
-    if (!p || p.rol !== 'juri') return;
-    var durum = document.getElementById('gb-durum'), liste = document.getElementById('gb-liste');
-    document.getElementById('geri-bildirimler').hidden = false;
-    durum.textContent = gbHata ? t('giris.hata-ag') : !gb ? t('genel.yukleniyor') : gb.length ? '' : t('geri.yok');
-    durum.hidden = !durum.textContent;
-    liste.textContent = '';
-    (gb || []).forEach(function (g) {
-      var li = document.createElement('li'), ust = document.createElement('p'), ad = document.createElement('strong'), metin = document.createElement('p');
-      li.className = 'kart';
-      ust.className = 'gb-ust';
-      ad.textContent = g.takim_no ? t('takim.ad') + ' ' + g.takim_no : t('panel.juri');
-      ust.appendChild(ad);
-      ust.appendChild(document.createTextNode(' · ' + new Date(g.zaman).toLocaleString(I.dil === 'en' ? 'en-GB' : 'tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' })));
-      metin.className = 'gb-metin';
-      metin.textContent = g.mesaj;
-      li.appendChild(ust);
-      li.appendChild(metin);
-      liste.appendChild(li);
-    });
-  }
-  function gbAl() {
-    if (!p || p.rol !== 'juri') return;
-    gbCiz();
-    A.istemci().then(function (c) { return c.from('geri_bildirim').select('takim_no,mesaj,zaman').order('zaman', { ascending: false }).limit(500); })
-      .then(function (r) { if (r.error) throw new Error(r.error.message); gb = r.data; gbHata = false; })
-      .catch(function (e) { gbHata = true; console.warn('[panel] ' + e.message); }).then(gbCiz);
-  }
-  document.addEventListener('geri-bildirim-gitti', gbAl);
-
-  Promise.all([A.profil(), I.hazir]).then(function (r) { p = r[0]; ciz(); gbAl(); }).catch(function () { hata = true; ciz(); });
-  document.addEventListener('dil-degisti', function () { ciz(); gbCiz(); });
+  Promise.all([A.profil(), I.hazir]).then(function (r) { p = r[0]; ciz(); }).catch(function () { hata = true; ciz(); });
+  document.addEventListener('dil-degisti', ciz);
 })();

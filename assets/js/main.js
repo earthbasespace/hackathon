@@ -91,13 +91,6 @@
     b.addEventListener('click', function () { I.degistir(b.getAttribute('data-dil')); });
   });
 
-  /* Sürüm satırı: stamp-version.sh "Sürüm: ..." yazar; İngilizcede etiketi çevir. */
-  function surumEtiketi() {
-    hepsi('.surum').forEach(function (p) {
-      p.textContent = p.textContent.replace(/^(Sürüm|Version):/, I.dil === 'en' ? 'Version:' : 'Sürüm:');
-    });
-  }
-
   /* Yalnızca Türkçe içerik notu */
   function sadeceTr() {
     hepsi('[data-sadece-tr]').forEach(function (el) { el.hidden = I.dil !== 'en'; });
@@ -182,7 +175,6 @@
   }
 
   function hepsiniCiz() {
-    surumEtiketi();
     sadeceTr();
     adimlariCiz();
     kisileriCiz();

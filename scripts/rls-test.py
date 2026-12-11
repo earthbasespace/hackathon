@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Erişim kurallarını gerçek anon anahtar ve gerçek oturumlarla sınar.
-Gerçek hesapları ve şifrelerini kullanmaz: geçici bir takım (Takım 11) ve bir jüri hesabı açar, sonunda siler
+Gerçek hesapları ve şifrelerini kullanmaz: geçici bir takım (Takım 11), bir jüri ve bir geri bildirim okuyucusu hesabı açar, sonunda siler
 (onay ve geri bildirim satırları hesapla birlikte silinir).
 
 Kullanım:  python3 scripts/rls-test.py [--yaz]
@@ -29,13 +29,13 @@ def denetle(ad, tamam):
 gecici_hesaplar = []
 
 
-def gecici_hesap(rol=None, takim_no=None):
+def gecici_hesap(rol=None, takim_no=None, geri_okur=False):
     """Geçici hesap açar, oturum jetonu döndürür. rol yoksa profil satırı yazılmaz."""
     posta, sifre = "rls-test-%s@%s" % (secrets.token_hex(4), alan_adi()), secrets.token_urlsafe(16)
     uid = istek(ayar, "POST", "/auth/v1/admin/users", {"email": posta, "password": sifre, "email_confirm": True})["id"]
     gecici_hesaplar.append(uid)
     if rol:
-        istek(ayar, "POST", "/rest/v1/profiller", {"kullanici_id": uid, "rol": rol, "takim_no": takim_no}, basliklar={"Prefer": "return=minimal"})
+        istek(ayar, "POST", "/rest/v1/profiller", {"kullanici_id": uid, "rol": rol, "takim_no": takim_no, "geri_okur": geri_okur}, basliklar={"Prefer": "return=minimal"})
     return uid, istek(ayar, "POST", "/auth/v1/token?grant_type=password", {"email": posta, "password": sifre}, anahtar=ANON)["access_token"]
 
 
@@ -54,7 +54,7 @@ def cagir(jeton, yontem, yol, veri=None):
 
 
 T, F = "/rest/v1/teslim_baglanti", "/rest/v1/takim_faz"
-(_, t1), (_, juri) = gecici_hesap("takim", NO), gecici_hesap("juri")
+(_, t1), (_, juri), (_, okur) = gecici_hesap("takim", NO), gecici_hesap("juri"), gecici_hesap("juri", geri_okur=True)
 IMZA = "/storage/v1/object/sign/%s/" % KOVA
 IMZA_GIRIS = "/storage/v1/object/sign/%s/" % KOVA_GIRIS
 ONAY = {"kvkk": True, "ucret": True, "kurallar": True}
@@ -132,20 +132,34 @@ denetle("özette bağlantı yok: alanlar yalnızca doğru / yanlış", "http" no
 dolu = {(x["takim_no"], x["alan"]) for x in istek(ayar, "GET", T + "?url=neq.&select=takim_no,alan")}
 denetle("özet gerçek durumla aynı", {(x["takim_no"], a) for x in o for a in ALAN if x[a]} == dolu)
 
-# Onay ve geri bildirim: kullanıcı yalnızca kendi adına ekler, jüri okur.
+# Bilgilendirme rehberi: yalnızca girişli hesaplar.
+REHBER = "/storage/v1/object/sign/rehber/sayfa-01.webp"
+denetle("rehberi takım ve jüri açar, girişsiz açamaz; kimse listeleyemez", imza(t1, REHBER) and imza(juri, REHBER) and not imza(ANON, REHBER)
+        and isinstance(cagir(ANON, "GET", "/storage/v1/object/public/rehber/sayfa-01.webp"), int)
+        and all(cagir(x, "POST", "/storage/v1/object/list/rehber", {"prefix": ""}) == [] for x in (ANON, t1, juri)))
+
+# Onay ve geri bildirim: kullanıcı yalnızca kendi hesabıyla ekler. Onayı jüri, geri bildirimi yalnızca okuma yetkili hesap okur.
+GERI = {"mesaj": "rls-test", "ad": "RLS Test", "secilen_takim": NO}
 denetle("üç onay olmadan kayıt yazılmaz", cagir_yaz(t1, "onay_kayit", dict(ONAY, ucret=False)) == 400 and cagir_yaz(t1, "onay_kayit", {"kvkk": True}) == 400)
 denetle("takım ve jüri onay ekler", cagir_yaz(t1, "onay_kayit", ONAY) == 0 and cagir_yaz(juri, "onay_kayit", ONAY) == 0)
 denetle("başkası adına onay ya da geri bildirim yazılamaz", cagir_yaz(t1, "onay_kayit", dict(ONAY, takim_no=1)) == 403
-        and cagir_yaz(t1, "geri_bildirim", {"mesaj": "x", "etiket": "Takım 1"}) == 403)
-denetle("takım geri bildirim ekler; boş ve 1000 karakterden uzun reddedilir", cagir_yaz(t1, "geri_bildirim", {"mesaj": "rls-test"}) == 0
-        and cagir_yaz(t1, "geri_bildirim", {"mesaj": "  "}) == 400 and cagir_yaz(t1, "geri_bildirim", {"mesaj": "x" * 1001}) == 400)
+        and cagir_yaz(t1, "geri_bildirim", dict(GERI, etiket="Takım 1")) == 403)
+denetle("takım geri bildirim ekler; boş ve 1000 karakterden uzun reddedilir", cagir_yaz(t1, "geri_bildirim", GERI) == 0
+        and cagir_yaz(t1, "geri_bildirim", dict(GERI, mesaj="  ")) == 400 and cagir_yaz(t1, "geri_bildirim", dict(GERI, mesaj="x" * 1001)) == 400)
 denetle("takım onay ve geri bildirim okuyamaz", cagir(t1, "GET", "/rest/v1/onay_kayit") == [] and cagir(t1, "GET", "/rest/v1/geri_bildirim") == [])
-g = cagir(juri, "GET", "/rest/v1/geri_bildirim?mesaj=eq.rls-test&select=etiket,takim_no")
-denetle("jüri okur; etiketi sunucu yazar", g == [{"etiket": "Takım %d" % NO, "takim_no": NO}] and len(cagir(juri, "GET", "/rest/v1/onay_kayit?select=id")) >= 2)
+denetle("ad boş ya da eksikse reddedilir", cagir_yaz(t1, "geri_bildirim", dict(GERI, ad=" ")) == 400 and cagir_yaz(t1, "geri_bildirim", {"mesaj": "x"}) == 400)
+denetle("jüri geri bildirimi okuyamaz, onayları okur", cagir(juri, "GET", "/rest/v1/geri_bildirim") == [] and len(cagir(juri, "GET", "/rest/v1/onay_kayit?select=id")) >= 2)
+g = cagir(okur, "GET", "/rest/v1/geri_bildirim?ad=eq.RLS%20Test&select=etiket,takim_no,secilen_takim,ad")
+denetle("okuma yetkili hesap okur; etiketi sunucu yazar", g == [{"etiket": "Takım %d" % NO, "takim_no": NO, "secilen_takim": NO, "ad": "RLS Test"}])
+cagir_yaz(okur, "onay_kayit", ONAY)
+OKUR_ONAY = "/rest/v1/onay_kayit?select=id&kullanici_id=eq." + gecici_hesaplar[2]
+denetle("jüri, okuma yetkili hesabın onay satırını ve profilini görmez", cagir(juri, "GET", OKUR_ONAY) == [] and len(cagir(okur, "GET", OKUR_ONAY)) == 1
+        and len(cagir(juri, "GET", "/rest/v1/profiller")) == 1)
+denetle("kimse kendine okuma yetkisi veremez", all(cagir(x, "PATCH", "/rest/v1/profiller?kullanici_id=not.is.null", {"geri_okur": True}) in (401, 403) for x in (t1, juri)))
 denetle("kayıtlar değiştirilemez ve silinemez", all(cagir(x, y, "/rest/v1/%s?id=gt.0" % z, v) in (401, 403)
-        for x in (t1, juri) for y, v in (("PATCH", {"zaman": "2000-01-01"}), ("DELETE", None)) for z in ("onay_kayit", "geri_bildirim")))
-denetle("girişsiz onay ve geri bildirim yazamaz", cagir_yaz(ANON, "onay_kayit", ONAY) in (401, 403) and cagir_yaz(ANON, "geri_bildirim", {"mesaj": "x"}) in (401, 403))
-denetle("günlük sınır: aynı hesap 30 mesajdan sonra reddedilir", [cagir_yaz(t1, "geri_bildirim", {"mesaj": "rls-test %d" % i}) for i in range(30)] == [0] * 29 + [400])
+        for x in (t1, juri, okur) for y, v in (("PATCH", {"zaman": "2000-01-01"}), ("DELETE", None)) for z in ("onay_kayit", "geri_bildirim")))
+denetle("girişsiz onay ve geri bildirim yazamaz", cagir_yaz(ANON, "onay_kayit", ONAY) in (401, 403) and cagir_yaz(ANON, "geri_bildirim", GERI) in (401, 403))
+denetle("günlük sınır: aynı hesap 30 mesajdan sonra reddedilir", [cagir_yaz(t1, "geri_bildirim", dict(GERI, mesaj="rls-test %d" % i)) for i in range(30)] == [0] * 29 + [400])
 
 # Geçici dosya ve geçici özel kova: politika yalnızca sayfa-01..12 için geçerli olmalı.
 kova2, JPG = "rls-test-%s" % secrets.token_hex(4), {"Content-Type": "image/jpeg"}
@@ -179,7 +193,7 @@ uid, j = gecici_hesap()
 denetle("profilsiz hesap teslim verisi, takım adı ve geçmiş göremez",
         all(cagir(j, "GET", "/rest/v1/" + x) == [] for x in ("teslim_baglanti", "takim_faz", "takimlar", "teslim_gecmis", "profiller", "onay_kayit", "geri_bildirim")))
 denetle("profilsiz hesap teslim özetinde hiçbir satır görmez", cagir(j, "POST", "/rest/v1/rpc/teslim_ozet", {}) == [])
-denetle("profilsiz hesap takım sayfasını açamaz", not imza(j, IMZA + "sayfa-01.jpg") and not imza(j, IMZA_GIRIS + "sayfa-01.jpg"))
+denetle("profilsiz hesap takım sayfasını açamaz", not imza(j, IMZA + "sayfa-01.jpg") and not imza(j, IMZA_GIRIS + "sayfa-01.jpg") and not imza(j, REHBER))
 denetle("profilsiz hesap kendine profil açamaz", cagir(j, "POST", "/rest/v1/profiller", {"kullanici_id": uid, "rol": "juri"}) in (401, 403))
 denetle("profilsiz hesap onay ve geri bildirim yazamaz", cagir_yaz(j, "onay_kayit", ONAY) == 403 and cagir_yaz(j, "geri_bildirim", {"mesaj": "x"}) == 403)
 

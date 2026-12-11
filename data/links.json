@@ -11,8 +11,8 @@
       },
       "url": "https://earthbaserobotics.com/",
       "baglantilar": [
-        { "ad": "Instagram", "url": "https://www.instagram.com/earthbase.robotics" },
-        { "ad": "Linktree", "url": "https://linktr.ee/saitaynaci" }
+        { "ad": "Instagram", "ikon": "instagram", "url": "https://www.instagram.com/earthbase.robotics" },
+        { "ad": "Linktree", "ikon": "linktree", "url": "https://linktr.ee/saitaynaci" }
       ]
     },
     {

@@ -72,7 +72,7 @@
     });
   }
 
-  /* {rol, takim_no, baslangic} ya da oturum yoksa null. Bağlantı hatasında reddedilir. */
+  /* {rol, takim_no, geriOkur, baslangic} ya da oturum yoksa null. Bağlantı hatasında reddedilir. */
   function profil() {
     if (!oturumVar()) return Promise.resolve(null);
     if (profilSozu) return profilSozu;
@@ -85,9 +85,9 @@
           isaretle();
           return null;
         }
-        return c.from('profiller').select('rol,takim_no').eq('kullanici_id', o.user.id).single().then(function (p) {
+        return c.from('profiller').select('rol,takim_no,geri_okur').eq('kullanici_id', o.user.id).single().then(function (p) {
           if (p.error) throw new Error('ag');
-          return { rol: p.data.rol, takim_no: p.data.takim_no, baslangic: !!(o.user.user_metadata || {}).baslangic_sifresi };
+          return { rol: p.data.rol, takim_no: p.data.takim_no, geriOkur: p.data.geri_okur === true, baslangic: !!(o.user.user_metadata || {}).baslangic_sifresi };
         });
       });
     });
@@ -159,7 +159,7 @@
       var p = r[0];
       if (!p && document.body.hasAttribute('data-giris')) { giriseGit(sayfa + '.html' + location.hash); return; }
       goster();
-      if (p && p.rol === 'takim' && p.baslangic) bant();   // jüri hesabında bant yok
+      if (p && (p.rol === 'takim' || p.geriOkur) && p.baslangic) bant();   // ortak jüri hesabında bant yok
     }).catch(function (e) { goster(); console.warn('[giris] ' + e.message); });
   }
 })();

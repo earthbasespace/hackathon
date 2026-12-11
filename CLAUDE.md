@@ -4,7 +4,7 @@ Bu depo, öğrencilere verilen başlangıç kitini (`kit/`) ve rehber siteyi bar
 Bu dosya site bakımıyla ilgilidir; öğrencilerin Claude Code kuralları `kit/5-CLAUDE.md` içindedir.
 
 ## Push'tan önce çalıştır
-1. `sh tools/stamp-version.sh` — tüm HTML'lerde CSS/JS `?v=` etiketini ve alt bilgideki "Sürüm" yazısını günceller. Atlanırsa tarayıcılar eski JS/CSS'i önbellekten kullanır.
+1. `sh tools/stamp-version.sh` — tüm HTML'lerde CSS/JS `?v=` etiketini günceller. Atlanırsa tarayıcılar eski JS/CSS'i önbellekten kullanır.
 2. `kit/` değiştiyse en son `sh tools/kit-zip.sh` — zip'i yeniden üretir.
 3. `python3 -m json.tool` ile `data/*.json` dosyalarını doğrula.
 

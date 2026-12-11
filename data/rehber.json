@@ -1,0 +1,72 @@
+{
+  "not": "Elle düzenleme: scripts/rehber-yukle.py yazar. Sayfa görüntüleri özel kovadadır, yalnızca girişli hesaplar açar.",
+  "sayfa": 5,
+  "en": 612.0,
+  "boy": 792.0,
+  "baglar": [
+    {
+      "sayfa": 3,
+      "x": 12.35,
+      "y": 36.15,
+      "en": 35.46,
+      "boy": 1.67,
+      "url": "https://www.youtube.com/watch?v=0KXQZG7riEs"
+    },
+    {
+      "sayfa": 3,
+      "x": 12.35,
+      "y": 89.98,
+      "en": 35.44,
+      "boy": 1.67,
+      "url": "https://www.youtube.com/watch?v=hfIWHiwgjZo"
+    },
+    {
+      "sayfa": 3,
+      "x": 12.35,
+      "y": 79.34,
+      "en": 36.42,
+      "boy": 1.67,
+      "url": "https://www.youtube.com/watch?v=IhXThLoMwqA"
+    },
+    {
+      "sayfa": 3,
+      "x": 12.35,
+      "y": 69.12,
+      "en": 36.33,
+      "boy": 1.67,
+      "url": "https://www.youtube.com/watch?v=2e1PZ9wdODA"
+    },
+    {
+      "sayfa": 3,
+      "x": 12.35,
+      "y": 58.53,
+      "en": 34.31,
+      "boy": 1.67,
+      "url": "https://www.youtube.com/watch?v=BtP8r8nRfko"
+    },
+    {
+      "sayfa": 3,
+      "x": 12.35,
+      "y": 48.15,
+      "en": 34.66,
+      "boy": 1.67,
+      "url": "https://www.youtube.com/watch?v=c-KoLySxccY"
+    },
+    {
+      "sayfa": 3,
+      "x": 19.26,
+      "y": 38.07,
+      "en": 35.97,
+      "boy": 1.51,
+      "url": "https://www.youtube.com/watch?v=cv7xbHkLdGw"
+    },
+    {
+      "sayfa": 4,
+      "x": 12.35,
+      "y": 13.77,
+      "en": 36.31,
+      "boy": 1.67,
+      "url": "https://www.youtube.com/watch?v=2AxSBrHMMt0"
+    }
+  ]
+}

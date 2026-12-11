@@ -48,10 +48,12 @@ Yerel klonlarda uzak adresi yeni adla güncelle (`git remote set-url <uzak> <yen
 Site statiktir; tarayıcı doğrudan Supabase'e bağlanır. Veriyi sayfadaki kod değil, veritabanı kuralları (RLS) ve özel Storage kovası korur.
 
 - **Hesaplar:** 11 takım hesabı ve bir jüri / organizatör hesabı. Yeni kayıt kapalıdır. Şifre listesi repoda tutulmaz.
-- **Sayfalar:** `giris.html` (giriş ve üç zorunlu onay), `panel.html` (Hesabım: rol, şifre değiştirme; jüride geri bildirim listesi), `teslim.html` (takım: kendi bağlantıları, fazı ve bütün takımların bağlantısız durum tablosu; jüri: bütün bağlantılar). Girişten sonra `ic.html`, ya da `?donus=` ile gelinen site içi sayfa açılır.
+- **Sayfalar:** `giris.html` (giriş ve üç zorunlu onay), `panel.html` (Hesabım: rol, şifre değiştirme), `teslim.html` (takım: kendi bağlantıları, fazı ve bütün takımların bağlantısız durum tablosu; jüri: bütün bağlantılar). Girişten sonra `ic.html`, ya da `?donus=` ile gelinen site içi sayfa açılır.
 - **Takım sayfaları iki kümedir:** `takimlar.html` herkese açık kümeyi (`takim-sayfalari`) gösterir. `ic-takimlar.html` oturum varsa girişli kümeyi (`takim-sayfalari-giris`: gerekçeler ve notlar), yoksa açık kümeyi gösterir. İki kova da özeldir; iki sayfa da arama motorlarına kapalıdır.
-- **Onaylar:** her başarılı girişte `onay_kayit` tablosuna yeni satır düşer. **Geri bildirim:** `geri_bildirim` tablosu. İkisini de yalnızca jüri hesabı okur.
-- **Kod:** `assets/js/giris-ayar.js` (proje adresi ve herkese açık anahtar), `auth.js`, `giris.js`, `panel.js`, `teslim.js`, `takimlar.js`, `geri-bildirim.js`.
+- **Onaylar:** her başarılı girişte `onay_kayit` tablosuna yeni satır düşer. Jüri hesabı okur.
+- **Geri bildirim:** girişli hesaplar takımını ve adını yazarak gönderir (`geri_bildirim` tablosu). Yalnızca profilinde `geri_okur` işareti olan hesap okur; liste o hesabın ana sayfasında çıkar. Hesabın kimliği repoda yazmaz (`.env.local` → `GERI_OKUR_ID`, isteğe bağlı); şifresi `sifre-sifirla.py geri` ile sıfırlanır.
+- **Bilgilendirme rehberi:** girişten sonra ana sayfada (`rehber` kovası, `assets/js/rehber.js`). PDF siteye konmaz, sayfaları görüntü olarak açılır; indirme düğmesi yoktur. Yenilemek için: `python3 scripts/rehber-yukle.py PDF_YOLU --yukle`.
+- **Kod:** `assets/js/giris-ayar.js` (proje adresi ve herkese açık anahtar), `auth.js`, `giris.js`, `panel.js`, `teslim.js`, `takimlar.js`, `geri-bildirim.js`, `rehber.js`.
 - **Veritabanı:** `supabase/migrations/`. Bağlantı silinmez, boşaltılır; her değişiklik `teslim_gecmis` tablosuna düşer.
 - **Takım sayfalarını yeniden girişe bağlamak:** Supabase SQL Editor'da `drop policy takim_sayfalari_girissiz_oku on storage.objects;` çalıştır. Kova her zaman özeldir; görüntüler kısa süreli imzalı bağlantıyla açılır.
 - **Yerel scriptler** `.env.local` ister (`SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `BASLANGIC_SIFRESI`). Bu dosya ve `_gizli/` repoda yoktur. Yeni biçim anahtarlar kullanılır: `SUPABASE_ANON_KEY` = publishable (`sb_publishable_…`), `SUPABASE_SERVICE_ROLE_KEY` = secret.
@@ -81,7 +83,7 @@ python3 tools/i18n-esitle.py    # tr.json'u sayfalardan günceller, eksik TR/EN 
 ## Yayından önce (push'tan önce çalıştır)
 
 ```bash
-sh tools/stamp-version.sh   # CSS/JS ?v= etiketini ve alt bilgideki "Sürüm" yazısını günceller
+sh tools/stamp-version.sh   # CSS/JS ?v= etiketini günceller
 sh tools/kit-zip.sh         # kit/ değiştiyse zip'i yeniden üretir (en son)
 ```
 

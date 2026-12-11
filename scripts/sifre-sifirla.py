@@ -3,6 +3,7 @@
 
 Kullanım:  python3 scripts/sifre-sifirla.py 4       (takım no)
            python3 scripts/sifre-sifirla.py juri
+           python3 scripts/sifre-sifirla.py geri    (geri bildirim okuyucusu)
 """
 import sys
 
@@ -10,10 +11,10 @@ from ortak import alan_adi, ayarlar, baslangic, hesaplar, istek, kullanicilar
 
 if len(sys.argv) != 2:
     sys.exit(__doc__)
-secim = [h for h in hesaplar() if sys.argv[1] == (str(h["takim_no"]) if h["takim_no"] else "juri")]
-if not secim:
-    sys.exit("Takım no 1-11 ya da 'juri' olmalı.")
 ayar = ayarlar()
+secim = [h for h in hesaplar(ayar) if sys.argv[1] == (str(h["takim_no"]) if h["takim_no"] else "geri" if h.get("geri_okur") else "juri")]
+if not secim:
+    sys.exit("Takım no 1-11, 'juri' ya da 'geri' olmalı.")
 kimlik = secim[0]["id"]
 uid = kullanicilar(ayar).get("%s@%s" % (kimlik, alan_adi()))
 if not uid:
