@@ -1,9 +1,10 @@
 {
   "site": {
-    "ad_notu": "Yarışma adının tek kaynağı. Değişince: python3 tools/kabuk-esitle.py. ':' öncesi afişte ve üst çubukta büyük yazılır; alt satır İngilizce adın ':' sonrasıdır.",
+    "ad_notu": "Yarışma adının tek kaynağı. Değişince: python3 tools/kabuk-esitle.py. ':' öncesi üst çubukta büyük yazılır; afişte başındaki marka yazılmaz, yerine logo durur.",
+    "marka": "EarthBase",
     "ad": {
-      "tr": "Hackathon: Milli Ay Üssü App Tasarımı Yarışması",
-      "en": "Hackathon: National Lunar Base App Design Challenge"
+      "tr": "EarthBase Hackathon: Milli Ay Üssü App Tasarımı Yarışması",
+      "en": "EarthBase Hackathon: National Lunar Base App Design Challenge"
     },
     "aciklama": {
       "tr": "Lisans ve lisansüstü öğrenciler, NASA verisine dayanan, tarayıcıda çalışan 3D bir Ay üssü simülasyonu tasarlar.",

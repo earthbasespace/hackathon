@@ -25,13 +25,13 @@ def buyuk(m, dil):
 
 def isimler(dil):
     """Yarışma adından üretilen sözlük anahtarları. Tek kaynak: data/site.json → site.ad, site.aciklama.
-    "Hackathon: Milli Ay Üssü ..." → ilk parça afişte ve üst çubukta büyük yazılır."""
+    "EarthBase Hackathon: Milli ..." → ilk parça üst çubukta büyük yazılır; afişte markanın yerinde logo durur."""
     ad = SITE["ad"][dil]
     ilk, _, alt = ad.partition(": ")
     return {
         "site.logo": ilk, "site.logo-alt": alt, "site.kisa-ad": ad,
         "meta.aciklama": "%s. %s" % (ad, SITE["aciklama"][dil]),
-        "index.afis1": buyuk(ilk, dil), "index.afis2": buyuk(alt, dil),
+        "index.afis1": buyuk(ilk.replace(SITE["marka"], "").strip(), dil), "index.afis2": buyuk(alt, dil),
         "index.afis-en": SITE["ad"]["en"].partition(": ")[2],
     }
 

@@ -98,8 +98,17 @@ a:hover { color: var(--cyan-acik); }
 .bas-ic { display: flex; align-items: center; gap: .75rem 1.25rem; min-height: var(--ust-yuk); flex-wrap: wrap; }
 .logo { display: inline-flex; align-items: center; gap: .6rem; color: var(--metin); text-decoration: none; margin-right: auto; padding: .4rem 0; }
 .logo img { flex: none; }
-.logo-ad { font-family: var(--baslik); font-stretch: 118%; font-weight: 700; font-size: .95rem; line-height: 1.1; text-transform: uppercase; letter-spacing: .03em; }
-.logo-ad small { display: block; font-weight: 500; font-size: .68rem; color: var(--cyan); letter-spacing: .08em; }
+/* Ad, simgeyle aynı yükseklikte (--ad-yuk): iki satır da --ad-en genişliğini doldurur, ilk satırın üstü ve son satırın altı simgeyle hizalıdır.
+   Sayılar Saira ölçüsüdür: büyük harf yüksekliği .69em; satır genişliği / yazı boyu 14.15 (ilk satır), 23.2 ve 27.6 (TR, EN alt satır). */
+.logo { --ad-yuk: 40px; --ad-en: 420px; }
+.logo-ad { display: flex; flex-direction: column; justify-content: space-between; height: var(--ad-yuk); white-space: nowrap; font-family: var(--baslik); font-stretch: 118%; font-weight: 700; font-size: calc(var(--ad-en) / 14.15); line-height: .69; text-transform: uppercase; letter-spacing: .03em; }
+.logo-ad small { display: block; font-weight: 600; font-size: calc(var(--ad-en) / 23.2); line-height: .69; color: var(--cyan); letter-spacing: .03em; }
+html[lang="en"] .logo-ad small { font-size: calc(var(--ad-en) / 27.6); }
+@media (min-width: 1100px) and (max-width: 1199px) { .logo { --ad-en: 382px; } }
+@media (max-width: 767px) {   /* dar ekran: "EarthBase" ve "Hackathon" alt alta, alt satır yok */
+  .logo-ad { display: block; height: auto; width: min-content; white-space: normal; font-size: clamp(.65rem, calc((100vw - 252px) / 7.1), 1.25rem); line-height: calc(var(--ad-yuk) - .69em); }
+  .logo-ad small { display: none; }
+}
 .menu-dugme { display: none; }
 .js .menu-dugme { display: inline-flex; }
 .menu-dugme, .dil-dugme {
@@ -221,8 +230,13 @@ a.kart:hover, .kart-link:hover { border-color: var(--cizgi-guclu); color: inheri
 .afis { position: relative; z-index: 1; max-width: 46rem; }
 .afis h1 { margin: 0 0 1.25rem; text-transform: none; font-stretch: 125%; line-height: 1.02; }
 .afis-satir { display: block; }
-.afis-logo { display: block; width: clamp(20rem, 30vw, 26rem); height: auto; margin: 0 0 1.75rem; filter: drop-shadow(0 0 10px rgba(3, 6, 10, .9)); }
-.afis-hack { font-size: clamp(2.5rem, 7.6vw, 5.6rem); font-weight: 800; color: #fff; text-shadow: 0 0 18px rgba(95, 227, 255, .4), 0 0 2px rgba(255, 255, 255, .8); }
+/* EarthBase logosu HACKATHON yazısıyla aynı genişlikte: harflerin kapladığı alan 6.88em, soldaki boşluk .07em. */
+.afis { --hack: clamp(2.5rem, 7.6vw, 5.6rem); }
+.afis-marka { display: block; width: calc(var(--hack) * 6.88); max-width: 100%; margin: 0 0 1.5rem calc(var(--hack) * .07); border-radius: 4px; }
+.afis-logo { display: block; width: 100%; height: auto; filter: drop-shadow(0 0 10px rgba(3, 6, 10, .9)); transition: filter .2s; }
+.afis-marka:hover .afis-logo { filter: drop-shadow(0 0 10px rgba(95, 227, 255, .7)); }
+.afis-marka:focus-visible { outline: 2px solid var(--cyan); outline-offset: 6px; }
+.afis-hack { font-size: var(--hack); font-weight: 800; color: #fff; text-shadow: 0 0 18px rgba(95, 227, 255, .4), 0 0 2px rgba(255, 255, 255, .8); }
 .afis-ad { font-size: clamp(1.5rem, 3.9vw, 2.75rem); font-weight: 650; line-height: 1.12; margin-top: .25em; text-wrap: balance; color: var(--cyan-acik); animation: parla 5s ease-in-out infinite alternate;
   text-shadow: 0 0 10px rgba(95, 227, 255, .75), 0 0 28px rgba(95, 227, 255, .45); }
 .afis-en { margin: -.5rem 0 1.5rem; font-family: var(--baslik); font-stretch: 112%; font-weight: 500; font-size: clamp(.85rem, 1.5vw, 1.1rem); letter-spacing: .04em; color: #dbe5eb; text-shadow: 0 0 6px rgba(3, 6, 10, .95); }
@@ -659,8 +673,7 @@ thead th { background: var(--panel-koyu); }
 .logo { min-width: 0; }
 @media (max-width: 479px) {
   .bas-ic { gap: .5rem; }
-  .logo-ad { font-size: .78rem; }
-  .logo-ad small { font-size: .58rem; letter-spacing: .04em; }
+  .logo { --ad-yuk: 34px; gap: .5rem; }
   .logo img { width: 34px; height: 34px; }
   .dil-dugme { min-width: 38px; padding: .3rem .45rem; }
   .menu-dugme { padding: .3rem .55rem; }
@@ -669,8 +682,6 @@ thead th { background: var(--panel-koyu); }
 @media (max-width: 479px) {
   .bas-ic { flex-wrap: wrap; }
   .logo { flex: 1 1 0; }
-  .logo-ad { min-width: 0; }
-  .logo-ad small { display: none; }
 }
 
 /* ---------- İç katman üst bölümü: logo · Merkez · Herkese açık site · TR/EN; altta 10 öğelik kaydırılabilir menü ---------- */
@@ -736,8 +747,8 @@ html.menu-kilit, html.menu-kilit body { overflow: hidden; }
     padding: calc(12px + (var(--sahne-yuk) - 24px) * 16 / 600 + 1rem) 0 1.6rem; }
   .giris-sahne .kap { display: flex; width: 100%; }
   .afis { display: flex; flex-direction: column; align-items: center; text-align: center; width: 100%; max-width: none; }
-  .afis-logo { width: min(70%, 20rem); margin: 0 auto 1rem; }
-  .afis-hack { font-size: clamp(2.1rem, 10.6vw, 4.2rem); }
+  .afis { --hack: clamp(2.1rem, 10.6vw, 4.2rem); }
+  .afis-marka { margin: 0 auto .9rem; }
   .afis-ad { font-size: clamp(1.05rem, 5.5vw, 2.1rem); }
   .afis h1 { margin: 0 auto; }
   .afis-en { margin: .5rem auto auto; font-size: clamp(.72rem, 3.2vw, 1rem); letter-spacing: .01em; }

@@ -1,7 +1,7 @@
 <!-- site-adi -->
-# Hackathon: Milli Ay Üssü App Tasarımı Yarışması
+# EarthBase Hackathon: Milli Ay Üssü App Tasarımı Yarışması
 
-*Hackathon: National Lunar Base App Design Challenge*
+*EarthBase Hackathon: National Lunar Base App Design Challenge*
 <!-- /site-adi -->
 
 <!-- telif: tools/telif-esitle.sh üretir, elle düzenleme -->
@@ -29,7 +29,7 @@ Lisans ve lisansüstü öğrencilerin NASA verisine dayanan, tarayıcıda çalı
 ## Yarışma adı
 
 Tek kaynağı `data/site.json` → `site.ad` (TR/EN). Ad değişirse yalnızca bu değeri güncelle, sonra `python3 tools/kabuk-esitle.py`, `python3 tools/i18n-esitle.py` ve `sh tools/stamp-version.sh` çalıştır.
-Sekme başlıkları, `og:title`, afiş, üst çubuk, sözlükler, takvim kayıtları ve bu dosyanın başlığı buradan üretilir. ":" işaretinden önceki parça büyük yazılır.
+Sekme başlıkları, `og:title`, afiş, üst çubuk, sözlükler, takvim kayıtları ve bu dosyanın başlığı buradan üretilir. ":" işaretinden önceki parça üst çubukta büyük yazılır. Afişte baştaki `site.marka` yazılmaz; onun yerinde EarthBase logosu durur.
 
 ## Adres ve alan adı
 
