@@ -896,10 +896,12 @@ html.oturum-var .son { padding-bottom: 5rem; }
 .gb-ust { margin: 0 0 .35rem; font-size: .9rem; color: var(--ikincil); }
 .gb-ust strong { color: var(--metin); }
 .gb-metin { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
-.juri-not { margin-top: 1.5rem; }
+[data-kisiler]:not(:empty) + .juri-not { margin-top: 1.5rem; }
 .tum-tablo { min-width: 64rem; }
 .tum-tablo .durum-var { color: var(--yesil); font-weight: 600; white-space: nowrap; }
 .tum-tablo .durum-yok { color: var(--ikincil); }
 .tum-tablo .kendi th, .tum-tablo .kendi td { background: rgba(95, 227, 255, .1); }
 .tum-tablo .kendi th { box-shadow: inset 3px 0 0 var(--cyan); }
 @media (max-width: 559px) { .tum-tablo { min-width: 0; } }
+.kurum-baglar { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; }
+[data-kisiler]:empty { display: none; }

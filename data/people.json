@@ -1,35 +1,4 @@
 {
-  "not": "Öğrenci adı yazılmaz. sayfalar: juri. Ekip bölümü ve jüri kadrosu kesinleşince buraya eklenir.",
-  "kisiler": [
-    {
-      "ad": "Sait Aynacı",
-      "roller": {
-        "tr": "Organizatör · Jüri",
-        "en": "Organizer · Jury"
-      },
-      "sayfalar": [
-        "juri"
-      ]
-    },
-    {
-      "ad": "Said Bilal Darıyemez",
-      "roller": {
-        "tr": "Bağımsız jüri · Konsorsiyum üyesi",
-        "en": "Independent jury · Consortium member"
-      },
-      "sayfalar": [
-        "juri"
-      ]
-    },
-    {
-      "ad": "Cem Yurtlak",
-      "roller": {
-        "tr": "Bağımsız jüri",
-        "en": "Independent jury"
-      },
-      "sayfalar": [
-        "juri"
-      ]
-    }
-  ]
+  "not": "Jüri kadrosu kesinleşince kişiler buraya eklenir, jüri sayfasında kart olarak çıkar. Öğrenci adı yazılmaz. Örnek: {\"ad\": \"...\", \"roller\": {\"tr\": \"...\", \"en\": \"...\"}, \"sayfalar\": [\"juri\"]}",
+  "kisiler": []
 }

@@ -175,14 +175,9 @@
       hedef.innerHTML = liste.map(function (k) {
         return '<li class="kart kart-dikey"><span class="kart-ust"><span class="ikon-kutu">' + ikon('kurum') + '</span></span>' +
           '<h3>' + esc(I.sec(k.ad)) + '</h3><p class="soluk-metin">' + esc(I.sec(k.tanitim)) + '</p>' +
-          '<p class="alt-bag">' + disBag(k.url, I.t('genel.resmi-site', 'Resmî site')) + '</p></li>';
+          '<p class="alt-bag kurum-baglar">' + disBag(k.url, I.t('genel.resmi-site', 'Resmî site')) +
+          (k.baglantilar || []).map(function (b) { return disBag(b.url, b.ad); }).join('') + '</p></li>';
       }).join('');
-    });
-    hepsi('[data-form-dugme]').forEach(function (el) {
-      var u = guvenliUrl(kurumVerisi.form_url || '');
-      el.innerHTML = u
-        ? '<a class="dugme" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(I.t('teslim.form-dugme')) + '</a>'
-        : '<span class="dugme" aria-disabled="true">' + esc(I.t('teslim.form-dugme')) + ' · ' + esc(I.t('cip.hazir')) + '</span>';
     });
   }
 
@@ -195,7 +190,7 @@
   }
 
   if (document.querySelector('[data-kisiler]')) veri('data/people.json').then(function (d) { kisiVerisi = d; return I.hazir; }).then(kisileriCiz).catch(function (e) { console.warn(e.message); });
-  if (document.querySelector('[data-kurumlar],[data-form-dugme]')) veri('data/links.json').then(function (d) { kurumVerisi = d; return I.hazir; }).then(kurumlariCiz).catch(function (e) { console.warn(e.message); });
+  if (document.querySelector('[data-kurumlar]')) veri('data/links.json').then(function (d) { kurumVerisi = d; return I.hazir; }).then(kurumlariCiz).catch(function (e) { console.warn(e.message); });
 
   if (document.querySelector('[data-adimlar]')) veri('data/events.json').then(function (d) {
     var o = d.olaylar.filter(function (x) { return x.id === 'calisma-1'; })[0];

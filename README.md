@@ -19,7 +19,7 @@ Lisans ve lisansüstü öğrencilerin NASA verisine dayanan, tarayıcıda çalı
 - İç katman (`ic.html` ana sayfa), menü sırası: Brief (`gorev`), Kaynaklar (`kaynaklar`, `vaka-analizleri`), Takımlar (`ic-takimlar`), `adimlar`, `takvim`, `degerlendirme`, `takim-rolleri`, Eğitimler (`yol-haritasi`), Referanslar (`referanslar`, `referanslar-yazilimlar`, `referanslar-ajanslar`, `referanslar-vaka`), Teslim (`teslim`, girişli). `nihai-sonuc.html` Brief'e yönlendirir.
 - `assets/css/style.css`, `assets/js/` (`i18n.js`, `main.js`, `auth.js`, `calendar.js`, `takimlar.js`, `teslim.js`; eski sayfa betikleri `ortak.js`, `gorev.js`, `kaynaklar.js`, `yol-haritasi.js`)
 - `i18n/tr.json`, `i18n/en.json` — sözlükler; HTML'de `data-i18n="anahtar"`
-- `data/` — `site.json` (görev metni, telif), `phases.json` (fazlar), `kaynaklar.json`, `events.json` (takvimin tek kaynağı: Takvim, Brief tablosu, "Durumun" kartları), `teams.json`, `people.json`, `links.json` (kurumlar, `form_url`)
+- `data/` — `site.json` (görev metni, telif), `phases.json` (fazlar), `kaynaklar.json`, `events.json` (takvimin tek kaynağı: Takvim, Brief tablosu, "Durumun" kartları), `teams.json`, `people.json`, `links.json` (kurumlar)
 - `assets/fonts/` — Saira ve Inter (SIL OFL), yerelde barındırılır
 - `data/onaylar.json` — giriş ekranındaki üç onayın pop-up metinleri (şimdilik "Belirlenecek.")
 - `404.html` — bulunamayan adresler; `.html` yazılmamış adresi doğru sayfaya yönlendirir

@@ -1,6 +1,5 @@
 {
-  "not": "form_url boşsa katılım formu düğmesi 'Hazırlanıyor' gösterir. Kurum bağlantıları resmî sitedir ve doğrulanmıştır (8 Aralık 2026).",
-  "form_url": "",
+  "not": "Kurum bağlantıları resmî sitedir ve doğrulanmıştır (8 Aralık 2026). baglantilar: resmî sitenin yanındaki ek bağlantılar.",
   "kurumlar": [
     {
       "id": "earth-base",
@@ -10,7 +9,11 @@
         "tr": "2026'da kurulan bir girişim. Zorlu koşullardaki bölgeler için hızla kurulabilen, modüler ve kendi kendine yeten habitat kapsülleri tasarlıyor.",
         "en": "A startup founded in 2026. It designs modular, self-contained habitat capsules that can be deployed quickly in extreme environments."
       },
-      "url": "https://earthbaserobotics.com/"
+      "url": "https://earthbaserobotics.com/",
+      "baglantilar": [
+        { "ad": "Instagram", "url": "https://www.instagram.com/earthbase.robotics" },
+        { "ad": "Linktree", "url": "https://linktr.ee/saitaynaci" }
+      ]
     },
     {
       "id": "gazi-mimarlik",
