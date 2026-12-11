@@ -4,7 +4,7 @@
   'use strict';
   var I = window.I18N, t = I.t, A = window.Auth, S = window.Site;
   var EN_COK = 1000, GUNLUK = 10, DEPO = 'ayussu-geri';   // bu cihazdan günde en çok 10 mesaj
-  var profil = null, adet = 0, dugme = null, pop = null, formlar = [];
+  var profil = null, adet = 0, uyeler = {}, dugme = null, pop = null, formlar = [];
   if (document.body.getAttribute('data-sayfa') === 'giris') return;
 
   function gonderilen() {
@@ -16,15 +16,28 @@
   function formKur(hedef, on) {
     var f = { sonuc: null, gidiyor: false };
     hedef.innerHTML = '<form class="form gb-form" novalidate><div class="gb-kim"><div><label for="' + on + '-takim"></label><select id="' + on + '-takim" required></select></div>' +
-      '<div><label for="' + on + '-ad"></label><input id="' + on + '-ad" type="text" maxlength="80" autocomplete="name" required></div></div>' +
+      '<div><label for="' + on + '-ad"></label><select id="' + on + '-ad" required></select><input id="' + on + '-adyaz" type="text" maxlength="80" autocomplete="name" hidden></div></div>' +
       '<label for="' + on + '-mesaj"></label><textarea id="' + on + '-mesaj" rows="5" maxlength="' + EN_COK + '" aria-describedby="' + on + '-sayac" required></textarea>' +
       '<p class="alan-not" id="' + on + '-sayac"></p><p class="form-mesaj" role="status"></p><button type="submit" class="dugme dugme-ana"></button></form>';
-    var form = hedef.firstChild, takim = form.querySelector('select'), ad = form.querySelector('input'), alan = form.querySelector('textarea');
+    var form = hedef.firstChild, sec = form.querySelectorAll('select'), takim = sec[0], adSec = sec[1], adYaz = form.querySelector('input[type=text]'), alan = form.querySelector('textarea');
+    /* Takım seçiliyse ad o takımın listesinden seçilir; jüri / organizatörde (ya da liste yoksa) yazılır. */
+    function liste() { return uyeler[takim.value] || []; }
+    function ad() { return liste().length ? adSec : adYaz; }
+    function adlar() {
+      var l = liste(), once = adSec.value;
+      adSec.innerHTML = '<option value=""></option>' + l.map(function (a) { return '<option>' + S.esc(a) + '</option>'; }).join('');
+      if (l.indexOf(once) >= 0) adSec.value = once;
+      adSec.hidden = !l.length; adSec.required = !!l.length;
+      adYaz.hidden = !!l.length; adYaz.required = !l.length;
+      form.querySelectorAll('label')[1].htmlFor = ad().id;
+      f.ciz && f.ciz();
+    }
+    takim.addEventListener('change', adlar);
     var h = '<option value=""></option>';
     for (var i = 1; i <= adet; i++) h += '<option value="' + i + '"></option>';
     takim.innerHTML = h + '<option value="juri"></option>';
     takim.value = profil.rol === 'takim' ? String(profil.takim_no) : 'juri';
-    f.ilk = function () { (takim.value ? ad : takim).focus(); };
+    f.ilk = function () { (takim.value ? ad() : takim).focus(); };
     f.temizle = function () { f.sonuc = null; f.ciz(); };
     f.ciz = function () {
       var e = form.querySelectorAll('label'), m = form.querySelector('.form-mesaj'), d = form.querySelector('[type=submit]');
@@ -32,6 +45,7 @@
       Array.prototype.forEach.call(takim.options, function (o) {
         o.textContent = !o.value ? t('geri.takim-sec') : o.value === 'juri' ? t('panel.juri') : t('takim.ad') + ' ' + o.value;
       });
+      adSec.options[0].textContent = t('geri.ad-sec');
       d.textContent = t('geri.gonder'); d.disabled = f.gidiyor;
       form.querySelector('.alan-not').textContent = alan.value.length + ' / ' + EN_COK;
       m.className = 'form-mesaj' + (f.sonuc === 'tamam' ? ' form-mesaj--tamam' : '');
@@ -41,8 +55,8 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (f.gidiyor) return;
-      var kim = ad.value.trim(), mesaj = alan.value.trim();
-      var eksik = !takim.value ? takim : kim.length < 2 ? ad : !mesaj ? alan : null;
+      var kim = ad().value.trim(), mesaj = alan.value.trim();
+      var eksik = !takim.value ? takim : kim.length < 2 ? ad() : !mesaj ? alan : null;
       if (eksik) { f.sonuc = 'eksik'; f.ciz(); eksik.focus(); return; }
       if (gonderilen().length >= GUNLUK) { f.sonuc = 'sinir'; f.ciz(); return; }
       f.gidiyor = true; f.sonuc = null; f.ciz();
@@ -56,6 +70,7 @@
       }).catch(function (er) { f.sonuc = er.message === 'sinir' ? 'sinir' : 'hata'; console.warn('[geri-bildirim] ' + er.message); })
         .then(function () { f.gidiyor = false; f.ciz(); });
     });
+    adlar();
     f.ciz();
     formlar.push(f);
     return f;
@@ -108,9 +123,19 @@
       .catch(function (e) { listeHata = true; console.warn('[geri-bildirim] ' + e.message); }).then(listeCiz);
   }
 
+  /* Takım üyelerinin adları (girişli hesaplar okur). Gelmezse ad elle yazılır. */
+  function uyeAl() {
+    return A.istemci().then(function (c) { return c.from('uyeler').select('takim_no,ad'); }).then(function (r) {
+      if (r.error) throw new Error(r.error.message);
+      uyeler = {};
+      r.data.forEach(function (u) { (uyeler[u.takim_no] = uyeler[u.takim_no] || []).push(u.ad); });
+      Object.keys(uyeler).forEach(function (k) { uyeler[k].sort(function (a, b) { return a.localeCompare(b, 'tr'); }); });
+    }).catch(function (e) { console.warn('[geri-bildirim] ' + e.message); });
+  }
+
   function durum() {
     if (!A.oturumVar()) { if (dugme) { dugme.remove(); dugme = null; } return; }
-    Promise.all([A.profil(), S.veri('data/teams.json')]).then(function (r) {
+    Promise.all([A.profil(), S.veri('data/teams.json'), uyeAl()]).then(function (r) {
       if (!r[0] || dugme) return;
       profil = r[0]; adet = r[1].adet;
       if (profil.geriOkur) { if (document.getElementById('gl-liste')) listeAl(); return; }
@@ -121,7 +146,7 @@
       dugme.addEventListener('click', popAc);
       document.body.appendChild(dugme);
       var kutu = document.querySelector('[data-geri-kutu]');
-      if (kutu) { formKur(kutu, 'gk'); document.getElementById('geri-bildirim').hidden = false; }
+      if (kutu) { document.body.classList.add('gb-kutulu'); formKur(kutu, 'gk'); document.getElementById('geri-bildirim').hidden = false; }
       metinler();
     }).catch(function () { /* bağlantı yok: düğme çıkmaz */ });
   }

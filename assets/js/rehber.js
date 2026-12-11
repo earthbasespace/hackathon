@@ -6,7 +6,7 @@
   var I = window.I18N, t = I.t, S = window.Site, A = window.Auth, G = window.GirisAyar;
   var kap = document.querySelector('[data-rehber]');
   if (!kap || !A.oturumVar()) return;
-  var IMZA_SN = 300, EN_COK = 5, ADIM = 1.3;
+  var IMZA_SN = 300, EN_AZ = .4, EN_COK = 5, ADIM = 1.25;
   var veri = null, no = 1, olcek = 1, sayfalar = {}, sira = 0, hata = false;
   var alan, kagit, durum;
 
@@ -73,7 +73,7 @@
     var ilkUzak = 0, ilkOlcek = 1, bas = null;
     function uzak(d) { return Math.hypot(d[0].clientX - d[1].clientX, d[0].clientY - d[1].clientY); }
     alan.addEventListener('touchstart', function (e) {
-      bas = e.touches.length === 1 && olcek === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+      bas = e.touches.length === 1 && olcek <= 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
       if (e.touches.length === 2) { ilkUzak = uzak(e.touches); ilkOlcek = olcek; }
     }, { passive: true });
     alan.addEventListener('touchmove', function (e) {
@@ -91,12 +91,12 @@
     ['gesturestart', 'gesturechange'].forEach(function (o) { alan.addEventListener(o, function (e) { e.preventDefault(); }); });
   }
 
-  /* Ölçek 1 = sayfa alanın genişliğine sığar (en çok 860 px). (x, y) noktası yerinde kalır. */
+  /* Ölçek 1 = sayfa alanın genişliğine sığar (en çok 860 px); 1'in altı uzaklaştırır. (x, y) noktası yerinde kalır. */
   function olcekle(o, x, y) {
-    olcek = Math.max(1, Math.min(EN_COK, o));
+    olcek = Math.max(EN_AZ, Math.min(EN_COK, o));
     if (Math.abs(olcek - 1) < .02) olcek = 1;
     var r = alan.getBoundingClientRect(), once = kagit.getBoundingClientRect();
-    if (x == null) { x = r.left + r.width / 2; y = r.top + (olcek === 1 ? 0 : r.height / 2); }
+    if (x == null) { x = r.left + r.width / 2; y = r.top + (olcek <= 1 ? 0 : r.height / 2); }
     var fx = once.width ? (x - once.left) / once.width : .5, fy = once.height ? (y - once.top) / once.height : 0;
     kagit.style.width = Math.floor(Math.min(alan.clientWidth, 860) * olcek) + 'px';
     var yeni = kagit.getBoundingClientRect();
@@ -107,11 +107,11 @@
 
   function metinler() {
     if (!alan) return;
-    q('.rehber-no').textContent = t('rehber.sayfa') + ' ' + no + ' / ' + veri.sayfa;
+    q('.rehber-no').innerHTML = '<span class="rehber-sozcuk">' + S.esc(t('rehber.sayfa')) + ' </span>' + no + ' / ' + veri.sayfa;
     q('.rehber-oran').textContent = (I.dil === 'en' ? '' : '%') + Math.round(olcek * 100) + (I.dil === 'en' ? '%' : '');
     q('[data-git="-1"]').disabled = no === 1;
     q('[data-git="1"]').disabled = no === veri.sayfa;
-    q('[data-yakin="-1"]').disabled = olcek === 1;
+    q('[data-yakin="-1"]').disabled = olcek <= EN_AZ + .001;
     q('[data-yakin="1"]').disabled = olcek === EN_COK;
     [['.rehber-bas', t('rehber.baslik')], ['[data-git="-1"]', t('rehber.onceki')], ['[data-git="1"]', t('rehber.sonraki')], ['.yakinlik', t('takimlar.yakinlik')],
       ['[data-yakin="-1"]', t('takimlar.uzaklas')], ['[data-yakin="1"]', t('takimlar.yakinlas')], ['[data-tam]', t('rehber.tam-ekran')], ['.rehber-alan', t('rehber.alan')]].forEach(function (c) {

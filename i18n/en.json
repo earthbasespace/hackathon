@@ -467,5 +467,8 @@
   "rehber.sayfa": "Page",
   "rehber.hata": "The guide could not be opened. Check your connection and refresh the page.",
   "rehber.alan": "Guide page. Scroll when zoomed in; the left and right arrow keys change the page.",
-  "rehber.baglanti": "Video link in the guide"
+  "rehber.baglanti": "Video link in the guide",
+  "giris.hata-sekme-juri": "This is a jury / organizer account. Sign in from the Jury / Organizer tab.",
+  "giris.hata-sekme-takim": "This is a participant account. Sign in from the Participant tab.",
+  "geri.ad-sec": "Choose your name"
 }

@@ -1,4 +1,4 @@
-/* Giriş ekranı: iki sekme (Katılımcı, Jüri / Organizatör), tek form, üç zorunlu onay.
+/* Giriş ekranı: iki sekme (Katılımcı, Jüri / Organizatör), tek form. Üç onay yalnızca katılımcı sekmesinde vardır ve zorunludur.
    Onay metinleri data/onaylar.json içindedir. */
 (function () {
   'use strict';
@@ -24,8 +24,9 @@
     kutular.forEach(function (k) { o[k.getAttribute('data-onay')] = k.checked; });
     return o;
   }
-  function hepsiOnayli() { return kutular.every(function (k) { return k.checked; }); }
+  function hepsiOnayli() { return secili === 'juri' || kutular.every(function (k) { return k.checked; }); }
   function dugmeDurumu() {
+    if (!onayNot) return;
     dugme.disabled = bekliyor || !hepsiOnayli();
     if (hepsiOnayli() && hata === 'onay') { hata = null; ciz(); }
     onayNot.hidden = hepsiOnayli() || hata === 'onay';   // aynı uyarı iki kez görünmesin
@@ -77,8 +78,11 @@
       if (ac) form.setAttribute('aria-labelledby', b.id);
     });
     if (!sozluk) return;   // sözlük gelince yeniden çizilir
+    var of = form.querySelector('.onaylar');
+    of.hidden = of.disabled = secili === 'juri';   // kapalı alan tarayıcı denetimine de girmez
+    dugmeDurumu();
     document.getElementById('giris-id-etiket').textContent = secili === 'takim' ? t('giris.takim-id') : t('giris.juri-id');
-    mesaj.textContent = !hata ? '' : hata === 'bilgi' ? t('giris.hata-bilgi') : hata === 'onay' ? t('giris.onay-not') : hata === 'cok' ? t('giris.hata-cok') : t('giris.hata-ag');
+    mesaj.textContent = !hata ? '' : hata === 'bilgi' ? t('giris.hata-bilgi') : hata === 'onay' ? t('giris.onay-not') : hata === 'cok' ? t('giris.hata-cok') : hata === 'sekme-juri' ? t('giris.hata-sekme-juri') : hata === 'sekme-takim' ? t('giris.hata-sekme-takim') : t('giris.hata-ag');
   }
   function sec(b) { secili = b.getAttribute('data-sekme'); hata = null; ciz(); }
 
@@ -101,7 +105,7 @@
     if (!hepsiOnayli()) { hata = 'onay'; ciz(); dugmeDurumu(); return; }
     bekliyor = true; dugmeDurumu();
     hata = null; ciz();
-    window.Auth.giris(idAlan.value, sifre.value, onaylar()).then(function () {
+    window.Auth.giris(idAlan.value, sifre.value, onaylar(), secili).then(function () {
       location.replace(hedef());
     }).catch(function (er) {
       hata = er.message; ciz();

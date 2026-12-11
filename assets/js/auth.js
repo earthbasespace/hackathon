@@ -38,17 +38,24 @@
     return String(id || '').trim().replace(/[İIı]/g, 'i').toLowerCase().replace(/\s+/g, '');
   }
 
-  /* onay: { kvkk, ucret, kurallar }. Üçü de true değilse giriş denenmez; kayıt yazılamazsa oturum kapatılır.
-     Hata türleri: 'onay' (eksik onay), 'bilgi' (ID ya da şifre yanlış), 'cok' (çok deneme), 'ag' (bağlantı). */
-  function giris(id, sifre, onay) {
-    if (!onay || onay.kvkk !== true || onay.ucret !== true || onay.kurallar !== true) return Promise.reject(new Error('onay'));
+  /* sekme: 'takim' ya da 'juri'; hesabın rolü sekmeyle aynı olmalı. onay: { kvkk, ucret, kurallar }, yalnızca katılımcıda zorunlu;
+     üçü de true değilse giriş denenmez, kayıt yazılamazsa oturum kapatılır.
+     Hata türleri: 'onay' (eksik onay), 'bilgi' (ID ya da şifre yanlış), 'sekme-takim' / 'sekme-juri' (hesap öbür sekmenin),
+     'cok' (çok deneme), 'ag' (bağlantı). */
+  function giris(id, sifre, onay, sekme) {
+    var katilimci = sekme !== 'juri';
+    if (katilimci && (!onay || onay.kvkk !== true || onay.ucret !== true || onay.kurallar !== true)) return Promise.reject(new Error('onay'));
     id = idDuzelt(id);
     if (!/^[a-z0-9-]+$/.test(id) || !sifre) return Promise.reject(new Error('bilgi'));
     return istemci().then(function (c) {
       return c.auth.signInWithPassword({ email: id + '@' + A.alan, password: sifre });
     }).then(function (r) {
       if (r.error) throw new Error(r.error.status === 400 ? 'bilgi' : r.error.status === 429 ? 'cok' : 'ag');
-      return onayYaz(onay).catch(function () { return onayYaz(onay); });   // bir kez yeniden dene
+      return istemci().then(function (c) { return c.from('profiller').select('rol').eq('kullanici_id', r.data.user.id).single(); });
+    }).then(function (p) {
+      if (p.error) throw new Error('ag');
+      if ((p.data.rol === 'takim') !== katilimci) throw new Error(katilimci ? 'sekme-juri' : 'sekme-takim');
+      if (katilimci) return onayYaz(onay).catch(function () { return onayYaz(onay); });   // bir kez yeniden dene
     }).then(function () {
       profilSozu = null;
       isaretle();

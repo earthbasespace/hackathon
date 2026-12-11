@@ -467,5 +467,8 @@
   "rehber.baglanti": "Rehberdeki video bağlantısı",
   "rehber.onceki": "Önceki sayfa",
   "rehber.sonraki": "Sonraki sayfa",
-  "rehber.alan": "Rehber sayfası. Yakınlaştırınca kaydırabilirsin; sağ ve sol ok tuşları sayfa değiştirir."
+  "rehber.alan": "Rehber sayfası. Yakınlaştırınca kaydırabilirsin; sağ ve sol ok tuşları sayfa değiştirir.",
+  "giris.hata-sekme-juri": "Bu bir jüri / organizatör hesabı. Jüri / Organizatör sekmesinden gir.",
+  "giris.hata-sekme-takim": "Bu bir katılımcı hesabı. Katılımcı sekmesinden gir.",
+  "geri.ad-sec": "Adını seç"
 }
