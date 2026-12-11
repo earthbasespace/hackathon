@@ -1,4 +1,4 @@
-/* Millî Ay Üssü Hackathon Tasarım Yarışması — görsel dil: koyu uzay, soğuk gri regolit, cyan parlama, ince HUD çizgileri.
+/* Görsel dil: koyu uzay, soğuk gri regolit, cyan parlama, ince HUD çizgileri.
    Yazı tipleri yerelde (assets/fonts, SIL OFL). Dış kaynak yok. */
 
 @font-face {
@@ -221,10 +221,12 @@ a.kart:hover, .kart-link:hover { border-color: var(--cizgi-guclu); color: inheri
 .afis { position: relative; z-index: 1; max-width: 46rem; }
 .afis h1 { margin: 0 0 1.25rem; text-transform: none; font-stretch: 125%; line-height: 1.02; }
 .afis-satir { display: block; }
-.afis-milli { font-size: clamp(2.1rem, 7.2vw, 4.9rem); font-weight: 600; color: var(--cyan-acik); animation: parla 5s ease-in-out infinite alternate;
+.afis-logo { display: block; width: clamp(20rem, 30vw, 26rem); height: auto; margin: 0 0 1.75rem; filter: drop-shadow(0 0 10px rgba(3, 6, 10, .9)); }
+.afis-hack { font-size: clamp(2.5rem, 7.6vw, 5.6rem); font-weight: 800; color: #fff; text-shadow: 0 0 18px rgba(95, 227, 255, .4), 0 0 2px rgba(255, 255, 255, .8); }
+.afis-ad { font-size: clamp(1.5rem, 3.9vw, 2.75rem); font-weight: 650; line-height: 1.12; margin-top: .25em; text-wrap: balance; color: var(--cyan-acik); animation: parla 5s ease-in-out infinite alternate;
   text-shadow: 0 0 10px rgba(95, 227, 255, .75), 0 0 28px rgba(95, 227, 255, .45); }
-.afis-hack { font-size: clamp(2.5rem, 9.6vw, 6.4rem); font-weight: 800; color: #fff; text-shadow: 0 0 18px rgba(95, 227, 255, .4), 0 0 2px rgba(255, 255, 255, .8); }
-.afis-tasarim { font-size: clamp(1.4rem, 4.6vw, 3.05rem); font-weight: 700; color: #fff; margin-top: .1em; }
+.afis-en { margin: -.5rem 0 1.5rem; font-family: var(--baslik); font-stretch: 112%; font-weight: 500; font-size: clamp(.85rem, 1.5vw, 1.1rem); letter-spacing: .04em; color: #dbe5eb; text-shadow: 0 0 6px rgba(3, 6, 10, .95); }
+html[lang="en"] .afis-en { display: none; }
 @keyframes parla {
   from { text-shadow: 0 0 8px rgba(95, 227, 255, .6), 0 0 22px rgba(95, 227, 255, .3); }
   to { text-shadow: 0 0 14px rgba(95, 227, 255, .95), 0 0 40px rgba(95, 227, 255, .55); }
@@ -659,7 +661,7 @@ thead th { background: var(--panel-koyu); }
   .bas-ic { gap: .5rem; }
   .logo-ad { font-size: .78rem; }
   .logo-ad small { font-size: .58rem; letter-spacing: .04em; }
-  .logo img { width: 26px; height: 26px; }
+  .logo img { width: 34px; height: 34px; }
   .dil-dugme { min-width: 38px; padding: .3rem .45rem; }
   .menu-dugme { padding: .3rem .55rem; }
 }
@@ -734,16 +736,16 @@ html.menu-kilit, html.menu-kilit body { overflow: hidden; }
     padding: calc(12px + (var(--sahne-yuk) - 24px) * 16 / 600 + 1rem) 0 1.6rem; }
   .giris-sahne .kap { display: flex; width: 100%; }
   .afis { display: flex; flex-direction: column; align-items: center; text-align: center; width: 100%; max-width: none; }
-  .afis h1 { margin: 0 auto auto; }
-  .afis-milli { font-size: clamp(1.7rem, 8.4vw, 3.4rem); }
-  .afis-hack { font-size: clamp(2.2rem, 11.5vw, 4.6rem); }
-  .afis-tasarim { font-size: clamp(1.2rem, 5.6vw, 2.3rem); }
+  .afis-logo { width: min(70%, 20rem); margin: 0 auto 1rem; }
+  .afis-hack { font-size: clamp(2.1rem, 10.6vw, 4.2rem); }
+  .afis-ad { font-size: clamp(1.05rem, 5.5vw, 2.1rem); }
+  .afis h1 { margin: 0 auto; }
+  .afis-en { margin: .5rem auto auto; font-size: clamp(.72rem, 3.2vw, 1rem); letter-spacing: .01em; }
+  html[lang="en"] .afis h1 { margin-bottom: auto; }
   .slogan { font-size: clamp(1rem, 4.6vw, 1.6rem); }
   .afis-tarih { margin: .4rem 0 1.1rem; font-size: clamp(.9rem, 3.8vw, 1.3rem); }
   .afis .dugme { min-width: 12rem; }
   .cizgili { display: none; }
-  html[lang="en"] .afis-milli { font-size: clamp(1.25rem, 6.3vw, 2.9rem); }
-  html[lang="en"] .afis-tasarim { font-size: clamp(1.1rem, 5.4vw, 2.3rem); }
 }
 /* İç ve diğer sayfalar (dikey ekran ve 1100 px altı): görselin sağındaki Dünya üst sağda görünsün; üstte katman hafif. */
 @media (max-width: 1099px) and (max-aspect-ratio: 1/1) {
@@ -873,3 +875,31 @@ html.oturum-var .dugme.oturum-ici { display: inline-flex !important; }
 .icindekiler, .tablo-kap { background: var(--panel); }
 .kart-belirgin[aria-current="page"] { background: linear-gradient(rgba(95, 227, 255, .07), rgba(95, 227, 255, .07)), var(--panel); }
 .dugme-sade { background: rgba(7, 13, 21, .7); }
+
+/* ---------- Giriş onayları, metin pop-up'ı, teslim özeti, geri bildirim ---------- */
+.onaylar { display: grid; gap: .6rem; margin: .75rem 0 .25rem; padding: .85rem 0 0; border: 0; border-top: 1px solid var(--cizgi); }
+.onaylar legend { float: left; width: 100%; padding: 0; font-weight: 600; }
+.onaylar legend + * { clear: both; }
+.form .onay-satir .onay { align-items: flex-start; min-height: 0; padding: .2rem 0; line-height: 1.4; }
+.form .onay-satir .onay input { flex: none; margin: .1rem 0 0; }
+.metin-bag { margin-left: 1.7rem; min-height: 32px; padding: .2rem 0; border: 0; background: none; color: var(--cyan); font: inherit; font-size: .9rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.giris-kart .alan-not { margin: 0; }
+.giris-kart .dugme[disabled] { opacity: .45; cursor: not-allowed; box-shadow: none; }
+.metin-modal { width: min(30rem, calc(100vw - 1.5rem)); }
+.metin-modal .modal-govde { padding: .25rem 1.25rem 1.25rem; overflow-y: auto; }
+.form textarea { width: 100%; padding: .6rem .75rem; border: 1px solid var(--cizgi-guclu); border-radius: 4px; background: #060b12; color: var(--metin); font: inherit; font-size: 1rem; line-height: 1.5; resize: vertical; color-scheme: dark; }
+.form .alan-not { margin: 0; }
+.geri-dugme { position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 15; min-height: 44px; padding: .5rem 1rem; border: 1px solid var(--cyan); border-radius: 4px; background: #08101a; color: var(--metin); font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; box-shadow: 0 2px 14px rgba(3, 6, 10, .8); }
+.geri-dugme:hover { background: #10202c; }
+html.oturum-var .son { padding-bottom: 5rem; }
+.gb-liste { display: grid; gap: .75rem; list-style: none; margin: 0; padding: 0; }
+.gb-ust { margin: 0 0 .35rem; font-size: .9rem; color: var(--ikincil); }
+.gb-ust strong { color: var(--metin); }
+.gb-metin { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.juri-not { margin-top: 1.5rem; }
+.tum-tablo { min-width: 64rem; }
+.tum-tablo .durum-var { color: var(--yesil); font-weight: 600; white-space: nowrap; }
+.tum-tablo .durum-yok { color: var(--ikincil); }
+.tum-tablo .kendi th, .tum-tablo .kendi td { background: rgba(95, 227, 255, .1); }
+.tum-tablo .kendi th { box-shadow: inset 3px 0 0 var(--cyan); }
+@media (max-width: 559px) { .tum-tablo { min-width: 0; } }

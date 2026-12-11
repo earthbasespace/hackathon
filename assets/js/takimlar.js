@@ -1,12 +1,15 @@
 /* Takım kartları ve takım sayfası pop-up'ı (takimlar.html, ic-takimlar.html).
-   Kartlar ve sayfalar girişsiz de açılır. Görüntüler özel kovadadır; her açılışta kısa süreli imzalı bağlantı alınır
-   (Storage politikası: supabase/migrations/*_takim_sayfalari_girissiz.sql). */
+   Görüntüler özel kovalardadır; her açılışta kısa süreli imzalı bağlantı alınır (Storage politikaları: supabase/migrations/).
+   - takimlar.html: herkese açık küme, oturum olsa da.
+   - ic-takimlar.html: oturum varsa girişli küme (gerekçeler ve notlar), yoksa herkese açık küme.
+   Takım sayısı data/teams.json → adet; özet, takımlardan sonraki sayfadır. */
 (function () {
   'use strict';
   var I = window.I18N, t = I.t, S = window.Site, A = window.Auth, G = window.GirisAyar;
   var hedef = document.querySelector('[data-takimlar]');
   if (!hedef) return;
   var OZET = 0, IMZA_SN = 300, EN_COK = 6;
+  var icSayfa = document.body.getAttribute('data-sayfa') === 'ic-takimlar';
   var veri = null, hazir = {};
   var pop = { el: null, no: null, olcek: 1, donus: null, istek: 0 };
 
@@ -125,8 +128,10 @@
     durum(t('genel.yukleniyor'));
     if (!pop.el.open) pop.el.showModal();
     pop.el.querySelector('#ts-kapat').focus();
-    A.istemci().then(function (c) {
-      return c.storage.from(G.kova).createSignedUrl('sayfa-' + iki(no === OZET ? 12 : no) + '.jpg', IMZA_SN);
+    (icSayfa ? A.profil() : Promise.resolve(null)).then(function (p) {
+      return A.istemci().then(function (c) {
+        return c.storage.from(p ? G.kovaGiris : G.kova).createSignedUrl('sayfa-' + iki(no === OZET ? veri.adet + 1 : no) + '.jpg', IMZA_SN);
+      });
     }).then(function (r) {
       if (sira !== pop.istek) return;
       if (r.error) throw r.error;
@@ -138,7 +143,7 @@
 
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-takim],[data-ozet]');
-    if (b) ac(b.hasAttribute('data-ozet') ? OZET : Number(b.getAttribute('data-takim')), b);
+    if (b && veri) ac(b.hasAttribute('data-ozet') ? OZET : Number(b.getAttribute('data-takim')), b);
   });
 
   var hazirSozu = G.url ? fetch(G.url + '/rest/v1/takim_sayfa?select=no,hazir', { headers: { apikey: G.anahtar } })

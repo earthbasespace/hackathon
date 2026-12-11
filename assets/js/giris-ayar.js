@@ -4,7 +4,8 @@ window.GirisAyar = {
   url: 'https://jtpopxzrlndhzctnaeex.supabase.co',
   anahtar: 'sb_publishable_A3XgMMAuPYNzM6n3POoakQ_McEU9jik',
   alan: 'giris.invalid',
-  kova: 'takim-sayfalari',
+  kova: 'takim-sayfalari',              // girişsiz küme
+  kovaGiris: 'takim-sayfalari-giris',   // girişli küme: gerekçeler ve notlar
   // Sabit sürüm ve bütünlük özeti birlikte değişir (README: Dış bağımlılıklar).
   kutuphane: 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js',
   ozet: 'sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV'

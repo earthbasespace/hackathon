@@ -1,43 +1,31 @@
 {
-  "not": "Öğrenci adı yazılmaz. sayfalar: hakkinda ve/veya juri.",
+  "not": "Öğrenci adı yazılmaz. sayfalar: juri. Ekip bölümü ve jüri kadrosu kesinleşince buraya eklenir.",
   "kisiler": [
-    {
-      "ad": "Prof. Dr. Arzuhan Burcu Aydın",
-      "roller": {
-        "tr": "Gazi Üniversitesi Öğretim Üyesi",
-        "en": "Faculty member, Gazi University"
-      },
-      "sayfalar": [
-        "hakkinda"
-      ]
-    },
     {
       "ad": "Sait Aynacı",
       "roller": {
-        "tr": "Organizatör · Jüri · Teknik mentor",
-        "en": "Organizer · Jury · Technical mentor"
+        "tr": "Organizatör · Jüri",
+        "en": "Organizer · Jury"
       },
       "sayfalar": [
-        "hakkinda",
         "juri"
       ]
     },
     {
       "ad": "Said Bilal Darıyemez",
       "roller": {
-        "tr": "Bağımsız jüri · Teknik mentor · Konsorsiyum üyesi",
-        "en": "Independent jury · Technical mentor · Consortium member"
+        "tr": "Bağımsız jüri · Konsorsiyum üyesi",
+        "en": "Independent jury · Consortium member"
       },
       "sayfalar": [
-        "hakkinda",
         "juri"
       ]
     },
     {
       "ad": "Cem Yurtlak",
       "roller": {
-        "tr": "Bağımsız jüri · Teknik mentor",
-        "en": "Independent jury · Technical mentor"
+        "tr": "Bağımsız jüri",
+        "en": "Independent jury"
       },
       "sayfalar": [
         "juri"

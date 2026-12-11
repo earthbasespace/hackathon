@@ -1,0 +1,33 @@
+{
+  "not": "Giriş ekranındaki üç onayın pop-up metinleri. Metin kesinleşince yalnızca bu dosyayı değiştir; paragraflar boş satırla ayrılır.",
+  "kvkk": {
+    "baslik": {
+      "tr": "KVKK aydınlatma metni",
+      "en": "Privacy notice (KVKK)"
+    },
+    "metin": {
+      "tr": "Belirlenecek.",
+      "en": "To be announced."
+    }
+  },
+  "ucret": {
+    "baslik": {
+      "tr": "Kayıt ücreti (katkı payı)",
+      "en": "Registration fee (contribution)"
+    },
+    "metin": {
+      "tr": "Belirlenecek.",
+      "en": "To be announced."
+    }
+  },
+  "kurallar": {
+    "baslik": {
+      "tr": "Yarışma kuralları",
+      "en": "Challenge rules"
+    },
+    "metin": {
+      "tr": "Belirlenecek.",
+      "en": "To be announced."
+    }
+  }
+}

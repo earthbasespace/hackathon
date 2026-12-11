@@ -9,7 +9,8 @@ import urllib.request
 
 KOK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 TAKIMLAR = list(range(1, 12))
-KOVA = "takim-sayfalari"
+KOVA = "takim-sayfalari"               # girişsiz küme
+KOVA_GIRIS = "takim-sayfalari-giris"   # girişli küme
 
 
 def ayarlar():

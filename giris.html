@@ -3,19 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="baslik.giris">Giriş · Millî Ay Üssü Hackathon Tasarım Yarışması</title>
-  <meta name="description" content="Millî Ay Üssü Hackathon Tasarım Yarışması: lisans ve lisansüstü öğrenciler, NASA verisine dayanan, tarayıcıda çalışan 3D bir Ay üssü simülasyonu tasarlar." data-i18n-attr="content:meta.aciklama">
-  <meta property="og:title" content="Giriş · Millî Ay Üssü Hackathon Tasarım Yarışması" data-i18n-attr="content:baslik.giris">
-  <meta property="og:description" content="Millî Ay Üssü Hackathon Tasarım Yarışması: lisans ve lisansüstü öğrenciler, NASA verisine dayanan, tarayıcıda çalışan 3D bir Ay üssü simülasyonu tasarlar." data-i18n-attr="content:meta.aciklama">
+  <title data-i18n="baslik.giris">Giriş · Hackathon: Milli Ay Üssü App Tasarımı Yarışması</title>
+  <meta name="description" content="Hackathon: Milli Ay Üssü App Tasarımı Yarışması. Lisans ve lisansüstü öğrenciler, NASA verisine dayanan, tarayıcıda çalışan 3D bir Ay üssü simülasyonu tasarlar." data-i18n-attr="content:meta.aciklama">
+  <meta property="og:title" content="Giriş · Hackathon: Milli Ay Üssü App Tasarımı Yarışması" data-i18n-attr="content:baslik.giris">
+  <meta property="og:description" content="Hackathon: Milli Ay Üssü App Tasarımı Yarışması. Lisans ve lisansüstü öğrenciler, NASA verisine dayanan, tarayıcıda çalışan 3D bir Ay üssü simülasyonu tasarlar." data-i18n-attr="content:meta.aciklama">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://earthbasespace.github.io/hackathon/giris.html">
   <link rel="canonical" href="https://earthbasespace.github.io/hackathon/giris.html">
   <meta name="robots" content="noindex">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#04070c">
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.ico" sizes="32x32 48x48">
+  <link rel="icon" href="assets/img/simge-192.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="assets/img/simge-512.png" type="image/png" sizes="512x512">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" sizes="180x180">
   <link rel="preload" href="assets/fonts/saira-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261211-0254">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261211-1324">
   <script>document.documentElement.className = 'js'; try { if (localStorage.getItem('ayussu-oturum')) document.documentElement.className += ' oturum-var'; } catch (e) { /* yok say */ }</script>
 </head>
 <body data-sayfa="giris" data-katman="dis">
@@ -27,7 +30,7 @@
   </div>
   <header class="bas">
     <div class="kap bas-ic">
-      <a class="logo" href="index.html"><img src="assets/img/logo.svg" alt="" width="32" height="32"><span class="logo-ad"><span data-i18n="site.logo">Millî Ay Üssü</span><small data-i18n="site.logo-alt">Hackathon Tasarım Yarışması</small></span></a>
+      <a class="logo" href="index.html"><img src="assets/img/earthbase-kare.png" alt="EarthBase" width="40" height="40"><span class="logo-ad"><span data-i18n="site.logo">Hackathon</span><small data-i18n="site.logo-alt">Milli Ay Üssü App Tasarımı Yarışması</small></span></a>
       <nav class="nav" id="ana-menu" aria-label="Ana menü" data-i18n-attr="aria-label:nav.ana">
         <ul class="nav-liste">
         <li><a href="index.html" data-i18n="nav.index">Ana sayfa</a></li>
@@ -64,8 +67,18 @@
           <label for="giris-sifre" data-i18n="giris.sifre">Şifre</label>
           <input id="giris-sifre" name="password" type="password" autocomplete="current-password" required aria-describedby="giris-mesaj">
           <label class="onay"><input type="checkbox" id="sifre-goster"> <span data-i18n="giris.goster">Şifreyi göster</span></label>
+          <fieldset class="onaylar">
+            <legend data-i18n="giris.onaylar">Onaylar</legend>
+            <div class="onay-satir"><label class="onay"><input type="checkbox" id="onay-kvkk" data-onay="kvkk" required> <span data-i18n="giris.onay-kvkk">KVKK aydınlatma metnini okudum ve kabul ediyorum.</span></label>
+              <button type="button" class="metin-bag" data-metin="kvkk" aria-haspopup="dialog"><span data-i18n="giris.metin-oku">Metni oku</span><span class="gizli"> <span data-i18n="giris.ad-kvkk">KVKK aydınlatma metni</span></span></button></div>
+            <div class="onay-satir"><label class="onay"><input type="checkbox" id="onay-ucret" data-onay="ucret" required> <span data-i18n="giris.onay-ucret">Kayıt ücretini (katkı payı) kabul ediyorum.</span></label>
+              <button type="button" class="metin-bag" data-metin="ucret" aria-haspopup="dialog"><span data-i18n="giris.metin-oku">Metni oku</span><span class="gizli"> <span data-i18n="giris.ad-ucret">Kayıt ücreti</span></span></button></div>
+            <div class="onay-satir"><label class="onay"><input type="checkbox" id="onay-kurallar" data-onay="kurallar" required> <span data-i18n="giris.onay-kurallar">Yarışma kurallarını kabul ediyorum.</span></label>
+              <button type="button" class="metin-bag" data-metin="kurallar" aria-haspopup="dialog"><span data-i18n="giris.metin-oku">Metni oku</span><span class="gizli"> <span data-i18n="giris.ad-kurallar">Yarışma kuralları</span></span></button></div>
+          </fieldset>
+          <p class="alan-not" id="onay-not" data-i18n="giris.onay-not">Giriş yapmak için üç kutuyu da işaretle.</p>
           <p class="form-mesaj" id="giris-mesaj" role="alert"></p>
-          <button type="submit" class="dugme dugme-ana" data-i18n="giris.dugme">Giriş yap</button>
+          <button type="submit" class="dugme dugme-ana" aria-describedby="onay-not" disabled data-i18n="giris.dugme">Giriş yap</button>
         </form>
       </div>
     </div>
@@ -79,13 +92,14 @@
       <p data-i18n="alt.metin">Bu site Said Bilal Darıyemez tarafından hazırlanmıştır. Etkinliğin hakları EarthBase (Kanada) ve Mimar Sait Aynacı'ya aittir; Said Bilal Darıyemez konsorsiyum üyesidir. Öğrenci projelerinin hakları sahiplerine aittir; organizatörler projeleri sosyal medya platformlarında sunma hakkını saklı tutar.</p>
       <p data-i18n="alt.kvkk">KVKK aydınlatma metni: Hazırlanıyor.</p>
       <p class="yenile" data-i18n="alt.yenile" data-i18n-html>Güncel görünmüyorsa sayfayı yenile: Windows <kbd>Ctrl+Shift+R</kbd>, Mac <kbd>Cmd+Shift+R</kbd>.</p>
-      <p class="soluk surum">Sürüm: 2026-12-11 02:54</p>
+      <p class="soluk surum">Sürüm: 2026-12-11 13:24</p>
     </div>
   </footer>
-  <script src="assets/js/i18n.js?v=20261211-0254"></script>
-  <script src="assets/js/giris-ayar.js?v=20261211-0254"></script>
-  <script src="assets/js/auth.js?v=20261211-0254"></script>
-  <script src="assets/js/main.js?v=20261211-0254"></script>
-  <script src="assets/js/giris.js?v=20261211-0254"></script>
+  <script src="assets/js/i18n.js?v=20261211-1324"></script>
+  <script src="assets/js/giris-ayar.js?v=20261211-1324"></script>
+  <script src="assets/js/auth.js?v=20261211-1324"></script>
+  <script src="assets/js/main.js?v=20261211-1324"></script>
+  <script src="assets/js/geri-bildirim.js?v=20261211-1324"></script>
+  <script src="assets/js/giris.js?v=20261211-1324"></script>
 </body>
 </html>

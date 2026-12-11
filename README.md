@@ -1,6 +1,8 @@
-# Millî Ay Üssü Hackathon Tasarım Yarışması
+<!-- site-adi -->
+# Hackathon: Milli Ay Üssü App Tasarımı Yarışması
 
-*National Lunar Base Design Challenge*
+*Hackathon: National Lunar Base App Design Challenge*
+<!-- /site-adi -->
 
 <!-- telif: tools/telif-esitle.sh üretir, elle düzenleme -->
 © 2026 Said Bilal Darıyemez. Bu eğitim içeriğinin (videolar, yol haritası, başlangıç kiti ve site) telif hakkı Said Bilal Darıyemez'e aittir; izinsiz kopyalanamaz, çoğaltılamaz, yeniden yayınlanamaz.
@@ -19,7 +21,15 @@ Lisans ve lisansüstü öğrencilerin NASA verisine dayanan, tarayıcıda çalı
 - `i18n/tr.json`, `i18n/en.json` — sözlükler; HTML'de `data-i18n="anahtar"`
 - `data/` — `site.json` (görev metni, telif), `phases.json` (fazlar), `kaynaklar.json`, `events.json` (takvimin tek kaynağı: Takvim, Brief tablosu, "Durumun" kartları), `teams.json`, `people.json`, `links.json` (kurumlar, `form_url`)
 - `assets/fonts/` — Saira ve Inter (SIL OFL), yerelde barındırılır
+- `data/onaylar.json` — giriş ekranındaki üç onayın pop-up metinleri (şimdilik "Belirlenecek.")
+- `404.html` — bulunamayan adresler; `.html` yazılmamış adresi doğru sayfaya yönlendirir
+- `assets/img/earthbase-*`, `favicon.ico`, `simge-*.png`, `apple-touch-icon.png` — EarthBase logosu ve simgeler
 - `kit/` — başlangıç kiti (5 dosya + `baslangic-kiti.zip`)
+
+## Yarışma adı
+
+Tek kaynağı `data/site.json` → `site.ad` (TR/EN). Ad değişirse yalnızca bu değeri güncelle, sonra `python3 tools/kabuk-esitle.py`, `python3 tools/i18n-esitle.py` ve `sh tools/stamp-version.sh` çalıştır.
+Sekme başlıkları, `og:title`, afiş, üst çubuk, sözlükler, takvim kayıtları ve bu dosyanın başlığı buradan üretilir. ":" işaretinden önceki parça büyük yazılır.
 
 ## Adres ve alan adı
 
@@ -38,8 +48,10 @@ Yerel klonlarda uzak adresi yeni adla güncelle (`git remote set-url <uzak> <yen
 Site statiktir; tarayıcı doğrudan Supabase'e bağlanır. Veriyi sayfadaki kod değil, veritabanı kuralları (RLS) ve özel Storage kovası korur.
 
 - **Hesaplar:** 11 takım hesabı ve bir jüri / organizatör hesabı. Yeni kayıt kapalıdır. Şifre listesi repoda tutulmaz.
-- **Sayfalar:** `giris.html` (giriş), `panel.html` (Hesabım: rol, şifre değiştirme), `teslim.html` (takım: bağlantılar ve faz; jüri: 11 takımın tablosu), `takimlar.html` / `ic-takimlar.html` (kartlar ve sayfa görüntüleri girişsiz açılır; arama motorlarına kapalıdır). Girişten sonra `ic.html`, ya da `?donus=` ile gelinen site içi sayfa açılır.
-- **Kod:** `assets/js/giris-ayar.js` (proje adresi ve herkese açık anahtar), `auth.js`, `giris.js`, `panel.js`, `teslim.js`, `takimlar.js`.
+- **Sayfalar:** `giris.html` (giriş ve üç zorunlu onay), `panel.html` (Hesabım: rol, şifre değiştirme; jüride geri bildirim listesi), `teslim.html` (takım: kendi bağlantıları, fazı ve bütün takımların bağlantısız durum tablosu; jüri: bütün bağlantılar). Girişten sonra `ic.html`, ya da `?donus=` ile gelinen site içi sayfa açılır.
+- **Takım sayfaları iki kümedir:** `takimlar.html` herkese açık kümeyi (`takim-sayfalari`) gösterir. `ic-takimlar.html` oturum varsa girişli kümeyi (`takim-sayfalari-giris`: gerekçeler ve notlar), yoksa açık kümeyi gösterir. İki kova da özeldir; iki sayfa da arama motorlarına kapalıdır.
+- **Onaylar:** her başarılı girişte `onay_kayit` tablosuna yeni satır düşer. **Geri bildirim:** `geri_bildirim` tablosu. İkisini de yalnızca jüri hesabı okur.
+- **Kod:** `assets/js/giris-ayar.js` (proje adresi ve herkese açık anahtar), `auth.js`, `giris.js`, `panel.js`, `teslim.js`, `takimlar.js`, `geri-bildirim.js`.
 - **Veritabanı:** `supabase/migrations/`. Bağlantı silinmez, boşaltılır; her değişiklik `teslim_gecmis` tablosuna düşer.
 - **Takım sayfalarını yeniden girişe bağlamak:** Supabase SQL Editor'da `drop policy takim_sayfalari_girissiz_oku on storage.objects;` çalıştır. Kova her zaman özeldir; görüntüler kısa süreli imzalı bağlantıyla açılır.
 - **Yerel scriptler** `.env.local` ister (`SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `BASLANGIC_SIFRESI`). Bu dosya ve `_gizli/` repoda yoktur. Yeni biçim anahtarlar kullanılır: `SUPABASE_ANON_KEY` = publishable (`sb_publishable_…`), `SUPABASE_SERVICE_ROLE_KEY` = secret.
@@ -48,8 +60,9 @@ Site statiktir; tarayıcı doğrudan Supabase'e bağlanır. Veriyi sayfadaki kod
 ```bash
 python3 scripts/hesap-olustur.py                                # 12 hesabı açar; tekrar çalıştırılabilir
 python3 scripts/sifre-sifirla.py 4                              # takım 4'ün şifresini başlangıca döndürür (ya da: juri)
-python3 scripts/takim-sayfalari-yukle.py PDF_YOLU --temizlendi  # takım sayfalarını yükler (PyMuPDF gerekir)
-python3 scripts/rls-test.py                                     # erişim kurallarını sınar (--yazmadan: takım verisine hiç yazmaz)
+python3 scripts/takim-sayfalari-yukle.py PDF_YOLU               # iki kümeyi üretir, _gizli/takim-onizleme/ içine yazar (PyMuPDF gerekir)
+python3 scripts/takim-sayfalari-yukle.py PDF_YOLU --yukle       # önizleme denetlendikten sonra yükler
+python3 scripts/rls-test.py                                     # erişim kurallarını geçici hesaplarla sınar; takım verisine yazmaz
 ```
 
 ## Dış bağımlılıklar

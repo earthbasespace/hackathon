@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="/hackathon/">
+  <script>(function () {
+    var kok = '/hackathon/', yol = location.pathname;
+    if (yol.indexOf(kok) !== 0) { kok = '/'; document.querySelector('base').href = kok; }   // yerel sunucu ya da özel alan adı
+    var ad = yol.slice(kok.length).toLowerCase().replace(/\/+$/, '').replace(/\.html?$/, '');
+    var hedef = kok + ad + '.html';
+    if (["index", "hakkinda", "juri", "takimlar", "oduller", "giris", "panel", "ic", "gorev", "kaynaklar", "vaka-analizleri", "ic-takimlar", "adimlar", "takvim", "teslim", "degerlendirme", "takim-rolleri", "yol-haritasi", "referanslar", "referanslar-yazilimlar", "referanslar-ajanslar", "referanslar-vaka", "nihai-sonuc"].indexOf(ad) >= 0 && hedef !== yol) location.replace(hedef + location.search + location.hash);
+  })();</script>
+  <title data-i18n="baslik.404">Sayfa bulunamadı · Hackathon: Milli Ay Üssü App Tasarımı Yarışması</title>
+  <meta name="description" content="Hackathon: Milli Ay Üssü App Tasarımı Yarışması. Lisans ve lisansüstü öğrenciler, NASA verisine dayanan, tarayıcıda çalışan 3D bir Ay üssü simülasyonu tasarlar." data-i18n-attr="content:meta.aciklama">
+  <meta property="og:title" content="Sayfa bulunamadı · Hackathon: Milli Ay Üssü App Tasarımı Yarışması" data-i18n-attr="content:baslik.404">
+  <meta property="og:description" content="Hackathon: Milli Ay Üssü App Tasarımı Yarışması. Lisans ve lisansüstü öğrenciler, NASA verisine dayanan, tarayıcıda çalışan 3D bir Ay üssü simülasyonu tasarlar." data-i18n-attr="content:meta.aciklama">
+  <meta property="og:type" content="website">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#04070c">
+  <link rel="icon" href="assets/img/favicon.ico" sizes="32x32 48x48">
+  <link rel="icon" href="assets/img/simge-192.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="assets/img/simge-512.png" type="image/png" sizes="512x512">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" sizes="180x180">
+  <link rel="preload" href="assets/fonts/saira-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261211-1324">
+  <script>document.documentElement.className = 'js'; try { if (localStorage.getItem('ayussu-oturum')) document.documentElement.className += ' oturum-var'; } catch (e) { /* yok say */ }</script>
+</head>
+<body data-sayfa="404" data-katman="dis">
+  <a class="atla" href="404.html#icerik" data-i18n="genel.atla">İçeriğe geç</a>
+  <div class="arka" aria-hidden="true">
+    <picture>
+      <img class="arka-medya" src="assets/img/ay-yuzeyi-1382.webp" srcset="assets/img/ay-yuzeyi-800.webp 800w, assets/img/ay-yuzeyi-1382.webp 1382w, assets/img/ay-yuzeyi-2560.webp 2560w" sizes="max(100vw, 195vh)" width="1384" height="752" alt="">
+    </picture>
+  </div>
+  <header class="bas">
+    <div class="kap bas-ic">
+      <a class="logo" href="index.html"><img src="assets/img/earthbase-kare.png" alt="EarthBase" width="40" height="40"><span class="logo-ad"><span data-i18n="site.logo">Hackathon</span><small data-i18n="site.logo-alt">Milli Ay Üssü App Tasarımı Yarışması</small></span></a>
+      <nav class="nav" id="ana-menu" aria-label="Ana menü" data-i18n-attr="aria-label:nav.ana">
+        <ul class="nav-liste">
+        <li><a href="index.html" data-i18n="nav.index">Ana sayfa</a></li>
+        <li><a href="hakkinda.html" data-i18n="nav.hakkinda">Hakkında</a></li>
+        <li><a href="juri.html" data-i18n="nav.juri">Jüri</a></li>
+        <li><a href="takimlar.html" data-i18n="nav.takimlar">Takımlar</a></li>
+        <li><a href="oduller.html" data-i18n="nav.oduller">Ödüller</a></li>
+        <li class="oturum-yok"><a href="giris.html" class="nav-giris" data-i18n="nav.giris" data-i18n-html><span lang="tr">Giriş</span> / <span lang="en">Login</span></a></li>
+        <li class="oturum-ici"><a href="panel.html" data-i18n="nav.panel">Hesabım</a></li>
+        <li class="oturum-ici"><a href="index.html" data-cikis data-i18n="nav.cikis">Çıkış</a></li>
+        </ul>
+      </nav>
+      <div class="dil" role="group" aria-label="Dil / Language">
+        <button type="button" class="dil-dugme" data-dil="tr" lang="tr" aria-pressed="true">TR</button>
+        <button type="button" class="dil-dugme" data-dil="en" lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button type="button" class="menu-dugme" aria-expanded="false" aria-controls="ana-menu"><svg class="ikon" aria-hidden="true" focusable="false"><use href="assets/img/ikonlar.svg#liste"></use></svg><span data-i18n="nav.menu">Menü</span></button>
+    </div>
+  </header>
+  <main id="icerik" tabindex="-1">
+<!-- icerik -->
+    <div class="kap sayfa">
+      <header class="sayfa-bas">
+        <p class="ust-etiket">404</p>
+        <h1 data-i18n="404.baslik">Sayfa bulunamadı</h1>
+        <p class="giris" data-i18n="404.metin">Bu adreste bir sayfa yok. Adresi denetle ya da aşağıdan devam et.</p>
+      </header>
+      <p class="dugmeler">
+        <a class="dugme dugme-ana" href="index.html" data-i18n="nav.index">Ana sayfa</a>
+        <a class="dugme oturum-yok" href="giris.html" data-i18n="nav.giris" data-i18n-html><span lang="tr">Giriş</span> / <span lang="en">Login</span></a>
+        <a class="dugme oturum-ici" href="ic.html" data-i18n="nav.devam">Devam et</a>
+      </p>
+    </div>
+<!-- /icerik -->
+  </main>
+  <footer class="son">
+    <div class="kap son-ic">
+      <nav aria-label="Alt menü" data-i18n-attr="aria-label:nav.alt">
+        <ul class="son-menu"><li><a href="index.html" data-i18n="nav.index">Ana sayfa</a></li> <li><a href="hakkinda.html" data-i18n="nav.hakkinda">Hakkında</a></li> <li><a href="juri.html" data-i18n="nav.juri">Jüri</a></li> <li><a href="takimlar.html" data-i18n="nav.takimlar">Takımlar</a></li> <li><a href="oduller.html" data-i18n="nav.oduller">Ödüller</a></li> <li class="oturum-yok"><a href="giris.html" data-i18n="nav.giris" data-i18n-html><span lang="tr">Giriş</span> / <span lang="en">Login</span></a></li></ul>
+      </nav>
+      <p data-i18n="alt.metin">Bu site Said Bilal Darıyemez tarafından hazırlanmıştır. Etkinliğin hakları EarthBase (Kanada) ve Mimar Sait Aynacı'ya aittir; Said Bilal Darıyemez konsorsiyum üyesidir. Öğrenci projelerinin hakları sahiplerine aittir; organizatörler projeleri sosyal medya platformlarında sunma hakkını saklı tutar.</p>
+      <p data-i18n="alt.kvkk">KVKK aydınlatma metni: Hazırlanıyor.</p>
+      <p class="yenile" data-i18n="alt.yenile" data-i18n-html>Güncel görünmüyorsa sayfayı yenile: Windows <kbd>Ctrl+Shift+R</kbd>, Mac <kbd>Cmd+Shift+R</kbd>.</p>
+      <p class="soluk surum">Sürüm: 2026-12-11 13:24</p>
+    </div>
+  </footer>
+  <script src="assets/js/i18n.js?v=20261211-1324"></script>
+  <script src="assets/js/giris-ayar.js?v=20261211-1324"></script>
+  <script src="assets/js/auth.js?v=20261211-1324"></script>
+  <script src="assets/js/main.js?v=20261211-1324"></script>
+  <script src="assets/js/geri-bildirim.js?v=20261211-1324"></script>
+</body>
+</html>

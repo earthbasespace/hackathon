@@ -1,4 +1,5 @@
-/* Giriş ekranı: iki sekme (Katılımcı, Jüri / Organizatör), tek form. */
+/* Giriş ekranı: iki sekme (Katılımcı, Jüri / Organizatör), tek form, üç zorunlu onay.
+   Onay metinleri data/onaylar.json içindedir. */
 (function () {
   'use strict';
   var I = window.I18N, t = I.t;
@@ -11,9 +12,62 @@
   // Yalnızca bilinen site içi sayfalara dön; yoksa iç ana sayfa.
   function hedef() {
     var s = new URLSearchParams(location.search).get('donus') || '';
-    return /^(teslim\.html|panel\.html(#sifre)?)$/.test(s) ? s : 'ic.html';
+    return /^(teslim\.html|ic-takimlar\.html|panel\.html(#sifre)?)$/.test(s) ? s : 'ic.html';
   }
   if (window.Auth.oturumVar()) { location.replace(hedef()); return; }
+
+  /* ---------- Onaylar ---------- */
+  var kutular = Array.prototype.slice.call(form.querySelectorAll('[data-onay]')), onayNot = document.getElementById('onay-not');
+  var bekliyor = false, metinler = null, pop = null, acik = null;
+  function onaylar() {
+    var o = {};
+    kutular.forEach(function (k) { o[k.getAttribute('data-onay')] = k.checked; });
+    return o;
+  }
+  function hepsiOnayli() { return kutular.every(function (k) { return k.checked; }); }
+  function dugmeDurumu() {
+    dugme.disabled = bekliyor || !hepsiOnayli();
+    if (hepsiOnayli() && hata === 'onay') { hata = null; ciz(); }
+    onayNot.hidden = hepsiOnayli() || hata === 'onay';   // aynı uyarı iki kez görünmesin
+  }
+  kutular.forEach(function (k) { k.addEventListener('change', dugmeDurumu); });
+  window.addEventListener('pageshow', dugmeDurumu);   // tarayıcı kutuları geri doldurursa
+
+  function metinCiz() {
+    if (!pop || !acik || !metinler) return;
+    var m = metinler[acik], govde = pop.querySelector('.modal-govde');
+    pop.querySelector('h2').textContent = I.sec(m.baslik);
+    govde.textContent = '';
+    I.sec(m.metin).split(/\n\s*\n/).forEach(function (p) {
+      var el = document.createElement('p');
+      el.textContent = p;
+      govde.appendChild(el);
+    });
+    pop.querySelector('button').setAttribute('aria-label', t('genel.kapat'));
+  }
+  function metinAc(ad, donus) {
+    if (!pop) {
+      pop = document.createElement('dialog');
+      pop.className = 'modal metin-modal';
+      pop.setAttribute('aria-labelledby', 'metin-baslik');
+      pop.innerHTML = '<div class="modal-ic"><div class="modal-bas"><h2 id="metin-baslik"></h2><button type="button" class="kapat">×</button></div><div class="modal-govde"></div></div>';
+      pop.querySelector('button').addEventListener('click', function () { pop.close(); });
+      pop.addEventListener('click', function (e) { if (e.target === pop) pop.close(); });
+      pop.addEventListener('close', function () { if (pop.donus) pop.donus.focus(); });
+      document.body.appendChild(pop);
+    }
+    acik = ad;
+    pop.donus = donus;
+    (metinler ? Promise.resolve(metinler) : window.Site.veri('data/onaylar.json')).then(function (d) {
+      metinler = d;
+      metinCiz();
+      if (!pop.open) pop.showModal();
+    }).catch(function (e) { hata = 'ag'; ciz(); console.warn('[giris] ' + e.message); });
+  }
+  form.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-metin]');
+    if (b) metinAc(b.getAttribute('data-metin'), b);
+  });
 
   function ciz() {
     sekmeler.forEach(function (b) {
@@ -24,7 +78,7 @@
     });
     if (!sozluk) return;   // sözlük gelince yeniden çizilir
     document.getElementById('giris-id-etiket').textContent = secili === 'takim' ? t('giris.takim-id') : t('giris.juri-id');
-    mesaj.textContent = !hata ? '' : hata === 'bilgi' ? t('giris.hata-bilgi') : hata === 'cok' ? t('giris.hata-cok') : t('giris.hata-ag');
+    mesaj.textContent = !hata ? '' : hata === 'bilgi' ? t('giris.hata-bilgi') : hata === 'onay' ? t('giris.onay-not') : hata === 'cok' ? t('giris.hata-cok') : t('giris.hata-ag');
   }
   function sec(b) { secili = b.getAttribute('data-sekme'); hata = null; ciz(); }
 
@@ -43,18 +97,20 @@
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (dugme.disabled) return;
-    dugme.disabled = true;
+    if (bekliyor) return;
+    if (!hepsiOnayli()) { hata = 'onay'; ciz(); dugmeDurumu(); return; }
+    bekliyor = true; dugmeDurumu();
     hata = null; ciz();
-    window.Auth.giris(idAlan.value, sifre.value).then(function () {
+    window.Auth.giris(idAlan.value, sifre.value, onaylar()).then(function () {
       location.replace(hedef());
     }).catch(function (er) {
       hata = er.message; ciz();
-      dugme.disabled = false;
+      bekliyor = false; dugmeDurumu();
       if (hata === 'bilgi') { sifre.focus(); sifre.select(); }
     });
   });
 
   I.hazir.then(function () { sozluk = true; ciz(); });
-  document.addEventListener('dil-degisti', ciz);
+  document.addEventListener('dil-degisti', function () { ciz(); metinCiz(); });
+  dugmeDurumu();
 })();

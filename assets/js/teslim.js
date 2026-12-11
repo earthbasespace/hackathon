@@ -1,4 +1,5 @@
-/* Teslim: takım kendi bağlantılarını ve fazını kaydeder; jüri / organizatör 11 takımın tablosunu okur.
+/* Teslim: takım kendi bağlantılarını ve fazını kaydeder, altta bütün takımların durumunu (bağlantısız) görür;
+   jüri / organizatör bütün takımların bağlantılarını okur.
    Yetki denetimi veritabanındadır (RLS); burada yalnızca görünüm vardır. */
 (function () {
   'use strict';
@@ -7,7 +8,7 @@
   if (!hedef || !A.oturumVar()) return;
   var ALANLAR = ['simulasyon', 'yedek', 'veri', 'sunum', 'gunluk', 'diger1', 'diger2'];
   var FAZ_EN = ['Setup', 'Understanding and research', 'Planning', 'Assets', 'Core', 'Interface', 'Testing and polish', 'Publishing and presentation'];
-  var db = null, profil = null, fazlar = [], satirlar = [], fazDurum = [], takimAd = {}, mesajlar = {}, taslak = {};
+  var db = null, profil = null, fazlar = [], satirlar = [], fazDurum = [], takimAd = {}, mesajlar = {}, taslak = {}, ozet = null, ozetHata = false;
 
   function alanAd(a) {
     return { simulasyon: t('teslim.simulasyon'), yedek: t('teslim.yedek'), veri: t('teslim.veri'), sunum: t('teslim.sunum'),
@@ -65,12 +66,35 @@
           '<button id="k-' + a + '" class="dugme dugme-kucuk">' + esc(t('teslim.kaydet')) + '<span class="gizli"> ' + esc(ad) + '</span></button></div>' +
           '<p class="alan-tarih">' + acBag(s.url, ad) + (s.guncelleme ? ' <span>' + esc(t('teslim.guncelleme')) + ' ' + esc(tarih(s.guncelleme)) + '</span>' : '') + '</p>' +
           mesajHtml(a) + '</form></li>';
-      }).join('') + '</ul>';
+      }).join('') + '</ul>' + tumHtml();
+  }
+
+  /* Bütün takımlar: yalnızca yüklendi / yok. Veritabanı bağlantı değerini döndürmez (teslim_ozet). */
+  function tumHtml() {
+    var h = '<div class="bolum-blok"><h2 id="tum-b">' + esc(t('teslim.tum-baslik')) + '</h2><p>' + esc(t('teslim.tum-metin')) + '</p>';
+    if (!ozet) return h + '<p role="status">' + esc(ozetHata ? t('teslim.tum-hata') : t('genel.yukleniyor')) + '</p></div>';
+    var yok = '<span class="durum-yok">' + esc(t('teslim.yok')) + '</span>';
+    return h + '<div class="tablo-kap" tabindex="0" role="region" aria-labelledby="tum-b"><table class="juri-tablo tum-tablo"><thead><tr><th scope="col">' + esc(t('takim.ad')) + '</th>' +
+      ALANLAR.map(function (a) { return '<th scope="col">' + esc(alanAd(a)) + '</th>'; }).join('') +
+      '<th scope="col">' + esc(t('teslim.faz')) + '</th><th scope="col">' + esc(t('teslim.son-guncelleme')) + '</th></tr></thead><tbody>' +
+      ozet.map(function (o) {
+        var ben = o.takim_no === profil.takim_no;
+        return '<tr' + (ben ? ' class="kendi"' : '') + '><th scope="row">' + esc(t('takim.ad')) + ' ' + o.takim_no + (ben ? '<small>' + esc(t('teslim.senin')) + '</small>' : '') + '</th>' +
+          ALANLAR.map(function (a) {
+            return '<td data-etiket="' + esc(alanAd(a)) + '">' + (o[a] === true ? '<span class="durum-var">✓ ' + esc(t('teslim.yuklendi')) + '</span>' : yok) + '</td>';
+          }).join('') +
+          '<td data-etiket="' + esc(t('teslim.faz')) + '">' + (o.faz == null ? yok : esc(fazAd(o.faz))) + '</td>' +
+          '<td data-etiket="' + esc(t('teslim.son-guncelleme')) + '">' + (o.guncelleme ? esc(tarih(o.guncelleme)) : yok) + '</td></tr>';
+      }).join('') + '</tbody></table></div></div>';
+  }
+  function ozetAl() {
+    if (profil.rol !== 'takim') return;
+    db.rpc('teslim_ozet').then(veri).then(function (l) { ozet = l; ozetHata = false; }, function (e) { ozetHata = true; console.warn('[teslim] ' + e.message); }).then(ciz);
   }
 
   function juriHtml() {
     var yok = esc(t('teslim.yok')), h = '';
-    for (var no = 1; no <= 11; no++) {
+    Object.keys(takimAd).map(Number).sort(function (a, b) { return a - b; }).forEach(function (no) {
       var f = fazDurum.filter(function (x) { return x.takim_no === no; })[0] || {}, ad = takimAd[no] || '';
       var genel = new RegExp('^Takım ' + no + '$').test(ad) || !ad;
       h += '<tr><th scope="row">' + esc(t('takim.ad')) + ' ' + no + (genel ? '' : '<small>' + esc(ad) + '</small>') + '</th>' +
@@ -79,7 +103,7 @@
           var s = bul(no, a), b = acBag(s.url, t('takim.ad') + ' ' + no + ' ' + alanAd(a));
           return '<td data-etiket="' + esc(alanAd(a)) + '">' + (b ? b + ' <small>' + esc(tarih(s.guncelleme)) + '</small>' : yok) + '</td>';
         }).join('') + '</tr>';
-    }
+    });
     return '<h2 id="teslim-b">' + esc(t('teslim.juri-baslik')) + '</h2><div class="tablo-kap" tabindex="0" role="region" aria-labelledby="teslim-b"><table class="juri-tablo"><thead><tr><th scope="col">' +
       esc(t('takim.ad')) + '</th><th scope="col">' + esc(t('teslim.faz')) + '</th>' + ALANLAR.map(function (a) { return '<th scope="col">' + esc(alanAd(a)) + '</th>'; }).join('') +
       '</tr></thead><tbody>' + h + '</tbody></table></div>';
@@ -102,6 +126,7 @@
         delete taslak[anahtar];
       }
       mesajlar[anahtar] = 'tamam';
+      ozetAl();
     }).catch(function (e) { mesajlar[anahtar] = 'kayit'; console.warn('[teslim] ' + e.message); }).then(ciz);
   }
 
@@ -137,6 +162,7 @@
       r[3].forEach(function (x) { takimAd[x.no] = x.ad; });
       profil = p;
       ciz();
+      ozetAl();
     });
   }).catch(function (e) {
     console.warn('[teslim] ' + e.message);

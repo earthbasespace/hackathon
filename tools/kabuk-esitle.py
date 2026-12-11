@@ -15,19 +15,39 @@ import json
 KOK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 # Mutlak adresin tek kaynağı: data/site.json → site.site_url (sonu "/" ile biter).
 # canonical, og:url, sitemap.xml ve README bağlantısı buradan üretilir.
-SITE_URL = json.load(open(os.path.join(KOK, "data", "site.json"), encoding="utf-8"))["site"]["site_url"]
-SITE_TR = "Millî Ay Üssü Hackathon Tasarım Yarışması"
-ACIKLAMA_TR = ("Millî Ay Üssü Hackathon Tasarım Yarışması: lisans ve lisansüstü öğrenciler, "
-               "NASA verisine dayanan, tarayıcıda çalışan 3D bir Ay üssü simülasyonu tasarlar.")
+SITE = json.load(open(os.path.join(KOK, "data", "site.json"), encoding="utf-8"))["site"]
+SITE_URL = SITE["site_url"]
+
+
+def buyuk(m, dil):
+    return (m.replace("i", "İ") if dil == "tr" else m).upper()
+
+
+def isimler(dil):
+    """Yarışma adından üretilen sözlük anahtarları. Tek kaynak: data/site.json → site.ad, site.aciklama.
+    "Hackathon: Milli Ay Üssü ..." → ilk parça afişte ve üst çubukta büyük yazılır."""
+    ad = SITE["ad"][dil]
+    ilk, _, alt = ad.partition(": ")
+    return {
+        "site.logo": ilk, "site.logo-alt": alt, "site.kisa-ad": ad,
+        "meta.aciklama": "%s. %s" % (ad, SITE["aciklama"][dil]),
+        "index.afis1": buyuk(ilk, dil), "index.afis2": buyuk(alt, dil),
+        "index.afis-en": SITE["ad"]["en"].partition(": ")[2],
+    }
+
+
+TR = isimler("tr")
+SITE_TR, ACIKLAMA_TR = SITE["ad"]["tr"], TR["meta.aciklama"]
 
 # id: (katman, aktif iç menü öğesi, TR başlık, ek betikler)
 SAYFALAR = {
     "index":                  ("dis", None,            "Ana sayfa", []),
     "hakkinda":               ("dis", None,            "Hakkında", []),
-    "juri":                   ("dis", None,            "Jüri ve kadro", []),
+    "juri":                   ("dis", None,            "Jüri", []),
     "takimlar":               ("dis", None,            "Takımlar", ["takimlar.js"]),
     "oduller":                ("dis", None,            "Ödüller", []),
     "giris":                  ("dis", None,            "Giriş", ["giris.js"]),
+    "404":                    ("dis", None,            "Sayfa bulunamadı", []),
     "panel":                  ("ic",  None,            "Hesabım", ["panel.js"]),
     "ic":                     ("ic",  None,            "Ana sayfa", []),
     "gorev":                  ("ic",  "gorev",         "Brief", ["ortak.js", "gorev.js"]),
@@ -46,7 +66,7 @@ SAYFALAR = {
     "referanslar-vaka":       ("ic",  "referanslar",   "Uzay mimarlığı", []),
 }
 # Arama motorlarına kapalı sayfalar.
-NOINDEX = {"giris", "panel", "teslim", "takimlar", "ic-takimlar"}
+NOINDEX = {"giris", "panel", "teslim", "takimlar", "ic-takimlar", "404"}
 # Oturum isteyen sayfalar: head içindeki betik, içerik çizilmeden giriş ekranına yönlendirir.
 GIRISLI = {"panel", "teslim"}
 # nihai-sonuc.html artık Brief'e (gorev.html#nihai-sonuc) yönlendiren ayrı, kabuksuz bir sayfadır.
@@ -76,7 +96,13 @@ MENU_IC = [
 REFERANS = [("referanslar", "NASA Space Apps Challenge"), ("referanslar-yazilimlar", "Yazılımlar"),
             ("referanslar-ajanslar", "Uzay ajansları"), ("referanslar-vaka", "Uzay mimarlığı vaka çalışmaları")]
 
-LOGO = '<img src="assets/img/logo.svg" alt="" width="32" height="32"><span class="logo-ad"><span data-i18n="site.logo">Millî Ay Üssü</span><small data-i18n="site.logo-alt">Hackathon Tasarım Yarışması</small></span>'
+LOGO = ('<img src="assets/img/earthbase-kare.png" alt="EarthBase" width="40" height="40"><span class="logo-ad"><span data-i18n="site.logo">%s</span>'
+        '<small data-i18n="site.logo-alt">%s</small></span>' % (TR["site.logo"], TR["site.logo-alt"]))
+SIMGE = """  <link rel="icon" href="assets/img/favicon.ico" sizes="32x32 48x48">
+  <link rel="icon" href="assets/img/simge-192.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="assets/img/simge-512.png" type="image/png" sizes="512x512">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" sizes="180x180">
+"""
 DIL = """      <div class="dil" role="group" aria-label="Dil / Language">
         <button type="button" class="dil-dugme" data-dil="tr" lang="tr" aria-pressed="true">TR</button>
         <button type="button" class="dil-dugme" data-dil="en" lang="en" aria-pressed="false">EN</button>
@@ -220,6 +246,21 @@ def kapi(sid):
             "document.documentElement.className += ' oturum-var';%s } catch (e) { /* yok say */ }</script>\n" % git)
 
 
+def taban():
+    """404.html her adreste açılır (GitHub Pages): göreli yollar için sitenin kökü; ".html" yazılmamış adres doğru sayfaya gider."""
+    yol = "/" + SITE_URL.split("://", 1)[1].partition("/")[2]
+    sayfalar = json.dumps([s for s in SAYFALAR if s != "404"] + ["nihai-sonuc"])
+    return """  <base href="%s">
+  <script>(function () {
+    var kok = '%s', yol = location.pathname;
+    if (yol.indexOf(kok) !== 0) { kok = '/'; document.querySelector('base').href = kok; }   // yerel sunucu ya da özel alan adı
+    var ad = yol.slice(kok.length).toLowerCase().replace(/\\/+$/, '').replace(/\\.html?$/, '');
+    var hedef = kok + ad + '.html';
+    if (%s.indexOf(ad) >= 0 && hedef !== yol) location.replace(hedef + location.search + location.hash);
+  })();</script>
+""".replace("\\\\", "\\") % (yol, yol, sayfalar)
+
+
 def sayfa_yaz(sid):
     katman, grup, baslik, ekler = SAYFALAR[sid]
     yol = os.path.join(KOK, sid + ".html")
@@ -228,33 +269,32 @@ def sayfa_yaz(sid):
     if not m:
         sys.exit("İçerik işareti bulunamadı: %s.html" % sid)
     icerik = m.group(0)
+    for k, d in TR.items():   # afişteki ad
+        icerik = re.sub(r'(data-i18n="%s">)[^<]*' % re.escape(k), lambda x: x.group(1) + d, icerik)
     v = re.search(r"\?v=([0-9-]+)", eski)
     v = v.group(1) if v else "0"
     s = re.search(r"Sürüm: ([^<]*)</p>", eski)
     surum = s.group(1) if s else "-"
     tam_baslik = SITE_TR if sid == "index" else "%s · %s" % (baslik, SITE_TR)
-    betikler = ["i18n.js", "giris-ayar.js", "auth.js", "main.js"] + ekler
+    betikler = ["i18n.js", "giris-ayar.js", "auth.js", "main.js", "geri-bildirim.js"] + ekler
     betik_html = "\n".join('  <script src="assets/js/%s?v=%s"></script>' % (b, v) for b in betikler)
     html = """<!DOCTYPE html>
 <html lang="tr" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="baslik.%(sid)s">%(tam)s</title>
+%(taban)s  <title data-i18n="baslik.%(sid)s">%(tam)s</title>
   <meta name="description" content="%(acik)s" data-i18n-attr="content:meta.aciklama">
   <meta property="og:title" content="%(tam)s" data-i18n-attr="content:baslik.%(sid)s">
   <meta property="og:description" content="%(acik)s" data-i18n-attr="content:meta.aciklama">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="%(url)s">
-  <link rel="canonical" href="%(url)s">
-%(robots)s  <meta name="color-scheme" content="dark">
+%(adres)s%(robots)s  <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#04070c">
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/saira-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+%(simge)s  <link rel="preload" href="assets/fonts/saira-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css?v=%(v)s">
 %(kapi)s</head>
 <body data-sayfa="%(sid)s" data-katman="%(katman)s"%(girisli)s>
-  <a class="atla" href="#icerik" data-i18n="genel.atla">İçeriğe geç</a>
+  <a class="atla" href="%(atla)s" data-i18n="genel.atla">İçeriğe geç</a>
 %(arka)s%(ust)s%(serit)s  <main id="icerik" tabindex="-1">
 %(icerik)s
   </main>
@@ -262,7 +302,9 @@ def sayfa_yaz(sid):
 </body>
 </html>
 """ % {
-        "sid": sid, "tam": tam_baslik, "url": SITE_URL + ("" if sid == "index" else sid + ".html"), "acik": ACIKLAMA_TR, "site": SITE_TR, "v": v, "katman": katman,
+        "sid": sid, "tam": tam_baslik, "taban": taban() if sid == "404" else "", "simge": SIMGE,
+        "adres": "" if sid == "404" else '  <meta property="og:url" content="%s">\n  <link rel="canonical" href="%s">\n' % ((SITE_URL + ("" if sid == "index" else sid + ".html"),) * 2),
+        "atla": "404.html#icerik" if sid == "404" else "#icerik", "acik": ACIKLAMA_TR, "site": SITE_TR, "v": v, "katman": katman,
         "arka": arka(sid), "ust": ust(sid, katman, grup), "serit": serit(sid, grup), "icerik": icerik,
         "alt": alt().replace("{{SURUM}}", surum), "betik": betik_html,
         "kapi": kapi(sid),
@@ -280,19 +322,48 @@ def site_haritasi():
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n' % adresler)
 
 
+def sozlukler():
+    """Yarışma adının geçtiği sözlük anahtarları ("baslik.<sayfa>" dahil). İngilizce sayfa adı en.json'da, " · " öncesindedir."""
+    for dil in ("tr", "en"):
+        yol = os.path.join(KOK, "i18n", dil + ".json")
+        d = json.load(open(yol, encoding="utf-8"))
+        d.update(isimler(dil))
+        for sid, (_, _, baslik, _) in SAYFALAR.items():
+            k, ad = "baslik." + sid, SITE["ad"][dil]
+            sayfa = baslik if dil == "tr" else d.get(k, baslik).split(" · ")[0]
+            d[k] = ad if sid == "index" else "%s · %s" % (sayfa, ad)
+        with open(yol, "w", encoding="utf-8") as f:
+            json.dump(d, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+
+
+def yonlendirme():
+    """nihai-sonuc.html kabuksuz bir yönlendirme sayfasıdır; yalnızca adı ve simgesi yazılır."""
+    yol = os.path.join(KOK, "nihai-sonuc.html")
+    s = open(yol, encoding="utf-8").read()
+    s = re.sub(r"<title>.*?</title>", "<title>Nihai sonuç · %s</title>" % SITE_TR, s)
+    s = re.sub(r'(  <link rel="(icon|apple-touch-icon)"[^\n]*\n)+', SIMGE, s)
+    open(yol, "w", encoding="utf-8").write(s)
+
+
 def benioku():
-    """README.md içindeki site bağlantısı."""
+    """README.md içindeki yarışma adı ve site bağlantısı."""
     yol = os.path.join(KOK, "README.md")
     eski = open(yol, encoding="utf-8").read()
     yeni, n = re.subn(r"(<!-- site-adresi -->).*?(<!-- /site-adresi -->)", r"\g<1>[%s](%s)\g<2>" % (SITE_URL, SITE_URL), eski)
     if n != 1:
         sys.exit("README.md: site-adresi işareti bulunamadı")
+    yeni, n = re.subn(r"(<!-- site-adi -->).*?(<!-- /site-adi -->)", lambda m: "%s\n# %s\n\n*%s*\n%s" % (m.group(1), SITE_TR, SITE["ad"]["en"], m.group(2)), yeni, flags=re.S)
+    if n != 1:
+        sys.exit("README.md: site-adi işareti bulunamadı")
     open(yol, "w", encoding="utf-8").write(yeni)
 
 
 if __name__ == "__main__":
     for sid in SAYFALAR:
         sayfa_yaz(sid)
+    sozlukler()
+    yonlendirme()
     site_haritasi()
     benioku()
     print("Kabuk eşitlendi: %d sayfa" % len(SAYFALAR))
