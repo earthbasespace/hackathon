@@ -470,5 +470,17 @@
   "rehber.baglanti": "Video link in the guide",
   "giris.hata-sekme-juri": "This is a jury / organizer account. Sign in from the Jury / Organizer tab.",
   "giris.hata-sekme-takim": "This is a participant account. Sign in from the Participant tab.",
-  "geri.ad-sec": "Choose your name"
+  "geri.ad-sec": "Choose your name",
+  "geri.kaydet": "Save",
+  "geri.vazgec": "Cancel",
+  "geri.kaydedildi": "Your changes were saved.",
+  "geri.benim": "Your feedback",
+  "geri.benim-yok": "You have not sent any feedback yet.",
+  "geri.duzenlendi": "edited",
+  "geri.duzenle": "Edit",
+  "geri.sil": "Delete",
+  "geri.sil-onay": "Delete this feedback? This cannot be undone.",
+  "hesap.organizator": "Organizer",
+  "hesap.juri-kisa": "Jury",
+  "hesap.cumle": "Signed in with the {ad} account."
 }

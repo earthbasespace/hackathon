@@ -470,5 +470,17 @@
   "rehber.alan": "Rehber sayfası. Yakınlaştırınca kaydırabilirsin; sağ ve sol ok tuşları sayfa değiştirir.",
   "giris.hata-sekme-juri": "Bu bir jüri / organizatör hesabı. Jüri / Organizatör sekmesinden gir.",
   "giris.hata-sekme-takim": "Bu bir katılımcı hesabı. Katılımcı sekmesinden gir.",
-  "geri.ad-sec": "Adını seç"
+  "geri.ad-sec": "Adını seç",
+  "geri.kaydet": "Kaydet",
+  "geri.vazgec": "Vazgeç",
+  "geri.kaydedildi": "Değişiklik kaydedildi.",
+  "geri.benim": "Gönderdiklerin",
+  "geri.benim-yok": "Henüz geri bildirim göndermedin.",
+  "geri.duzenlendi": "düzenlendi",
+  "geri.duzenle": "Düzenle",
+  "geri.sil": "Sil",
+  "geri.sil-onay": "Bu geri bildirim silinsin mi? Geri alınamaz.",
+  "hesap.organizator": "Organizatör",
+  "hesap.juri-kisa": "Jüri",
+  "hesap.cumle": "{ad} hesabıyla giriş yaptın."
 }

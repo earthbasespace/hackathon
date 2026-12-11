@@ -144,7 +144,7 @@ def hesap_li(sid):
     """Oturuma göre görünen öğeler (CSS: .oturum-yok / .oturum-ici, html.oturum-var)."""
     cur = ' aria-current="page"' if sid == "panel" else ""
     return ['        <li class="oturum-yok"><a href="giris.html" class="nav-giris"%s data-i18n="nav.giris" data-i18n-html>%s</a></li>' % (' aria-current="page"' if sid == "giris" else "", GIRIS_HTML),
-            '        <li class="oturum-ici"><a href="panel.html"%s data-i18n="nav.panel">Hesabım</a></li>' % cur,
+            '        <li class="oturum-ici"><a href="panel.html"%s data-hesap data-i18n="nav.panel">Hesabım</a></li>' % cur,
             '        <li class="oturum-ici"><a href="index.html" data-cikis data-i18n="nav.cikis">Çıkış</a></li>']
 
 
@@ -178,7 +178,7 @@ def ust(sid, katman, aktif):
         <a class="ust-bag" href="ic.html"%s data-i18n="nav.ic">Ana sayfa</a>
         <a class="ust-bag" href="index.html" data-i18n="nav.dis-site">Herkese açık site</a>
         <a class="ust-bag oturum-yok" href="giris.html" data-i18n="nav.giris" data-i18n-html>%s</a>
-        <a class="ust-bag oturum-ici" href="panel.html"%s data-i18n="nav.panel">Hesabım</a>
+        <a class="ust-bag oturum-ici" href="panel.html"%s data-hesap data-i18n="nav.panel">Hesabım</a>
         <a class="ust-bag oturum-ici" href="index.html" data-cikis data-i18n="nav.cikis">Çıkış</a>
       </div>
 %s

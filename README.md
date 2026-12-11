@@ -52,6 +52,8 @@ Site statiktir; tarayıcı doğrudan Supabase'e bağlanır. Veriyi sayfadaki kod
 - **Takım sayfaları iki kümedir:** `takimlar.html` herkese açık kümeyi (`takim-sayfalari`) gösterir. `ic-takimlar.html` oturum varsa girişli kümeyi (`takim-sayfalari-giris`: gerekçeler ve notlar), yoksa açık kümeyi gösterir. İki kova da özeldir; iki sayfa da arama motorlarına kapalıdır.
 - **Onaylar:** her başarılı girişte `onay_kayit` tablosuna yeni satır düşer. Jüri hesabı okur.
 - **Geri bildirim:** girişli hesaplar takımını ve adını yazarak gönderir (`geri_bildirim` tablosu). Yalnızca profilinde `geri_okur` işareti olan hesap okur; liste o hesabın ana sayfasında çıkar. Hesabın kimliği repoda yazmaz (`.env.local` → `GERI_OKUR_ID`, isteğe bağlı); şifresi `sifre-sifirla.py geri` ile sıfırlanır.
+- **Kendi geri bildirimleri:** her hesap ana sayfada kendi gönderdiklerini görür, düzenler ve siler; başka hesabınkini göremez.
+- **Hesap adı:** girişliyken üst çubukta "Hesabım" yerine hesabın adı (Takım N, Jüri) yazar; `profiller.gorunen_ad` doluysa o yazılır (yalnızca service_role koyar).
 - **Ad listesi:** geri bildirimde takım seçilince ad, o takımın listesinden seçilir (`uyeler` tablosu; yalnızca girişli hesaplar okur). Adlar repoya girmez; tabloyu `python3 scripts/uye-yukle.py TAKIM_LISTESI_PDF --yukle` doldurur. Jüri / organizatör adını yazar.
 - **Giriş sekmeleri:** takım hesabı yalnızca Katılımcı, jüri hesabı yalnızca Jüri / Organizatör sekmesinden girer. Üç onay yalnızca katılımcıdan istenir.
 - **Bilgilendirme rehberi:** girişten sonra ana sayfada (`rehber` kovası, `assets/js/rehber.js`). PDF siteye konmaz, sayfaları görüntü olarak açılır; indirme düğmesi yoktur. Yenilemek için: `python3 scripts/rehber-yukle.py PDF_YOLU --yukle`.

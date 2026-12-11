@@ -92,9 +92,9 @@
           isaretle();
           return null;
         }
-        return c.from('profiller').select('rol,takim_no,geri_okur').eq('kullanici_id', o.user.id).single().then(function (p) {
+        return c.from('profiller').select('rol,takim_no,geri_okur,gorunen_ad').eq('kullanici_id', o.user.id).single().then(function (p) {
           if (p.error) throw new Error('ag');
-          return { rol: p.data.rol, takim_no: p.data.takim_no, geriOkur: p.data.geri_okur === true, baslangic: !!(o.user.user_metadata || {}).baslangic_sifresi };
+          return { rol: p.data.rol, takim_no: p.data.takim_no, geriOkur: p.data.geri_okur === true, gorunenAd: p.data.gorunen_ad || '', baslangic: !!(o.user.user_metadata || {}).baslangic_sifresi };
         });
       });
     });
@@ -158,6 +158,33 @@
     d.querySelector('button').setAttribute('aria-label', I.t('bant.kapat'));
   }
 
+  /* Hangi hesapla girildiği: üst çubukta "Hesabım" yerine kısa ad, ana sayfada tam cümle. */
+  function hesapAdlari(p) {
+    var t = I.t;
+    if (p.gorunenAd) return { kisa: p.gorunenAd, uzun: t('hesap.organizator') + ' ' + p.gorunenAd };
+    if (p.rol === 'takim') return { kisa: t('takim.ad') + ' ' + p.takim_no, uzun: t('takim.ad') + ' ' + p.takim_no };
+    return { kisa: t('hesap.juri-kisa'), uzun: t('panel.juri') };
+  }
+  var sonProfil = null;
+  function hesapGoster(p) {
+    if (p) sonProfil = p;
+    p = sonProfil;
+    if (!p) return;
+    var a = hesapAdlari(p), etiket = I.t('nav.panel') + ': ' + I.t('hesap.cumle').replace('{ad}', a.uzun);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-hesap]'), function (el) {
+      el.removeAttribute('data-i18n');
+      el.innerHTML = '<svg class="ikon" aria-hidden="true" focusable="false"><use href="assets/img/ikonlar.svg#kisi"></use></svg><span></span>';
+      el.lastChild.textContent = a.kisa;
+      el.classList.add('hesap-bag');
+      el.title = etiket;
+      el.setAttribute('aria-label', etiket);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-hesap-satir]'), function (el) {
+      el.textContent = I.t('hesap.cumle').replace('{ad}', a.uzun);
+    });
+  }
+  document.addEventListener('dil-degisti', function () { hesapGoster(); });
+
   /* Girişli sayfanın içeriği oturum doğrulanınca görünür (CSS: body[data-giris]). Bağlantı hatasında sayfa kendi iletisini gösterir. */
   function goster() { document.body.classList.add('oturum-tamam'); }
 
@@ -166,6 +193,7 @@
       var p = r[0];
       if (!p && document.body.hasAttribute('data-giris')) { giriseGit(sayfa + '.html' + location.hash); return; }
       goster();
+      if (p) hesapGoster(p);
       if (p && (p.rol === 'takim' || p.geriOkur) && p.baslangic) bant();   // ortak jüri hesabında bant yok
     }).catch(function (e) { goster(); console.warn('[giris] ' + e.message); });
   }

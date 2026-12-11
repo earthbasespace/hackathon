@@ -107,6 +107,10 @@ a:hover { color: var(--cyan-acik); }
 .logo-ad small { display: block; font-weight: 600; font-size: calc(var(--ad-en) / 23.2); line-height: .69; color: var(--cyan); letter-spacing: .03em; }
 html[lang="en"] .logo-ad small { font-size: calc(var(--ad-en) / 27.6); }
 @media (min-width: 1100px) and (max-width: 1199px) { .logo { --ad-en: 382px; } html.oturum-var .bas:not(.bas--ic) .logo { --ad-en: 320px; } }
+@media (min-width: 1200px) {   /* girişliyken üst çubukta hesabın adı da var */
+  html.oturum-var .bas:not(.bas--ic) .logo { --ad-en: 372px; }
+  html.oturum-var .bas:not(.bas--ic) .nav-liste a { padding-left: .5rem; padding-right: .5rem; }
+}
 @media (max-width: 767px) {   /* dar ekran: "EarthBase" ve "Hackathon" alt alta, alt satır yok */
   .logo-ad { display: block; height: auto; width: min-content; white-space: normal; font-size: clamp(.65rem, calc((100vw - 252px) / 7.1), 1.25rem); line-height: calc(var(--ad-yuk) - .69em); }
   .logo-ad small { display: none; }
@@ -904,6 +908,14 @@ html.oturum-var .dugme.oturum-ici { display: inline-flex !important; }
 .gb-liste { display: grid; gap: .75rem; list-style: none; margin: 0; padding: 0; }
 .gb-ust { margin: 0 0 .35rem; font-size: .9rem; color: var(--ikincil); }
 .gb-ust strong { color: var(--metin); }
+.gb-islem { display: flex; gap: .5rem; margin: .75rem 0 0; }
+.gb-sil:hover { border-color: #ff7b72; color: #ffb4ad; }
+.gb-dugmeler { display: flex; gap: .6rem; }
+.gb-dugmeler .dugme-ana { flex: 1; }
+.gb-benim-b { margin: 2rem 0 .75rem; font-size: 1.1rem; }
+.gb-benim-b:empty { display: none; }
+.hesap-satir { margin: -.25rem 0 0; color: var(--cyan-acik); font-weight: 600; }
+.hesap-bag .ikon { width: 16px; height: 16px; vertical-align: -3px; margin-right: .3rem; }
 .gb-metin { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 [data-kisiler]:not(:empty) + .juri-not { margin-top: 1.5rem; }
 .tum-tablo { min-width: 64rem; }
