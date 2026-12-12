@@ -4,21 +4,36 @@
     {
       "id": "earth-base",
       "grup": "organizator",
-      "ad": { "tr": "Earth Base", "en": "Earth Base" },
+      "ad": {
+        "tr": "Earth Base",
+        "en": "Earth Base"
+      },
       "tanitim": {
         "tr": "2026'da kurulan bir girişim. Zorlu koşullardaki bölgeler için hızla kurulabilen, modüler ve kendi kendine yeten habitat kapsülleri tasarlıyor.",
         "en": "A startup founded in 2026. It designs modular, self-contained habitat capsules that can be deployed quickly in extreme environments."
       },
       "url": "https://earthbaserobotics.com/",
       "baglantilar": [
-        { "ad": "Instagram", "ikon": "instagram", "url": "https://www.instagram.com/earthbase.robotics" },
-        { "ad": "Linktree", "ikon": "linktree", "url": "https://linktr.ee/saitaynaci" }
-      ]
+        {
+          "ad": "Instagram",
+          "ikon": "instagram",
+          "url": "https://www.instagram.com/earthbase.canada"
+        },
+        {
+          "ad": "Linktree",
+          "ikon": "linktree",
+          "url": "https://linktr.ee/saitaynaci"
+        }
+      ],
+      "hackathon_instagram": "https://www.instagram.com/earthbase.hackathon"
     },
     {
       "id": "gazi-mimarlik",
       "grup": "ev-sahibi",
-      "ad": { "tr": "Gazi Üniversitesi Mimarlık Fakültesi", "en": "Gazi University Faculty of Architecture" },
+      "ad": {
+        "tr": "Gazi Üniversitesi Mimarlık Fakültesi",
+        "en": "Gazi University Faculty of Architecture"
+      },
       "tanitim": {
         "tr": "Mimarlık, Şehir ve Bölge Planlama ve Endüstriyel Tasarım bölümlerinden oluşan fakülte.",
         "en": "Faculty with departments of Architecture, City and Regional Planning, and Industrial Design."
@@ -28,7 +43,10 @@
     {
       "id": "mimarlar-odasi-ankara",
       "grup": "paydas",
-      "ad": { "tr": "TMMOB Mimarlar Odası Ankara Şubesi", "en": "Chamber of Architects of Türkiye (TMMOB), Ankara Branch" },
+      "ad": {
+        "tr": "TMMOB Mimarlar Odası Ankara Şubesi",
+        "en": "Chamber of Architects of Türkiye (TMMOB), Ankara Branch"
+      },
       "tanitim": {
         "tr": "Mimarların meslek örgütü olan Mimarlar Odası'nın Ankara şubesi.",
         "en": "The Ankara branch of the professional body of architects in Türkiye."
@@ -38,7 +56,10 @@
     {
       "id": "tua",
       "grup": "paydas",
-      "ad": { "tr": "Türkiye Uzay Ajansı (TUA)", "en": "Turkish Space Agency (TUA)" },
+      "ad": {
+        "tr": "Türkiye Uzay Ajansı (TUA)",
+        "en": "Turkish Space Agency (TUA)"
+      },
       "tanitim": {
         "tr": "Uzay politikalarını ve Milli Uzay Programı'nı yürüten kamu kurumu. 2018'de Ankara'da kuruldu.",
         "en": "Public agency that runs Türkiye's space policy and National Space Program. Founded in 2018 in Ankara."
@@ -48,7 +69,10 @@
     {
       "id": "tubitak-uzay",
       "grup": "paydas",
-      "ad": { "tr": "TÜBİTAK UZAY", "en": "TÜBİTAK UZAY" },
+      "ad": {
+        "tr": "TÜBİTAK UZAY",
+        "en": "TÜBİTAK UZAY"
+      },
       "tanitim": {
         "tr": "Uzay teknolojileri araştırma enstitüsü: uydu sistemleri, haberleşme ve test altyapısı.",
         "en": "Space technologies research institute: satellite systems, communications and test facilities."
@@ -58,7 +82,10 @@
     {
       "id": "tusas",
       "grup": "paydas",
-      "ad": { "tr": "TUSAŞ (TAI)", "en": "Turkish Aerospace (TUSAŞ / TAI)" },
+      "ad": {
+        "tr": "TUSAŞ (TAI)",
+        "en": "Turkish Aerospace (TUSAŞ / TAI)"
+      },
       "tanitim": {
         "tr": "Havacılık ve uzay sistemlerinin tasarım, üretim ve entegrasyon merkezi.",
         "en": "Design, production and integration center for aviation and space systems."

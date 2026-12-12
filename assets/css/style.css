@@ -700,6 +700,7 @@ thead th { background: var(--panel-koyu); }
 .ic-menu { border-top: 1px solid var(--cizgi); }
 .ic-sekmeler { gap: .1rem; scroll-padding-inline: 1rem; -webkit-overflow-scrolling: touch; }
 .ic-sekmeler a { padding: .65rem .75rem; font-size: .9rem; }
+@media (max-width: 1279px) { .ic-sekmeler a { padding-left: .55rem; padding-right: .55rem; } }
 @media (max-width: 379px) {
   .ust-bag { padding: .35rem .4rem; font-size: .8rem; }
   .bas--ic .bas-ic { gap: .35rem; }
@@ -974,3 +975,10 @@ html.oturum-var .dugme.oturum-ici { display: inline-flex !important; }
 .gb-kutu { max-width: 48rem; }
 #gl-liste { max-height: 34rem; overflow-y: auto; }
 @media (max-width: 759px) { .gb-kutulu .geri-dugme { display: none; } }   /* telefonda ana sayfadaki kutu yeter */
+.medya-izgara { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+.medya-oge { display: grid; gap: .6rem; align-content: start; }
+.medya-oge img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; }
+.medya-ad { margin: 0; }
+.medya-oge .dugme { justify-self: start; }
+.son-kisi { color: inherit; text-decoration: underline; text-decoration-color: rgba(95, 227, 255, .45); text-underline-offset: 3px; }
+.son-kisi:hover { color: var(--cyan); }

@@ -59,11 +59,12 @@ SAYFALAR = {
     "teslim":                 ("ic",  "teslim",        "Teslim", ["teslim.js"]),
     "degerlendirme":          ("ic",  "degerlendirme", "Değerlendirme", []),
     "takim-rolleri":          ("ic",  "takim-rolleri", "Takım rolleri", []),
-    "yol-haritasi":           ("ic",  "yol-haritasi",  "Eğitimler", ["ortak.js", "yol-haritasi.js"]),
+    "yol-haritasi":           ("ic",  "yol-haritasi",  "Fazlar", ["ortak.js", "yol-haritasi.js"]),
     "referanslar":            ("ic",  "referanslar",   "Referanslar", []),
     "referanslar-yazilimlar": ("ic",  "referanslar",   "Yazılımlar", []),
     "referanslar-ajanslar":   ("ic",  "referanslar",   "Uzay ajansları", []),
     "referanslar-vaka":       ("ic",  "referanslar",   "Uzay mimarlığı", []),
+    "medya":                  ("ic",  "medya",         "Medya", ["medya.js"]),
 }
 # Arama motorlarına kapalı sayfalar.
 NOINDEX = {"giris", "panel", "teslim", "takimlar", "ic-takimlar", "404"}
@@ -88,8 +89,9 @@ MENU_IC = [
     ("takvim", "nav.takvim", "Takvim"),
     ("degerlendirme", "nav.degerlendirme", "Değerlendirme"),
     ("takim-rolleri", "nav.takim-rolleri", "Takım rolleri"),
-    ("yol-haritasi", "nav.yol-haritasi", "Eğitimler"),
+    ("yol-haritasi", "nav.yol-haritasi", "Fazlar"),
     ("referanslar", "nav.referanslar", "Referanslar"),
+    ("medya", "nav.medya", "Medya"),
     ("teslim", "nav.teslim", "Teslim"),   # mavi düğme
 ]
 # Referanslar'ın alt sayfaları (yalnız o sayfalarda küçük bir şerit)
@@ -100,14 +102,16 @@ KURUM = next(k for k in json.load(open(os.path.join(KOK, "data", "links.json"), 
 # Alt bilgideki ikonlar ve üst çubuktaki simge: data/links.json → earth-base
 SOSYAL = [(b["ad"], b["url"], b["ikon"]) for b in KURUM["baglantilar"]] + [("Web", KURUM["url"], "web")]
 INSTAGRAM = next(u for _, u, i in SOSYAL if i == "instagram")
+HACKATHON_IG = KURUM["hackathon_instagram"]
 
 
 def logo(hedef):
-    """Simge Instagram hesabını, ad sitenin ana sayfasını açar."""
+    """Simge EarthBase'in, ad yarışmanın Instagram hesabını açar (ana sayfaya menüdeki "Ana sayfa" götürür)."""
     return ('<div class="logo"><a class="logo-simge" href="%s" target="_blank" rel="noopener noreferrer">'
             '<img src="assets/img/earthbase-kare.png" alt="EarthBase Instagram" width="40" height="40"></a>'
-            '<a class="logo-ad" href="%s.html"><span data-i18n="site.logo">%s</span><small data-i18n="site.logo-alt">%s</small></a></div>'
-            % (INSTAGRAM, hedef, TR["site.logo"], TR["site.logo-alt"]))
+            '<a class="logo-ad" href="%s" target="_blank" rel="noopener noreferrer"><span data-i18n="site.logo">%s</span><small data-i18n="site.logo-alt">%s</small>'
+            '<span class="gizli">Instagram <span data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></span></a></div>'
+            % (INSTAGRAM, HACKATHON_IG, TR["site.logo"], TR["site.logo-alt"]))
 
 
 SIMGE = """  <link rel="icon" href="assets/img/favicon.ico" sizes="32x32 48x48">
@@ -165,7 +169,7 @@ def ust(sid, katman, aktif):
     </div>
   </header>
 """ % (logo("index"), "\n".join(satir), DIL, menu_dugme("ana-menu"))
-    rehber = '        <li class="oturum-ici"><a href="ic.html#rehber" data-i18n="nav.rehber">Rehber</a></li>'   # yalnızca girişliyken
+    rehber = '        <li class="oturum-ici"><a href="ic.html#rehber" data-i18n="nav.rehber">Yönerge</a></li>'   # yalnızca girişliyken
     sekmeler = [rehber] + [li(h, k, e, h == aktif) for h, k, e in MENU_IC]
     merkez_cur = ' aria-current="page"' if sid == "ic" else ""
     acilir = ([li("ic", "nav.ic", "Ana sayfa", sid == "ic"), rehber]
@@ -239,10 +243,11 @@ def alt():
     ikonlar = "".join(
         '<li><a href="%s" target="_blank" rel="noopener noreferrer"><svg class="ikon" aria-hidden="true" focusable="false"><use href="assets/img/ikonlar.svg#%s"></use></svg>'
         '<span class="gizli">EarthBase %s <span data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></span></a></li>' % (u, i, ad) for ad, u, i in SOSYAL)
+    # Said Bilal Darıyemez adı LinkedIn profiline bağlıdır (alt.metin HTML olarak basılır).
     return """  <footer class="son">
     <div class="kap son-ic">
       <ul class="son-sosyal">%s</ul>
-      <p data-i18n="alt.metin">Bu site Said Bilal Darıyemez tarafından hazırlanmıştır. Etkinliğin hakları EarthBase (Kanada) ve Mimar Sait Aynacı'ya aittir; Said Bilal Darıyemez konsorsiyum üyesidir. Öğrenci projelerinin hakları sahiplerine aittir; organizatörler projeleri sosyal medya platformlarında sunma hakkını saklı tutar.</p>
+      <p data-i18n="alt.metin" data-i18n-html>Bu site <a class="son-kisi" href="https://www.linkedin.com/in/said-bilal-dar%%C4%%B1yemez/" target="_blank" rel="noopener noreferrer">Said Bilal Darıyemez</a> tarafından hazırlanmıştır. Etkinliğin hakları EarthBase (Kanada) ve Mimar Sait Aynacı'ya aittir; <a class="son-kisi" href="https://www.linkedin.com/in/said-bilal-dar%%C4%%B1yemez/" target="_blank" rel="noopener noreferrer">Said Bilal Darıyemez</a> konsorsiyum üyesidir. Öğrenci projelerinin hakları sahiplerine aittir; organizatörler projeleri sosyal medya platformlarında sunma hakkını saklı tutar.</p>
     </div>
   </footer>
 """ % ikonlar
