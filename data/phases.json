@@ -5,45 +5,11 @@
   "kit_notu": "Kit Faz 5'ten sonra tekrar güncellendi: yeni karar kartları (zaman, görev, astronot, arazi, menü, kaynaklar), her faza serbest kart. Faz 0-5 videoları önceki kartları gösterir; eksikler her fazın altında ek video, kararlar tek 'Güncelleme videosu'nda. Çelişkide bu kit geçerlidir.",
   "serbest_kart": "Serbest kart: Bu fazda kartlarda sunulmayan, değiştirmek istediğin bir şey var mı? (yoksa 'yok' yaz)",
   "oryantasyon": {
-    "video": "https://youtu.be/caPbQU80HHY",
+    "video": "https://youtu.be/2pJTm_zTuQw",
     "not": "Siteyi ve süreci tanı."
   },
   "guncelleme_videosu": {
-    "url": "https://youtu.be/caPbQU80HHY",
-    "bolumler": [
-      {
-        "faz": 0,
-        "zaman": ""
-      },
-      {
-        "faz": 1,
-        "zaman": ""
-      },
-      {
-        "faz": 2,
-        "zaman": ""
-      },
-      {
-        "faz": 3,
-        "zaman": ""
-      },
-      {
-        "faz": 4,
-        "zaman": ""
-      },
-      {
-        "faz": 5,
-        "zaman": ""
-      },
-      {
-        "faz": 6,
-        "zaman": ""
-      },
-      {
-        "faz": 7,
-        "zaman": ""
-      }
-    ]
+    "url": "https://youtu.be/caPbQU80HHY"
   },
   "fazlar": [
     {
@@ -241,7 +207,14 @@
         "Kapalı döngü ilkesi: bir kaynağın üretimi başka bir kaynağa bağlıdır (oksijen sudan elektrolizle, su buzlu regolitten).",
         "Her verinin oyunda nerede kullanıldığı karar günlüğüne yazılır ve \"Faz bitti\" adımında kontrol edilir."
       ],
-      "ek_video": []
+      "ek_video": [],
+      "guncelleme_notu": {
+        "saniye": null,
+        "aciklama": {
+          "tr": "Bu fazı eski kitle bitirdiysen yeni kartlar için videoyu şu dakikadan izle.",
+          "en": "If you finished this phase with the old kit, watch the video from this minute for the new cards."
+        }
+      }
     },
     {
       "id": 2,
@@ -469,7 +442,14 @@
       "ek_notlar": [
         "kurallar.md'ye \"karar bağımlılıkları\" satırı eklenir: hangi seçim hangi kartı atlattı (bkz. 2-GOREV-VE-CEKIRDEK.md §12)."
       ],
-      "ek_video": []
+      "ek_video": [],
+      "guncelleme_notu": {
+        "saniye": null,
+        "aciklama": {
+          "tr": "Bu fazı eski kitle bitirdiysen yeni kartlar için videoyu şu dakikadan izle.",
+          "en": "If you finished this phase with the old kit, watch the video from this minute for the new cards."
+        }
+      }
     },
     {
       "id": 3,
@@ -819,7 +799,14 @@
         "Kaydet ve devam et: tarayıcıda (localStorage); açılışta \"Yeni oyun\" ve \"Devam\".",
         "Denge testi aynı: zorunlu 24 seçilen süreye sığıyor mu (saat düşümü dahil)."
       ],
-      "ek_video": []
+      "ek_video": [],
+      "guncelleme_notu": {
+        "saniye": null,
+        "aciklama": {
+          "tr": "Şu dakikadan sonra devam et: bu fazın yeni kartları orada anlatılıyor.",
+          "en": "Continue from this minute: the new cards for this phase are explained there."
+        }
+      }
     },
     {
       "id": 5,
@@ -945,7 +932,14 @@
           "not": ""
         }
       ],
-      "ek_video": []
+      "ek_video": [],
+      "guncelleme_notu": {
+        "saniye": null,
+        "aciklama": {
+          "tr": "Şu dakikadan sonra devam et: bu fazın yeni kartları orada anlatılıyor.",
+          "en": "Continue from this minute: the new cards for this phase are explained there."
+        }
+      }
     },
     {
       "id": 6,
