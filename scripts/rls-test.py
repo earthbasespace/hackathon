@@ -139,27 +139,51 @@ denetle("rehberi takım ve jüri açar, girişsiz açamaz; kimse listeleyemez", 
         and all(cagir(x, "POST", "/storage/v1/object/list/rehber", {"prefix": ""}) == [] for x in (ANON, t1, juri)))
 
 # Onay ve geri bildirim: kullanıcı yalnızca kendi hesabıyla ekler. Onayı jüri, geri bildirimi yalnızca okuma yetkili hesap okur.
-GERI = {"mesaj": "rls-test", "ad": "RLS Test", "secilen_takim": NO}
+# Ad, seçilen takımın listesinden olmalı (uyeler). Ad çalışma anında veritabanından alınır; ekrana ve repoya yazılmaz.
+LISTE = istek(ayar, "GET", "/rest/v1/uyeler?select=ad&limit=1&takim_no=eq.%d" % NO)
+AD = LISTE[0]["ad"] if LISTE else "RLS Test"
+T1_ID = gecici_hesaplar[0]
+GERI = {"mesaj": "rls-test", "ad": AD, "secilen_takim": NO}
+GB = "/rest/v1/geri_bildirim"
 denetle("üç onay olmadan kayıt yazılmaz", cagir_yaz(t1, "onay_kayit", dict(ONAY, ucret=False)) == 400 and cagir_yaz(t1, "onay_kayit", {"kvkk": True}) == 400)
 denetle("takım ve jüri onay ekler", cagir_yaz(t1, "onay_kayit", ONAY) == 0 and cagir_yaz(juri, "onay_kayit", ONAY) == 0)
 denetle("başkası adına onay ya da geri bildirim yazılamaz", cagir_yaz(t1, "onay_kayit", dict(ONAY, takim_no=1)) == 403
         and cagir_yaz(t1, "geri_bildirim", dict(GERI, etiket="Takım 1")) == 403)
 denetle("takım geri bildirim ekler; boş ve 1000 karakterden uzun reddedilir", cagir_yaz(t1, "geri_bildirim", GERI) == 0
         and cagir_yaz(t1, "geri_bildirim", dict(GERI, mesaj="  ")) == 400 and cagir_yaz(t1, "geri_bildirim", dict(GERI, mesaj="x" * 1001)) == 400)
-denetle("takım onay ve geri bildirim okuyamaz", cagir(t1, "GET", "/rest/v1/onay_kayit") == [] and cagir(t1, "GET", "/rest/v1/geri_bildirim") == [])
+kendi = cagir(t1, "GET", GB + "?select=kullanici_id,mesaj")
+denetle("takım onayları okuyamaz, geri bildirimde yalnızca kendi satırlarını görür", cagir(t1, "GET", "/rest/v1/onay_kayit") == []
+        and len(kendi) == 1 and kendi[0]["kullanici_id"] == T1_ID)
+denetle("listede olmayan ad reddedilir", not LISTE or cagir_yaz(t1, "geri_bildirim", dict(GERI, ad="Listede Olmayan Ad")) == 400)
 denetle("ad boş ya da eksikse reddedilir", cagir_yaz(t1, "geri_bildirim", dict(GERI, ad=" ")) == 400 and cagir_yaz(t1, "geri_bildirim", {"mesaj": "x"}) == 400)
-denetle("jüri geri bildirimi okuyamaz, onayları okur", cagir(juri, "GET", "/rest/v1/geri_bildirim") == [] and len(cagir(juri, "GET", "/rest/v1/onay_kayit?select=id")) >= 2)
-g = cagir(okur, "GET", "/rest/v1/geri_bildirim?ad=eq.RLS%20Test&select=etiket,takim_no,secilen_takim,ad")
-denetle("okuma yetkili hesap okur; etiketi sunucu yazar", g == [{"etiket": "Takım %d" % NO, "takim_no": NO, "secilen_takim": NO, "ad": "RLS Test"}])
+denetle("jüri geri bildirimi okuyamaz, onayları okur", cagir(juri, "GET", GB) == [] and len(cagir(juri, "GET", "/rest/v1/onay_kayit?select=id")) >= 2)
+g = cagir(okur, "GET", GB + "?select=etiket,takim_no,secilen_takim,ad&kullanici_id=eq." + T1_ID)
+denetle("okuma yetkili hesap okur; etiketi sunucu yazar", g == [{"etiket": "Takım %d" % NO, "takim_no": NO, "secilen_takim": NO, "ad": AD}])
 cagir_yaz(okur, "onay_kayit", ONAY)
 OKUR_ONAY = "/rest/v1/onay_kayit?select=id&kullanici_id=eq." + gecici_hesaplar[2]
 denetle("jüri, okuma yetkili hesabın onay satırını ve profilini görmez", cagir(juri, "GET", OKUR_ONAY) == [] and len(cagir(okur, "GET", OKUR_ONAY)) == 1
         and len(cagir(juri, "GET", "/rest/v1/profiller")) == 1)
 denetle("kimse kendine okuma yetkisi veremez", all(cagir(x, "PATCH", "/rest/v1/profiller?kullanici_id=not.is.null", {"geri_okur": True}) in (401, 403) for x in (t1, juri)))
-denetle("kayıtlar değiştirilemez ve silinemez", all(cagir(x, y, "/rest/v1/%s?id=gt.0" % z, v) in (401, 403)
-        for x in (t1, juri, okur) for y, v in (("PATCH", {"zaman": "2000-01-01"}), ("DELETE", None)) for z in ("onay_kayit", "geri_bildirim")))
+denetle("onay kayıtları değiştirilemez ve silinemez", all(cagir(x, y, "/rest/v1/onay_kayit?id=gt.0", v) in (401, 403)
+        for x in (t1, juri, okur) for y, v in (("PATCH", {"zaman": "2000-01-01"}), ("DELETE", None))))
+# Geri bildirim: gönderen kendi mesajını düzenler ve siler; zaman, hesap ve etiket değişmez; başkası dokunamaz.
+T1_GB = GB + "?kullanici_id=eq." + T1_ID
+denetle("geri bildirimin zamanı, hesabı ve etiketi değiştirilemez", all(cagir(t1, "PATCH", T1_GB, v) in (401, 403)
+        for v in ({"zaman": "2000-01-01"}, {"kullanici_id": gecici_hesaplar[1]}, {"etiket": "Takım 1"}, {"takim_no": 1})))
+for x in (juri, okur):
+    cagir(x, "PATCH", T1_GB, {"mesaj": "baskasi"})
+    cagir(x, "DELETE", T1_GB)
+denetle("başka hesap geri bildirimi düzenleyemez ve silemez", [r["mesaj"] for r in cagir(okur, "GET", T1_GB + "&select=mesaj")] == ["rls-test"])
+d = cagir(t1, "PATCH", T1_GB, {"mesaj": "rls-test duzenlendi"})
+denetle("gönderen kendi mesajını düzenler; düzenleme zamanı yazılır", isinstance(d, list) and len(d) == 1
+        and d[0]["mesaj"] == "rls-test duzenlendi" and d[0]["duzenlendi"])
+denetle("düzenlemede de ad listede olmalı", not LISTE or cagir(t1, "PATCH", T1_GB, {"ad": "Listede Olmayan Ad"}) == 400)
+denetle("gönderen kendi mesajını siler", cagir(t1, "DELETE", T1_GB) == [] or cagir(t1, "GET", T1_GB) == [])
+denetle("silinen mesaj okuma yetkili hesapta da yok", cagir(okur, "GET", T1_GB + "&select=id") == [])
 denetle("girişsiz onay ve geri bildirim yazamaz", cagir_yaz(ANON, "onay_kayit", ONAY) in (401, 403) and cagir_yaz(ANON, "geri_bildirim", GERI) in (401, 403))
-denetle("günlük sınır: aynı hesap 30 mesajdan sonra reddedilir", [cagir_yaz(t1, "geri_bildirim", dict(GERI, mesaj="rls-test %d" % i)) for i in range(30)] == [0] * 29 + [400])
+n = len(cagir(t1, "GET", GB + "?select=id"))
+denetle("günlük sınır: aynı hesap 30 mesajdan sonra reddedilir",
+        [cagir_yaz(t1, "geri_bildirim", dict(GERI, mesaj="rls-test %d" % i)) for i in range(31 - n)] == [0] * (30 - n) + [400])
 
 # Geçici dosya ve geçici özel kova: politika yalnızca sayfa-01..12 için geçerli olmalı.
 kova2, JPG = "rls-test-%s" % secrets.token_hex(4), {"Content-Type": "image/jpeg"}
