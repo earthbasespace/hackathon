@@ -5,11 +5,11 @@
   "kit_notu": "Kit Faz 5'ten sonra tekrar güncellendi: yeni karar kartları (zaman, görev, astronot, arazi, menü, kaynaklar), her faza serbest kart. Faz 0-5 videoları önceki kartları gösterir; eksikler her fazın altında ek video, kararlar tek 'Güncelleme videosu'nda. Çelişkide bu kit geçerlidir.",
   "serbest_kart": "Serbest kart: Bu fazda kartlarda sunulmayan, değiştirmek istediğin bir şey var mı? (yoksa 'yok' yaz)",
   "oryantasyon": {
-    "video": "",
+    "video": "https://youtu.be/caPbQU80HHY",
     "not": "Siteyi ve süreci tanı."
   },
   "guncelleme_videosu": {
-    "url": "",
+    "url": "https://youtu.be/caPbQU80HHY",
     "bolumler": [
       {
         "faz": 0,
@@ -749,7 +749,7 @@
       "ek_video": [
         {
           "baslik": "Faz 3 · Ek: eksik yapılar",
-          "url": "",
+          "url": "https://youtu.be/_Hkg7PjsOH8",
           "not": ""
         }
       ]
@@ -784,7 +784,12 @@
         "Seçilen olaylar ön uyarıyla geliyor.",
         "Seçilen sürede zorunlu 24 yapı sığıyor."
       ],
-      "video": "",
+      "video": [
+        {
+          "url": "https://youtu.be/66S2j2TJ6uo",
+          "baslik": "Faz 4 · Çekirdek"
+        }
+      ],
       "dosyalar": [],
       "faz_sonu": {
         "baslik": "Faz bitti, şimdi ne yapacaksın?",
@@ -839,7 +844,12 @@
       "bitti_sayilir": [
         "Açıklama olmadan yeni biri durumu okuyabiliyor."
       ],
-      "video": "",
+      "video": [
+        {
+          "url": "https://youtu.be/EnYtJOw5bAk",
+          "baslik": "Faz 5 · Arayüz"
+        }
+      ],
       "dosyalar": [],
       "faz_sonu": {
         "baslik": "Faz bitti, şimdi ne yapacaksın?",

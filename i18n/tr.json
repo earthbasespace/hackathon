@@ -550,6 +550,7 @@
   "yol.video-yakinda": "Video yakında.",
   "yol.gv.baslik": "Güncelleme videosu",
   "yol.gv.metin": "Kit Faz 5'ten sonra güncellendi. Eksik kısımlar her fazın altında ek video olarak durur; yoksa o fazda ek video yoktur. Daha önce vermediğin kararlar tek Güncelleme videosundadır; bölümleri fazlara ayrılmıştır. Bir fazı bitirince o fazın bölümüne dön; gerek duymayabilirsin.",
+  "yol.gv.zaman-yok": "zaman damgası yakında",
   "yol.ory.kod": "Faz 0'dan önce",
   "yol.ory.baslik": "Oryantasyon",
   "yol.ory.metin": "Siteyi ve süreci tanı.",

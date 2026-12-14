@@ -532,6 +532,7 @@
   "yol.video-yakinda": "Video coming soon.",
   "yol.gv.baslik": "Update video",
   "yol.gv.metin": "The kit was updated after Phase 5. Missing parts are extra videos under each phase; if there is none, that phase has no extra video. Decisions you have not made yet are in a single Update video, split into sections by phase. When you finish a phase, go back to its section; you may not need to.",
+  "yol.gv.zaman-yok": "timestamp coming soon",
   "yol.ory.kod": "Before Phase 0",
   "yol.ory.baslik": "Orientation",
   "yol.ory.metin": "Get to know the site and the process.",

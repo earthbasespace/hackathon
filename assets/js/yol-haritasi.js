@@ -379,7 +379,7 @@
       '<ol class="gv-bolumler">' + (gv.bolumler || []).map(function (b) {
         var f = fazBul(b.faz);
         return '<li><span class="kod">FAZ ' + Y.esc(b.faz) + '</span> ' + (f ? '<span lang="tr">' + Y.fmt(f.ad) + '</span>' : '') +
-          ' <span class="gv-zaman">' + Y.esc(b.zaman || '–') + '</span></li>';
+          ' <span class="gv-zaman">' + Y.esc(b.zaman || t('yol.gv.zaman-yok', 'zaman damgası yakında')) + '</span></li>';
       }).join('') + '</ol></section>';
     var baglar = [['gorev.html', t('nav.brief', 'Brief')], ['gorev.html#rehber', t('nav.rehber', 'Yönerge')],
       ['takim-rolleri.html', t('nav.takim-rolleri', 'Takım rolleri')], ['teslim.html', t('yol.ory.teslim', 'Teslim nerede')]];
