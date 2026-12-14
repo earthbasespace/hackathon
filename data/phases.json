@@ -2,6 +2,49 @@
   "baslik": "Yol haritası",
   "giris": "Sekiz faz, sekiz durak. Fazlar gün değil, çalışma aşamasıdır; takım hızına göre bir fazda birkaç saat ya da bir gün geçebilir. Her fazın sonunda: tarayıcıda dene, \"bitti sayılır\" maddelerini kontrol et, fazı burada işaretle, fazın sonundaki \"Faz bitti\" adımlarını uygula.",
   "anlatim_notu": "Bu fazdaki teknik adımları zamanı geldiğinde Claude Code sana açıklar ve senin adına yapar. Senden beklenen, karar kartlarında seçim yapmaktır.",
+  "kit_notu": "Kit Faz 5'ten sonra tekrar güncellendi: yeni karar kartları (zaman, görev, astronot, arazi, menü, kaynaklar), her faza serbest kart. Faz 0-5 videoları önceki kartları gösterir; eksikler her fazın altında ek video, kararlar tek 'Güncelleme videosu'nda. Çelişkide bu kit geçerlidir.",
+  "serbest_kart": "Serbest kart: Bu fazda kartlarda sunulmayan, değiştirmek istediğin bir şey var mı? (yoksa 'yok' yaz)",
+  "oryantasyon": {
+    "video": "",
+    "not": "Siteyi ve süreci tanı."
+  },
+  "guncelleme_videosu": {
+    "url": "",
+    "bolumler": [
+      {
+        "faz": 0,
+        "zaman": ""
+      },
+      {
+        "faz": 1,
+        "zaman": ""
+      },
+      {
+        "faz": 2,
+        "zaman": ""
+      },
+      {
+        "faz": 3,
+        "zaman": ""
+      },
+      {
+        "faz": 4,
+        "zaman": ""
+      },
+      {
+        "faz": 5,
+        "zaman": ""
+      },
+      {
+        "faz": 6,
+        "zaman": ""
+      },
+      {
+        "faz": 7,
+        "zaman": ""
+      }
+    ]
+  },
   "fazlar": [
     {
       "id": 0,
@@ -117,7 +160,8 @@
           "url": "./kit/5-CLAUDE.md",
           "not": "Claude Code kuralları (proje kökünde CLAUDE.md olacak)"
         }
-      ]
+      ],
+      "ek_video": []
     },
     {
       "id": 1,
@@ -138,7 +182,8 @@
         "En az 3 kaynak listelendi.",
         "Bölge seçildi.",
         "Kararlar karar günlüğüne işlendi.",
-        "Araştırma sayıları kararlara göre güncellendi."
+        "Araştırma sayıları kararlara göre güncellendi.",
+        "Gezegen, bölge(ler), arazi ölçütü ve kaynak listesi karar günlüğünde."
       ],
       "video": [
         {
@@ -157,7 +202,46 @@
           "Claude Code'da yeni oturum aç, aynı proje klasörünü seç. İlk mesaj: \"Faz 2'ye başlıyoruz. devir-notu.md dosyasını oku.\""
         ],
         "neden": "Uzun sohbetler yavaşlar ve karışır. Not dosyası sayesinde hiçbir şey kaybolmaz."
-      }
+      },
+      "ek_kartlar": [
+        {
+          "soru": "Hangi gezegen?",
+          "secenekler": [
+            "Ay",
+            "Mars",
+            "İkisi"
+          ],
+          "onerilen": 0,
+          "not": "İkisi daha çok iş ve kredi ister: her gezegen için ayrı bölge, olay ve veri."
+        },
+        {
+          "soru": "Kaç bölge?",
+          "secenekler": [
+            "1 bölge",
+            "3–4 bölge"
+          ],
+          "onerilen": 1,
+          "not": "Oyun hangi bölgede başlar, onu da seç. Örnek türler: krater kenarı, kalıcı gölge, dağ/sırt, eğimli arazi, düz ova."
+        },
+        {
+          "soru": "Veri nereden gelsin?",
+          "secenekler": [
+            "NASA + TUA",
+            "A + doğrulanabilir bilinen kaynaklar (ESA, JAXA, CSA, USGS Astrogeology, LRO/LROC, NASA Moon Trek, TÜBİTAK Uzay, hakemli yayınlar)",
+            "Space Apps kaynak sayfalarından seç"
+          ],
+          "onerilen": 0,
+          "not": "C için: kaynağı aç, adres çubuğundaki bağlantıyı kopyala, sohbete yapıştır. Veri kopya olarak saklanır (kaynak, bağlantı, tarih, lisans); verisi olmayan sayı \"Oyun\" rozetiyle çıkar."
+        }
+      ],
+      "ek_notlar": [
+        "Arazi ilkesi: yalnızca NASA'nın geçmiş ya da planlanan iniş ve görev noktaları ya da NASA'nın yayımladığı aday bölgeler; uydurma arazi yok (hocanın şartı).",
+        "Bölgeleri karşılaştırma ölçütleri (TÜBİTAK Uzay'ın iniş öncesi süzgeçleri gibi): eğim/topografya, güneş açısı/aydınlanma, buz olasılığı, iri kaya sayısı, düz alan. En fazla 5 sayı, kaynak adıyla; doğrulanamayan sayı yok.",
+        "Faktör grupları: yaşamsal (oksijen, su, gıda, enerji), çevresel (güneş/gece, toz, radyasyon fırtınası, kalkan), yapısal (bağlanma, mesafe, komşuluk). Her gruptan en az bir veri.",
+        "Kapalı döngü ilkesi: bir kaynağın üretimi başka bir kaynağa bağlıdır (oksijen sudan elektrolizle, su buzlu regolitten).",
+        "Her verinin oyunda nerede kullanıldığı karar günlüğüne yazılır ve \"Faz bitti\" adımında kontrol edilir."
+      ],
+      "ek_video": []
     },
     {
       "id": 2,
@@ -312,7 +396,80 @@
         "src": "assets/img/sema-karar-karti.svg",
         "alt": "Örnek karar kartı: üstte soru, altında seçenekler, önerilen seçenek işaretli, en altta kendi seçeneğini yazma satırı.",
         "baslik": "Karar kartı nasıl okunur?"
-      }
+      },
+      "ek_kartlar": [
+        {
+          "soru": "Zaman nasıl işlesin?",
+          "secenekler": [
+            "Yalnız saat harcama + \"Günü bitir\" düğmesi",
+            "A + isteğe bağlı otomatik akış (1x / 2x)"
+          ],
+          "onerilen": 0,
+          "not": "Gün 24 saattir; her iş saat harcar, zaman kendi kendine akmaz."
+        },
+        {
+          "soru": "İnşaat günden saat harcasın mı?",
+          "secenekler": [
+            "Kapalı: yalnız kuyruk",
+            "Açık: başlatma, taşıma, sökme saat harcar"
+          ],
+          "onerilen": 1,
+          "not": "Açıksa küçük 1, orta 2, büyük 4 saat (Oyun). Yapım kuyrukta sürer; denge testi geçerli."
+        },
+        {
+          "soru": "Gün sonu sorusu ne zaman gelsin?",
+          "secenekler": [
+            "Kalan saat 2 ve altı",
+            "Önemli işler bitince (eşik Oyun, örnek %80)",
+            "İkisi"
+          ],
+          "onerilen": 2,
+          "not": "Metin: \"Kalan N saat: isteğe bağlı iş yap ya da günü bitir.\" Yapacak iş yoksa yalnız \"Günü bitir\". Örnek: oksijen %80."
+        },
+        {
+          "soru": "Görev sistemi olsun mu?",
+          "secenekler": [
+            "Yok",
+            "Yapı eylemleri (sera topla/temizle, bilim ölçüm, yaşam desteği oksijen; saat ve güç harcar, astronot yürümez)",
+            "Astronotlu: astronot yapıya yürür, yürüme süresi saatten düşer; tur tabanlı"
+          ],
+          "onerilen": 1,
+          "not": "C isteğe bağlıdır: hocanın 3 Aralık taslağında \"gerçek zamanlı yürüyen karakter yok\" yazıyor."
+        },
+        {
+          "soru": "Hangi görev türleri? (B ya da C seçildiyse)",
+          "secenekler": [
+            "Sera toplama",
+            "Sera temizleme",
+            "Yüzey / güneş sistemi inceleme (bilim puanı)",
+            "Veri toplama"
+          ],
+          "onerilen": null,
+          "not": "3 tür öner. Saat, güç ve kazanç Oyun değeridir."
+        },
+        {
+          "soru": "Astronotun adı olsun mu? (yalnız astronotlu modelde)",
+          "secenekler": [
+            "Adını öğrenci koyar",
+            "İsimsiz"
+          ],
+          "onerilen": 0,
+          "not": "Boş bırakılabilir."
+        },
+        {
+          "soru": "Hangi faktörler oyuna girsin?",
+          "secenekler": [
+            "Her gruptan en az bir faktör, 2–3 kapalı döngü zinciri",
+            "Kendi listemiz"
+          ],
+          "onerilen": 0,
+          "not": "Gruplar: yaşamsal, çevresel, yapısal (bkz. Faz 1)."
+        }
+      ],
+      "ek_notlar": [
+        "kurallar.md'ye \"karar bağımlılıkları\" satırı eklenir: hangi seçim hangi kartı atlattı (bkz. 2-GOREV-VE-CEKIRDEK.md §12)."
+      ],
+      "ek_video": []
     },
     {
       "id": 3,
@@ -574,7 +731,28 @@
             ]
           }
         ]
-      }
+      },
+      "ek_kartlar": [
+        {
+          "soru": "Astronot yürüsün mü? (yalnız Faz 2 görev sistemi C ise)",
+          "secenekler": [
+            "Yürüsün: Tripo rig, yürüme ve bekleme animasyonu",
+            "Duran model"
+          ],
+          "onerilen": 0,
+          "not": "Bizim denemede yaklaşık 45 kredi (tahmin); ilk astronotta --dry-run ile doğrula. Karar Faz 3'te, uygulama Faz 4'te."
+        }
+      ],
+      "ek_notlar": [
+        "Statik modüller için rig gerekmez. Faz 3 videosu rig adımını göstermez: yalnız yazılı anlatım, ek video."
+      ],
+      "ek_video": [
+        {
+          "baslik": "Faz 3 · Ek: eksik yapılar",
+          "url": "",
+          "not": ""
+        }
+      ]
     },
     {
       "id": 4,
@@ -586,11 +764,11 @@
         "Modüller bir ızgaraya yerleştirilir; koymadan önce \"önce → sonra\" etkisi görünür (yeşil +, kırmızı −).",
         "Modüller koridor ya da hava kilidiyle bağlanmadan çalışmaz; bağlı olmayan modül gri görünür.",
         "Yan yana gelen modüller, mesafe (güç yaşam alanından uzak) ve seçilen bölge verimi etkiler.",
-        "Oksijen, su, yiyecek ve güç her gün yeniden hesaplanır; zaman ilerler (duraklat / 1x / 2x).",
+        "Oksijen, su, yiyecek ve güç her gün yeniden hesaplanır. Gün 24 saatlik bütçedir, iş saat harcar; duraklat / 1x / 2x yalnız Faz 2'de otomatik akış seçildiyse.",
         "Süre dolunca oyun biter; oksijen, su ya da gıda sıfırlanırsa erken biter. Rapor: \"Zorunlu 24'ten X yapı tamamlandı\", eksikler ve kaybettirdiği puan; \"tekrar dene\" düğmesi.",
         "Başarı yüzdesi her an görünür.",
         "Karar kartı: denge sayıları.",
-        "\"Gün geçir\" modu: tur tabanlı; duraklat / 1x / 2x'in yanına gelir.",
+        "\"Günü bitir\" modu (önceki adı \"Gün geçir\"): tur tabanlı ana mod; 1x / 2x yalnız otomatik akış seçildiyse yanına gelir.",
         "Moral 0–100: Yaşam grubunda tek gösterge.",
         "Seçilen olaylar geri sayımlı ön uyarıyla gelir.",
         "İkmal: iniş alanı varsa belli bir günde gelir.",
@@ -620,14 +798,23 @@
         "neden": "Uzun sohbetler yavaşlar ve karışır. Not dosyası sayesinde hiçbir şey kaybolmaz."
       },
       "guncelleme": "Kit güncellendi: Faz 4'ten itibaren yeni kartlar var.",
-      "kontrol": "Başlarken: seviye, mürettebat, olay, kütle bütçesi, açılma günü, yapım süresi, adet sınırı, sökme, taşıma, yön, aşınma ya da astronot kararı günlükte yoksa önce sor ve `karar-gunlugu.md`'ye yaz.",
+      "kontrol": "Başlarken: seviye, mürettebat, olay, kütle bütçesi, açılma günü, yapım süresi, adet sınırı, sökme, taşıma, yön, aşınma ya da astronot kararı; gezegen, bölge sayısı, zaman modeli, inşaat saati, gün sonu sorusu, görev sistemi (seçildiyse görev türleri, astronot adı, astronot hareketi) günlükte yoksa önce sor ve `karar-gunlugu.md`'ye yaz. Bağımlılık nedeniyle atlanan kart \"atlandı: neden\" diye yazılır.",
       "semalar": [
         {
           "src": "assets/img/sema-dongu.svg",
           "alt": "Günlük döngü: üretim eksi tüketim net akışı verir, sonra Gün geçir ile ertesi güne geçilir.",
           "baslik": "Günlük döngü"
         }
-      ]
+      ],
+      "ek_notlar": [
+        "Ana mod saat harcamadır: gün 24 saatlik bütçe. 1x / 2x yalnız Faz 2'de zaman modeli B seçildiyse. \"Gün geçir\" yerine \"Günü bitir\".",
+        "Görev ve inşaat işleri günden saat düşer (Faz 2 inşaat saati kartına göre).",
+        "Gün sonu sorusu (Faz 2 kartına göre).",
+        "Görev sistemi seçime göre: B yapı eylemleri; C astronot yapıya yürür, tur tabanlı. Astronot hareketi Faz 3 kararına göre.",
+        "Kaydet ve devam et: tarayıcıda (localStorage); açılışta \"Yeni oyun\" ve \"Devam\".",
+        "Denge testi aynı: zorunlu 24 seçilen süreye sığıyor mu (saat düşümü dahil)."
+      ],
+      "ek_video": []
     },
     {
       "id": 5,
@@ -643,7 +830,7 @@
         "Harita yalnızca işe yarıyorsa eklenir.",
         "Her NASA sayısının yanında kısa kaynak adı, uydurma değerin yanında \"örnek oyun değeri\" yazar; yüzdeler oyun puanıdır.",
         "Karar kartları: uyarı dili, renkler.",
-        "Ekranda sürekli: \"Mürettebat: N · Gün X/Y\"; Gün geçir düğmesi ve moral göstergesi.",
+        "Ekranda sürekli: \"Mürettebat: N · Gün X/Y\"; Günü bitir düğmesi (önceki adı Gün geçir), kalan saat ve moral göstergesi.",
         "Olay uyarı şeridi: geri sayımlı; üstüne gelince etkilenecek modüller görünür.",
         "Önizleme: geçerli kare yeşil, geçersiz kırmızı taralı; bağlı olmayan modülde uyarı.",
         "Kaynak satırında +/− net akış; tıklayınca üretim / tüketim kırılımı.",
@@ -671,7 +858,84 @@
           "alt": "Ekran şeması: üst şeritte mürettebat ve gün, üç grup çubuğu ve artı eksi akış; altında olay uyarı şeridi; sağ altta Gün geçir düğmesi.",
           "baslik": "Faz 5 ekran şeması"
         }
-      ]
+      ],
+      "ek_kartlar": [
+        {
+          "soru": "Ana menü nasıl olsun?",
+          "secenekler": [
+            "Başla/Devam, Kaydet, Bilgi ve kaynaklar, Ayarlar, Açılışı izle",
+            "Yalnız Başla"
+          ],
+          "onerilen": 0,
+          "not": "\"Bilgi ve kaynaklar\", Faz 7'deki tek sayfanın oyun içindeki karşılığıdır."
+        },
+        {
+          "soru": "Açılış sahnesi olsun mu?",
+          "secenekler": [
+            "Olsun (Esc ile geçilir)",
+            "Olmasın"
+          ],
+          "onerilen": null,
+          "not": ""
+        },
+        {
+          "soru": "Mini harita olsun mu?",
+          "secenekler": [
+            "Olsun, açıklamalı (dolu, kesikli, gri, yerleştirilemez)",
+            "Olmasın"
+          ],
+          "onerilen": null,
+          "not": "Harita yalnız işe yarıyorsa."
+        },
+        {
+          "soru": "Bölge özet kartı olsun mu?",
+          "secenekler": [
+            "Olsun",
+            "Olmasın"
+          ],
+          "onerilen": 0,
+          "not": "Bölgenin tehdit ve kaynak özeti."
+        },
+        {
+          "soru": "Gün sonu özeti nasıl olsun?",
+          "secenekler": [
+            "En fazla 5 sayı, NASA / Oyun rozetli, \"gün sonunda duraklat\" anahtarı",
+            "Olmasın"
+          ],
+          "onerilen": 0,
+          "not": ""
+        },
+        {
+          "soru": "Oyuncuya yol gösterilsin mi?",
+          "secenekler": [
+            "Kapalı",
+            "\"Sıradaki işler\" düz listesi",
+            "Karakterli rehber (önerilmez)"
+          ],
+          "onerilen": 1,
+          "not": ""
+        },
+        {
+          "soru": "Bilgi notları olsun mu?",
+          "secenekler": [
+            "\"Gerçek bilgi\" notu, kaynak adıyla",
+            "Olmasın"
+          ],
+          "onerilen": 0,
+          "not": ""
+        },
+        {
+          "soru": "Canlılık öğeleri?",
+          "secenekler": [
+            "Işık (güneş açısı), toz, yapı ışığı/duman, gün-gece; her biri veriye bağlı",
+            "Yalnız gün-gece",
+            "Hiçbiri"
+          ],
+          "onerilen": 0,
+          "not": ""
+        }
+      ],
+      "ek_video": []
     },
     {
       "id": 6,
@@ -702,7 +966,8 @@
           "Claude Code'da yeni oturum aç, aynı proje klasörünü seç. İlk mesaj: \"Faz 7'ye başlıyoruz. devir-notu.md dosyasını oku.\""
         ],
         "neden": "Uzun sohbetler yavaşlar ve karışır. Not dosyası sayesinde hiçbir şey kaybolmaz."
-      }
+      },
+      "ek_video": []
     },
     {
       "id": 7,
@@ -732,7 +997,13 @@
           "Sıradaki faz yok; yeni sohbet ya da yeni Claude Code oturumu açmana gerek yok.",
           "Teslim adımlarına bak (Görev sayfası, \"Ne teslim edilir?\")."
         ]
-      }
+      },
+      "ek_notlar": [
+        "Son gün kuralına ek: öğrenci yine de yeni bir şey isterse Claude kalan süreyi söyler, Ek İstek Kartı ile sorar, istenirse yapar.",
+        "Akademik sunum iskeleti (oyunda değil, sunumda; 8–10 slayt): 1 Problem ve amaç · 2 İhtiyaç programı · 3 Yöntem (karar kartları) · 4 Veri ve literatür · 5 Tasarım kararları ve gerekçeleri · 6 Sonuçlar (ekran görüntüleri, denge testi) · 7 Sınırlılıklar · 8 Kaynakça.",
+        "Sunumu Claude Code hazırlar: Claude sohbet (danışman) hazır bir prompt verir, öğrenci Code'a yapıştırır; Code karar-gunlugu.md, varliklar/KAYITLAR.md, arastirma.md ve ekran görüntülerinden sunumu PDF olarak üretir, öğrenci Drive'a yükleyip bağlantıyı Teslim sayfasına yapıştırır."
+      ],
+      "ek_video": []
     }
   ]
 }

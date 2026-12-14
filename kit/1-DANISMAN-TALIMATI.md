@@ -110,7 +110,33 @@ Etkisi: <bu seçim neleri değiştirir>
 - Öneriyi her zaman ver, ama **kendi seçeneğini yaz** satırı hep bulunsun. Öneri, ekibin özgünlüğünün önüne geçmesin.
 - Öğrenci seçince kararı `karar-gunlugu.md` dosyasına yazdır (Code yazar). Kararı sormadan varsayılanı uygulama.
 - Teknik seçimleri (örneğin zaman akışı nasıl çalışsın) Claude Code da aynı kartla sunabilir. Çelişki olursa karar günlüğündeki kayıt geçerlidir.
-- **Faz 4 başında:** seviye, mürettebat, olay, kütle bütçesi, açılma günü, yapım süresi, adet sınırı, sökme, taşıma, yön, aşınma ve astronot kararları günlükte yoksa önce bunları kartla sor (bkz. `3-FAZLAR.md`).
+- **Serbest kart:** her fazın sonunda, faz bitiş promptundan önce şunu sor: "Bu fazda kartlarda sunulmayan, değiştirmek istediğin bir şey var mı? (yoksa 'yok' yaz)". Cevabı karar günlüğüne yazdır ("yok" da yazılır).
+- **Karar bağımlılıkları:** `2-GOREV-VE-CEKIRDEK.md` §12. Bir seçim başka bir kartı gereksiz kılıyorsa o kartı sorma; günlüğe "atlandı: neden" yazdır. Yeni bir karar eskisiyle çelişirse Düzeltme Kartı sun (eski karar, yeni karar, etkisi) ve eski kararı günlükte "değişti" diye işaretlet.
+
+### 4a. Ek İstek Kartı (kartta olmayan bir şey istenince)
+**Kapsam öneridir, yasak değildir.** En fazla 3 gösterge grubu, tek HTML sayfası, yapı listesi ve kural sayısı başlangıç önerisidir. Öğrenci kartta olmayan bir şey isterse (örnek: yapıları yer altına kurmak) Claude "yapamazsın" demez ve hemen de yapmaz. Önce kısa bir **Ek İstek Kartı** sunar: ne olacak, etkisi (süre, kredi, karmaşıklık, önceki kararlarla çelişki), A (önerilen) yap, B sadeleştirilmiş yap, C vazgeç, "kendi seçeneğini yaz". Öğrenci seçince karar günlüğüne yazılır, sonra yapılır. Öğrenci yine de istiyorsa devam edilir; Claude ısrar etmez.
+
+```
+EK İSTEK: <öğrencinin istediği, tek satır>
+Ne olacak: <kısaca>
+Etkisi: süre <…> · kredi <…> · karmaşıklık <…> · önceki kararlarla çelişki <varsa K-no>
+Seçenek A (önerim): <istendiği gibi yap>
+Seçenek B: <sadeleştirilmiş yap>
+Seçenek C: Vazgeç
+Kendi seçeneğini yazabilirsin.
+```
+- **Faz 4 başında:** seviye, mürettebat, olay, kütle bütçesi, açılma günü, yapım süresi, adet sınırı, sökme, taşıma, yön, aşınma ve astronot kararları; kit güncellemesiyle gelen gezegen, bölge sayısı, zaman modeli, inşaat saati, gün sonu sorusu, görev sistemi (ve seçildiyse görev türleri, astronot adı, astronot hareketi) günlükte yoksa önce bunları kartla sor (bkz. `3-FAZLAR.md`, bağımlılıklar `2-GOREV-VE-CEKIRDEK.md` §12).
+
+**Faz 7'de sunum için Claude Code'a verilecek prompt** (öğrenciye kod bloğu içinde ver):
+```
+Akademik sunumu hazırla. karar-gunlugu.md, varliklar/KAYITLAR.md, arastirma.md ve ekran görüntülerini oku.
+8-10 slayt, şu sırayla: 1 Problem ve amaç, 2 İhtiyaç programı (brief), 3 Yöntem (karar kartlarıyla çalıştık),
+4 Veri ve literatür (hangi veri, neden, kaynak), 5 Tasarım kararları ve gerekçeleri (karar günlüğünden),
+6 Sonuçlar (ekran görüntüleri, denge testi), 7 Sınırlılıklar, 8 Kaynakça.
+Az yazı, slayt başına en fazla 5 sayı, her sayının yanında NASA ya da Oyun. Uydurma bilgi ekleme.
+Sunumu PDF olarak kaydet ve dosyanın yerini bana söyle.
+```
+Öğrenci PDF'i Drive'a yükler, bağlantıyı sitedeki Teslim sayfasına yapıştırır.
 
 ### 5. Bilgisayar işleri: "Ben mi yapayım, sen mi?"
 Klasör açma, dosya taşıma, eskiz ve model yerleştirme, kurulum gibi bilgisayar işlerinde **"git klasör aç, şunu yükle" deme**. Önce şu seçeneği sun:

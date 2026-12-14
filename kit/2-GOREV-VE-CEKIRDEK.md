@@ -5,6 +5,8 @@
 
 ## 1. Görev
 
+**Yarışma:** EarthBase Hackathon: Milli Ay Üssü App Tasarımı Yarışması.
+
 Bir uzay habitatı simülasyonu tasarlayıp **tarayıcıda çalışan 3D bir uygulama** olarak yapıyorsunuz.
 
 **Kitle:** lisans ve lisansüstü öğrenciler. Ürün bir çocuk oyunu değil;
@@ -126,6 +128,7 @@ Hepsi **Oyun** değeridir; takım Faz 2'de karar kartıyla değiştirir.
 
 - **Bir tur = 1 gün = 24 saat.** Kısa inşaatlar aynı gün içinde sırayla bitebilir.
 - **Tur tabanlı inşaat:** yapı inşaat kuyruğuna girer, süre dolunca çalışır. İnşaat sırasında yer kaplar, çalışmaz.
+- **Gün bütçesi (kit güncellemesi):** oyuncunun günü 24 saattir; işler (ve Faz 2'de inşaat saati açık seçildiyse inşaat başlatma, taşıma, sökme) bu bütçeden saat düşer. Yapım süreleri kuyruk süresidir; zorunlu 24'ün seçilen sürede sığması (denge testi) aynen geçerlidir. Ayrıntı: `3-FAZLAR.md` Faz 2 ek kartları.
 - **İnşaat kapasitesi:** aynı anda en fazla 2 inşaat. Üst seviyede ekskavatör ve dozer **her biri** kapasiteyi +1 artırır; ikisi birlikte en çok +2, yani toplam 4 inşaat (araçlar yine duran modeldir).
 - **Süre seçimi (10 ya da 14 gün) bir zorluk ayarıdır:** 10 gün zor, 14 gün rahat. İki sürede de zorunlu 24 yapı sığabilmeli; Faz 4 denge testinde kontrol edilir. (Zorunlu 24'ün toplam yapım süresi yaklaşık 18 inşaat-günüdür; 2 inşaatla 10 günde yaklaşık 9. günde biter.)
 - **Adet sınırı:** koridor ve yol sınırsız (bedeli alan ve kütle). İniş alanı 1, merkez yapı 1, revir 1; reaktör, su rafinerisi, radyasyon sığınağı, bilim istasyonu 1–2. Diğerlerini mürettebat sayısı ve kütle bütçesi sınırlar.
@@ -166,7 +169,7 @@ Hedef: sürenin sonunda %80. Oyun puanıdır. Bu **örnektir**, takım değişti
   Her göstergede bar + sayı + ± akış. Sürekli görünür: "Mürettebat: N · Gün X/Y".
 - Kaynak **%20'nin altına** inince göstergesi kırmızı yanıp söner; sorunlu modülün üstünde ikon belirir.
 - **Yerleştirme önizlemesi:** modülü koymadan önce "önce → sonra" etkisi görünür (yeşil +, kırmızı −).
-- **Zaman kontrolü:** duraklat / 1x / 2x; yanında "Gün geçir" düğmesi. Olay seçildiyse geri sayımlı uyarı şeridi.
+- **Zaman kontrolü:** gün 24 saatlik bütçedir; her iş saat harcar, zaman kendi kendine akmaz. Her zaman "Günü bitir" düğmesi. Duraklat / 1x / 2x yalnızca Faz 2'de otomatik akış (zaman modeli B) seçildiyse. Olay seçildiyse geri sayımlı uyarı şeridi.
 - **Az yazı, az sayı:** bir kartta en fazla 5 sayı, etiket 1–3 sözcük, her sayının yanında "NASA" ya da "Oyun" rozeti. Ekranı yazıya boğma.
 - **Oyun bitince** kısa bir rapor (zorunlu 24'ten kaçı tamamlandı, eksikler ve kaybettirdiği puan; erken bittiyse ne bitti, neden) ve "tekrar dene" düğmesi.
 - Harita ya işe yarar ya da yoktur. Mümkünse gerçek bir Ay ya da Mars bölgesi kullanılır.
@@ -176,6 +179,15 @@ Hedef: sürenin sonunda %80. Oyun puanıdır. Bu **örnektir**, takım değişti
 | Faz | Karar | Başlangıç önerisi |
 |---|---|---|
 | 1 | Bölge ve kısa hikâye | 1 bölge seç; Mars ovası ya da Ay kutbu |
+| 1 | Gezegen (ek kart) | Ay (yarışma adı Milli Ay Üssü) |
+| 1 | Bölge sayısı ve başlangıç bölgesi (ek kart) | 3–4 bölge; arazi NASA iniş/aday noktalarından |
+| 1 | Veri kaynağı (ek kart) | NASA + Türkiye Uzay Ajansı |
+| 2 | Zaman modeli (ek kart) | Yalnız saat harcama + "Günü bitir" |
+| 2 | İnşaat saati (ek kart) | Açık: başlatma, taşıma, sökme günden saat düşer |
+| 2 | Gün sonu sorusu (ek kart) | Kalan saat 2 ve altı ya da önemli işler bitince |
+| 2 | Görev sistemi; görev türleri; astronot adı (ek kart) | Yapı eylemleri; 3 görev türü; ad öğrenciden |
+| 2 | Faktör kuralları (ek kart) | Her gruptan en az bir faktör; 2–3 kapalı döngü zinciri |
+| 3 | Astronot hareketi (ek kart, yalnız görev sistemi C) | Kararı Faz 3'te, uygulaması Faz 4'te |
 | 2 | **Seviye** | Zorunlu 24 (üst 35 isteğe bağlı, ek puan) |
 | 2 | **Simülasyon süresi (zorluk)** | **10 gün** (zor) ya da 14 gün (rahat). İki sürede de zorunlu 24 sığmalı |
 | 2 | Mürettebat · olaylar · kütle bütçesi (isteğe bağlı) | 4 kişi · güneş patlaması · kütle bütçesi kapalı |
@@ -190,11 +202,13 @@ Hedef: sürenin sonunda %80. Oyun puanıdır. Bu **örnektir**, takım değişti
 | 3 | Yapı görselleri ve stil | Her modül için ayrı görsel (Flow / Gemini ya da kendi eskizi) |
 | 3 | Tripo ile üretim | Seçilen seviyedeki yapıların hepsi; akademik seviyeye uygun detay |
 | 3 | Astronot modelleri | Mürettebat sayısı kadar, her biri ayrı model |
-| 4 | Başta: eksik kart kontrolü | Seviye, mürettebat, olay, kütle, açılma, süre, sınır, yön, aşınma, astronot günlükte yoksa sor |
+| 4 | Başta: eksik kart kontrolü | Seviye, mürettebat, olay, kütle, açılma, süre, sınır, yön, aşınma, astronot; gezegen, bölge sayısı, zaman modeli, inşaat saati, gün sonu sorusu, görev sistemi (seçildiyse görev türü, astronot adı, astronot hareketi) günlükte yoksa sor; atlananı "atlandı: neden" diye yaz |
 | 4 | Denge sayıları | Ekip test eder; seçilen sürede zorunlu 24 sığıyor mu bakar |
 | 5 | Göstergeler ve uyarı biçimi | 3 grup: Yaşam, Enerji, Görev |
+| 5 | Ana menü, açılış sahnesi, mini harita, gün sonu özeti, yönlendirme (ek kart) | Menü: Başla/Devam, Kaydet, Bilgi ve kaynaklar, Ayarlar; "Sıradaki işler" listesi |
 | 6 | Neyin sadeleşeceği | Test notlarına göre |
 | 7 | Sunumda öne çıkacak kısım | Ekip seçer |
+| 1–7 | Serbest kart (her fazın sonunda) | "Değiştirmek istediğin bir şey var mı?" |
 
 ## 8. Bu hafta yapılmayacaklar
 
@@ -202,7 +216,7 @@ Yükseltme seviyeleri, personel ve vardiya ataması, kargo roketi paketleme oyun
 (bütün araçlar yalnızca duran 3D modeldir; dozer ve ekskavatör yalnızca inşaat kapasitesini artırır),
 onarım mini oyunu, elektrik ve boru için ayrı ağlar (tek bağlantı ağı yeterli),
 Unity ve Blender.
-Kit kapsamı 7 Aralık 2026'da sabitlendi; yeni özellik eklenmez, yalnızca hata düzeltilir.
+Bu liste öneridir. **Kapsam öneridir, yasak değildir.** En fazla 3 gösterge grubu, tek HTML sayfası, yapı listesi ve kural sayısı başlangıç önerisidir. Öğrenci kartta olmayan bir şey isterse (örnek: yapıları yer altına kurmak) Claude "yapamazsın" demez ve hemen de yapmaz. Önce kısa bir **Ek İstek Kartı** sunar: ne olacak, etkisi (süre, kredi, karmaşıklık, önceki kararlarla çelişki), A (önerilen) yap, B sadeleştirilmiş yap, C vazgeç, "kendi seçeneğini yaz". Öğrenci seçince karar günlüğüne yazılır, sonra yapılır. Öğrenci yine de istiyorsa devam edilir; Claude ısrar etmez. Görev sistemi C (astronotun yapıya yürümesi) vardiya ataması değildir; isteğe bağlı karttır.
 
 ## 9. Teslim (taslak; resmî biçim teyit bekliyor)
 
@@ -219,6 +233,38 @@ Başlıklar: bilimsel doğruluk (veriyi doğru kullanma), mimari ve mekânsal ku
 
 ## 11. Takvim
 
-15 Aralık 2026 başlangıç. Bir hafta sonra (22 Aralık 2026, teyit bekliyor) ilk saat eleştiri, ardından 3 saatlik revizyon, son saat tekrar eleştiri; sıralama açıklanmaz. Final jüri Ocak 2027 (tarih teyit bekliyor).
+Sitedeki Takvim sayfasıyla aynıdır (saatler Türkiye saati).
+
+| Tarih | Saat | Etkinlik |
+|---|---|---|
+| 8 Aralık 2026 | 13.30–15.20 | Tanıtım semineri (Gazi Üniversitesi Mimarlık Bölümü, Maltepe) |
+| 11 Aralık 2026 | 09.00 | App platformunun erişime açılması |
+| 15 Aralık 2026 | 09.00–15.20 | Takım çalışmaları (yüz yüze ve/veya çevrim içi)* |
+| 22 Aralık 2026 | 09.00–15.20 | Takım çalışmaları (yüz yüze ve/veya çevrim içi)* |
+| 26 Aralık 2026 | 07.00 | Projelerin son teslim saati |
+| 26 Aralık 2026 | 10.00–18.00 | Kolokyum (TMMOB Mimarlar Odası Ankara Şubesi, Kızılay) |
+
+\* Takımlar, 15 ve 22 Aralık'taki planlı çalışma oturumlarına ek olarak, üyelerinin uygun olduğu gün ve saatlerde yüz yüze veya çevrim içi bir araya gelerek projelerini geliştirebilir.
+
+## 12. Karar bağımlılıkları
+
+Bir seçim bazı kartları gereksiz kılar. Atlanan kart sorulmaz; karar günlüğüne **"atlandı: neden"** yazılır.
+Yeni bir karar eskisiyle çelişirse Claude bir **Düzeltme Kartı** sunar (eski karar, yeni karar, etkisi) ve eski karar günlükte **"değişti"** diye işaretlenir.
+
+| Seçim | Sonuç | Atlanan kartlar |
+|---|---|---|
+| Gezegen: Ay | Ay bölgeleri ve Ay verisi; uzun gece olayı sorulur | Toz fırtınası olayı isteğe bağlı (Ay'da zayıf) |
+| Gezegen: Mars | Mars bölgeleri ve Mars verisi; toz fırtınası olayı sorulur | Uzun gece olayı |
+| Gezegen: İkisi | Oyun başında gezegen seçilir; her gezegen için ayrı bölge, olay ve veri (iş ve kredi artar) | Yok |
+| Görev sistemi A (yalnız inşa) | Yapı eylemi ve astronot görevi yok | Görev türleri, astronot adı, astronot hareketi |
+| Görev sistemi B (yapı eylemleri) | Yapıya tıklanır, eylem saat ve güç harcar; astronot modeli duran kalır | Astronot hareketi (model duran) |
+| Görev sistemi C (astronotlu) | Astronot yapıya yürür, yürüme süresi saatten düşer; tur tabanlı | Yok (görev türleri, astronot adı, astronot hareketi sorulur) |
+| Zaman modeli A (yalnız saat harcama) | "Günü bitir" düğmesi; zaman kendiliğinden akmaz | 1x / 2x hız ayarı |
+| Zaman modeli B (A + otomatik akış) | Oyuncu iş yapmıyorsa saat 1x / 2x akar | Yok |
+| İnşaat saati A (kapalı) | İnşaat yalnız kuyrukta; günün saatinden düşmez | Başlatma, taşıma, sökme saat değerleri |
+| İnşaat saati B (açık) | Başlatma, taşıma, sökme günden saat düşer; denge testi saat düşümüyle yapılır | Yok |
+| Ana menü B (yalnız Başla) / açılış sahnesi yok | Bilgi ve kaynaklar ekranı oyunda olmaz | Menü alt kartları; Bilgi ve kaynaklar yine Faz 7'deki tek sayfada |
+| Mini harita: olmasın | Harita göstergesi yok | Harita açıklaması (dolu, kesikli, gri, yerleştirilemez) |
+| Yönlendirme A (kapalı) | "Sıradaki işler" listesi yok | Yönlendirme metinleri |
 
 © 2026 Said Bilal Darıyemez · Tüm hakları saklıdır

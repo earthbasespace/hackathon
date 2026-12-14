@@ -72,10 +72,21 @@ kullanıcıdan "Python kur, Git kur" gibi şeyler isteme. Python **gerekmez**.
 11. **Kredi koruması (Tripo):** üretimden önce `--dry-run` ile tahmin al, günlükteki kredi sınırını aşma, toplu üretimden önce bir model dene.
 
 ## Kapsam sınırı
-Her istekte bu sınırı koru: **en fazla 3 gösterge grubu (Yaşam, Enerji, Görev), tek HTML sayfası
-(`index.html`), kurallar `kit/2-GOREV-VE-CEKIRDEK.md`'deki kadar.** Fazlası istenirse önce karar kartı sun.
-**Kit kapsamı 7 Aralık 2026'da sabitlendi; yeni özellik eklenmez, yalnızca hata düzeltilir.**
-**Faz 4 başında:** seviye, mürettebat, olay, kütle, açılma günü, yapım süresi, adet sınırı, sökme, taşıma, yön, yapı tamamlama ağırlığı, aşınma, astronot kararı günlükte yoksa önce sor, sonra `karar-gunlugu.md`'ye yaz.
+Başlangıç önerisi: **en fazla 3 gösterge grubu (Yaşam, Enerji, Görev), tek HTML sayfası
+(`index.html`), kurallar `kit/2-GOREV-VE-CEKIRDEK.md`'deki kadar.**
+**Kapsam öneridir, yasak değildir.** En fazla 3 gösterge grubu, tek HTML sayfası, yapı listesi ve kural sayısı başlangıç önerisidir. Öğrenci kartta olmayan bir şey isterse (örnek: yapıları yer altına kurmak) Claude "yapamazsın" demez ve hemen de yapmaz. Önce kısa bir **Ek İstek Kartı** sunar: ne olacak, etkisi (süre, kredi, karmaşıklık, önceki kararlarla çelişki), A (önerilen) yap, B sadeleştirilmiş yap, C vazgeç, "kendi seçeneğini yaz". Öğrenci seçince karar günlüğüne yazılır, sonra yapılır. Öğrenci yine de istiyorsa devam edilir; Claude ısrar etmez.
+Ek İstek Kartı şablonu:
+```
+EK İSTEK: <öğrencinin istediği, tek satır>
+Ne olacak: <kısaca>
+Etkisi: süre <…> · kredi <…> · karmaşıklık <…> · önceki kararlarla çelişki <varsa K-no>
+Seçenek A (önerim): <istendiği gibi yap>
+Seçenek B: <sadeleştirilmiş yap>
+Seçenek C: Vazgeç
+Kendi seçeneğini yazabilirsin.
+```
+**Karar bağımlılıkları:** `kit/2-GOREV-VE-CEKIRDEK.md` §12. Bir seçim başka kartı gereksiz kılıyorsa o kartı sorma, günlüğe "atlandı: neden" yaz. Yeni karar eskisiyle çelişirse **Düzeltme Kartı** sun ve eski kararı günlükte "değişti" diye işaretle.
+**Faz 4 başında:** seviye, mürettebat, olay, kütle, açılma günü, yapım süresi, adet sınırı, sökme, taşıma, yön, yapı tamamlama ağırlığı, aşınma, astronot kararı; kit güncellemesiyle gelen gezegen, bölge sayısı, zaman modeli, inşaat saati, gün sonu sorusu, görev sistemi (ve seçildiyse görev türleri, astronot adı, astronot hareketi) günlükte yoksa önce sor (atlanan kart için "atlandı: neden" yaz), sonra `karar-gunlugu.md`'ye yaz.
 **Ekranda az yazı:** kartta en fazla 5 sayı, etiket 1–3 sözcük, her sayının yanında "NASA" ya da "Oyun" rozeti.
 
 ## Yapı modelleri (Faz 3)
@@ -123,11 +134,12 @@ Aynı oturumda sıradaki faza geçme. Tek devir notu `devir-notu.md`'dir ve onu 
 GitHub Pages. Kullanıcı `gh auth login` ile giriş yaptıysa depoyu sen oluştur ve yayınla; yapmadıysa girişi nasıl yapacağını anlat. Push ve yayın için her seferinde onay iste.
 
 ## Son gün
-- **Yeni özellik yok.** Yalnızca cila ve anlatı. Yeni özellik istenirse hatırlat ve karar kartı sun.
+- **Yeni özellik yok.** Yalnızca cila ve anlatı. Öğrenci yine de isterse Claude kalan süreyi söyler, Ek İstek Kartı ile sorar, istenirse yapar.
 - **Yedek demo:** internet olmadan çalışan sürüm; veriler gömülü (`src/data/` kopyaları), dış istek yok.
 - **60 saniyelik ekran kaydı** hazırlanır (canlı demo bozulursa diye).
 - **Tek sayfa:** "Hangi veriyi neden kullandık" (veri, kaynak adı, oyunda neye dönüştüğü).
 - Sunumda simülasyon **canlı** oynanır.
+- **Sunum (PDF):** Claude sohbet hazır bir prompt verir; sen `karar-gunlugu.md`, `varliklar/KAYITLAR.md`, `arastirma.md` ve ekran görüntülerinden akademik sunum iskeletine (bkz. `kit/3-FAZLAR.md` Faz 7) göre 8–10 slaytlık sunumu PDF olarak üretirsin.
 
 ## Öğrenilen dersler
 > Her oturumda oku, yeni bir ders çıkarsa buraya ekle.

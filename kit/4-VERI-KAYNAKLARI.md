@@ -73,6 +73,19 @@ Kaynak: TÜBİTAK UZAY sunumu, https://www.youtube.com/watch?v=pBWFY5Sm9AA
 | **Building the Moon Base** (PDF) | Ay üssünün nasıl kurulacağı | Fazlar ve yerleşim sırası | https://www.nasa.gov/wp-content/uploads/2026/03/building-the-moon-base.pdf |
 | **CSA** (Kanada Uzay Ajansı) | Kanada Uzay Ajansı'nın açık veri ve içerikleri | Ek içerik | https://www.asc-csa.gc.ca |
 
+## Ek kaynaklar (kit güncellemesi)
+
+NASA ve Türkiye Uzay Ajansı (TUA) dışında, doğrulanabilir ve herkesçe bilinen kaynaklar da kullanılabilir:
+ESA, JAXA, CSA, USGS Astrogeology, LRO/LROC, NASA Moon Trek, TÜBİTAK Uzay, hakemli yayınlar ve NASA Space Apps
+challenge sayfalarının kaynakları.
+
+- **Kural:** kaynak adı ve bağlantısı yazılır; veri kopya olarak alınır (`source`, `url`, `fetchedAt`, `license`).
+  Doğrulanamayan sayı **Oyun** rozetiyle çıkar ya da hiç gösterilmez (altın kural 10).
+- **Kendi kaynağını ekle:** kaynağı aç, adres çubuğundaki bağlantıyı kopyala, Claude sohbetine ya da Claude Code'a
+  yapıştır. Claude Code veriyi kopya olarak alır ve kaynağını yazar.
+- Claude veriyi görmezden gelmez: her verinin oyunda nerede kullanıldığı karar günlüğüne yazılır, "Faz bitti" adımında doğrulanır.
+- Yukarıdaki "Kullanılacak NASA sayıları" tablosu değişmez; ek kaynaktan gelen sayı ayrı satırda, kaynak adıyla yazılır.
+
 ## Esin kaynağı
 - **NASA Moonbase Alpha**: NASA'nın Ay üssü oyunu, nasıl bir oyun olabileceğini görmek için. https://robotics.nasa.gov/moonbase-alpha-nasa-video-game/
 

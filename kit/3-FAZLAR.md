@@ -10,6 +10,8 @@
 > **Kit güncellendi:** Faz 2'de yapı listesi seviyeli (zorunlu 24 / üst 35); yeni kartlar: açılma günü,
 > yapım süresi, adet sınırı, sökme, taşıma, yön, aşınma. Faz 0 maliyeti kapsama göre 20–50 dolar.
 > Faz 0–2 videoları eski listeyi gösterir; çelişkide bu kit geçerlidir.
+>
+> **Not:** Kit Faz 5'ten sonra tekrar güncellendi: yeni karar kartları (zaman, görev, astronot, arazi, menü, kaynaklar), her faza serbest kart. Faz 0-5 videoları önceki kartları gösterir; eksikler her fazın altında ek video, kararlar tek 'Güncelleme videosu'nda. Çelişkide bu kit geçerlidir.
 
 Tripo komutları sürüme göre değişebilir. Kaynak: Tripo CLI resmî belgesi
 (https://developers.tripo3d.com/en/docs/cli.md). Kitteki komutla resmî belge ya da
@@ -41,7 +43,17 @@ Tripo komutları sürüme göre değişebilir. Kaynak: Tripo CLI resmî belgesi
 **Amaç:** Görevi ve veriyi anlamak.
 **Yapılacaklar:** Görevi oku. `4-VERI-KAYNAKLARI.md`'den en az 3 kaynak seç, her biri için "oyunda neye dönüşür" notu yaz.
 **Karar kartları:** Bölge (Ay kutbu / Mars ovası / diğer), kısa hikâye, kaynak seçimi.
-**Bitti sayılır:** 1 sayfalık araştırma özeti yazıldı (Code `kit/` dışında `arastirma.md`'ye yazar) · en az 3 kaynak listelendi · bölge seçildi · karar günlüğüne işlendi.
+**Ek kartlar (kit güncellemesi):**
+- **Hangi gezegen?** A Ay (önerilen) / B Mars / C İkisi. İkisi daha çok iş ve kredi ister: her gezegen için ayrı bölge, olay ve veri.
+- **Kaç bölge?** A 1 bölge / B 3–4 bölge (önerilen). Oyun hangi bölgede başlar, onu da seç. Örnek türler: krater kenarı, kalıcı gölge, dağ/sırt, eğimli arazi, düz ova.
+- **Veri nereden gelsin?** A NASA + TUA (önerilen) / B A + doğrulanabilir bilinen kaynaklar (ESA, JAXA, CSA, USGS Astrogeology, LRO/LROC, NASA Moon Trek, TÜBİTAK Uzay, hakemli yayınlar) / C Space Apps kaynak sayfalarından seç. C için: kaynağı aç, adres çubuğundaki bağlantıyı kopyala, sohbete yapıştır. Veri kopya olarak saklanır (kaynak, bağlantı, tarih, lisans); verisi olmayan sayı "Oyun" rozetiyle çıkar.
+- Arazi ilkesi: yalnızca NASA'nın geçmiş ya da planlanan iniş ve görev noktaları ya da NASA'nın yayımladığı aday bölgeler; uydurma arazi yok (hocanın şartı).
+- Bölgeleri karşılaştırma ölçütleri (TÜBİTAK Uzay'ın iniş öncesi süzgeçleri gibi): eğim/topografya, güneş açısı/aydınlanma, buz olasılığı, iri kaya sayısı, düz alan. En fazla 5 sayı, kaynak adıyla; doğrulanamayan sayı yok.
+- Faktör grupları: yaşamsal (oksijen, su, gıda, enerji), çevresel (güneş/gece, toz, radyasyon fırtınası, kalkan), yapısal (bağlanma, mesafe, komşuluk). Her gruptan en az bir veri.
+- Kapalı döngü ilkesi: bir kaynağın üretimi başka bir kaynağa bağlıdır (oksijen sudan elektrolizle, su buzlu regolitten).
+- Her verinin oyunda nerede kullanıldığı karar günlüğüne yazılır ve "Faz bitti" adımında kontrol edilir.
+**Serbest kart:** Bu fazda kartlarda sunulmayan, değiştirmek istediğin bir şey var mı? (yoksa 'yok' yaz)
+**Bitti sayılır:** 1 sayfalık araştırma özeti yazıldı (Code `kit/` dışında `arastirma.md`'ye yazar) · en az 3 kaynak listelendi · bölge seçildi · karar günlüğüne işlendi · gezegen, bölge(ler), arazi ölçütü ve kaynak listesi karar günlüğünde.
 
 > **Faz bitti, şimdi ne yapacaksın?**
 > (Bu adımları Claude sohbetin de sana söyleyecek. Söylemezse bu listeyi kendin uygula.)
@@ -70,6 +82,16 @@ Tripo komutları sürüme göre değişebilir. Kaynak: Tripo CLI resmî belgesi
   Güneş patlaması radyasyon getirir (korumalı modülde az etki); toz fırtınası güç üretimini düşürür; her olaydan önce geri sayımlı ön uyarı.
 - **Kütle bütçesi:** kapalı (önerilen) / açık, hazır değerlerle / açık, kendi değerlerimizle. Açıksa her modülün ağırlığı ve toplam sınırı olur.
 **Moral kuralı:** uyku / özel alan, egzersiz ve hijyen modülleri varsa moral her gün artar, yoksa düşer. Moral düşünce modüllerin verimi düşer.
+**Ek kartlar (kit güncellemesi):**
+- **Zaman nasıl işlesin?** A Yalnız saat harcama + "Günü bitir" düğmesi (önerilen) / B A + isteğe bağlı otomatik akış (1x / 2x). Gün 24 saattir; her iş saat harcar, zaman kendi kendine akmaz.
+- **İnşaat günden saat harcasın mı?** A Kapalı: yalnız kuyruk / B Açık: başlatma, taşıma, sökme saat harcar (önerilen). Açıksa küçük 1, orta 2, büyük 4 saat (Oyun). Yapım kuyrukta sürer; denge testi geçerli.
+- **Gün sonu sorusu ne zaman gelsin?** A Kalan saat 2 ve altı / B Önemli işler bitince (eşik Oyun, örnek %80) / C İkisi (önerilen). Metin: "Kalan N saat: isteğe bağlı iş yap ya da günü bitir." Yapacak iş yoksa yalnız "Günü bitir". Örnek: oksijen %80.
+- **Görev sistemi olsun mu?** A Yok / B Yapı eylemleri (sera topla/temizle, bilim ölçüm, yaşam desteği oksijen; saat ve güç harcar, astronot yürümez) (önerilen) / C Astronotlu: astronot yapıya yürür, yürüme süresi saatten düşer; tur tabanlı. C isteğe bağlıdır: hocanın 3 Aralık taslağında "gerçek zamanlı yürüyen karakter yok" yazıyor.
+- **Hangi görev türleri? (B ya da C seçildiyse)** A Sera toplama / B Sera temizleme / C Yüzey / güneş sistemi inceleme (bilim puanı) / D Veri toplama. 3 tür öner. Saat, güç ve kazanç Oyun değeridir.
+- **Astronotun adı olsun mu? (yalnız astronotlu modelde)** A Adını öğrenci koyar (önerilen) / B İsimsiz. Boş bırakılabilir.
+- **Hangi faktörler oyuna girsin?** A Her gruptan en az bir faktör, 2–3 kapalı döngü zinciri (önerilen) / B Kendi listemiz. Gruplar: yaşamsal, çevresel, yapısal (bkz. Faz 1).
+- kurallar.md'ye "karar bağımlılıkları" satırı eklenir: hangi seçim hangi kartı atlattı (bkz. 2-GOREV-VE-CEKIRDEK.md §12).
+**Serbest kart:** Bu fazda kartlarda sunulmayan, değiştirmek istediğin bir şey var mı? (yoksa 'yok' yaz)
 **Bitti sayılır:** Kural tablosu (`kurallar.md`) ve ekran taslağı hazır · takım onayladı · kararlar günlükte.
 
 > **Faz bitti, şimdi ne yapacaksın?**
@@ -333,6 +355,10 @@ Tek bir iletişim anteni, izometrik görünüm, kafes direk, mat beyaz-gri metal
 **Karar kartları:** seviye (zorunlu 24 / üst 35) · detay (standart / akademik, önerilen akademik) · stil (gerçekçi / stilize) · ek modeller (isteğe bağlı).
 **Astronotlar:** mürettebat sayısı kadar, her biri ayrı model; diğer modellerle birlikte Tripo ile üretilir.
 **Not:** Statik modüller için rig ve animasyon gerekmez. Tripo yürünebilir iç mekân üretmez; iç mekân plan ve alan mantığıyla kodda çözülür.
+**Ek kartlar (kit güncellemesi):**
+- **Astronot yürüsün mü? (yalnız Faz 2 görev sistemi C ise)** A Yürüsün: Tripo rig, yürüme ve bekleme animasyonu (önerilen) / B Duran model. Bizim denemede yaklaşık 45 kredi (tahmin); ilk astronotta --dry-run ile doğrula. Karar Faz 3'te, uygulama Faz 4'te.
+- Statik modüller için rig gerekmez. Faz 3 videosu rig adımını göstermez: yalnız yazılı anlatım, ek video.
+**Serbest kart:** Bu fazda kartlarda sunulmayan, değiştirmek istediğin bir şey var mı? (yoksa 'yok' yaz)
 **Bitti sayılır:** Zorunlu 24 yapı (üst seviyede 35) GLB olarak üretildi ve three.js sahnesinde görünüyor · mürettebat modelleri üretildi · kayıt dosyası dolu · harcanan kredi not edildi.
 
 > **Faz bitti, şimdi ne yapacaksın?**
@@ -346,10 +372,10 @@ Tek bir iletişim anteni, izometrik görünüm, kafes direk, mat beyaz-gri metal
 
 ## Faz 4 · Çekirdek
 **Amaç:** Simülasyon mantığı.
-**Başlarken (kontrol):** Seviye, mürettebat, olay, kütle bütçesi, açılma günü, yapım süresi, adet sınırı, sökme, taşıma, yön, aşınma ya da astronot kararı günlükte yoksa önce sor, `karar-gunlugu.md`'ye yaz. Astronot modeli eksikse o an üretilir.
-**Yapılacaklar:** Modül yerleştirme (ızgara, yeşil/kırmızı önizleme, "önce → sonra" etkisi) · koridor / hava kilidiyle bağlanma kontrolü · komşuluk, mesafe ve bölge çarpanları · günlük kaynak dengesi · zaman ilerlemesi (duraklat / 1x / 2x) · başarı yüzdesi · başarısızlıkta kısa rapor ve "tekrar dene".
+**Başlarken (kontrol):** Seviye, mürettebat, olay, kütle bütçesi, açılma günü, yapım süresi, adet sınırı, sökme, taşıma, yön, aşınma ya da astronot kararı; gezegen, bölge sayısı, zaman modeli, inşaat saati, gün sonu sorusu, görev sistemi (seçildiyse görev türleri, astronot adı, astronot hareketi) günlükte yoksa önce sor, `karar-gunlugu.md`'ye yaz. Bağımlılık nedeniyle atlanan kart "atlandı: neden" diye yazılır (bkz. `2-GOREV-VE-CEKIRDEK.md` §12). Astronot modeli eksikse o an üretilir.
+**Yapılacaklar:** Modül yerleştirme (ızgara, yeşil/kırmızı önizleme, "önce → sonra" etkisi) · koridor / hava kilidiyle bağlanma kontrolü · komşuluk, mesafe ve bölge çarpanları · günlük kaynak dengesi · zaman ilerlemesi (gün 24 saatlik bütçe, iş saat harcar; duraklat / 1x / 2x yalnız Faz 2 zaman modeli B'de) · başarı yüzdesi · başarısızlıkta kısa rapor ve "tekrar dene".
 **Ek (yeni kartlara göre):**
-- "Gün geçir" modu: tur tabanlı; duraklat / 1x / 2x'in yerine değil, yanına gelir.
+- "Günü bitir" modu (önceki adı "Gün geçir"): tur tabanlı ana moddur; 1x / 2x yalnız Faz 2'de otomatik akış seçildiyse yanına gelir.
 - Moral 0–100: Yaşam grubunda tek gösterge (3 grup sınırı aynı kalır).
 - Seçilen olaylar geri sayımlı ön uyarıyla gelir; etkilenecek modüller önceden bilinir.
 - İkmal: iniş alanı varsa belli bir günde ikmal gelir.
@@ -359,6 +385,14 @@ Tek bir iletişim anteni, izometrik görünüm, kafes direk, mat beyaz-gri metal
 - **Denge testi:** seçilen süre (10 ya da 14 gün) içinde zorunlu 24 yapının hepsi açılıp kurulabiliyor mu?
 - **Oyun sonu:** süre dolunca ya da oksijen, su, gıda sıfırlanınca biter; rapor: "Zorunlu 24'ten X yapı tamamlandı", eksikler ve kaybettirdiği puan.
 **Karar kartları:** denge sayıları.
+**Ek kartlar (kit güncellemesi):**
+- Ana mod saat harcamadır: gün 24 saatlik bütçe. 1x / 2x yalnız Faz 2'de zaman modeli B seçildiyse. "Gün geçir" yerine "Günü bitir".
+- Görev ve inşaat işleri günden saat düşer (Faz 2 inşaat saati kartına göre).
+- Gün sonu sorusu (Faz 2 kartına göre).
+- Görev sistemi seçime göre: B yapı eylemleri; C astronot yapıya yürür, tur tabanlı. Astronot hareketi Faz 3 kararına göre.
+- Kaydet ve devam et: tarayıcıda (localStorage); açılışta "Yeni oyun" ve "Devam".
+- Denge testi aynı: zorunlu 24 seçilen süreye sığıyor mu (saat düşümü dahil).
+**Serbest kart:** Bu fazda kartlarda sunulmayan, değiştirmek istediğin bir şey var mı? (yoksa 'yok' yaz)
 **Bitti sayılır:** Yerleşim değişince sayılar değişiyor · bağlantısız yapı gri ve çalışmıyor · seçilen sürede kazanma/kaybetme durumu var · seçilen olaylar ön uyarıyla geliyor · seçilen sürede zorunlu 24 yapı sığıyor.
 
 > **Faz bitti, şimdi ne yapacaksın?**
@@ -374,12 +408,22 @@ Tek bir iletişim anteni, izometrik görünüm, kafes direk, mat beyaz-gri metal
 **Amaç:** Tek ekranda okunabilir gösterge paneli.
 **Yapılacaklar:** En fazla 3 gösterge grubu (Yaşam, Enerji, Görev), her göstergede bar + sayı + ± · kaynak %20 altına inince kırmızı yanıp sönme · modül üstünde verim yüzdesi ve uyarı ikonu · başarı yüzdesi sürekli görünür · harita yalnızca işe yarıyorsa · kütüphane/bilgi bölümünde kaynaklı bilgi.
 **Ek (yeni kartlara göre):**
-- Ekranda sürekli: "Mürettebat: N · Gün X/Y"; "Gün geçir" düğmesi ve moral göstergesi.
+- Ekranda sürekli: "Mürettebat: N · Gün X/Y"; "Günü bitir" düğmesi (önceki adı "Gün geçir"), kalan saat ve moral göstergesi.
 - Olay uyarı şeridi: geri sayımlı; üstüne gelince etkilenecek modüller listelenir, olayda ekran rengi hafifçe değişir.
 - Yerleştirme önizlemesi: geçerli kare yeşil, geçersiz kırmızı taralı; koridora bağlı olmayan modülde uyarı.
 - Kaynak panelinde her satırda +/− net akış; tıklayınca üretim / tüketim kırılımı.
 - Bölge kartında tehdit ve kaynak için 4 kademeli çubuk. İsteğe bağlı: "Mevcut hedef" kartı.
 **Karar kartları:** gösterge seçimi, uyarı dili, renkler.
+**Ek kartlar (kit güncellemesi):**
+- **Ana menü nasıl olsun?** A Başla/Devam, Kaydet, Bilgi ve kaynaklar, Ayarlar, Açılışı izle (önerilen) / B Yalnız Başla. "Bilgi ve kaynaklar", Faz 7'deki tek sayfanın oyun içindeki karşılığıdır.
+- **Açılış sahnesi olsun mu?** A Olsun (Esc ile geçilir) / B Olmasın.
+- **Mini harita olsun mu?** A Olsun, açıklamalı (dolu, kesikli, gri, yerleştirilemez) / B Olmasın. Harita yalnız işe yarıyorsa.
+- **Bölge özet kartı olsun mu?** A Olsun (önerilen) / B Olmasın. Bölgenin tehdit ve kaynak özeti.
+- **Gün sonu özeti nasıl olsun?** A En fazla 5 sayı, NASA / Oyun rozetli, "gün sonunda duraklat" anahtarı (önerilen) / B Olmasın.
+- **Oyuncuya yol gösterilsin mi?** A Kapalı / B "Sıradaki işler" düz listesi (önerilen) / C Karakterli rehber (önerilmez).
+- **Bilgi notları olsun mu?** A "Gerçek bilgi" notu, kaynak adıyla (önerilen) / B Olmasın.
+- **Canlılık öğeleri?** A Işık (güneş açısı), toz, yapı ışığı/duman, gün-gece; her biri veriye bağlı (önerilen) / B Yalnız gün-gece / C Hiçbiri.
+**Serbest kart:** Bu fazda kartlarda sunulmayan, değiştirmek istediğin bir şey var mı? (yoksa 'yok' yaz)
 **Bitti sayılır:** Açıklama olmadan yeni biri durumu okuyabiliyor.
 
 > **Faz bitti, şimdi ne yapacaksın?**
@@ -394,6 +438,7 @@ Tek bir iletişim anteni, izometrik görünüm, kafes direk, mat beyaz-gri metal
 ## Faz 6 · Test ve cila
 **Amaç:** Hatasız ve anlaşılır uygulama.
 **Yapılacaklar:** Takım dışından 2 kişiye dene · hataları listele · dengeyi ayarla · telefonda ve bilgisayarda dene · donma var mı bak · seçilen olayları tek tek test et.
+**Serbest kart:** Bu fazda kartlarda sunulmayan, değiştirmek istediğin bir şey var mı? (yoksa 'yok' yaz)
 **Bitti sayılır:** Test notları yazıldı, belirlenen hatalar giderildi.
 
 > **Faz bitti, şimdi ne yapacaksın?**
@@ -409,6 +454,11 @@ Tek bir iletişim anteni, izometrik görünüm, kafes direk, mat beyaz-gri metal
 **Amaç:** Paylaşmak.
 **Son gün kuralı:** yeni özellik yok; yalnızca cila ve anlatı.
 **Yapılacaklar:** GitHub Pages'e yayınla (Claude Code `gh` ile yapar; giriş için `gh auth login`) · internet olmadan çalışan yedek demo (veri gömülü) ve 60 saniyelik ekran kaydı · tek sayfa "hangi veriyi neden kullandık" · kısa sunum (canlı oyunla) · karar günlüğünü ve kaynak kayıtlarını ekle.
+**Ek kartlar (kit güncellemesi):**
+- Son gün kuralına ek: öğrenci yine de yeni bir şey isterse Claude kalan süreyi söyler, Ek İstek Kartı ile sorar, istenirse yapar.
+- Akademik sunum iskeleti (oyunda değil, sunumda; 8–10 slayt): 1 Problem ve amaç · 2 İhtiyaç programı · 3 Yöntem (karar kartları) · 4 Veri ve literatür · 5 Tasarım kararları ve gerekçeleri · 6 Sonuçlar (ekran görüntüleri, denge testi) · 7 Sınırlılıklar · 8 Kaynakça.
+- Sunumu Claude Code hazırlar: Claude sohbet (danışman) hazır bir prompt verir, öğrenci Code'a yapıştırır; Code karar-gunlugu.md, varliklar/KAYITLAR.md, arastirma.md ve ekran görüntülerinden sunumu PDF olarak üretir, öğrenci Drive'a yükleyip bağlantıyı Teslim sayfasına yapıştırır.
+**Serbest kart:** Bu fazda kartlarda sunulmayan, değiştirmek istediğin bir şey var mı? (yoksa 'yok' yaz)
 **Bitti sayılır:** Herkesin açabileceği bağlantı çalışıyor · yedek demo ve ekran kaydı hazır · veri sayfası ve sunum hazır.
 
 > **Çalışma bitti, şimdi ne yapacaksın?**
