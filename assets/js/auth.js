@@ -113,13 +113,31 @@
     });
   }
 
+  /* Başlangıç şifresine döndürür: başlangıç şifresi giriş ID'siyle aynıdır (organizatör kararı). Şifre zaten buysa da başarılı sayılır.
+     Sözün değeri yeni şifredir. */
+  function sifreSifirla() {
+    var yeni;
+    return istemci().then(function (c) {
+      return c.auth.getSession().then(function (r) {
+        var o = r.data && r.data.session;
+        if (!o) throw new Error('ag');
+        yeni = String(o.user.email || '').split('@')[0];
+        return c.auth.updateUser({ password: yeni, data: { baslangic_sifresi: true } });
+      });
+    }).then(function (r) {
+      if (r.error && r.error.code !== 'same_password') throw new Error(r.error.code === 'weak_password' ? 'zayif' : 'ag');
+      profilSozu = null;
+      return yeni;
+    });
+  }
+
   function giriseGit(donus) {
     window.location.replace('giris.html' + (donus ? '?donus=' + encodeURIComponent(donus) : ''));
   }
 
   window.Auth = {
     istemci: istemci, oturumVar: oturumVar, giris: giris, cikis: cikis, profil: profil,
-    sifreDegistir: sifreDegistir, giriseGit: giriseGit
+    sifreDegistir: sifreDegistir, sifreSifirla: sifreSifirla, giriseGit: giriseGit
   };
 
   isaretle();

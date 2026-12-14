@@ -18,7 +18,7 @@
   <link rel="icon" href="assets/img/simge-512.png" type="image/png" sizes="512x512">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" sizes="180x180">
   <link rel="preload" href="assets/fonts/saira-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261214-0430">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261214-1852">
   <script>document.documentElement.className = 'js'; try { if (localStorage.getItem('ayussu-oturum')) document.documentElement.className += ' oturum-var'; else location.replace('giris.html?donus=' + encodeURIComponent('panel.html' + location.hash)); } catch (e) { /* yok say */ }</script>
 </head>
 <body data-sayfa="panel" data-katman="ic" data-giris>
@@ -100,16 +100,38 @@
         <a class="dugme dugme-ana" href="teslim.html" data-i18n="nav.teslim">Teslim</a>
         <a class="dugme" href="puant.html" id="puant-bag" hidden data-i18n="puant.baslik">Puanlama</a>
       </p>
+      <section class="kart sifre-durum" id="sifre-durum" hidden aria-labelledby="sd-baslik">
+        <h2 id="sd-baslik" data-i18n="sifre.durum-baslik">Takımın şifresi</h2>
+        <dl class="sifre-dl">
+          <div><dt data-i18n="sifre.guncel">Güncel şifre</dt><dd id="sd-sifre" class="sifre-metin"></dd></div>
+          <div><dt data-i18n="sifre.kim">Kim güncelledi</dt><dd id="sd-kim"></dd></div>
+          <div><dt data-i18n="sifre.nasil">Nasıl</dt><dd id="sd-nasil"></dd></div>
+          <div><dt data-i18n="sifre.ne-zaman">Ne zaman</dt><dd id="sd-zaman"></dd></div>
+        </dl>
+        <p class="alan-not" id="sd-not" hidden data-i18n="sifre.kayit-yok">Şifre bu bölüm eklenmeden önce değiştirildi; bu yüzden güncel şifre ve kimin değiştirdiği burada görünmüyor. Bir sonraki güncellemede dolar.</p>
+      </section>
       <details class="ayrintilar sifre-kutu" id="sifre">
-        <summary data-i18n="sifre.baslik">Şifreni değiştir</summary>
+        <summary id="sifre-ozet" data-i18n="sifre.baslik">Şifreni değiştir</summary>
         <form id="sifre-form" class="form" novalidate>
           <p data-i18n="sifre.not">Yeni şifre hesabı kullanan herkes için geçerli olur; takımınla paylaş. ID değişmez.</p>
-          <label for="sifre-yeni" data-i18n="sifre.yeni">Yeni şifre (en az 8 karakter)</label>
-          <input id="sifre-yeni" type="password" autocomplete="new-password" aria-describedby="sifre-mesaj">
-          <label for="sifre-tekrar" data-i18n="sifre.tekrar">Yeni şifre (tekrar)</label>
-          <input id="sifre-tekrar" type="password" autocomplete="new-password" aria-describedby="sifre-mesaj">
+          <div id="sifre-kim" class="sifre-kim" hidden>
+            <label for="sifre-ad" data-i18n="sifre.kimsin">Önce kim olduğunu seç</label>
+            <select id="sifre-ad"></select>
+            <label for="sifre-adyaz" id="sifre-adyaz-et" hidden data-i18n="sifre.adyaz">Adın ve soyadın</label>
+            <input id="sifre-adyaz" type="text" maxlength="80" autocomplete="name" hidden>
+          </div>
+          <div id="sifre-adim" class="sifre-adim">
+            <label for="sifre-yeni" data-i18n="sifre.yeni">Yeni şifre (en az 8 karakter)</label>
+            <input id="sifre-yeni" type="password" autocomplete="new-password" aria-describedby="sifre-mesaj">
+            <label for="sifre-tekrar" data-i18n="sifre.tekrar">Yeni şifre (tekrar)</label>
+            <input id="sifre-tekrar" type="password" autocomplete="new-password" aria-describedby="sifre-mesaj">
+            <p class="sifre-dugmeler">
+              <button type="submit" class="dugme dugme-kucuk" data-i18n="sifre.kaydet">Şifreyi kaydet</button>
+              <button type="button" class="dugme dugme-kucuk" id="sifre-sifirla" hidden data-i18n="sifre.sifirla">Başlangıç şifresine sıfırla</button>
+            </p>
+            <p class="alan-not" id="sifre-sifirla-not" hidden data-i18n="sifre.sifirla-not">Sıfırlayınca şifre, giriş ID'nizle aynı olur.</p>
+          </div>
           <p class="form-mesaj" id="sifre-mesaj" role="status"></p>
-          <button type="submit" class="dugme dugme-kucuk" data-i18n="sifre.kaydet">Şifreyi kaydet</button>
         </form>
       </details>
     </div>
@@ -121,11 +143,11 @@
       <p data-i18n="alt.metin" data-i18n-html>Bu site <a class="son-kisi" href="https://www.linkedin.com/in/said-bilal-dar%C4%B1yemez/" target="_blank" rel="noopener noreferrer">Said Bilal Darıyemez</a> tarafından hazırlanmıştır. Etkinliğin hakları EarthBase (Kanada) ve Mimar Sait Aynacı'ya aittir; <a class="son-kisi" href="https://www.linkedin.com/in/said-bilal-dar%C4%B1yemez/" target="_blank" rel="noopener noreferrer">Said Bilal Darıyemez</a> konsorsiyum üyesidir. Öğrenci projelerinin hakları sahiplerine aittir; organizatörler projeleri sosyal medya platformlarında sunma hakkını saklı tutar.</p>
     </div>
   </footer>
-  <script src="assets/js/i18n.js?v=20261214-0430"></script>
-  <script src="assets/js/giris-ayar.js?v=20261214-0430"></script>
-  <script src="assets/js/auth.js?v=20261214-0430"></script>
-  <script src="assets/js/main.js?v=20261214-0430"></script>
-  <script src="assets/js/geri-bildirim.js?v=20261214-0430"></script>
-  <script src="assets/js/panel.js?v=20261214-0430"></script>
+  <script src="assets/js/i18n.js?v=20261214-1852"></script>
+  <script src="assets/js/giris-ayar.js?v=20261214-1852"></script>
+  <script src="assets/js/auth.js?v=20261214-1852"></script>
+  <script src="assets/js/main.js?v=20261214-1852"></script>
+  <script src="assets/js/geri-bildirim.js?v=20261214-1852"></script>
+  <script src="assets/js/panel.js?v=20261214-1852"></script>
 </body>
 </html>
