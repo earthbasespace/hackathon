@@ -78,7 +78,7 @@ def cagir_yaz(jeton, tablo, veri):
 r = cagir(t1, "GET", T + "?select=takim_no")
 denetle("takım yalnızca kendi 7 satırını okur", len(r) == 7 and all(x["takim_no"] == NO for x in r))
 denetle("takım 1, takım 2 satırını okuyamaz", cagir(t1, "GET", T + "?takim_no=eq.2") == [])
-denetle("jüri bütün takımları okur", len(cagir(juri, "GET", T + "?select=takim_no")) == 7 * len(TAKIMLAR))
+denetle("jüri bütün takımları okur", len(cagir(juri, "GET", T + "?select=takim_no")) == 7 * (len(TAKIMLAR) + 1))   # + örnek takım 12 (sayfa jüriye göstermez)
 
 if YAZ:
     onceki = istek(ayar, "GET", T + "?takim_no=eq.%d&alan=eq.diger2&select=url,guncelleme" % NO)[0]

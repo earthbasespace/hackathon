@@ -37,6 +37,7 @@
     takim.addEventListener('change', adlar);
     var h = '<option value=""></option>';
     for (var i = 1; i <= adet; i++) h += '<option value="' + i + '"></option>';
+    if (profil.rol === 'takim' && profil.takim_no > adet) h += '<option value="' + profil.takim_no + '"></option>';   // tanıtım takımı
     takim.innerHTML = h + '<option value="juri"></option>';
     takim.value = profil.rol === 'takim' ? String(profil.takim_no) : 'juri';
     /* Düzenleme: form seçilen geri bildirimle dolar, düğme "Kaydet" olur. */

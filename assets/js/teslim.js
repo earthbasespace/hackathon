@@ -156,10 +156,10 @@
     return A.istemci().then(function (c) {
       db = c;
       return Promise.all([S.veri('data/phases.json'), db.from('teslim_baglanti').select('takim_no,alan,url,guncelleme').then(veri),
-        db.from('takim_faz').select('takim_no,faz,guncelleme').then(veri), db.from('takimlar').select('no,ad').then(veri), I.hazir]);
+        db.from('takim_faz').select('takim_no,faz,guncelleme').then(veri), db.from('takimlar').select('no,ad,tanitim').then(veri), I.hazir]);
     }).then(function (r) {
       fazlar = r[0].fazlar; satirlar = r[1]; fazDurum = r[2];
-      r[3].forEach(function (x) { takimAd[x.no] = x.ad; });
+      r[3].forEach(function (x) { if (!x.tanitim) takimAd[x.no] = x.ad; });   // tanıtım takımı jüri listesinde yok
       profil = p;
       ciz();
       ozetAl();
