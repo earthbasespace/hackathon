@@ -715,7 +715,7 @@
               "Üst panel en fazla 3 grup: Yaşam (oksijen, su/yiyecek, moral) · Enerji (güç) · Görev (başarı %, gün, bilim puanı). Her göstergede bar + sayı + ± akış. Sürekli görünür: \"Mürettebat: N · Gün X/Y\".",
               "Kaynak %20'nin altına inince göstergesi kırmızı yanıp söner; sorunlu modülün üstünde ikon belirir.",
               "Yerleştirme önizlemesi: modülü koymadan önce \"önce → sonra\" etkisi görünür (yeşil +, kırmızı −).",
-              "Zaman kontrolü: duraklat / 1x / 2x; yanında \"Gün geçir\" düğmesi. Olay seçildiyse geri sayımlı uyarı şeridi.",
+              "Zaman kontrolü: gün 24 saatlik bütçedir, her iş saat harcar; her zaman \"Günü bitir\" düğmesi (önceki adı \"Gün geçir\"). Duraklat / 1x / 2x yalnız Faz 2'de otomatik akış seçildiyse. Olay seçildiyse geri sayımlı uyarı şeridi.",
               "Oyun bitince kısa rapor: \"Zorunlu 24'ten X yapı tamamlandı\", eksik yapılar ve kaybettirdiği puan; \"tekrar dene\" düğmesi.",
               "Harita ya işe yarar ya da yoktur. Mümkünse gerçek bir Ay ya da Mars bölgesi kullanılır.",
               "Az yazı, az sayı: bir kartta en fazla 5 sayı, etiket 1–3 sözcük, her sayının yanında \"NASA\" ya da \"Oyun\" rozeti."

@@ -10,6 +10,7 @@
   function ciz() {
     document.getElementById('panel-rol').textContent = hata ? t('giris.hata-ag') : !p ? t('genel.yukleniyor')
       : p.rol === 'juri' ? t('panel.juri') : t('takim.ad') + ' ' + p.takim_no;
+    document.getElementById('puant-bag').hidden = !(p && p.rol === 'juri');   // puanlama yalnızca jüriye
     mesaj.textContent = !sonuc ? '' : sonuc === 'tamam' ? t('sifre.tamam') : sonuc === 'kisa' ? t('sifre.kisa') : sonuc === 'farkli' ? t('sifre.farkli')
       : sonuc === 'ayni' ? t('sifre.ayni') : sonuc === 'zayif' ? t('sifre.zayif') : t('giris.hata-ag');
     mesaj.className = 'form-mesaj' + (sonuc === 'tamam' ? ' form-mesaj--tamam' : '');

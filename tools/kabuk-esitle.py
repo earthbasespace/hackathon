@@ -50,7 +50,7 @@ SAYFALAR = {
     "404":                    ("dis", None,            "Sayfa bulunamadı", []),
     "panel":                  ("ic",  None,            "Hesabım", ["panel.js"]),
     "ic":                     ("ic",  None,            "Ana sayfa", ["rehber.js"]),
-    "gorev":                  ("ic",  "gorev",         "Brief", ["ortak.js", "gorev.js"]),
+    "gorev":                  ("ic",  "gorev",         "Brief", ["ortak.js", "gorev.js", "rehber.js", "sss.js"]),
     "kaynaklar":              ("ic",  "kaynaklar",     "Kaynaklar", ["ortak.js", "kaynaklar.js"]),
     "vaka-analizleri":        ("ic",  "kaynaklar",     "Vaka analizleri", []),
     "ic-takimlar":            ("ic",  "ic-takimlar",   "Takımlar", ["takimlar.js"]),
@@ -59,17 +59,21 @@ SAYFALAR = {
     "teslim":                 ("ic",  "teslim",        "Teslim", ["teslim.js"]),
     "degerlendirme":          ("ic",  "degerlendirme", "Değerlendirme", []),
     "takim-rolleri":          ("ic",  "takim-rolleri", "Takım rolleri", []),
-    "yol-haritasi":           ("ic",  "yol-haritasi",  "Fazlar", ["ortak.js", "yol-haritasi.js"]),
+    "yol-haritasi":           ("ic",  "yol-haritasi",  "Fazlar", ["ortak.js", "yol-haritasi.js", "sss.js"]),
     "referanslar":            ("ic",  "referanslar",   "Referanslar", []),
     "referanslar-yazilimlar": ("ic",  "referanslar",   "Yazılımlar", []),
     "referanslar-ajanslar":   ("ic",  "referanslar",   "Uzay ajansları", []),
     "referanslar-vaka":       ("ic",  "referanslar",   "Uzay mimarlığı", []),
     "medya":                  ("ic",  "medya",         "Medya", ["medya.js"]),
+    "sss":                    ("ic",  "sss",           "Sık sorulanlar", ["sss.js"]),
+    "puant":                  ("ic",  None,            "Puanlama", ["puant.js"]),
 }
 # Arama motorlarına kapalı sayfalar.
-NOINDEX = {"giris", "panel", "teslim", "takimlar", "ic-takimlar", "404"}
+NOINDEX = {"giris", "panel", "teslim", "takimlar", "ic-takimlar", "404", "puant"}
 # Oturum isteyen sayfalar: head içindeki betik, içerik çizilmeden giriş ekranına yönlendirir.
 GIRISLI = {"panel", "teslim"}
+# Yalnızca jüri: oturum yoksa ipucu vermeden ana sayfaya gider (rol denetimi puant.js ve veritabanı kurallarında).
+JURI_SAYFA = {"puant"}
 # nihai-sonuc.html artık Brief'e (gorev.html#nihai-sonuc) yönlendiren ayrı, kabuksuz bir sayfadır.
 
 # Herkese açık menü: (hedef, i18n anahtarı, TR etiket)
@@ -92,6 +96,7 @@ MENU_IC = [
     ("yol-haritasi", "nav.yol-haritasi", "Fazlar"),
     ("referanslar", "nav.referanslar", "Referanslar"),
     ("medya", "nav.medya", "Medya"),
+    ("sss", "nav.sss", "Sık sorulanlar"),
     ("teslim", "nav.teslim", "Teslim"),   # mavi düğme
 ]
 # Referanslar'ın alt sayfaları (yalnız o sayfalarda küçük bir şerit)
@@ -256,6 +261,8 @@ def alt():
 def kapi(sid):
     """Gövdeden önce: oturum sınıfı; girişli sayfada oturum yoksa hemen yönlendir."""
     git = (" else location.replace('giris.html?donus=' + encodeURIComponent('%s.html' + location.hash));" % sid) if sid in GIRISLI else ""
+    if sid in JURI_SAYFA:
+        git = " else location.replace('index.html');"
     return ("  <script>document.documentElement.className = 'js'; try { if (localStorage.getItem('ayussu-oturum')) "
             "document.documentElement.className += ' oturum-var';%s } catch (e) { /* yok say */ }</script>\n" % git)
 

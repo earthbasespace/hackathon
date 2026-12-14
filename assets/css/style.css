@@ -982,3 +982,33 @@ html.oturum-var .dugme.oturum-ici { display: inline-flex !important; }
 .medya-oge .dugme { justify-self: start; }
 .son-kisi { color: inherit; text-decoration: underline; text-decoration-color: rgba(95, 227, 255, .45); text-underline-offset: 3px; }
 .son-kisi:hover { color: var(--cyan); }
+/* Sık sorulanlar (Brief, Fazlar, sss.html) */
+.sss-liste { display: grid; gap: .6rem; max-width: 52rem; }
+.sss-oge { border: 1px solid var(--cizgi); border-radius: var(--kose); background: var(--panel-koyu); padding: .7rem 1rem; }
+.sss-oge summary { cursor: pointer; font-weight: 600; }
+.sss-oge p { margin: .6rem 0 0; }
+/* Fazlar: güncelleme videosu ve oryantasyon (ilerlemeye girmez) */
+.yol-kutu { margin: 1.25rem 0; }
+.yol-kutu h2 { margin: .2rem 0 .5rem; }
+.yol-kutu .video-yer { margin: .5rem 0; }
+.gv-bolumler { list-style: none; margin: .75rem 0 0; padding: 0; display: grid; gap: .35rem; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
+.gv-bolumler li { border: 1px solid var(--cizgi); border-radius: 8px; padding: .35rem .6rem; font-size: .9rem; }
+.gv-zaman { float: right; color: var(--ikincil); }
+.oryantasyon { border-style: dashed; }
+.ory-baglar { list-style: none; margin: .75rem 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.ory-baglar a { display: inline-block; border: 1px solid var(--cizgi-guclu); border-radius: 4px; padding: .45rem .8rem; min-height: 44px; box-sizing: border-box; line-height: 1.6; }
+.oryantasyon .ayrintilar summary { cursor: pointer; }
+.serbest-kart { border-style: dashed; }
+.ek-video { margin-top: 1.5rem; }
+/* Takım rolleri: DR / YL / L · K12 */
+.rol-kademe .no-buyuk { display: block; margin-bottom: .5rem; }
+.giris-ortak { max-width: 30rem; margin: 1rem auto 0; text-align: center; }
+/* Jüri puanlama (puant.html): rol doğrulanana kadar içerik görünmez */
+.js body[data-sayfa="puant"]:not(.puant-tamam) main { visibility: hidden; }
+.puant-ust { max-width: 30rem; }
+.puant-ust select { width: 100%; min-height: 46px; padding: .55rem .75rem; border: 1px solid var(--cizgi-guclu); border-radius: 4px; background: #060b12; color: var(--metin); font: inherit; color-scheme: dark; }
+.puant-tablo { min-width: 26rem; }
+.puant-tablo input { width: 4.2rem; min-height: 40px; padding: .3rem .4rem; border: 1px solid var(--cizgi-guclu); border-radius: 4px; background: #060b12; color: var(--metin); font: inherit; text-align: center; color-scheme: dark; }
+.puant-tablo td, .puant-tablo th { text-align: center; }
+.dugme[hidden] { display: none; }
+.sayfa .alt-baslik { margin: 2rem 0 .9rem; }

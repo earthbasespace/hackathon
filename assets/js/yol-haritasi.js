@@ -2,6 +2,8 @@
 (function () {
   'use strict';
   var Y = window.Yuzey;
+  var I = window.I18N;
+  function t(k, yedek) { return I && I.sozluk && Object.prototype.hasOwnProperty.call(I.sozluk, k) ? I.t(k) : yedek; }
   var ANAHTAR = 'yuzey-ilerleme-v1';
   var hedef = document.getElementById('yol-icerik');
 
@@ -90,6 +92,8 @@
     { id: 'dosyalar', ad: 'Ek dosyalar' }
   ];
   var anlatimNotu = '';
+  var serbestKart = '';
+  var veriKok = null;
 
   function liste(ogeler, sinif) {
     return '<ul class="' + sinif + '">' + (ogeler || []).map(function (o) { return '<li>' + Y.fmt(o) + '</li>'; }).join('') + '</ul>';
@@ -134,6 +138,20 @@
       '</div>';
   }
 
+  // Kit güncellemesi: ek kartlar ve notlar, Faz 1–7'de en sonda serbest kart.
+  function ekKartlar(f) {
+    var k = f.ek_kartlar || [], n = f.ek_notlar || [];
+    var serbest = f.id >= 1 && serbestKart
+      ? '<div class="karar-kart serbest-kart"><p class="karar-etiket">' + Y.esc(t('yol.serbest', 'Serbest kart')) + '</p><p class="karar-soru">' +
+        Y.fmt(serbestKart.replace(/^Serbest kart:\s*/, '')) + '</p></div>'
+      : '';
+    if (!k.length && !n.length && !serbest) return '';
+    return '<h3 class="kucuk-baslik">' + Y.esc(t('yol.ek-kartlar', 'Ek kartlar (kit güncellemesi)')) + '</h3>' +
+      (k.length ? '<div class="karar-kartlar">' + k.map(kararKarti).join('') + '</div>' : '') +
+      (n.length ? liste(n, 'liste') : '') +
+      (serbest ? '<div class="karar-kartlar">' + serbest + '</div>' : '');
+  }
+
   // Hazır promptlar: grup başına açılır kutu, her prompt ayrı kutucuk + kopyala düğmesi.
   function promptlar(p) {
     if (!p || !(p.gruplar || []).length) return '';
@@ -173,7 +191,7 @@
         '<h3 class="kucuk-baslik">Amaç</h3><p>' + Y.fmt(f.amac) + '</p>' +
         (f.kontrol ? '<p class="kutu kutu-not">' + Y.fmt(f.kontrol) + '</p>' : '') +
         '<h3 class="kucuk-baslik">Yapılacaklar</h3>' + liste(f.yapilacaklar, 'liste') +
-        kartlar + (f.semalar || []).map(sema).join('') + promptlar(f.promptlar) +
+        kartlar + ekKartlar(f) + (f.semalar || []).map(sema).join('') + promptlar(f.promptlar) +
         '<h3 class="kucuk-baslik">Bitti sayılır</h3>' + liste(f.bitti_sayilir, 'kontrol') +
         fazSonu(f.faz_sonu);
     }
@@ -182,25 +200,41 @@
       var videolar = (Array.isArray(f.video) ? f.video : [f.video])
         .map(function (x) { return typeof x === 'string' ? { url: x } : (x || {}); })
         .filter(function (x) { return Y.guvenliUrl(x.url || ''); });
-      if (!videolar.length) return '<p class="bos">Video yakında.</p>';
-      return videolar.map(function (x) {
-        var v = Y.guvenliUrl(x.url);
-        var yt = youtubeId(v);
-        var bas = x.baslik ? '<h3 class="kucuk-baslik">' + Y.fmt(x.baslik) + '</h3>' : '';
-        if (yt) {
-          return '<div class="video-blok">' + bas +
-            '<div class="video-kap"><iframe src="https://www.youtube-nocookie.com/embed/' + yt + '?rel=0"' +
-            ' title="' + Y.esc(x.baslik || f.ad + ' videosu') + '" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"' +
-            ' allow="encrypted-media; picture-in-picture; fullscreen"></iframe></div>' +
-            '<p class="soluk video-alt">Oynatılmazsa ' + Y.baglanti(v, 'YouTube\'da aç', '') + '.</p></div>';
-        }
-        if (Y.disMi(v)) {
-          return '<div class="video-blok">' + bas + '<p>Bu video dış bir sitede; yeni sekmede açılır.</p>' +
-            Y.baglanti(v, 'Videoyu aç', 'dugme dugme-ikincil') + '</div>';
-        }
-        return '';
-      }).join('');
+      return (videolar.length ? videolar.map(videoBlok).join('') : '<p class="bos">Video yakında.</p>') + ekVideolar(f);
     }
+    return digerSekme(f, sekme);
+  }
+
+  // Ek videolar (kit güncellemesi): adresi boşsa yalnızca başlık ve "henüz eklenmedi" iletisi.
+  function ekVideolar(f) {
+    var l = f.ek_video || [];
+    var dolu = l.filter(function (x) { return x && Y.guvenliUrl(x.url || ''); });
+    var bos = l.filter(function (x) { return x && !Y.guvenliUrl(x.url || ''); });
+    return '<div class="ek-video"><h3 class="kucuk-baslik">' + Y.esc(t('yol.ek-video', 'Ek videolar')) + '</h3>' +
+      dolu.map(videoBlok).join('') +
+      bos.map(function (x) { return '<p><strong>' + Y.fmt(x.baslik || '') + '</strong></p>'; }).join('') +
+      (dolu.length ? '' : '<p class="bos">' + Y.esc(t('yol.ek-video-yok', 'Bu fazda ek video yok ya da henüz eklenmedi.')) + '</p>') + '</div>';
+  }
+
+  function videoBlok(x) {
+    var v = Y.guvenliUrl(x.url);
+    var yt = youtubeId(v);
+    var bas = x.baslik ? '<h3 class="kucuk-baslik">' + Y.fmt(x.baslik) + '</h3>' : '';
+    if (yt) {
+      return '<div class="video-blok">' + bas +
+        '<div class="video-kap"><iframe src="https://www.youtube-nocookie.com/embed/' + yt + '?rel=0"' +
+        ' title="' + Y.esc(x.baslik || 'Video') + '" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"' +
+        ' allow="encrypted-media; picture-in-picture; fullscreen"></iframe></div>' +
+        '<p class="soluk video-alt">Oynatılmazsa ' + Y.baglanti(v, 'YouTube\'da aç', '') + '.</p></div>';
+    }
+    if (Y.disMi(v)) {
+      return '<div class="video-blok">' + bas + '<p>Bu video dış bir sitede; yeni sekmede açılır.</p>' +
+        Y.baglanti(v, 'Videoyu aç', 'dugme dugme-ikincil') + '</div>';
+    }
+    return '';
+  }
+
+  function digerSekme(f, sekme) {
     if (sekme === 'dosyalar') {
       var d = (f.dosyalar || []).filter(function (x) { return x && Y.guvenliUrl(x.url); });
       var b = (f.baglantilar || []).filter(function (x) { return x && Y.guvenliUrl(x.url); });
@@ -329,12 +363,48 @@
     if (sonOdak && typeof sonOdak.focus === 'function') sonOdak.focus();
   }
 
+  /* ---------- güncelleme videosu ve oryantasyon (ilerlemeye girmez) ---------- */
+  function videoYeri(url, baslik) {
+    var v = { url: url, baslik: '' };
+    return Y.guvenliUrl(url || '') ? videoBlok(v) : '<p class="bos video-yer">' + Y.esc(t('yol.video-yakinda', 'Video yakında.')) + '</p>';
+  }
+  function ustCiz() {
+    var kap = hedef.querySelector('#yol-ust');
+    if (!kap || !veriKok) return;
+    var gv = veriKok.guncelleme_videosu || {}, ory = veriKok.oryantasyon || {};
+    var dil = (I && I.dil) || 'tr';
+    var h = '<section class="kart yol-kutu guncelleme-video" lang="' + dil + '" aria-labelledby="gv-b">' +
+      '<h2 id="gv-b">' + Y.esc(t('yol.gv.baslik', 'Güncelleme videosu')) + '</h2>' +
+      '<p>' + Y.esc(t('yol.gv.metin', '')) + '</p>' + videoYeri(gv.url) +
+      '<ol class="gv-bolumler">' + (gv.bolumler || []).map(function (b) {
+        var f = fazBul(b.faz);
+        return '<li><span class="kod">FAZ ' + Y.esc(b.faz) + '</span> ' + (f ? '<span lang="tr">' + Y.fmt(f.ad) + '</span>' : '') +
+          ' <span class="gv-zaman">' + Y.esc(b.zaman || '–') + '</span></li>';
+      }).join('') + '</ol></section>';
+    var baglar = [['gorev.html', t('nav.brief', 'Brief')], ['gorev.html#rehber', t('nav.rehber', 'Yönerge')],
+      ['takim-rolleri.html', t('nav.takim-rolleri', 'Takım rolleri')], ['teslim.html', t('yol.ory.teslim', 'Teslim nerede')]];
+    h += '<section class="kart yol-kutu oryantasyon" id="oryantasyon" lang="' + dil + '" aria-labelledby="ory-b">' +
+      '<p class="kod">' + Y.esc(t('yol.ory.kod', 'Faz 0\'dan önce')) + '</p>' +
+      '<h2 id="ory-b">' + Y.esc(t('yol.ory.baslik', 'Oryantasyon')) + '</h2>' +
+      '<p>' + Y.esc(t('yol.ory.metin', 'Siteyi ve süreci tanı.')) + '</p>' + videoYeri(ory.video) +
+      '<ul class="ory-baglar">' + baglar.map(function (b) {
+        return '<li><a href="' + b[0] + '">' + Y.esc(b[1]) + '</a></li>';
+      }).join('') + '</ul>' +
+      '<details class="ayrintilar"><summary>' + Y.esc(t('sss.baslik', 'Sık sorulanlar')) + '</summary><div class="sss-liste" data-sss></div></details>' +
+      '</section>';
+    kap.innerHTML = h;
+    if (window.SSS) window.SSS.ciz();
+  }
+
   /* ---------- kurulum ---------- */
   function ciz(d) {
     fazlar = (d.fazlar || []).slice();
     anlatimNotu = d.anlatim_notu || '';
+    serbestKart = d.serbest_kart || '';
+    veriKok = d;
     yukle();
     var h = '<header class="sayfa-bas"><p class="etiket">Yol haritası</p><h1>' + Y.fmt(d.baslik) + '</h1><p class="giris">' + Y.fmt(d.giris) + '</p></header>';
+    h += '<div id="yol-ust"></div>';
     h += '<div class="ilerleme-kap">' +
       '<p class="ilerleme-metin" id="ilerleme-metin"></p>' +
       '<div class="ilerleme" id="ilerleme" role="progressbar" aria-labelledby="ilerleme-metin" aria-valuemin="0" aria-valuemax="' + fazlar.length + '" aria-valuenow="0">' +
@@ -356,6 +426,8 @@
     el.depoUyari.hidden = test;
 
     modalKur();
+    ustCiz();
+    document.addEventListener('dil-degisti', ustCiz);
     // İlk çizimde bayrak animasyonu oynamasın.
     el.rota.classList.add('hazirlik');
     guncelle();

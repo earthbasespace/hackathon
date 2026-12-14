@@ -396,6 +396,315 @@
           }
         }
       ]
+    },
+    {
+      "id": "space-apps-ay",
+      "kod": "F",
+      "baslik": {
+        "tr": "Space Apps: Ay üssüne uyan kaynaklar",
+        "en": "Space Apps: sources that fit a Moon base"
+      },
+      "aciklama": {
+        "tr": "NASA Space Apps 2026 iki görev sayfasının kaynakları (tarayıcıda açılıp doğrulandı, 14 Aralık 2026).",
+        "en": "Resources from two NASA Space Apps 2026 challenge pages (opened and checked in a browser, 14 December 2026)."
+      },
+      "kartlar": [
+        {
+          "ad": "NASA Open APIs",
+          "ne_ise_yarar": {
+            "tr": "NASA veri setlerine ücretsiz anahtarla tek girişten erişim.",
+            "en": "Free key-based access to many NASA datasets from one portal."
+          },
+          "oyunda": {
+            "tr": "Verinin kopyasını otomatik çekmek.",
+            "en": "Fetching data snapshots automatically."
+          },
+          "url": "https://api.nasa.gov/",
+          "kaynak": {
+            "tr": "Space Apps 2026: Junior Astronaut Mission Trainer",
+            "en": "Space Apps 2026: Junior Astronaut Mission Trainer"
+          }
+        },
+        {
+          "ad": "DONKI (Space Weather Database)",
+          "ne_ise_yarar": {
+            "tr": "Güneş patlaması ve koronal kütle atımı kayıtları.",
+            "en": "Records of solar flares and coronal mass ejections."
+          },
+          "oyunda": {
+            "tr": "Güneş patlaması olayı ve ön uyarı, gerçek kayda dayalı.",
+            "en": "Solar flare events and warnings grounded in real records."
+          },
+          "url": "https://ccmc.gsfc.nasa.gov/tools/DONKI/",
+          "kaynak": {
+            "tr": "Space Apps 2026: Junior Astronaut Mission Trainer",
+            "en": "Space Apps 2026: Junior Astronaut Mission Trainer"
+          }
+        },
+        {
+          "ad": "NASA OSDR",
+          "ne_ise_yarar": {
+            "tr": "Uzay biyolojisi ve astronot sağlığı araştırma arşivi.",
+            "en": "Archive of space biology and astronaut health research."
+          },
+          "oyunda": {
+            "tr": "Uyku, kemik ve kas etkileri: moral ve sağlık kuralı.",
+            "en": "Sleep, bone and muscle effects: morale and health rules."
+          },
+          "url": "https://osdr.nasa.gov/bio/repo/",
+          "kaynak": {
+            "tr": "Space Apps 2026: Junior Astronaut Mission Trainer",
+            "en": "Space Apps 2026: Junior Astronaut Mission Trainer"
+          }
+        },
+        {
+          "ad": "RadLab (OSDR)",
+          "ne_ise_yarar": {
+            "tr": "ISS'teki dozimetrelerin ölçtüğü radyasyon dozu.",
+            "en": "Radiation dose measured by dosimeters on the ISS."
+          },
+          "oyunda": {
+            "tr": "Radyasyon sığınağı ve kalkan kuralı.",
+            "en": "Radiation shelter and shielding rules."
+          },
+          "url": "https://visualization.osdr.nasa.gov/radlab/gui/data-api/",
+          "kaynak": {
+            "tr": "Space Apps 2026: Junior Astronaut Mission Trainer",
+            "en": "Space Apps 2026: Junior Astronaut Mission Trainer"
+          }
+        },
+        {
+          "ad": {
+            "tr": "CSA: Ay'da ve uzak bölgelerde gıda üretimi",
+            "en": "CSA: Food production on the Moon and in remote areas"
+          },
+          "ne_ise_yarar": {
+            "tr": "Uzayda gıda üretimi ve beslenme üzerine öğretim paketi.",
+            "en": "Teaching toolkit on food production and nutrition in space."
+          },
+          "oyunda": {
+            "tr": "Sera ve gıda döngüsü.",
+            "en": "Greenhouse and food loop."
+          },
+          "url": "https://www.asc-csa.gc.ca/eng/youth-educators/toolkits/food-production/",
+          "kaynak": {
+            "tr": "Space Apps 2026: Junior Astronaut Mission Trainer",
+            "en": "Space Apps 2026: Junior Astronaut Mission Trainer"
+          }
+        },
+        {
+          "ad": "Design and Develop Science Missions (PDF)",
+          "ne_ise_yarar": {
+            "tr": "Bir görevin ihtiyaçtan tasarıma ve doğrulamaya ilerleyişi; fırlatma, uzay, yer ve kullanıcı bölümleri.",
+            "en": "How a mission moves from need to design and verification; launch, space, ground and user segments."
+          },
+          "oyunda": {
+            "tr": "Sunumda yöntem ve ihtiyaç programı.",
+            "en": "Method and needs programme in the presentation."
+          },
+          "url": "https://www.nasa.gov/wp-content/uploads/2025/04/250323-design-and-develop-science-mission.pdf",
+          "kaynak": {
+            "tr": "Space Apps 2026: Space Mission Design Game",
+            "en": "Space Apps 2026: Space Mission Design Game"
+          }
+        },
+        {
+          "ad": "Concept Maturity Levels (JPL)",
+          "ne_ise_yarar": {
+            "tr": "Bir görev fikrinin olgunluğunu aşama aşama ölçen çerçeve.",
+            "en": "Framework that measures a mission concept's maturity in stages."
+          },
+          "oyunda": {
+            "tr": "Fazların ve karar kartlarının mantığı.",
+            "en": "The logic of phases and decision cards."
+          },
+          "url": "https://dataverse.jpl.nasa.gov/dataset.xhtml?persistentId=hdl:2014/44299",
+          "kaynak": {
+            "tr": "Space Apps 2026: Space Mission Design Game",
+            "en": "Space Apps 2026: Space Mission Design Game"
+          }
+        },
+        {
+          "ad": "Mission Design Lab (NASA GSFC)",
+          "ne_ise_yarar": {
+            "tr": "Görev fikirlerini seçenek karşılaştırmasıyla değerlendiren tasarım ortamı.",
+            "en": "Design environment that assesses mission ideas through trade studies."
+          },
+          "oyunda": {
+            "tr": "Kartlardaki A / B / C karşılaştırması.",
+            "en": "The A / B / C comparison on cards."
+          },
+          "url": "https://etd.gsfc.nasa.gov/capabilities/integrated-design-center/mission-design-lab/",
+          "kaynak": {
+            "tr": "Space Apps 2026: Space Mission Design Game",
+            "en": "Space Apps 2026: Space Mission Design Game"
+          }
+        },
+        {
+          "ad": {
+            "tr": "Kendi kaynağını ekle",
+            "en": "Add your own source"
+          },
+          "ne_ise_yarar": {
+            "tr": "Listede olmayan, doğrulanabilir bir kaynak da kullanılabilir.",
+            "en": "You can also use a verifiable source that is not on this list."
+          },
+          "adimlar": [
+            {
+              "tr": "Kaynağı aç, adres çubuğundaki bağlantıyı kopyala.",
+              "en": "Open the source and copy the link from the address bar."
+            },
+            {
+              "tr": "Bağlantıyı Claude sohbetine ya da Claude Code'a yapıştır.",
+              "en": "Paste the link into the Claude chat or Claude Code."
+            },
+            {
+              "tr": "Claude Code veriyi kopya olarak alır, kaynağını yazar; doğrulanamayan sayı \"Oyun\" olur.",
+              "en": "Claude Code stores a copy of the data with its source; an unverifiable number is labelled \"Game\"."
+            }
+          ],
+          "url": "",
+          "url_notu": {
+            "tr": "Kendi bağlantın",
+            "en": "Your own link"
+          }
+        }
+      ]
+    },
+    {
+      "id": "space-apps-diger",
+      "kod": "G",
+      "baslik": {
+        "tr": "Space Apps: diğer kaynaklar",
+        "en": "Space Apps: other sources"
+      },
+      "aciklama": {
+        "tr": "Ay üssüne doğrudan uymayan ama esin verebilecek kaynaklar.",
+        "en": "Sources that do not fit a Moon base directly but can inspire."
+      },
+      "kartlar": [
+        {
+          "ad": "Mars Trek",
+          "ne_ise_yarar": {
+            "tr": "Mars yüzey görüntüsü, yükselti ve arazi verisi.",
+            "en": "Mars surface imagery, elevation and terrain data."
+          },
+          "oyunda": {
+            "tr": "Gezegen Mars seçilirse bölge ve arazi.",
+            "en": "Regions and terrain if Mars is chosen."
+          },
+          "url": "https://trek.nasa.gov/mars/",
+          "kaynak": {
+            "tr": "Space Apps 2026: Junior Astronaut Mission Trainer",
+            "en": "Space Apps 2026: Junior Astronaut Mission Trainer"
+          }
+        },
+        {
+          "ad": {
+            "tr": "CSA: STEM ve gençlik kaynakları",
+            "en": "CSA: Space resources for STEM and youth"
+          },
+          "ne_ise_yarar": {
+            "tr": "Ücretsiz, iki dilli uzay ve STEM etkinlikleri.",
+            "en": "Free bilingual space and STEM activities."
+          },
+          "oyunda": {
+            "tr": "Bilgi notları için esin.",
+            "en": "Inspiration for info notes."
+          },
+          "url": "https://www.asc-csa.gc.ca/eng/youth-educators/resources-stem-and-youth-organizations.asp",
+          "kaynak": {
+            "tr": "Space Apps 2026: Junior Astronaut Mission Trainer",
+            "en": "Space Apps 2026: Junior Astronaut Mission Trainer"
+          }
+        },
+        {
+          "ad": "GMAT (General Mission Analysis Tool)",
+          "ne_ise_yarar": {
+            "tr": "Uzay aracı yörüngesi tasarım ve analiz yazılımı.",
+            "en": "Software to design and analyse spacecraft trajectories."
+          },
+          "oyunda": {
+            "tr": "Doğrudan kullanılmaz; ikmal zamanlamasına esin.",
+            "en": "Not used directly; inspiration for resupply timing."
+          },
+          "url": "https://software.nasa.gov/software/GSC-19468-1",
+          "kaynak": {
+            "tr": "Space Apps 2026: Space Mission Design Game",
+            "en": "Space Apps 2026: Space Mission Design Game"
+          }
+        },
+        {
+          "ad": "NASA Mission Viz",
+          "ne_ise_yarar": {
+            "tr": "Görev ve yörüngeleri 3D gösteren web aracı.",
+            "en": "Web tool that shows missions and trajectories in 3D."
+          },
+          "oyunda": {
+            "tr": "Açılış sahnesi için esin.",
+            "en": "Inspiration for the opening scene."
+          },
+          "url": "https://nasa.github.io/mission-viz/",
+          "kaynak": {
+            "tr": "Space Apps 2026: Space Mission Design Game",
+            "en": "Space Apps 2026: Space Mission Design Game"
+          }
+        },
+        {
+          "ad": {
+            "tr": "Teleskop tasarlama oyunu (NASA Webb)",
+            "en": "A Learning Game About Telescopes (NASA Webb)"
+          },
+          "ne_ise_yarar": {
+            "tr": "Bilimsel hedefe göre teleskop tasarlatan öğretici oyun.",
+            "en": "Educational game where science goals drive telescope design."
+          },
+          "oyunda": {
+            "tr": "Seçimin sonucu gösteren kart düzeni.",
+            "en": "Cards that show the outcome of a choice."
+          },
+          "url": "https://science.nasa.gov/mission/webb/game-build-it-yourself/",
+          "kaynak": {
+            "tr": "Space Apps 2026: Space Mission Design Game",
+            "en": "Space Apps 2026: Space Mission Design Game"
+          }
+        },
+        {
+          "ad": "CubeSat 101 (PDF)",
+          "ne_ise_yarar": {
+            "tr": "İlk kez küp uydu geliştirenler için faz faz rehber.",
+            "en": "Phase-by-phase guide for first-time CubeSat developers."
+          },
+          "oyunda": {
+            "tr": "Faz ve teslim düzenine örnek.",
+            "en": "Example of phase and delivery structure."
+          },
+          "url": "https://www3.nasa.gov/sites/default/files/atoms/files/nasa_csli_cubesat_101_508.pdf",
+          "kaynak": {
+            "tr": "Space Apps 2026: Space Mission Design Game",
+            "en": "Space Apps 2026: Space Mission Design Game"
+          }
+        },
+        {
+          "ad": {
+            "tr": "CSA: Dijital oyunlar ve etkinlikler",
+            "en": "CSA: Digital games and activities"
+          },
+          "ne_ise_yarar": {
+            "tr": "Kanada Uzay Ajansı'nın uzay temalı dijital oyunları.",
+            "en": "Space-themed digital games from the Canadian Space Agency."
+          },
+          "oyunda": {
+            "tr": "Oyun dili için esin.",
+            "en": "Inspiration for game language."
+          },
+          "url": "https://www.asc-csa.gc.ca/eng/youth-educators/digital-games-and-activities.asp",
+          "kaynak": {
+            "tr": "Space Apps 2026: Space Mission Design Game",
+            "en": "Space Apps 2026: Space Mission Design Game"
+          }
+        }
+      ]
     }
   ]
 }

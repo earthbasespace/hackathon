@@ -197,6 +197,26 @@ denetle("profilsiz hesap takım sayfasını açamaz", not imza(j, IMZA + "sayfa-
 denetle("profilsiz hesap kendine profil açamaz", cagir(j, "POST", "/rest/v1/profiller", {"kullanici_id": uid, "rol": "juri"}) in (401, 403))
 denetle("profilsiz hesap onay ve geri bildirim yazamaz", cagir_yaz(j, "onay_kayit", ONAY) == 403 and cagir_yaz(j, "geri_bildirim", {"mesaj": "x"}) == 403)
 
+# Jüri puanlama taslağı: yalnızca jüri okur ve yazar. Deneme satırı "rls-test" adlı jüri üyesiyle yazılır ve silinir.
+P = "/rest/v1/juri_puan"
+PS = P + "?juri_uyesi=eq.rls-test"
+try:
+    yaz = cagir(juri, "POST", P, {"takim_no": NO, "rol": "DR", "juri_uyesi": "rls-test", "puan": 7})
+    denetle("jüri puan yazar ve okur", isinstance(yaz, list) and len(yaz) == 1 and cagir(juri, "GET", PS) != [])
+    denetle("jüri 1–10 dışını yazamaz", cagir(juri, "POST", P, {"takim_no": NO, "rol": "YL", "juri_uyesi": "rls-test", "puan": 11}) == 400)
+    denetle("takım puanları göremez", cagir(t1, "GET", P) == [])
+    denetle("takım puan yazamaz", cagir(t1, "POST", P, {"takim_no": NO, "rol": "L", "juri_uyesi": "rls-test", "puan": 10}) in (401, 403))
+    cagir(t1, "PATCH", PS, {"puan": 1})
+    cagir(t1, "DELETE", PS)
+    denetle("takım puanı değiştiremez ve silemez", [x["puan"] for x in cagir(juri, "GET", PS)] == [7])
+    denetle("girişsiz puanları göremez ve yazamaz", cagir(ANON, "GET", P) in (401, 403, [])
+            and cagir(ANON, "POST", P, {"takim_no": NO, "rol": "L", "juri_uyesi": "rls-test", "puan": 10}) in (401, 403))
+    denetle("profilsiz hesap puanları göremez", cagir(j, "GET", P) == [])
+    cagir(juri, "DELETE", PS)
+    denetle("jüri puan siler", cagir(juri, "GET", PS) == [])
+finally:
+    istek(ayar, "DELETE", PS, basliklar={"Prefer": "return=minimal"})
+
 denetle("yeni kayıt (sign up) kapalı", istek(ayar, "GET", "/auth/v1/settings", anahtar=ANON)["disable_signup"] is True)
 
 sys.exit("%d test kaldı" % hata if hata else 0)

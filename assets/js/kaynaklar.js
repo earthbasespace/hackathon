@@ -28,7 +28,7 @@
   function kart(k) {
     var bag = k.url
       ? Y.baglanti(k.url, sec(k.url_metni) || 'Kaynağı aç', 'kart-baglanti', false, k.yeni_sekme)
-      : '<p class="kart-baglanti yok">' + Y.fmt(k.url_notu || 'Bağlantı yok') + '</p>';
+      : '<p class="kart-baglanti yok">' + Y.fmt(sec(k.url_notu) || 'Bağlantı yok') + '</p>';
     var ekler = (k.ek_baglantilar || []).map(function (e) {
       return Y.baglanti(e.url, sec(e.metin), e.indir ? 'indir' : '', !!e.indir);
     }).filter(Boolean);
@@ -42,7 +42,7 @@
         }).join('') + '</ul>'
       : '';
     var adimlar = (k.adimlar || []).length
-      ? '<p class="etiket">Nasıl kullanılır?</p><ol class="liste">' + k.adimlar.map(function (a) { return '<li>' + Y.fmt(a) + '</li>'; }).join('') + '</ol>'
+      ? '<p class="etiket">Nasıl kullanılır?</p><ol class="liste">' + k.adimlar.map(function (a) { return '<li>' + Y.fmt(sec(a)) + '</li>'; }).join('') + '</ol>'
       : '';
     var alt = k.gorsel_alt ? sec(k.gorsel_alt) : sec(k.ad) + ' ' + t('kaynak.ekran-goruntusu', 'ekran görüntüsü');
     var gorsel = video(k) || (k.gorsel && gorselUygun(k.gorsel)

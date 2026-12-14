@@ -1,0 +1,25 @@
+{
+  "not": "Sık sorulanlar: Brief, Fazlar (Oryantasyon) ve sss.html aynı listeyi okur (assets/js/sss.js). Liste boşsa \"Henüz soru yok\" görünür.",
+  "sorular": [
+    {
+      "soru": {
+        "tr": "Görevlerde tam olarak ne yapacağımızı anlamakta zorlanıyoruz; aşamaları açıklar mısınız?",
+        "en": "We find it hard to understand exactly what we need to do in the tasks. Can you explain the stages?"
+      },
+      "cevap": {
+        "tr": "Oryantasyon toplantısında canlı anlatılması planlanıyordu, ertelendi. Bu arada Brief, Yönerge, Takım rolleri ve Teslim sayfaları aynı soruları yanıtlar; Oryantasyon videosu da Yol haritası'nda.",
+        "en": "This was planned to be explained live at the orientation meeting, which has been postponed. Meanwhile, the Brief, Guidelines, Team roles and Submission pages answer the same questions, and the Orientation video is on the Roadmap."
+      }
+    },
+    {
+      "soru": {
+        "tr": "Takım üyelerinin şifreleri farklı mı?",
+        "en": "Do team members have different passwords?"
+      },
+      "cevap": {
+        "tr": "Tüm takım üyeleri (DR, YL, L, K12) için hesap ortaktır. Jüri hesabı ayrıdır.",
+        "en": "The account is shared by all team members (DR, YL, L, K12). The jury account is separate."
+      }
+    }
+  ]
+}
