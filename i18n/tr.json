@@ -120,7 +120,7 @@
   "brief.nasil.kim-metin": "Karar ve prompt: Claude sohbet. Kod ve kurulum: Claude Code. Takım içi iş bölümü: DR ve YL. Site ve süreç: geri bildirim düğmesi.",
   "brief.teslim-bolum": "Ne teslim edeceksin",
   "brief.teslim.baslik": "Ne teslim edilir?",
-  "brief.teslim.metin": "Çalışan simülasyon, yedek demo, veri sayfası, kısa sunum, karar günlüğü.",
+  "brief.teslim.metin": "Çalışan simülasyon, yedek demo, veri sayfası ve kısa sunum.",
   "brief.teslim.bag": "Teslim →",
   "rehber.baslik": "Bilgilendirme yönergesi",
   "rehber.giris-gerek": "Belgeyi görmek için giriş yap",
