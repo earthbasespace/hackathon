@@ -6,17 +6,20 @@
   var I = window.I18N, t = I.t, S = window.Site, A = window.Auth, esc = S.esc;
   var hedef = document.querySelector('[data-teslim]');
   if (!hedef || !A.oturumVar()) return;
-  var ALANLAR = ['simulasyon', 'yedek', 'veri', 'sunum', 'gunluk', 'diger1', 'diger2'];
+  var ALANLAR = ['simulasyon', 'yedek', 'veri', 'sunum', 'diger1'];   // karar günlüğü ve Diğer 2 kaldırıldı (veritabanındaki satırları duruyor)
   var FAZ_EN = ['Setup', 'Understanding and research', 'Planning', 'Assets', 'Core', 'Interface', 'Testing and polish', 'Publishing and presentation'];
   var db = null, profil = null, fazlar = [], satirlar = [], fazDurum = [], takimAd = {}, mesajlar = {}, taslak = {}, ozet = null, ozetHata = false;
 
   function alanAd(a) {
     return { simulasyon: t('teslim.simulasyon'), yedek: t('teslim.yedek'), veri: t('teslim.veri'), sunum: t('teslim.sunum'),
-      gunluk: t('teslim.gunluk'), diger1: t('teslim.diger1'), diger2: t('teslim.diger2') }[a];
+      diger1: t('teslim.diger1') }[a];
   }
   function alanNot(a) {
-    return { simulasyon: t('teslim.simulasyon-not'), yedek: t('teslim.yedek-not'), veri: t('teslim.veri-not'), sunum: t('teslim.sunum-not'),
-      gunluk: t('teslim.gunluk-not') }[a] || t('teslim.diger-not');
+    return { simulasyon: t('teslim.simulasyon-not'), yedek: t('teslim.yedek-not'), veri: t('teslim.veri-not'), sunum: t('teslim.sunum-not') }[a] || t('teslim.diger-not');
+  }
+  // Ne yüklenecek: alan başına bir satır (biçim notunun üstünde).
+  function alanNe(a) {
+    return { simulasyon: t('teslim.simulasyon-ne'), yedek: t('teslim.yedek-ne'), veri: t('teslim.veri-ne'), sunum: t('teslim.sunum-ne') }[a] || t('teslim.diger-ne');
   }
   function fazAd(i) { return t('teslim.faz') + ' ' + i + ' · ' + I.sec({ tr: fazlar[i] && fazlar[i].ad, en: FAZ_EN[i] }); }
   function tarih(z) {
@@ -28,7 +31,7 @@
   }
   // Simülasyon ve "Diğer" alanları her https adresini alır; ötekiler yalnızca bu alan adlarını (alt alan adları dahil).
   var ALAN_ADLARI = ['github.com', 'github.io', 'drive.google.com', 'docs.google.com', 'youtube.com', 'youtu.be', 'vimeo.com'];
-  var KISITLI = ['yedek', 'veri', 'sunum', 'gunluk'];
+  var KISITLI = ['yedek', 'veri', 'sunum'];
   function alanAdiUygun(a, u) {
     if (KISITLI.indexOf(a) < 0) return true;
     var h = new URL(u).hostname.toLowerCase();
@@ -61,8 +64,8 @@
       }).join('') + '</select></div><p class="alan-tarih">' + (f.guncelleme ? esc(t('teslim.guncelleme')) + ' ' + esc(tarih(f.guncelleme)) : '') + '</p>' + mesajHtml('faz') + '</div>' +
       '<ul class="izgara izgara-2 alan-liste">' + ALANLAR.map(function (a) {
         var s = bul(no, a), ad = alanAd(a), deger = taslak[a] != null ? taslak[a] : s.url;
-        return '<li class="kart alan-kart"><form data-alan="' + a + '" novalidate><label for="u-' + a + '">' + esc(ad) + '</label><p class="alan-not" id="n-' + a + '">' + esc(alanNot(a)) + '</p><div class="alan-satir">' +
-          '<input id="u-' + a + '" type="url" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://" maxlength="2000" value="' + esc(deger) + '" aria-describedby="n-' + a + ' m-' + a + '">' +
+        return '<li class="kart alan-kart"><form data-alan="' + a + '" novalidate><label for="u-' + a + '">' + esc(ad) + '</label><p class="alan-ne" id="e-' + a + '">' + esc(alanNe(a)) + '</p><p class="alan-not" id="n-' + a + '">' + esc(alanNot(a)) + '</p><div class="alan-satir">' +
+          '<input id="u-' + a + '" type="url" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://" maxlength="2000" value="' + esc(deger) + '" aria-describedby="e-' + a + ' n-' + a + ' m-' + a + '">' +
           '<button id="k-' + a + '" class="dugme dugme-kucuk">' + esc(t('teslim.kaydet')) + '<span class="gizli"> ' + esc(ad) + '</span></button></div>' +
           '<p class="alan-tarih">' + acBag(s.url, ad) + (s.guncelleme ? ' <span>' + esc(t('teslim.guncelleme')) + ' ' + esc(tarih(s.guncelleme)) + '</span>' : '') + '</p>' +
           mesajHtml(a) + '</form></li>';
