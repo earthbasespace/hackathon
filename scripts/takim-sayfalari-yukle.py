@@ -59,8 +59,12 @@ def maddeler(sayfa, x, y, x1, liste, boy, nokta):
 
 
 # ---------- PDF'i oku ----------
+# Ligatürler (ﬁ, ﬂ) normal harflere açılır; aksi hâlde "Kâşiﬂer" gibi metinler eşleşmez.
+BAYRAK = pymupdf.TEXTFLAGS_DICT & ~pymupdf.TEXT_PRESERVE_LIGATURES
+
+
 def parcalar(sayfa):
-    return [dict(s, r=pymupdf.Rect(s["bbox"])) for b in sayfa.get_text("dict")["blocks"] for l in b.get("lines", []) for s in l["spans"] if s["text"].strip()]
+    return [dict(s, r=pymupdf.Rect(s["bbox"])) for b in sayfa.get_text("dict", flags=BAYRAK)["blocks"] for l in b.get("lines", []) for s in l["spans"] if s["text"].strip()]
 
 
 def kalin(s):
@@ -271,7 +275,7 @@ def ozet_sayfa(hedef, kaynak, girisli):
 def denetle(belge, kume, yasak_ad):
     """Görüntüye çevirmeden önce son denetim: yasak bilgi kaldıysa durur."""
     for n, s in enumerate(belge, 1):
-        m = re.sub(r"\s+", " ", s.get_text())
+        m = re.sub(r"\s+", " ", s.get_text(flags=BAYRAK & ~pymupdf.TEXT_PRESERVE_IMAGES))
         sorun = [x for x in SEHIR if re.search(r"\b%s\b" % x, m)]
         sorun += re.findall(r"\d+\. ?sınıf|Kolej\w*|Lisesi|MTAL|Mezun|Hazırlık|\w+ Üniversitesi|veremem|Pasif|\S+@\S+|(?:\+?90|0)?\s?5\d\d[\s-]?\d{3}[\s-]?\d\d[\s-]?\d\d", m, re.I)
         if kume == "acik":
@@ -318,7 +322,7 @@ yasak = [a for a in uyeler if a not in izin]
 # Kırpılan alanların dışında kalan metin de PDF'te durur; denetim ve görüntü için düz sayfa metni kullanılır.
 denetle(girisli, "giris", yasak)
 for n in range(TAKIM):
-    gorunen = "".join(x[4] for x in acik[n].get_text("words", clip=acik[n].rect))
+    gorunen = "".join(x[4] for x in acik[n].get_text("words", clip=acik[n].rect, flags=BAYRAK & ~pymupdf.TEXT_PRESERVE_IMAGES))
     if "Neden?" in gorunen or "Dikkat" in gorunen:
         sys.exit("Durdu: açık küme sayfa %d iç not içeriyor." % (n + 1))
 denetle(acik, "acik", yasak)
