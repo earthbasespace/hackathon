@@ -18,7 +18,7 @@
     return new Date(z).toLocaleString(I.dil === 'en' ? 'en-GB' : 'tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' });
   }
   function adi(no) { return no ? t('takim.ad') + ' ' + no : t('panel.juri'); }
-  function sssBag(sinif) { return '<a href="sss.html#katilimci-sorulari"' + (sinif ? ' class="' + sinif + '"' : '') + '>' + S.esc(t('geri.sss-bag')) + '</a>'; }
+  function sssBag(sinif, ozel) { return '<a href="sss.html#' + (ozel ? 'takim-cevaplari' : 'katilimci-sorulari') + '"' + (sinif ? ' class="' + sinif + '"' : '') + '>' + S.esc(t('geri.sss-bag')) + '</a>'; }
 
   /* ---------- Soru formu (pop-up, ana sayfa ve Sık sorulanlardaki kutu) ---------- */
   function formKur(hedef, on) {
@@ -165,15 +165,15 @@
       var cevapli = !!g.cevap_zaman;
       return '<li class="kart"><p class="gb-ust"><strong>' + S.esc(adi(g.secilen_takim)) + ' · ' + S.esc(g.ad) + '</strong> · ' + S.esc(zamanYaz(g.zaman)) +
         (g.duzenlendi ? ' · ' + S.esc(t('geri.duzenlendi')) : '') + ' <span class="cip ' + (cevapli ? 'cip--tamam' : 'cip--yakinda') + '">' +
-        S.esc(cevapli ? t('soru.cevaplandi') : t('soru.bekliyor')) + '</span></p><p class="gb-metin">' + S.esc(g.soru) + '</p>' +
-        (cevapli ? '<p class="gb-islem">' + sssBag('dugme dugme-kucuk') + '</p>' :
+        S.esc(!cevapli ? t('soru.bekliyor') : g.herkese_acik ? t('soru.cevaplandi') : t('soru.cevaplandi-ozel')) + '</span></p><p class="gb-metin">' + S.esc(g.soru) + '</p>' +
+        (cevapli ? '<p class="gb-islem">' + sssBag('dugme dugme-kucuk', !g.herkese_acik) + '</p>' :
           '<p class="gb-islem"><button type="button" class="dugme dugme-kucuk" data-duzenle="' + i + '">' + S.esc(t('geri.duzenle')) + '</button>' +
           '<button type="button" class="dugme dugme-kucuk gb-sil" data-sil="' + i + '">' + S.esc(t('geri.sil')) + '</button></p>') + '</li>';
     }).join('');
   }
   function benimAl() {
     if (!kutuForm) return;
-    A.istemci().then(function (c) { return c.from('soru').select('id,secilen_takim,ad,soru,zaman,duzenlendi,cevap_zaman').order('zaman', { ascending: false }).limit(200); })
+    A.istemci().then(function (c) { return c.from('soru').select('id,secilen_takim,ad,soru,zaman,duzenlendi,cevap_zaman,herkese_acik').order('zaman', { ascending: false }).limit(200); })
       .then(function (r) { if (r.error) throw new Error(r.error.message); benim = r.data; benimHata = false; })
       .catch(function (e) { benimHata = true; console.warn('[soru] ' + e.message); }).then(benimCiz);
   }
@@ -203,15 +203,20 @@
     durum.textContent = panelHata ? t('giris.hata-ag') : !sorular ? t('genel.yukleniyor') : sorular.length ? t('soru.bekleyen') + ': ' + bekleyen() : t('soru.yok');
     var odak = document.activeElement && hedef.contains(document.activeElement) ? document.activeElement.id : '';
     hedef.innerHTML = (sorular || []).map(function (s) {
-      var d = taslak[s.id] || {}, cevap = d.cevap != null ? d.cevap : s.cevap || '', kim = d.ad != null ? d.ad : s.cevaplayan || kayitliAd(), m = panelMesaj[s.id];
+      var d = taslak[s.id] || {}, cevap = d.cevap != null ? d.cevap : s.cevap || '', kim = d.ad != null ? d.ad : s.cevap ? s.cevaplayan || '' : kayitliAd(), m = panelMesaj[s.id];
+      var acik = d.acik != null ? d.acik : s.herkese_acik !== false;
       return '<li class="kart" id="cv-' + s.id + '"><p class="gb-ust"><strong>' + S.esc(adi(s.secilen_takim)) + ' · ' + S.esc(s.ad) + '</strong> · ' + S.esc(zamanYaz(s.zaman)) +
         (s.secilen_takim !== s.takim_no ? ' · ' + S.esc(t('geri.hesap')) + ': ' + S.esc(adi(s.takim_no)) : '') +
-        ' <span class="cip ' + (s.cevap ? 'cip--tamam' : 'cip--hazir') + '">' + S.esc(s.cevap ? t('soru.yayinda') : t('soru.bekliyor')) + '</span></p>' +
+        ' <span class="cip ' + (s.cevap ? 'cip--tamam' : 'cip--hazir') + '">' + S.esc(!s.cevap ? t('soru.bekliyor') : s.herkese_acik ? t('soru.yayinda') : t('soru.takima-ozel')) + '</span></p>' +
         '<p class="gb-metin">' + S.esc(s.soru) + '</p>' +
         '<form class="form gb-form cv-form" data-id="' + s.id + '" novalidate>' +
-        '<label for="cv-ad-' + s.id + '">' + S.esc(t('soru.cevaplayan')) + '</label><input id="cv-ad-' + s.id + '" type="text" maxlength="80" autocomplete="name" value="' + S.esc(kim) + '" required>' +
+        '<label for="cv-ad-' + s.id + '">' + S.esc(t('soru.cevaplayan')) + '</label><input id="cv-ad-' + s.id + '" type="text" maxlength="80" autocomplete="name" value="' + S.esc(kim) + '" aria-describedby="cv-adnot-' + s.id + '">' +
+        '<p class="alan-not" id="cv-adnot-' + s.id + '">' + S.esc(t('soru.cevaplayan-not')) + '</p>' +
         '<label for="cv-m-' + s.id + '">' + S.esc(t('soru.cevap')) + '</label><textarea id="cv-m-' + s.id + '" rows="4" maxlength="' + CEVAP_EN_COK + '" required>' + S.esc(cevap) + '</textarea>' +
-        '<p class="form-mesaj' + (m === 'tamam' ? ' form-mesaj--tamam' : '') + '" role="status">' + (m ? S.esc(m === 'tamam' ? t('soru.yayinlandi') : m === 'kaldirildi' ? t('soru.kaldirildi') : m === 'eksik' ? t('soru.eksik') : t('geri.hata')) : '') + '</p>' +
+        '<fieldset class="cv-kim"><legend>' + S.esc(t('soru.kim-gorsun')) + '</legend>' +
+        '<label class="cv-secim"><input type="radio" name="cv-g-' + s.id + '" value="herkes"' + (acik ? ' checked' : '') + '> ' + S.esc(t('soru.gor-herkes')) + '</label>' +
+        '<label class="cv-secim"><input type="radio" name="cv-g-' + s.id + '" value="takim"' + (acik ? '' : ' checked') + '> ' + S.esc(t('soru.gor-takim')) + '</label></fieldset>' +
+        '<p class="form-mesaj' + (m === 'tamam' || m === 'takima' ? ' form-mesaj--tamam' : '') + '" role="status">' + (m ? S.esc(m === 'tamam' ? t('soru.yayinlandi') : m === 'takima' ? t('soru.takima-gonderildi') : m === 'kaldirildi' ? t('soru.kaldirildi') : m === 'eksik' ? t('soru.eksik') : t('geri.hata')) : '') + '</p>' +
         '<div class="gb-dugmeler"><button type="submit" class="dugme dugme-ana"' + (isleniyor[s.id] ? ' disabled' : '') + '>' + S.esc(s.cevap ? t('soru.guncelle') : t('soru.cevapla')) + '</button>' +
         (s.cevap ? '<button type="button" class="dugme" data-kaldir>' + S.esc(t('soru.kaldir')) + '</button>' : '') +
         '<button type="button" class="dugme gb-sil" data-sil>' + S.esc(t('soru.sil')) + '</button></div></form></li>';
@@ -219,7 +224,7 @@
     if (odak && document.getElementById(odak)) document.getElementById(odak).focus();
   }
   function panelAl() {
-    return A.istemci().then(function (c) { return c.from('soru').select('id,takim_no,secilen_takim,ad,soru,zaman,cevap,cevaplayan,cevap_zaman').order('zaman', { ascending: false }).limit(500); })
+    return A.istemci().then(function (c) { return c.from('soru').select('id,takim_no,secilen_takim,ad,soru,zaman,cevap,cevaplayan,cevap_zaman,herkese_acik').order('zaman', { ascending: false }).limit(500); })
       .then(function (r) {
         if (r.error) throw new Error(r.error.message);
         sorular = r.data.filter(function (s) { return !s.cevap; }).concat(r.data.filter(function (s) { return s.cevap; }));
@@ -243,14 +248,15 @@
     hedef.addEventListener('input', function (e) {
       var f = e.target.closest('.cv-form'), id = f && Number(f.getAttribute('data-id'));
       if (!f) return;
-      taslak[id] = { ad: f.querySelector('input').value, cevap: f.querySelector('textarea').value };
+      taslak[id] = { ad: f.querySelector('input[type=text]').value, cevap: f.querySelector('textarea').value, acik: !f.querySelector('input[value=takim]').checked };
     });
     hedef.addEventListener('submit', function (e) {
       e.preventDefault();
-      var f = e.target, id = Number(f.getAttribute('data-id')), kim = f.querySelector('input').value.trim(), cevap = f.querySelector('textarea').value.trim();
-      if (kim.length < 2 || !cevap) { panelMesaj[id] = 'eksik'; panelCiz(); (kim.length < 2 ? document.getElementById('cv-ad-' + id) : document.getElementById('cv-m-' + id)).focus(); return; }
+      var f = e.target, id = Number(f.getAttribute('data-id')), kim = f.querySelector('input[type=text]').value.trim(), cevap = f.querySelector('textarea').value.trim();
+      var acik = !f.querySelector('input[value=takim]').checked;
+      if (kim.length === 1 || !cevap) { panelMesaj[id] = 'eksik'; panelCiz(); (!cevap ? document.getElementById('cv-m-' + id) : document.getElementById('cv-ad-' + id)).focus(); return; }
       try { localStorage.setItem(AD_DEPO, kim); } catch (er) { /* yok say */ }
-      panelIslem(id, { cevap: cevap, cevaplayan: kim }, 'tamam');
+      panelIslem(id, { cevap: cevap, cevaplayan: kim || null, herkese_acik: acik }, acik ? 'tamam' : 'takima');
     });
     hedef.addEventListener('click', function (e) {
       var b = e.target.closest('button[data-kaldir], button[data-sil]');

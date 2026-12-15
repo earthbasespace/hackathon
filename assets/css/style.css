@@ -924,6 +924,11 @@ a.geri-dugme { display: inline-flex; align-items: center; text-decoration: none;
 .cv-form input[type=text] { width: 100%; }
 .gb-ust .cip { vertical-align: middle; margin-left: .25rem; }
 .sss-cevaplayan { font-size: .85rem; }
+.cv-kim { border: 0; margin: .6rem 0 .2rem; padding: 0; }
+.cv-kim legend { padding: 0; margin-bottom: .4rem; font-weight: 600; }
+.gb-form .cv-secim { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; margin: 0 1.5rem 0 0; font-weight: 400; cursor: pointer; }
+.form .cv-secim input[type=radio] { flex: none; width: 1.15rem; height: 1.15rem; min-height: 0; margin: 0; padding: 0; border: 0; box-shadow: none; background: none; accent-color: var(--cyan); }
+#takim-cevaplari { margin-top: 2rem; }
 #katilimci-sorulari, #soru-sor, #cevapla { margin-top: 2rem; }
 @media (max-width: 1099px) { html.oturum-var .son { padding-bottom: 3.75rem; } }   /* geri bildirim düğmesine yer */
 .gb-liste { display: grid; gap: .75rem; list-style: none; margin: 0; padding: 0; }
@@ -950,7 +955,7 @@ a.geri-dugme { display: inline-flex; align-items: center; text-decoration: none;
 
 /* ---------- Bilgilendirme rehberi ve geri bildirim kutusu (ic.html) ---------- */
 #rehber, #geri-bildirim { scroll-margin-top: 8rem; }
-#geri-bildirimler[hidden], #geri-bildirim[hidden], #cevapla[hidden], #soru-sor[hidden] { display: none !important; }
+#geri-bildirimler[hidden], #geri-bildirim[hidden], #cevapla[hidden], #soru-sor[hidden], #takim-cevaplari[hidden] { display: none !important; }
 .rehber { border: 1px solid var(--cizgi-guclu); border-radius: var(--kose); overflow: hidden; background: #070d15; }
 .rehber-bas { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .4rem; padding: .55rem .6rem; border-bottom: 1px solid var(--cizgi); }
 .rehber-bas .kapat[disabled] { opacity: .4; cursor: default; }
