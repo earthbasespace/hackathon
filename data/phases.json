@@ -476,6 +476,12 @@
         "Kredi (tahmin): en az 20 dolar (zorunlu 24, gereksinim), önerilen 30 dolar, üst seviye 50 dolar, astronotlar +2 ile +6 dolar; 1 kredi yaklaşık 0,01 dolar (https://www.tripo3d.ai/blog/what-3d-model-generation-api-can-convert-images-or-text-into). İlk modelde `--dry-run` gerçek krediyi gösterir; sınırı siz seçersiniz, karar günlüğüne yazılır.",
         "Her modelin nasıl üretildiği bir kayıt dosyasına işlenir.",
         "Yedek plan: model beklendiği gibi çıkmazsa nedenini söyle ve yeni promptla yeniden üret. O sırada sahnede geçici basit blok durabilir, ama sonunda seçilen seviyedeki yapıların hepsi tamamlanır.",
+        "Kit güncellendiyse eksik yapıları tamamla: Claude'dan kalan yapıların görsellerini toplu ürettirebilirsin; yine de her görseli kendin incele, kendi fikrini kat.",
+        "Tripo'ya üretimi sırayla yaptır: bir yapı bitmeden diğerine geçmesin. Kredi biterse en azından bitenler elinde kalır.",
+        "Daha önce üretilmiş modelleri yeniden üretme; yalnız yenilerle uyumunu kontrol ettir. Claude yanlış anlarsa \"yalnız rapor ver, üretme\" diye netleştir.",
+        "Modelleri yakından görmek için Claude Code'dan döndürülüp yakınlaştırılabilen bir inceleme sayfası iste.",
+        "Kredi yetmezse Claude seçenek sunar (kalan krediyle yeniden üretmek ya da üst seviyeye geçmek). Ödemeyi sen yaparsın: Claude yolu hazırlar, Tripo'nun faturalandırma sayfasından kredi yükle, sonra Claude'a \"yükledim, kontrol et\" de.",
+        "Eski stildeki birkaç model yenilerle uyuşmazsa onları yeniden ürettirebilirsin; sonradan gerekebilecek modeller için biraz yedek kredi bırak.",
         "Karar kartları: seviye (zorunlu 24 / üst 35), detay (standart / akademik), stil (gerçekçi / stilize), ek modeller (isteğe bağlı: regolit kaya, güneş paneli direği, iletişim anteni).",
         "Not: Yapılar ve araçlar hareketsizdir, animasyon gerekmez. İç mekân modellenmez; plan ve alan mantığıyla çözülür."
       ],
@@ -485,7 +491,9 @@
         "Modüller 3D olarak sahnede görünüyor.",
         "Modellerin kaydı tutuldu.",
         "Harcanan kredi not edildi.",
-        "Bilinen kusurlar kayıtlı."
+        "Bilinen kusurlar kayıtlı.",
+        "Daha önce üretilmiş modeller gereksiz yere yeniden üretilmedi.",
+        "Modeller inceleme sayfasında yakından kontrol edildi."
       ],
       "video": [
         {
@@ -738,7 +746,7 @@
       "id": 4,
       "ad": "Çekirdek",
       "kisa": "Simülasyon mantığı",
-      "amac": "Simülasyon mantığını kurmak.",
+      "amac": "Simülasyon mantığını kurmak: yerleşim, kaynak hesabı, kazanma ve kaybetme.",
       "yapilacaklar": [
         "Kit zaten Claude Project'inde; yeni sohbette \"Faz 4'e başlıyoruz\" yaz.",
         "Modüller bir ızgaraya yerleştirilir; koymadan önce \"önce → sonra\" etkisi görünür (yeşil +, kırmızı −).",
@@ -755,14 +763,23 @@
         "Bilim puanı: bilim istasyonu ve rover garajı üretir; Görev grubuna girer.",
         "Kütle bütçesi açıksa toplam sınır kontrol edilir.",
         "Açılma günü, inşaat kuyruğu (aynı anda en fazla 2), adet sınırı, döndür (süresiz) / taşı (1/2 süre) / sök (1/4 süre, %50 geri): Faz 2 kartlarına göre.",
-        "Denge testi: seçilen sürede (10 ya da 14 gün) zorunlu 24 yapının hepsi açılıp kurulabiliyor mu?"
+        "Denge testi: seçilen sürede (10 ya da 14 gün) zorunlu 24 yapının hepsi açılıp kurulabiliyor mu?",
+        "Claude Code ve Claude sohbet aynı kartları sorabilir. Code'un notunu sohbete yapıştır, soruların aynı olup olmadığını teyit ettir; kararları sohbetten tek prompt olarak al.",
+        "Önerinin dışına çıkabilirsin (örnek: kütle bütçesini açmak). Hangi kartta neyi seçtiğini söyle, prompt buna göre güncellensin.",
+        "Claude'un söylediğini sorgula (örnek: \"astronot sahnede duruyor, hiç hareket etmeyecek mi?\", \"kütle bütçesi 35 yapıya yetmeli değil mi?\"); gerekçesini anlatır.",
+        "Kitte gerekli görülmeyen bir özelliği istiyorsan (örnek: tıklanan yere yürüyen astronot) takım kararıyla eklenebilir; karar günlüğüne yazılır. Rig kredi harcar; önce kredi tahminini sor.",
+        "Code'un sorularını anlamazsan ekran fotoğrafını telefondan Claude sohbete gönder, nasıl cevap vereceğini sor.",
+        "Sonucu tarayıcıda oyna. Beğenmediğin yeri (örnek: çok yazı var, koridor yapının kapısına değmiyor) fotoğrafla göster; Claude bunun hangi fazın işi olduğunu söyler, bu fazınsa düzeltme promptu verir.",
+        "Komşuluk ve mesafe etkisinin gerçekten çalışıp çalışmadığını sor; eksikse karar kartıyla eklenir."
       ],
       "bitti_sayilir": [
         "Yerleşim değişince sayılar değişiyor.",
         "Bağlantısız modül gri ve çalışmıyor.",
         "Seçilen sürede kazanma / kaybetme durumu var.",
         "Seçilen olaylar ön uyarıyla geliyor.",
-        "Seçilen sürede zorunlu 24 yapı sığıyor."
+        "Seçilen sürede zorunlu 24 yapı sığıyor.",
+        "Koridorlar yapıların kapısına bağlanıyor.",
+        "Komşuluk ve mesafe verime etki ediyor."
       ],
       "video": [
         {
@@ -812,7 +829,7 @@
       "id": 5,
       "ad": "Arayüz",
       "kisa": "Tek ekran gösterge",
-      "amac": "Tek ekranda okunabilir gösterge paneli.",
+      "amac": "Tek ekranda okunabilir gösterge paneli; oyunu ilk kez açan biri ne yapacağını anlasın.",
       "yapilacaklar": [
         "Kit zaten Claude Project'inde; yeni sohbette \"Faz 5'e başlıyoruz\" yaz.",
         "Karar kartı: göstergeler. En fazla 3 grup: Yaşam (oksijen, su/yiyecek), Enerji (güç), Görev (başarı %, gün); her biri bar, sayı ve ± ile.",
@@ -826,10 +843,19 @@
         "Olay uyarı şeridi: geri sayımlı; üstüne gelince etkilenecek modüller görünür.",
         "Önizleme: geçerli kare yeşil, geçersiz kırmızı taralı; bağlı olmayan modülde uyarı.",
         "Kaynak satırında +/− net akış; tıklayınca üretim / tüketim kırılımı.",
-        "Bölge kartında tehdit ve kaynak için 4 kademeli çubuk. İsteğe bağlı: \"Mevcut hedef\" kartı."
+        "Bölge kartında tehdit ve kaynak için 4 kademeli çubuk. İsteğe bağlı: \"Mevcut hedef\" kartı.",
+        "Kartlarda birden çok seçeneği birlikte isteyebilirsin (örnek: hem mini harita hem güç menzili katmanı).",
+        "İlk sonuçtan sonra fazı hemen kapatma. Oyunu kendin oyna ve kafana takılanları listele (örnek: eksik yapı görselleri, küçük astronot, bir yapıdan kaç tane konulacağı, yapım süresi, döndürme, gece-gündüz).",
+        "Claude Code'dan ekran görüntülerini klasöre kaydetmesini ve dosya yolunu vermesini iste; değerlendirmeyi bu görüntülerden yapsın.",
+        "Önceki promptun hepsi yapıldı mı diye sor; bazen bir kısmı eksik kalır.",
+        "Yapı görselleri ekranda görünmüyorsa tarayıcıyı yenile.",
+        "Oyun hissi eksikse söyle: açılış ve bitiş ekranı, gün sonu özeti, başlangıç görevi, iniş roketi gibi. Claude bunların hangi fazda yapılacağını söyler.",
+        "Claude Flow'a ulaşamazsa görsel promptunu iste; görseli kendin üretip söylediği klasöre koy.",
+        "Önceki fazlardaki kararları bu fazda da değiştirebilirsin (örnek: Mars yerine Ay, yapılar yer altında); Claude günlüğü ve oyunu buna göre günceller."
       ],
       "bitti_sayilir": [
-        "Açıklama olmadan yeni biri durumu okuyabiliyor."
+        "Açıklama olmadan yeni biri durumu okuyabiliyor.",
+        "Oyunu ilk kez açan biri sıradaki yapıyı, yapım süresini ve nasıl vazgeçeceğini (sağ tık) görebiliyor."
       ],
       "video": [
         {
