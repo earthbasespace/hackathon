@@ -1090,3 +1090,23 @@ a.geri-dugme { display: inline-flex; align-items: center; text-decoration: none;
 .program-kaynak { margin-top: 1rem; font-size: .92rem; }
 #ayrintilar .alt-baslik { margin-top: 2rem; }
 #gorev-icerik { margin-top: 2rem; }
+
+/* 17 Aralık: sıralama dashboard'u */
+.siralama { margin-top: 1.5rem; }
+.sekme-dugmeler { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1rem; }
+.sekme-dugmeler button { font: inherit; font-size: .9rem; padding: .45rem .9rem; border-radius: 999px; border: 1px solid var(--cizgi); background: transparent; color: var(--ikincil); cursor: pointer; }
+.sekme-dugmeler button[aria-selected="true"] { border-color: var(--cyan); color: var(--metin); background: rgba(95, 227, 255, .12); font-weight: 600; }
+.siralama-benim { margin: 0 0 1rem; display: flex; align-items: baseline; gap: .4rem; color: var(--ikincil); }
+.siralama-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+.siralama-liste li { display: grid; grid-template-columns: 2rem 7.5rem 1fr 8.5rem; align-items: center; gap: .75rem; padding: .4rem .6rem; border-radius: 6px; }
+.siralama-liste li.kendi { background: rgba(95, 227, 255, .12); outline: 1px solid var(--cyan); }
+.sir-no { font-family: var(--baslik); font-weight: 700; color: var(--cyan); text-align: right; }
+.sir-takim { font-weight: 600; white-space: nowrap; }
+.sir-cubuk { height: .55rem; border-radius: 999px; background: rgba(255, 255, 255, .08); overflow: hidden; }
+.sir-cubuk span { display: block; height: 100%; border-radius: inherit; background: var(--cyan); }
+.sir-deger { font-size: .9rem; text-align: right; }
+.sir-deger small { display: block; color: var(--ikincil); font-size: .75rem; min-height: 1em; }
+@media (max-width: 560px) {
+  .siralama-liste li { grid-template-columns: 1.6rem 1fr auto; }
+  .sir-cubuk { grid-column: 2 / -1; grid-row: 2; }
+}

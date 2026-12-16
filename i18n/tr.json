@@ -171,11 +171,12 @@
   "takimlar.giris": "Takımının sayfasını görmek için karta bas.",
   "ic-takimlar.girissiz": "Giriş yapınca takımların kuruluş gerekçeleri de görünür.",
   "takimlar.ozet-dugme": "Özet ve kurallar",
+  "siralama.baslik": "Sıralama",
+  "genel.yukleniyor": "Yükleniyor...",
   "baslik.ic": "Yönerge · EarthBase Hackathon: Milli Ay Üssü App Tasarımı Yarışması",
   "ic.etiket": "Yarışma",
   "ic.baslik": "Yönerge",
   "geri.liste-baslik": "Eski geri bildirimler",
-  "genel.yukleniyor": "Yükleniyor...",
   "yonerge.yarismaci": "Yarışmacı",
   "yonerge.y-oryantasyon.baslik": "Oryantasyon",
   "yonerge.y-oryantasyon.metin": "Siteyi ve süreci tanı; oryantasyon videosunu izle.",
@@ -696,5 +697,13 @@
   "soru.konu-faz-7": "Faz 7 · Yayın ve sunum",
   "hesap.misafir": "Misafir",
   "panel.misafir": "Misafir (yalnızca görüntüleme)",
-  "kaynak.space-apps": "NASA Space Apps 2026 challenge kaynakları"
+  "kaynak.space-apps": "NASA Space Apps 2026 challenge kaynakları",
+  "siralama.faz": "Faz ilerleme",
+  "siralama.teslim": "Teslimat",
+  "siralama.baslamadi": "Başlamadı",
+  "siralama.faz-kisa": "Faz",
+  "siralama.siran": "takımın sırası",
+  "siralama.hata": "Sıralama yüklenemedi.",
+  "siralama.not-faz": "En yüksek biten faza göre; eşitlikte önce bitiren üstte.",
+  "siralama.not-teslim": "Kaydedilen teslim bağlantısı sayısına göre; eşitlikte önce teslim eden üstte."
 }

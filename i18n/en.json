@@ -696,5 +696,14 @@
   "program.pc.2": "An experience that opens in the browser with no download and no account.",
   "program.pc.3": "Show the data source inside the game; do not present static data as live.",
   "program.pc.4": "No free \"safe\" choice; visual polish should not replace correct mechanics; two or three core resources are enough.",
-  "program.pc.5": "Replayability and a short note on which NASA data was used and why make a project stand out."
+  "program.pc.5": "Replayability and a short note on which NASA data was used and why make a project stand out.",
+  "siralama.baslik": "Ranking",
+  "siralama.faz": "Phase progress",
+  "siralama.teslim": "Submission",
+  "siralama.baslamadi": "Not started",
+  "siralama.faz-kisa": "Phase",
+  "siralama.siran": "your team's rank",
+  "siralama.hata": "The ranking could not be loaded.",
+  "siralama.not-faz": "By highest finished phase; on a tie, the earlier finisher ranks higher.",
+  "siralama.not-teslim": "By number of saved submission links; on a tie, the earlier submitter ranks higher."
 }
