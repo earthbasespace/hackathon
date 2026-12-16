@@ -111,15 +111,15 @@ HACKATHON_IG = KURUM["hackathon_instagram"]
 
 
 def logo(hedef):
-    """Simge EarthBase'in, ad yarışmanın Instagram hesabını açar (ana sayfaya menüdeki "Ana sayfa" götürür)."""
-    return ('<div class="logo"><a class="logo-simge" href="%s" target="_blank" rel="noopener noreferrer">'
-            '<img src="assets/img/earthbase-kare.png" alt="EarthBase Instagram" width="40" height="40"></a>'
+    """Yarışma logosu (yatay sembol, beyaz) ve ad; ikisi de yarışmanın Instagram hesabını açar (ana sayfaya menüdeki "Ana sayfa" götürür)."""
+    return ('<div class="logo"><a class="logo-simge" href="%s" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">'
+            '<img src="assets/img/logo-yatay.png" srcset="assets/img/logo-yatay.png 1x, assets/img/logo-yatay-2x.png 2x" alt="" width="58" height="40"></a>'
             '<a class="logo-ad" href="%s" target="_blank" rel="noopener noreferrer"><span data-i18n="site.logo">%s</span><small data-i18n="site.logo-alt">%s</small>'
             '<span class="gizli">Instagram <span data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></span></a></div>'
-            % (INSTAGRAM, HACKATHON_IG, TR["site.logo"], TR["site.logo-alt"]))
+            % (HACKATHON_IG, HACKATHON_IG, TR["site.logo"], TR["site.logo-alt"]))
 
 
-SIMGE = """  <link rel="icon" href="assets/img/favicon.ico" sizes="32x32 48x48">
+SIMGE = """  <link rel="icon" href="assets/img/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="assets/img/simge-192.png" type="image/png" sizes="192x192">
   <link rel="icon" href="assets/img/simge-512.png" type="image/png" sizes="512x512">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" sizes="180x180">
@@ -251,11 +251,12 @@ def alt():
     # Said Bilal Darıyemez adı LinkedIn profiline bağlıdır (alt.metin HTML olarak basılır).
     return """  <footer class="son">
     <div class="kap son-ic">
+      <p class="son-marka"><img src="assets/img/logo-yatay.png" srcset="assets/img/logo-yatay.png 1x, assets/img/logo-yatay-2x.png 2x" alt="" width="46" height="32"><span data-i18n="site.logo">%s</span></p>
       <ul class="son-sosyal">%s</ul>
       <p data-i18n="alt.metin" data-i18n-html>Bu site <a class="son-kisi" href="https://www.linkedin.com/in/said-bilal-dar%%C4%%B1yemez/" target="_blank" rel="noopener noreferrer">Said Bilal Darıyemez</a> tarafından hazırlanmıştır. Etkinliğin hakları EarthBase (Kanada) ve Mimar Sait Aynacı'ya aittir; <a class="son-kisi" href="https://www.linkedin.com/in/said-bilal-dar%%C4%%B1yemez/" target="_blank" rel="noopener noreferrer">Said Bilal Darıyemez</a> konsorsiyum üyesidir. Öğrenci projelerinin hakları sahiplerine aittir; organizatörler projeleri sosyal medya platformlarında sunma hakkını saklı tutar.</p>
     </div>
   </footer>
-""" % ikonlar
+""" % (TR["site.logo"], ikonlar)
 
 
 def kapi(sid):
@@ -307,6 +308,12 @@ def sayfa_yaz(sid):
   <meta property="og:title" content="%(tam)s" data-i18n-attr="content:baslik.%(sid)s">
   <meta property="og:description" content="%(acik)s" data-i18n-attr="content:meta.aciklama">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="%(site_url)sassets/img/paylasim.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="EarthBase Hackathon">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="%(site_url)sassets/img/paylasim.png">
 %(adres)s%(robots)s  <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#04070c">
 %(simge)s  <link rel="preload" href="assets/fonts/saira-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -321,7 +328,7 @@ def sayfa_yaz(sid):
 </body>
 </html>
 """ % {
-        "sid": sid, "tam": tam_baslik, "taban": taban() if sid == "404" else "", "simge": SIMGE,
+        "sid": sid, "tam": tam_baslik, "site_url": SITE_URL, "taban": taban() if sid == "404" else "", "simge": SIMGE,
         "adres": "" if sid == "404" else '  <meta property="og:url" content="%s">\n  <link rel="canonical" href="%s">\n' % ((SITE_URL + ("" if sid == "index" else sid + ".html"),) * 2),
         "atla": "404.html#icerik" if sid == "404" else "#icerik", "acik": ACIKLAMA_TR, "site": SITE_TR, "v": v, "katman": katman,
         "arka": arka(sid), "ust": ust(sid, katman, grup), "serit": serit(sid, grup), "icerik": icerik,
