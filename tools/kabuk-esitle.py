@@ -48,7 +48,7 @@ SAYFALAR = {
     "oduller":                ("dis", None,            "Ödüller", []),
     "giris":                  ("dis", None,            "Giriş", ["giris.js"]),
     "404":                    ("dis", None,            "Sayfa bulunamadı", []),
-    "panel":                  ("ic",  None,            "Hesabım", ["panel.js", "siralama.js"]),
+    "panel":                  ("ic",  None,            "Hesabım", ["panel.js", "siralama.js", "profil-duzen.js"]),
     "ic":                     ("ic",  None,            "Yönerge", ["rehber.js"]),
     "gorev":                  ("ic",  "gorev",         "Program", ["ortak.js", "gorev.js"]),
     "kaynaklar":              ("ic",  "kaynaklar",     "Kaynaklar", ["ortak.js", "kaynaklar.js"]),

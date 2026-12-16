@@ -24,7 +24,7 @@
   <link rel="icon" href="assets/img/simge-512.png" type="image/png" sizes="512x512">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" sizes="180x180">
   <link rel="preload" href="assets/fonts/saira-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261217-0059">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261217-0121">
   <script>document.documentElement.className = 'js'; try { if (localStorage.getItem('ayussu-oturum')) document.documentElement.className += ' oturum-var'; else location.replace('giris.html?donus=' + encodeURIComponent('panel.html' + location.hash)); } catch (e) { /* yok say */ }</script>
 </head>
 <body data-sayfa="panel" data-katman="ic" data-giris>
@@ -115,6 +115,45 @@
         </dl>
         <p class="alan-not" id="sd-not" hidden data-i18n="sifre.kayit-yok">Şifre bu bölüm eklenmeden önce değiştirildi; bu yüzden güncel şifre ve kimin değiştirdiği burada görünmüyor. Bir sonraki güncellemede dolar.</p>
       </section>
+      <details class="ayrintilar profil-duzen" id="profil-duzen" hidden>
+        <summary data-i18n="profil.baslik">Takım profilini düzenle</summary>
+        <p class="alan-not" data-i18n="profil.not">Takım adı, künye ve açıklama herkese açıktır. Fotoğraflar, üye künyeleri ve tanıtımlar yalnızca giriş yapanlara görünür.</p>
+        <form class="form" id="pd-takim" novalidate>
+          <label for="pd-ad" data-i18n="profil.ad">Takım adı</label>
+          <input id="pd-ad" type="text" maxlength="60">
+          <label for="pd-kunye" data-i18n="profil.kunye">Proje künyesi</label>
+          <input id="pd-kunye" type="text" maxlength="160">
+          <label for="pd-aciklama" data-i18n="profil.aciklama">Mini açıklama (en çok 3 satır)</label>
+          <textarea id="pd-aciklama" maxlength="300"></textarea>
+          <div id="pd-tfoto-alan">
+            <label for="pd-tfoto" data-i18n="profil.takim-foto">Takım fotoğrafı</label>
+            <div class="foto-onizleme" id="pd-tfoto-on"></div>
+            <input id="pd-tfoto" type="file" accept="image/*">
+          </div>
+          <p class="alan-not" id="pd-tfoto-kapali" hidden data-i18n="profil.foto-kapali-takim">Bu takımda 18 yaş altı üyeler olduğu için takım fotoğrafı şimdilik kapalı.</p>
+          <p><button type="submit" class="dugme dugme-kucuk" data-i18n="profil.kaydet">Kaydet</button></p>
+        </form>
+        <form class="form" id="pd-uye" novalidate>
+          <fieldset>
+            <legend data-i18n="profil.uye-baslik">Üye künyesi</legend>
+            <label for="pd-kisi" data-i18n="profil.kisi">Kim olduğunu seç</label>
+            <select id="pd-kisi"></select>
+            <label for="pd-faz" data-i18n="profil.faz">Faz (çalıştığın faz veya görev)</label>
+            <input id="pd-faz" type="text" maxlength="40">
+            <label for="pd-tanitim" data-i18n="profil.tanitim">Kendini tanıt (1 paragraf)</label>
+            <textarea id="pd-tanitim" maxlength="600"></textarea>
+            <div id="pd-ufoto-alan">
+              <label for="pd-ufoto" data-i18n="profil.uye-foto">Fotoğraf (isteğe bağlı)</label>
+              <div class="foto-onizleme" id="pd-ufoto-on"></div>
+              <input id="pd-ufoto" type="file" accept="image/*">
+              <p class="alan-not" data-i18n="profil.foto-not">Fotoğraf yüklenmeden önce küçültülür (en çok 400 px). Yeni fotoğraf eskisinin yerine geçer.</p>
+            </div>
+            <p class="alan-not" id="pd-ufoto-kapali" hidden data-i18n="profil.foto-kapali">18 yaş altı üyeler için fotoğraf yükleme şimdilik kapalı; baş harfler gösterilir.</p>
+            <p><button type="submit" class="dugme dugme-kucuk" data-i18n="profil.kaydet">Kaydet</button></p>
+          </fieldset>
+        </form>
+        <p id="pd-mesaj" role="status" class="alan-not"></p>
+      </details>
       <details class="ayrintilar sifre-kutu" id="sifre">
         <summary id="sifre-ozet" data-i18n="sifre.baslik">Şifreni değiştir</summary>
         <form id="sifre-form" class="form" novalidate>
@@ -149,12 +188,13 @@
       <p data-i18n="alt.metin" data-i18n-html>Bu site <a class="son-kisi" href="https://www.linkedin.com/in/said-bilal-dar%C4%B1yemez/" target="_blank" rel="noopener noreferrer">Said Bilal Darıyemez</a> tarafından hazırlanmıştır. Etkinliğin hakları EarthBase (Kanada) ve Mimar Sait Aynacı'ya aittir; <a class="son-kisi" href="https://www.linkedin.com/in/said-bilal-dar%C4%B1yemez/" target="_blank" rel="noopener noreferrer">Said Bilal Darıyemez</a> konsorsiyum üyesidir. Öğrenci projelerinin hakları sahiplerine aittir; organizatörler projeleri sosyal medya platformlarında sunma hakkını saklı tutar.</p>
     </div>
   </footer>
-  <script src="assets/js/i18n.js?v=20261217-0059"></script>
-  <script src="assets/js/giris-ayar.js?v=20261217-0059"></script>
-  <script src="assets/js/auth.js?v=20261217-0059"></script>
-  <script src="assets/js/main.js?v=20261217-0059"></script>
-  <script src="assets/js/geri-bildirim.js?v=20261217-0059"></script>
-  <script src="assets/js/panel.js?v=20261217-0059"></script>
-  <script src="assets/js/siralama.js?v=20261217-0059"></script>
+  <script src="assets/js/i18n.js?v=20261217-0121"></script>
+  <script src="assets/js/giris-ayar.js?v=20261217-0121"></script>
+  <script src="assets/js/auth.js?v=20261217-0121"></script>
+  <script src="assets/js/main.js?v=20261217-0121"></script>
+  <script src="assets/js/geri-bildirim.js?v=20261217-0121"></script>
+  <script src="assets/js/panel.js?v=20261217-0121"></script>
+  <script src="assets/js/siralama.js?v=20261217-0121"></script>
+  <script src="assets/js/profil-duzen.js?v=20261217-0121"></script>
 </body>
 </html>

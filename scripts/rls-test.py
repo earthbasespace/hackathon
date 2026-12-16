@@ -10,6 +10,7 @@ import atexit
 import json
 import secrets
 import sys
+import urllib.parse
 
 from ortak import KOVA, KOVA_GIRIS, TAKIMLAR, Hata, alan_adi, ayarlar, istek
 
@@ -128,9 +129,9 @@ o = cagir(t1, "POST", OZET, {})
 denetle("takım özeti bütün takımlar için okur", [x["takim_no"] for x in o] == TAKIMLAR)
 ALAN = ("simulasyon", "yedek", "veri", "sunum", "gunluk", "diger1", "diger2")
 denetle("özette bağlantı yok: alanlar yalnızca doğru / yanlış", "http" not in json.dumps(o)
-        and all(set(x) == set(ALAN) | {"takim_no", "faz", "guncelleme"} and all(isinstance(x[a], bool) for a in ALAN) for x in o))
+        and all(set(x) == set(ALAN) | {"takim_no", "faz", "guncelleme", "faz_zaman", "faz_elle", "faz_kim"} and all(isinstance(x[a], bool) for a in ALAN) for x in o))
 dolu = {(x["takim_no"], x["alan"]) for x in istek(ayar, "GET", T + "?url=neq.&select=takim_no,alan")}
-denetle("özet gerçek durumla aynı", {(x["takim_no"], a) for x in o for a in ALAN if x[a]} == dolu)
+denetle("özet gerçek durumla aynı", {(x["takim_no"], a) for x in o for a in ALAN if x[a]} == {d for d in dolu if d[0] in TAKIMLAR})
 
 # Bilgilendirme rehberi: yalnızca girişli hesaplar.
 REHBER = "/storage/v1/object/sign/rehber/sayfa-01.webp"
@@ -240,6 +241,61 @@ try:
     denetle("jüri puan siler", cagir(juri, "GET", PS) == [])
 finally:
     istek(ayar, "DELETE", PS, basliklar={"Prefer": "return=minimal"})
+
+# Takım ve üye profilleri (takim_profil, uye_profil, "profil-foto" kovası). Yazma denemeleri tanıtım takımında (Takım 12) yapılır,
+# K12 reddi Takım 11 hesabıyla denenir (tetikleyici satırı yazmadan reddeder). Takım 12'nin profili doluysa bu bölüm atlanır.
+TP, UP, PF = "/rest/v1/takim_profil", "/rest/v1/uye_profil", "/storage/v1/object/profil-foto/"
+ORNEK = 12
+if istek(ayar, "GET", TP + "?takim_no=eq.%d" % ORNEK) or istek(ayar, "GET", UP + "?takim_no=eq.%d&select=ad" % ORNEK):
+    print("ATLANDI  profil testleri: Takım 12 profili dolu")
+else:
+    _, t12 = gecici_hesap("takim", ORNEK)
+    muid, misafir = gecici_hesap("juri")
+    istek(ayar, "PATCH", "/rest/v1/profiller?kullanici_id=eq." + muid, {"misafir": True}, basliklar={"Prefer": "return=minimal"})
+    AD12 = istek(ayar, "GET", "/rest/v1/uyeler?select=ad&limit=1&takim_no=eq.%d" % ORNEK)[0]["ad"]
+    K12 = istek(ayar, "GET", "/rest/v1/uyeler?select=ad&limit=1&unvan=like.K12*&takim_no=eq.%d" % NO)
+
+    def yukle(jeton, yol, boyut=2000, tur="image/jpeg"):
+        try:
+            istek(ayar, "POST", PF + yol, anahtar=ANON, jeton=jeton, ham=b"\xff\xd8" + b"0" * boyut, basliklar={"Content-Type": tur})
+            return True
+        except Hata:
+            return False
+    try:
+        y = cagir(t12, "POST", TP, {"takim_no": 1, "ad": "rls-test", "kunye": "k", "mini_aciklama": "m"})
+        denetle("takım kendi profilini yazar; takım no başka takıma çevrilemez", isinstance(y, list) and y[0]["takim_no"] == ORNEK
+                and istek(ayar, "GET", TP + "?takim_no=eq.1") == [])
+        denetle("başka takım profili değiştiremez ve silemez", cagir(t1, "PATCH", TP + "?takim_no=eq.%d" % ORNEK, {"ad": "x"}) == []
+                and cagir(t1, "DELETE", TP + "?takim_no=eq.%d" % ORNEK) == [] and istek(ayar, "GET", TP + "?takim_no=eq.%d&select=ad" % ORNEK)[0]["ad"] == "rls-test")
+        denetle("misafir profil yazamaz", cagir(misafir, "POST", UP, {"ad": AD12}) in (400, 401, 403)
+                and cagir(misafir, "PATCH", TP + "?takim_no=eq.%d" % ORNEK, {"ad": "x"}) in ([], 401, 403))
+        denetle("girişsiz profil tablolarını okuyamaz", cagir(ANON, "GET", TP) in (401, 403, []) and cagir(ANON, "GET", UP) in (401, 403, []))
+        genel = cagir(ANON, "POST", "/rest/v1/rpc/takim_profil_genel", {})
+        denetle("herkese açık özet: yalnızca ad, künye, açıklama ve sayılar; tanıtım takımı yok", isinstance(genel, list)
+                and [x["takim_no"] for x in genel] == TAKIMLAR and all(set(x) == {"takim_no", "ad", "kunye", "mini_aciklama", "dr", "yl", "l", "k12", "diger"} for x in genel))
+        denetle("üye profili: listede olmayan ad reddedilir", cagir(t12, "POST", UP, {"ad": "Listede Olmayan Ad"}) == 400)
+        u = cagir(t12, "POST", UP, {"ad": AD12, "faz": "Faz 1", "tanitim": "rls-test"})
+        denetle("üye profili yazılır ve girişli hesap okur", isinstance(u, list) and len(u) == 1
+                and len(cagir(juri, "GET", UP + "?takim_no=eq.%d" % ORNEK)) == 1)
+        denetle("K12 üyeye fotoğraf yazılamaz", not K12 or cagir(t1, "POST", UP, {"ad": K12[0]["ad"], "foto": "takim-%d/uye-0123456789abcdef.jpg" % NO}) == 400)
+        denetle("fotoğraf yolu başka takımın klasörü olamaz", cagir(t12, "PATCH", UP + "?ad=eq." + urllib.parse.quote(AD12), {"foto": "takim-1/uye-0123456789abcdef.jpg"}) == 400)
+        denetle("takım yalnızca kendi klasörüne fotoğraf yükler", yukle(t12, "takim-%d/uye-00000000000000aa.jpg" % ORNEK) and not yukle(t12, "takim-1/uye-00000000000000aa.jpg"))
+        denetle("200 KB üstü ve fotoğraf olmayan dosya reddedilir", not yukle(t12, "takim-%d/uye-00000000000000bb.jpg" % ORNEK, 210 * 1024)
+                and not yukle(t12, "takim-%d/uye-00000000000000cc.jpg" % ORNEK, tur="text/html"))
+        F = "/storage/v1/object/sign/profil-foto/takim-%d/uye-00000000000000aa.jpg" % ORNEK
+        denetle("fotoğrafı girişli hesap açar, girişsiz açamaz; kova herkese açık değil", imza(t1, F) and not imza(ANON, F)
+                and isinstance(cagir(ANON, "GET", "/storage/v1/object/public/profil-foto/takim-%d/uye-00000000000000aa.jpg" % ORNEK), int))
+        denetle("başka takım ve misafir fotoğrafı silemez", cagir(t1, "DELETE", PF + "takim-%d/uye-00000000000000aa.jpg" % ORNEK) in ([], 400, 403, 404)
+                and imza(t12, F))
+    finally:
+        istek(ayar, "DELETE", UP + "?takim_no=eq.%d" % ORNEK)
+        istek(ayar, "DELETE", TP + "?takim_no=eq.%d" % ORNEK)
+        try:
+            istek(ayar, "DELETE", "/storage/v1/object/profil-foto", {"prefixes": ["takim-%d/uye-00000000000000%s.jpg" % (ORNEK, x) for x in ("aa", "bb", "cc")]})
+        except Hata:
+            pass
+        denetle("profil test verisi temizlendi", istek(ayar, "GET", UP + "?takim_no=eq.%d" % ORNEK) == [] and istek(ayar, "GET", TP + "?takim_no=eq.%d" % ORNEK) == []
+                and istek(ayar, "POST", "/storage/v1/object/list/profil-foto", {"prefix": "takim-%d/" % ORNEK}) == [])
 
 denetle("yeni kayıt (sign up) kapalı", istek(ayar, "GET", "/auth/v1/settings", anahtar=ANON)["disable_signup"] is True)
 
