@@ -1067,3 +1067,6 @@ a.geri-dugme { display: inline-flex; align-items: center; text-decoration: none;
 .ust-grup { margin-top: 2.5rem; }
 .alt-grup h3.bolum-baslik { font-size: 1.15rem; }
 .alt-grup .kart h4 { font-family: var(--baslik); font-size: 1.05rem; margin: 0 0 .4rem; padding-right: 2.5rem; line-height: 1.25; }
+.yonerge-alan + .yonerge-alan { margin-top: 3rem; }
+.yonerge-akis { margin-bottom: 1.5rem; }
+.yonerge-alan .rehber { margin-top: 1rem; }

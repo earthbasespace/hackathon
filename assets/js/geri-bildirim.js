@@ -1,5 +1,5 @@
 /* Soru sor (eski adıyla geri bildirim): yalnızca girişliyken.
-   Takım hesabı: sağ altta her sayfada "Soru sor" düğmesi; ana sayfada (ic.html, yönergenin altında) ve Sık sorulanlarda (sss.html) ayrıca kutu.
+   Takım hesabı: sağ altta her sayfada "Soru sor" düğmesi; Sık sorulanlarda (sss.html) ayrıca kutu.
    Soran takımını, adını, konuyu (faz ya da menü başlığı) ve kime sorduğunu seçer. Bütün sorular Sık sorulanlarda konularına göre herkese görünür (sss.js).
    Ana sayfadaki kutunun altında takımın sorduğu sorular durumlarıyla görünür; cevaplanmamış soru düzenlenir ve silinir.
    Jüri hesabı: soru sormaz; Sık sorulanlardaki "Gelen sorular" panelinde adını yazarak (isteğe bağlı) cevaplar.

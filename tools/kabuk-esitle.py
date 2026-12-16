@@ -49,7 +49,7 @@ SAYFALAR = {
     "giris":                  ("dis", None,            "Giriş", ["giris.js"]),
     "404":                    ("dis", None,            "Sayfa bulunamadı", []),
     "panel":                  ("ic",  None,            "Hesabım", ["panel.js"]),
-    "ic":                     ("ic",  None,            "Ana sayfa", ["rehber.js"]),
+    "ic":                     ("ic",  None,            "Yönerge", ["rehber.js"]),
     "gorev":                  ("ic",  "gorev",         "Brief", ["ortak.js", "gorev.js", "rehber.js", "sss.js"]),
     "kaynaklar":              ("ic",  "kaynaklar",     "Kaynaklar", ["ortak.js", "kaynaklar.js"]),
     "vaka-analizleri":        ("ic",  "kaynaklar",     "Vaka analizleri", []),
@@ -174,17 +174,15 @@ def ust(sid, katman, aktif):
     </div>
   </header>
 """ % (logo("index"), "\n".join(satir), DIL, menu_dugme("ana-menu"))
-    rehber = '        <li class="oturum-ici"><a href="ic.html#rehber" data-i18n="nav.rehber">Yönerge</a></li>'   # yalnızca girişliyken
+    rehber = '        <li><a href="ic.html"%s data-i18n="nav.rehber">Yönerge</a></li>' % (' aria-current="page"' if sid == "ic" else "")
     sekmeler = [rehber] + [li(h, k, e, h == aktif) for h, k, e in MENU_IC]
-    merkez_cur = ' aria-current="page"' if sid == "ic" else ""
-    acilir = ([li("ic", "nav.ic", "Ana sayfa", sid == "ic"), rehber]
+    acilir = ([rehber]
               + [li(h, k, e, h == aktif) for h, k, e in MENU_IC]
               + hesap_li(sid) + [li("index", "nav.dis-site", "Herkese açık site", False)])
     return """  <header class="bas bas--ic">
     <div class="kap bas-ic">
       %s
       <div class="ust-baglar">
-        <a class="ust-bag" href="ic.html"%s data-i18n="nav.ic">Ana sayfa</a>
         <a class="ust-bag" href="index.html" data-i18n="nav.dis-site">Herkese açık site</a>
         <a class="ust-bag oturum-yok" href="giris.html" data-i18n="nav.giris" data-i18n-html>%s</a>
         <a class="ust-bag oturum-ici" href="panel.html"%s data-hesap data-i18n="nav.panel">Hesabım</a>
@@ -208,7 +206,7 @@ def ust(sid, katman, aktif):
       </div>
     </nav>
   </header>
-""" % (logo("ic"), merkez_cur, GIRIS_HTML, ' aria-current="page"' if sid == "panel" else "", DIL, menu_dugme("ic-acilir"), "\n".join(sekmeler), "\n".join(acilir))
+""" % (logo("ic"), GIRIS_HTML, ' aria-current="page"' if sid == "panel" else "", DIL, menu_dugme("ic-acilir"), "\n".join(sekmeler), "\n".join(acilir))
 
 
 def serit(sid, aktif):
