@@ -1062,3 +1062,8 @@ a.geri-dugme { display: inline-flex; align-items: center; text-decoration: none;
 /* 17 Aralık: yarışma logosu alt bilgide */
 .son-marka { display: inline-flex; align-items: center; gap: .6rem; margin: 0; font-family: var(--baslik); font-stretch: 118%; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--metin); }
 .son-marka img { display: block; }
+.icindekiler li:has(> ol) { flex-basis: 100%; }
+.icindekiler ol ol { margin-top: .35rem; padding-left: 1rem; font-size: .92em; }
+.ust-grup { margin-top: 2.5rem; }
+.alt-grup h3.bolum-baslik { font-size: 1.15rem; }
+.alt-grup .kart h4 { font-family: var(--baslik); font-size: 1.05rem; margin: 0 0 .4rem; padding-right: 2.5rem; line-height: 1.25; }

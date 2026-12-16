@@ -25,6 +25,7 @@
       '<source src="' + Y.esc(v.src) + '" type="video/mp4"></video>';
   }
 
+  var kartBas = 'h3';   // alt gruplarda (h3 başlıklı) kart başlıkları h4
   function kart(k) {
     var bag = k.url
       ? Y.baglanti(k.url, sec(k.url_metni) || 'Kaynağı aç', 'kart-baglanti', false, k.yeni_sekme)
@@ -59,10 +60,10 @@
       (k.id ? ' id="' + Y.esc(k.id) + '"' : '') + '>' +
       (k.yakinda ? '<span class="rozet">Yakında</span>' : '') +
       gorsel +
-      '<h3>' + Y.fmt(sec(k.ad)) + '</h3>' +
+      '<' + kartBas + '>' + Y.fmt(sec(k.ad)) + '</' + kartBas + '>' +
       yapan +
       (k.ozet ? '<p class="kunye">' + Y.esc(sec(k.ozet)) + '</p>' : '') +
-      '<p>' + Y.fmt(sec(k.ne_ise_yarar)) + '</p>' +
+      (k.ne_ise_yarar ? '<p>' + Y.fmt(sec(k.ne_ise_yarar)) + '</p>' : '') +
       (k.oyunda ? '<p class="oyunda"><span class="etiket">' + Y.esc(t('kaynak.simulasyonda', 'Simülasyonda')) + '</span> ' + Y.fmt(sec(k.oyunda)) + '</p>' : '') +
       (k.not ? '<p class="kutu kutu-not">' + Y.fmt(sec(k.not)) + '</p>' : '') +
       oyunTr +
@@ -81,14 +82,22 @@
     var sablon = document.getElementById('kaynak-kartlar');
     if (sablon) h += sablon.innerHTML;
     if (d.bilgi_notu) h += '<p class="kutu kutu-uyari" role="note">' + Y.fmt(d.bilgi_notu) + '</p>';
-    h += '<nav class="icindekiler" aria-label="Gruplar"><ol>' +
-      gr.map(function (g) { return '<li><a href="#' + Y.esc(g.id) + '">' + Y.esc(g.kod) + ' · ' + Y.fmt(sec(g.baslik)) + '</a></li>'; }).join('') +
-      '</ol></nav>';
-    gr.forEach(function (g) {
-      h += '<section class="grup" id="' + Y.esc(g.id) + '" aria-labelledby="g-' + Y.esc(g.id) + '">' +
-        '<h2 class="bolum-baslik" id="g-' + Y.esc(g.id) + '"><span class="no">' + Y.esc(g.kod) + '</span> ' + Y.fmt(sec(g.baslik)) + '</h2>' +
+    // "ust" alanı olan gruplar (NASA Space Apps 2026 challenge'ları) tek üst başlık altında toplanır.
+    var UST = { 'space-apps': t('kaynak.space-apps', 'NASA Space Apps 2026 challenge kaynakları') };
+    function bag(g) { return '<li><a href="#' + Y.esc(g.id) + '">' + Y.esc(g.kod) + ' · ' + Y.fmt(sec(g.baslik)) + '</a>'; }
+    h += '<nav class="icindekiler" aria-label="Gruplar"><ol>' + gr.map(function (g, i) {
+      if (!g.ust) return bag(g) + '</li>';
+      if (i && gr[i - 1].ust === g.ust) return '';
+      var alt = gr.filter(function (x) { return x.ust === g.ust; });
+      return '<li><a href="#' + Y.esc(g.ust) + '">' + Y.esc(UST[g.ust] || g.ust) + '</a><ol>' + alt.map(function (x) { return bag(x) + '</li>'; }).join('') + '</ol></li>';
+    }).join('') + '</ol></nav>';
+    gr.forEach(function (g, i) {
+      var etiket = g.ust ? 'h3' : 'h2';
+      if (g.ust && !(i && gr[i - 1].ust === g.ust)) h += '<h2 class="bolum-baslik ust-grup" id="' + Y.esc(g.ust) + '">' + Y.esc(UST[g.ust] || g.ust) + '</h2>';
+      h += '<section class="grup' + (g.ust ? ' alt-grup' : '') + '" id="' + Y.esc(g.id) + '" aria-labelledby="g-' + Y.esc(g.id) + '">' +
+        '<' + etiket + ' class="bolum-baslik" id="g-' + Y.esc(g.id) + '"><span class="no">' + Y.esc(g.kod) + '</span> ' + Y.fmt(sec(g.baslik)) + '</' + etiket + '>' +
         (g.aciklama ? '<p class="soluk grup-aciklama">' + Y.fmt(sec(g.aciklama)) + '</p>' : '') +
-        '<ul class="kartlar">' + (g.kartlar || []).map(kart).join('') + '</ul></section>';
+        '<ul class="kartlar">' + (kartBas = g.ust ? 'h4' : 'h3', (g.kartlar || []).map(kart).join('')) + '</ul></section>';
     });
     if (d.uyari) h += '<p class="kutu kutu-uyari" role="note"><strong>Dikkat:</strong> ' + Y.fmt(d.uyari) + '</p>';
     hedef.innerHTML = h;
