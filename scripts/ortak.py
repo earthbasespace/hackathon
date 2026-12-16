@@ -69,6 +69,7 @@ def hesaplar(ayar):
     liste = [{"id": "earthbase-takim%d" % n, "rol": "takim", "takim_no": n} for n in TAKIMLAR]
     liste.append({"id": "earthbase-bilal", "rol": "takim", "takim_no": 12})   # tanıtım takımı: gerçek takım verisi görmez
     liste.append({"id": "earthbase-juri", "rol": "juri", "takim_no": None})
+    liste.append({"id": "earthbase-misafir", "rol": "juri", "takim_no": None, "misafir": True})   # kurumlar için: jüri gibi görür, yazamaz
     if ayar.get("GERI_OKUR_ID"):   # isteğe bağlı: geri bildirimleri okuyan hesap. Kimliği yalnızca .env.local'de durur.
         liste.append({"id": ayar["GERI_OKUR_ID"], "rol": "juri", "takim_no": None, "geri_okur": True})
     return liste

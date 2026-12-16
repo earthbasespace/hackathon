@@ -339,6 +339,7 @@
     Promise.all([A.profil(), S.veri('data/teams.json'), uyeAl()]).then(function (r) {
       if (!r[0] || dugme) return;
       profil = r[0]; adet = r[1].adet;
+      if (profil.misafir) return;   // misafir yalnızca görür: soru sormaz, cevaplamaz
       if (profil.rol === 'juri') {
         if (profil.geriOkur && document.getElementById('gl-liste')) listeAl();
         var panel = document.getElementById('cv-liste');

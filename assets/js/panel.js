@@ -38,8 +38,8 @@
 
   function ciz() {
     document.getElementById('panel-rol').textContent = hata ? t('giris.hata-ag') : !p ? t('genel.yukleniyor')
-      : p.rol === 'juri' ? t('panel.juri') : t('takim.ad') + ' ' + p.takim_no;
-    document.getElementById('puant-bag').hidden = !(p && p.rol === 'juri');   // puanlama yalnızca jüriye
+      : p.misafir ? t('panel.misafir') : p.rol === 'juri' ? t('panel.juri') : t('takim.ad') + ' ' + p.takim_no;
+    document.getElementById('puant-bag').hidden = !(p && p.rol === 'juri' && !p.misafir);   // puanlama yalnızca jüriye
     var ozet = document.getElementById('sifre-ozet');
     if (takimMi()) { ozet.removeAttribute('data-i18n'); ozet.textContent = t('sifre.baslik-takim'); }
     /* Takımda isim adımı: seçilmeden şifre alanları açılmaz. */

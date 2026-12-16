@@ -647,5 +647,7 @@
   "soru.konu-faz-4": "Phase 4 · Core",
   "soru.konu-faz-5": "Phase 5 · Interface",
   "soru.konu-faz-6": "Phase 6 · Testing and polish",
-  "soru.konu-faz-7": "Phase 7 · Publishing and presentation"
+  "soru.konu-faz-7": "Phase 7 · Publishing and presentation",
+  "hesap.misafir": "Guest",
+  "panel.misafir": "Guest (view only)"
 }

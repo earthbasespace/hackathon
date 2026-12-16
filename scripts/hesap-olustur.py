@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hesapları (11 takım, 1 jüri/organizatör ve .env.local'de GERI_OKUR_ID varsa geri bildirim okuyucusu) açar ve profillerini yazar. Tekrar çalıştırılabilir:
+"""Hesapları (11 takım, 1 jüri/organizatör, 1 misafir (salt okur) ve .env.local'de GERI_OKUR_ID varsa geri bildirim okuyucusu) açar ve profillerini yazar. Tekrar çalıştırılabilir:
 var olan hesabın şifresine dokunmaz. Çıktıya şifre yazılmaz.
 
 Kullanım:  python3 scripts/hesap-olustur.py
@@ -28,6 +28,7 @@ for h in hesaplar(ayar):
             raise
         durum = "oluşturuldu"
     istek(ayar, "POST", "/rest/v1/profiller?on_conflict=kullanici_id",
-          {"kullanici_id": uid, "rol": h["rol"], "takim_no": h["takim_no"], "geri_okur": h.get("geri_okur", False)},
+          {"kullanici_id": uid, "rol": h["rol"], "takim_no": h["takim_no"], "geri_okur": h.get("geri_okur", False),
+           "misafir": h.get("misafir", False)},
           basliklar={"Prefer": "resolution=merge-duplicates,return=minimal"})
     print("%-20s %s" % (h["id"], durum))

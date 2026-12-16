@@ -647,5 +647,7 @@
   "soru.konu-faz-4": "Faz 4 · Çekirdek",
   "soru.konu-faz-5": "Faz 5 · Arayüz",
   "soru.konu-faz-6": "Faz 6 · Test ve cila",
-  "soru.konu-faz-7": "Faz 7 · Yayın ve sunum"
+  "soru.konu-faz-7": "Faz 7 · Yayın ve sunum",
+  "hesap.misafir": "Misafir",
+  "panel.misafir": "Misafir (yalnızca görüntüleme)"
 }

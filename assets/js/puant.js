@@ -105,7 +105,7 @@
 
   Promise.all([A.profil(), I.hazir]).then(function (r) {
     var p = r[0];
-    if (!p || p.rol !== 'juri') { location.replace(p ? 'panel.html' : 'index.html'); return null; }
+    if (!p || p.rol !== 'juri' || p.misafir) { location.replace(p ? 'panel.html' : 'index.html'); return null; }
     return Promise.all([A.istemci(), S.veri('data/people.json').catch(function () { return {}; })]).then(function (x) {
       c = x[0];
       // data/people.json boşsa "Jüri üyesi 1–3" kullanılır.
