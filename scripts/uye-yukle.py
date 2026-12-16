@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Takım listesi PDF'inden üye adlarını okuyup "uyeler" tablosuna yazar (geri bildirim formundaki ad listesi).
+"""Takım listesi PDF'inden üye adlarını ve statülerini okuyup "uyeler" tablosuna yazar (soru formu ve Fazlar'daki ad listesi).
+Statü (unvan) rol ve unvan ekinden üretilir: "Takım Lideri · Yüksek lisans", "Koordinatör · Doktora", "Lisans", "Genç Kâşif" ...
+Lise öğrencisinin sınıfı ve okulu yazılmaz; yalnızca "Genç Kâşif" (lise takımında lider ise "Takım Lideri · Lise").
 Adlar repoya ve ekrana yazılmaz; yalnızca takım başına sayı gösterilir.
 
 Kullanım:  python3 scripts/uye-yukle.py PDF_YOLU            (yalnızca sayar)
@@ -19,7 +21,21 @@ AD = re.compile(r"[%s][%s]+(?: [%s][%s]+){1,3}(?: \([^)]*\))?" % (B, K, B, K))
 ROL = re.compile(r"(Takım Üyesi|Takım Lideri|Koordinatör|Genç Kâşif)\b")
 if len(sys.argv) < 2 or sys.argv[1].startswith("-"):
     sys.exit(__doc__)
-takim, adlar, beklenen, koor = None, {}, {}, {}
+takim, adlar, beklenen, koor, unvanlar, lise_takimi = None, {}, {}, {}, {}, False
+
+
+def unvan(ek, rol):
+    ek = (ek or "").strip("()")
+    if rol.startswith("Koordinatör"):
+        return "Koordinatör · Doktora"
+    duzey = {"YL": "Yüksek lisans", "YL mezunu": "YL mezunu", "DR": "Doktora", "L": "Lisans"}.get(ek)
+    if rol.startswith("Takım Lideri"):
+        return "Takım Lideri · " + (duzey or "Lise") if (duzey or lise_takimi or ek) else "Takım Lideri"
+    if rol.startswith("Genç Kâşif") or lise_takimi:
+        return "Genç Kâşif"
+    return duzey or "Takım Üyesi"
+
+
 for sayfa in pymupdf.open(sys.argv[1]):
     L = [x.strip() for x in sayfa.get_text(flags=pymupdf.TEXTFLAGS_TEXT & ~pymupdf.TEXT_PRESERVE_LIGATURES).splitlines() if x.strip()]
     if not L or L[0].startswith("Özet"):
@@ -28,14 +44,17 @@ for sayfa in pymupdf.open(sys.argv[1]):
         m = re.match(r"Takım (\d+)\b", x)
         if m and i == 0:
             takim = int(m.group(1))
+            lise_takimi = "Lise" in x
             continue
         m = re.match(r"(\d+) (?:lise öğrencisi|kişi)", x)
         if m and takim not in beklenen:
             beklenen[takim] = int(m.group(1))
         if takim and i + 1 < len(L) and ROL.match(L[i + 1]) and AD.fullmatch(x):
             ad = re.sub(r" \([^)]*\)$", "", x)
+            ek = re.search(r"\([^)]*\)$", x)
             if ad not in adlar.setdefault(takim, []):
                 adlar[takim].append(ad)
+                unvanlar[(takim, ad)] = unvan(ek.group(0) if ek else "", L[i + 1])
                 koor[takim] = koor.get(takim, 0) + L[i + 1].startswith("Koordinatör")
 sorun = False
 for t in sorted(adlar):
@@ -45,10 +64,12 @@ for t in sorted(adlar):
     ok = beklenen.get(t, -1) <= uye <= beklenen.get(t, -1) + ortak and koor.get(t, 0) >= 1
     sorun |= not ok
     print("Takım %2d: %2d ad%s" % (t, len(adlar[t]), "" if ok else "  (beklenen %s + %d koordinatör)" % (beklenen.get(t), koor.get(t, 0))))
+from collections import Counter
+print("Statüler:", ", ".join("%s %d" % kv for kv in sorted(Counter(unvanlar.values()).items())))
 if sorun:
     sys.exit("Sayılar tutmuyor; PDF düzeni değişmiş olabilir. Yüklenmedi.")
 if "--yukle" in sys.argv:
     ayar = ayarlar()
     istek(ayar, "DELETE", "/rest/v1/uyeler?takim_no=in.(%s)" % ",".join(map(str, sorted(adlar))))  # PDF dışı takımlar (ör. demo) korunur
-    istek(ayar, "POST", "/rest/v1/uyeler", [{"takim_no": t, "ad": a} for t in adlar for a in adlar[t]])
+    istek(ayar, "POST", "/rest/v1/uyeler", [{"takim_no": t, "ad": a, "unvan": unvanlar[(t, a)]} for t in adlar for a in adlar[t]])
     print("Yüklendi: %d ad" % sum(map(len, adlar.values())))

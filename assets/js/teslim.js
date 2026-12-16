@@ -1,4 +1,5 @@
-/* Teslim: takım kendi bağlantılarını ve fazını kaydeder, altta bütün takımların durumunu (bağlantısız) görür;
+/* Teslim: takım kendi bağlantılarını kaydeder; takımın fazı Fazlar sayfasında "Fazı bitirdim" ile işaretlenen en yüksek fazdır
+   (zamanı ve işaretleyen kişiyle, veritabanı kendiliğinden yazar). Takım altta bütün takımların durumunu (bağlantısız) görür;
    jüri / organizatör bütün takımların bağlantılarını okur.
    Yetki denetimi veritabanındadır (RLS); burada yalnızca görünüm vardır. */
 (function () {
@@ -58,10 +59,9 @@
     var no = profil.takim_no, f = fazDurum[0] || {};
     return '<h2 id="teslim-b">' + esc(t('teslim.baglantilar')) + ' · ' + esc(t('takim.ad')) + ' ' + no + '</h2>' +
       '<p>' + esc(t('teslim.baglantilar-metin')) + ' ' + esc(t('teslim.paylasim')) + '</p>' +
-      '<div class="kart alan-kart"><label for="faz-sec">' + esc(t('teslim.faz-sec')) + '</label><div class="alan-satir"><select id="faz-sec">' +
-      '<option value="">' + esc(t('teslim.faz-yok')) + '</option>' + fazlar.map(function (x, i) {
-        return '<option value="' + i + '"' + (f.faz === i ? ' selected' : '') + '>' + esc(fazAd(i)) + '</option>';
-      }).join('') + '</select></div><p class="alan-tarih">' + (f.guncelleme ? esc(t('teslim.guncelleme')) + ' ' + esc(tarih(f.guncelleme)) : '') + '</p>' + mesajHtml('faz') + '</div>' +
+      '<div class="kart alan-kart"><h3 class="alan-baslik">' + esc(t('teslim.faz-sec')) + '</h3><p class="faz-son">' + (f.faz == null ? esc(t('teslim.faz-yok')) : '<strong>' + esc(fazAd(f.faz)) + '</strong>') + '</p>' +
+      '<p class="alan-tarih">' + (f.faz != null && f.guncelleme ? esc(t('teslim.faz-bitis')) + ' ' + esc(tarih(f.guncelleme)) + (f.kim ? ' · ' + esc(f.kim) : '') : '') + '</p>' +
+      '<p class="alan-not">' + esc(t('teslim.faz-not')) + ' <a href="yol-haritasi.html">' + esc(t('nav.yol-haritasi')) + '</a></p></div>' +
       '<ul class="izgara izgara-2 alan-liste">' + ALANLAR.map(function (a) {
         var s = bul(no, a), ad = alanAd(a), deger = taslak[a] != null ? taslak[a] : s.url;
         return '<li class="kart alan-kart"><form data-alan="' + a + '" novalidate><label for="u-' + a + '">' + esc(ad) + '</label><p class="alan-ne" id="e-' + a + '">' + esc(alanNe(a)) + '</p><p class="alan-not" id="n-' + a + '">' + esc(alanNot(a)) + '</p><div class="alan-satir">' +
@@ -86,9 +86,12 @@
           ALANLAR.map(function (a) {
             return '<td data-etiket="' + esc(alanAd(a)) + '">' + (o[a] === true ? '<span class="durum-var">✓ ' + esc(t('teslim.yuklendi')) + '</span>' : yok) + '</td>';
           }).join('') +
-          '<td data-etiket="' + esc(t('teslim.faz')) + '">' + (o.faz == null ? yok : esc(fazAd(o.faz))) + '</td>' +
+          '<td data-etiket="' + esc(t('teslim.faz')) + '">' + (o.faz == null ? yok : esc(fazAd(o.faz)) + fazAlt(o.faz_zaman, o.faz_kim, o.faz_elle)) + '</td>' +
           '<td data-etiket="' + esc(t('teslim.son-guncelleme')) + '">' + (o.guncelleme ? esc(tarih(o.guncelleme)) : yok) + '</td></tr>';
       }).join('') + '</tbody></table></div></div>';
+  }
+  function fazAlt(z, kim, elle) {
+    return z ? '<small class="faz-alt">' + esc(tarih(z)) + (elle ? ' *' : '') + (kim ? ' · ' + esc(kim) : '') + '</small>' : '';
   }
   function ozetAl() {
     if (profil.rol !== 'takim') return;
@@ -101,7 +104,7 @@
       var f = fazDurum.filter(function (x) { return x.takim_no === no; })[0] || {}, ad = takimAd[no] || '';
       var genel = new RegExp('^Takım ' + no + '$').test(ad) || !ad;
       h += '<tr><th scope="row">' + esc(t('takim.ad')) + ' ' + no + (genel ? '' : '<small>' + esc(ad) + '</small>') + '</th>' +
-        '<td data-etiket="' + esc(t('teslim.faz')) + '">' + (f.faz == null ? yok : esc(fazAd(f.faz))) + '</td>' +
+        '<td data-etiket="' + esc(t('teslim.faz')) + '">' + (f.faz == null ? yok : esc(fazAd(f.faz)) + fazAlt(f.guncelleme, f.kim)) + '</td>' +
         ALANLAR.map(function (a) {
           var s = bul(no, a), b = acBag(s.url, t('takim.ad') + ' ' + no + ' ' + alanAd(a));
           return '<td data-etiket="' + esc(alanAd(a)) + '">' + (b ? b + ' <small>' + esc(tarih(s.guncelleme)) + '</small>' : yok) + '</td>';
@@ -123,11 +126,8 @@
   function kaydet(anahtar, soz) {
     soz.then(function (r) {
       if (r.error || !r.data || r.data.length !== 1) throw new Error(r.error ? r.error.message : 'satır yok');
-      if (anahtar === 'faz') fazDurum = r.data;
-      else {
-        satirlar = satirlar.filter(function (s) { return s.alan !== anahtar; }).concat(r.data);
-        delete taslak[anahtar];
-      }
+      satirlar = satirlar.filter(function (s) { return s.alan !== anahtar; }).concat(r.data);
+      delete taslak[anahtar];
       mesajlar[anahtar] = 'tamam';
       ozetAl();
     }).catch(function (e) { mesajlar[anahtar] = 'kayit'; console.warn('[teslim] ' + e.message); }).then(ciz);
@@ -147,19 +147,13 @@
     ciz();
     kaydet(a, db.from('teslim_baglanti').update({ url: u }).eq('takim_no', profil.takim_no).eq('alan', a).select('takim_no,alan,url,guncelleme'));
   });
-  hedef.addEventListener('change', function (e) {
-    if (e.target.id !== 'faz-sec') return;
-    mesajlar = {};
-    kaydet('faz', db.from('takim_faz').update({ faz: e.target.value === '' ? null : Number(e.target.value) }).eq('takim_no', profil.takim_no).select('takim_no,faz,guncelleme'));
-  });
-
   function veri(r) { if (r.error) throw new Error(r.error.message); return r.data; }
   A.profil().then(function (p) {
     if (!p) return null;
     return A.istemci().then(function (c) {
       db = c;
       return Promise.all([S.veri('data/phases.json'), db.from('teslim_baglanti').select('takim_no,alan,url,guncelleme').then(veri),
-        db.from('takim_faz').select('takim_no,faz,guncelleme').then(veri), db.from('takimlar').select('no,ad,tanitim').then(veri), I.hazir]);
+        db.from('takim_faz').select('takim_no,faz,guncelleme,kim').then(veri), db.from('takimlar').select('no,ad,tanitim').then(veri), I.hazir]);
     }).then(function (r) {
       fazlar = r[0].fazlar; satirlar = r[1]; fazDurum = r[2];
       r[3].forEach(function (x) { if (!x.tanitim) takimAd[x.no] = x.ad; });   // tanıtım takımı jüri listesinde yok
