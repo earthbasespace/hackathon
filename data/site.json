@@ -93,8 +93,8 @@
     "giris": "Ne yapıyoruz, hangi kurallarla, sonunda ne teslim edeceğiz? Bu sayfa başlangıç kitindeki 2-GOREV-VE-CEKIRDEK.md dosyasının özetidir; çelişki olursa kit geçerlidir.",
     "bolumler": [
       {
-        "id": "arka-plan",
-        "baslik": "Arka plan",
+        "id": "konu",
+        "baslik": "Konu",
         "bloklar": [
           {
             "tur": "p",

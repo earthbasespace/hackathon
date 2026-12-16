@@ -1,5 +1,5 @@
 {
-  "not": "Sık sorulanlar: Brief, Fazlar (Oryantasyon) ve sss.html aynı listeyi okur (assets/js/sss.js). Liste boşsa \"Henüz soru yok\" görünür.",
+  "not": "Sık sorulanlar: Program, Fazlar (Oryantasyon) ve sss.html aynı listeyi okur (assets/js/sss.js). Liste boşsa \"Henüz soru yok\" görünür.",
   "sorular": [
     {
       "soru": {
@@ -7,8 +7,8 @@
         "en": "We find it hard to understand exactly what we need to do in the tasks. Can you explain the stages?"
       },
       "cevap": {
-        "tr": "Oryantasyon toplantısında canlı anlatılması planlanıyordu, ertelendi. Bu arada Brief, Yönerge, Takım rolleri ve Teslim sayfaları aynı soruları yanıtlar; Oryantasyon videosu da Yol haritası'nda.",
-        "en": "This was planned to be explained live at the orientation meeting, which has been postponed. Meanwhile, the Brief, Guidelines, Team roles and Submission pages answer the same questions, and the Orientation video is on the Roadmap."
+        "tr": "Oryantasyon toplantısında canlı anlatılması planlanıyordu, ertelendi. Bu arada Program, Yönerge, Takım rolleri ve Teslim sayfaları aynı soruları yanıtlar; Oryantasyon videosu da Yol haritası'nda.",
+        "en": "This was planned to be explained live at the orientation meeting, which has been postponed. Meanwhile, the Program, Guide, Team roles and Submission pages answer the same questions, and the Orientation video is on the Roadmap."
       }
     },
     {

@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="baslik.gorev">Brief · EarthBase Hackathon: Milli Ay Üssü App Tasarımı Yarışması</title>
+  <title data-i18n="baslik.gorev">Program · EarthBase Hackathon: Milli Ay Üssü App Tasarımı Yarışması</title>
   <meta name="description" content="EarthBase Hackathon: Milli Ay Üssü App Tasarımı Yarışması. Lisans ve lisansüstü öğrenciler, NASA verisine dayanan, tarayıcıda çalışan 3D bir Ay üssü simülasyonu tasarlar." data-i18n-attr="content:meta.aciklama">
-  <meta property="og:title" content="Brief · EarthBase Hackathon: Milli Ay Üssü App Tasarımı Yarışması" data-i18n-attr="content:baslik.gorev">
+  <meta property="og:title" content="Program · EarthBase Hackathon: Milli Ay Üssü App Tasarımı Yarışması" data-i18n-attr="content:baslik.gorev">
   <meta property="og:description" content="EarthBase Hackathon: Milli Ay Üssü App Tasarımı Yarışması. Lisans ve lisansüstü öğrenciler, NASA verisine dayanan, tarayıcıda çalışan 3D bir Ay üssü simülasyonu tasarlar." data-i18n-attr="content:meta.aciklama">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://earthbasespace.github.io/hackathon/assets/img/paylasim.png">
@@ -23,7 +23,7 @@
   <link rel="icon" href="assets/img/simge-512.png" type="image/png" sizes="512x512">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" sizes="180x180">
   <link rel="preload" href="assets/fonts/saira-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261217-0053">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261217-0057">
   <script>document.documentElement.className = 'js'; try { if (localStorage.getItem('ayussu-oturum')) document.documentElement.className += ' oturum-var'; } catch (e) { /* yok say */ }</script>
 </head>
 <body data-sayfa="gorev" data-katman="ic">
@@ -52,7 +52,7 @@
       <div class="kap">
         <ul class="sekme-liste ic-sekmeler">
         <li><a href="ic.html" data-i18n="nav.rehber">Yönerge</a></li>
-        <li><a href="gorev.html" aria-current="page" data-i18n="nav.brief">Brief</a></li>
+        <li><a href="gorev.html" aria-current="page" data-i18n="nav.brief">Program</a></li>
         <li><a href="kaynaklar.html" data-i18n="nav.kaynaklar">Kaynaklar</a></li>
         <li><a href="ic-takimlar.html" data-i18n="nav.ic-takimlar">Takımlar</a></li>
         <li><a href="adimlar.html" data-i18n="nav.adimlar">Adımlar</a></li>
@@ -71,7 +71,7 @@
       <div class="kap">
         <ul class="nav-liste">
         <li><a href="ic.html" data-i18n="nav.rehber">Yönerge</a></li>
-        <li><a href="gorev.html" aria-current="page" data-i18n="nav.brief">Brief</a></li>
+        <li><a href="gorev.html" aria-current="page" data-i18n="nav.brief">Program</a></li>
         <li><a href="kaynaklar.html" data-i18n="nav.kaynaklar">Kaynaklar</a></li>
         <li><a href="ic-takimlar.html" data-i18n="nav.ic-takimlar">Takımlar</a></li>
         <li><a href="adimlar.html" data-i18n="nav.adimlar">Adımlar</a></li>
@@ -95,22 +95,78 @@
 <!-- icerik -->
     <div class="kap sayfa">
       <header class="sayfa-bas">
-        <p class="ust-etiket" lang="en" data-i18n="brief.etiket">Brief</p>
-        <h1 lang="en" data-i18n="brief.baslik">Brief</h1>
-        <p class="giris" data-i18n="brief.giris">Bir Ay üssü tasarla. NASA verisine dayanan, tarayıcıda çalışan 3D bir simülasyona dönüştür.</p>
+        <p class="ust-etiket" data-i18n="brief.etiket">Program</p>
+        <h1 data-i18n="brief.baslik">Program</h1>
       </header>
-      <section class="bolum-blok" id="nihai-sonuc" aria-labelledby="istek-b">
-        <h2 id="istek-b" data-i18n="brief.istek.baslik">Ne istiyoruz</h2>
+      <section class="bolum-blok" id="kimler" aria-labelledby="kimler-b">
+        <h2 id="kimler-b" data-i18n="program.kimler">Kimler için?</h2>
+        <ul class="program-kunye">
+          <li class="kart"><span class="ikon-kutu"><svg class="ikon" aria-hidden="true" focusable="false"><use href="assets/img/ikonlar.svg#kisi"></use></svg></span><div><p class="etiket" data-i18n="program.hoca">Sorumlu Hoca</p><p class="program-deger">Prof. Dr. Arzuhan Burcu Aydın</p></div></li>
+          <li class="kart"><span class="ikon-kutu"><svg class="ikon" aria-hidden="true" focusable="false"><use href="assets/img/ikonlar.svg#kitap"></use></svg></span><div><p class="etiket" data-i18n="program.ders">Ders kapsamı</p><ul class="program-dersler">
+            <li><span data-i18n="program.ders1">Yapılarda Güneş Enerji Uygulamaları</span> <span class="cip" data-i18n="program.lisans">Lisans</span></li>
+            <li><span data-i18n="program.ders2">Malzemelerin Çevresel Etkileri</span> <span class="cip" data-i18n="program.lisans">Lisans</span></li>
+            <li><span data-i18n="program.ders3">Malzemelerin Çevresel Etkileri ve Ekolojik Yapı Malzemeleri</span> <span class="cip" data-i18n="program.lisansustu">Lisansüstü</span></li>
+          </ul></div></li>
+          <li class="kart"><span class="ikon-kutu"><svg class="ikon" aria-hidden="true" focusable="false"><use href="assets/img/ikonlar.svg#takim"></use></svg></span><div><p class="etiket" data-i18n="program.katilimci">Katılımcılar</p><p class="program-deger" data-i18n="program.katilimci-metin">Gazi Üniversitesi Mimarlık Fakültesi · Yüksek Lisans ve Lisans</p></div></li>
+        </ul>
+      </section>
+      <section class="bolum-blok" id="arka-plan" aria-labelledby="arka-plan-b">
+        <h2 id="arka-plan-b" data-i18n="program.arka-plan">Arka plan</h2>
+        <div class="kart program-ozet">
+          <p class="etiket" lang="en">NASA Space Apps 2026 · Build a Junior Astronaut Mission Trainer</p>
+          <p class="program-ozet-metin" data-i18n="program.ozet">7–12 yaşındaki çocuklara bir Ay ya da Mars üssü yönettiren bir oyun. Her kararın bir bedeli var; sayılar uydurulmaz, gerçek NASA verisinden gelir.</p>
+          <ul class="program-cipler">
+            <li class="cip" data-i18n="program.c1">Yaşam desteği</li>
+            <li class="cip" data-i18n="program.c2">Radyasyon kalkanı</li>
+            <li class="cip" data-i18n="program.c3">Enerji</li>
+            <li class="cip" data-i18n="program.c4">Gıda üretimi</li>
+            <li class="cip" data-i18n="program.c5">İletişim gecikmesi</li>
+          </ul>
+        </div>
+        <figure class="program-video" id="program-video">
+          <figcaption><h3 data-i18n="program.video">Ay Üssü Komutanı: nasıl yaptım?</h3></figcaption>
+          <video controls preload="none" playsinline poster="assets/img/ay-ussu-komutani-nasil-yaptim.jpg" width="1280" height="720" data-i18n-attr="aria-label:program.video" aria-label="Ay Üssü Komutanı: nasıl yaptım?"><source src="assets/video/ay-ussu-komutani-nasil-yaptim.mp4" type="video/mp4"></video>
+        </figure>
+        <div class="izgara izgara-3 program-nasa">
+          <section class="kart" aria-labelledby="bg-b"><h3 id="bg-b" lang="en">Background</h3><ul class="liste">
+            <li data-i18n="program.bg.1">Ay'da kalıcı üs ve Mars yolculuğu yalnızca donanım sorunu değil; hayatta kalmanın neye mal olduğunu anlatmak da gerekiyor.</li>
+            <li data-i18n="program.bg.2">Kısıtlı enerji yaşam desteği, iletişim ve bilim arasında bölünür; radyasyon riski görev hedefiyle tartılır; her kararın bedeli zamanla birikir.</li>
+            <li data-i18n="program.bg.3">Bizim oyunda bu dengeyi üç faktör grubu (yaşamsal, çevresel, yapısal) ve günlük akıştaki yerleşim kararları kurar.</li>
+            <li data-i18n="program.bg.4">Sayılar uydurulmaz: güneş etkinliği DONKI'den, astronot sağlığı OSDR'den, yüzey koşulları Artemis ve Mars görevlerinden gelir.</li>
+          </ul></section>
+          <section class="kart" aria-labelledby="ob-b"><h3 id="ob-b" lang="en">Objectives</h3><ul class="liste">
+            <li data-i18n="program.ob.1">7–12 yaş için bir Ay üssünü yöneten oyun: yaşam desteği, radyasyon kalkanı, enerji bütçesi, gıda üretimi ve iletişim gecikmesi.</li>
+            <li data-i18n="program.ob.2">Hiçbir seçim bedava değil: bugün kazanılan enerji yarın oksijen eksiği olabilir. Bizde bu, zorunlu 24 yapı ve günlük olaylarla görünür.</li>
+            <li data-i18n="program.ob.3">Mümkün olan her yerde gerçek NASA açık verisi kullanılır; kaynağı veri sayfasında gösterilir.</li>
+            <li data-i18n="program.ob.4">Sonuç tarayıcıda çalışan bir prototip: oyuncu gerçek bir kısıtı anlayarak ayrılmalı. Teslimde çalışan simülasyon, yedek demo, veri sayfası ve sunum var.</li>
+          </ul></section>
+          <section class="kart" aria-labelledby="pc-b"><h3 id="pc-b" lang="en">Potential Considerations</h3><ul class="liste">
+            <li data-i18n="program.pc.1">Sade dil; zorunlu terimi (radyasyon dozu, mikroyerçekimi) yerinde kısaca açıkla.</li>
+            <li data-i18n="program.pc.2">İndirme ve hesap gerektirmeyen, tarayıcıda açılan bir deneyim.</li>
+            <li data-i18n="program.pc.3">Verinin kaynağını oyunun içinde göster; sabit veriyi canlıymış gibi sunma.</li>
+            <li data-i18n="program.pc.4">Bedelsiz "güvenli" seçim olmasın; görsel cila, mekaniğin doğruluğunun yerini tutmasın; iki üç ana kaynak yeter.</li>
+            <li data-i18n="program.pc.5">Tekrar oynanabilirlik ve hangi NASA verisinin neden kullanıldığını anlatan kısa not projeyi öne çıkarır.</li>
+          </ul></section>
+        </div>
+        <p class="program-kaynak"><a href="https://www.spaceappschallenge.org/2026/challenges/junior-astronaut-mission-trainer/" target="_blank" rel="noopener noreferrer" data-i18n="program.nasa-sayfa">Challenge sayfası (NASA Space Apps)</a> · <a href="https://www.youtube.com/watch?v=_R0y4i3iY_M" target="_blank" rel="noopener noreferrer" data-i18n="program.nasa-video">Challenge tanıtım videosu (YouTube)</a></p>
+      </section>
+      <section class="bolum-blok" id="ayrintilar" aria-labelledby="ayrintilar-b">
+        <h2 id="ayrintilar-b" data-i18n="brief.ayrintilar">Ayrıntılar</h2>
+        <ul class="izgara izgara-2">
+          <li><a class="kart kart-link" href="sss.html"><span class="kart-ust"><span class="ikon-kutu"><svg class="ikon" aria-hidden="true" focusable="false"><use href="assets/img/ikonlar.svg#bilgi"></use></svg></span></span><h3 data-i18n="sss.baslik">Sık sorulanlar</h3><span class="alt-bag"><span data-i18n="yonerge.bag-sss">Sık sorulanlara git</span> →</span></a></li>
+        </ul>
+        <h3 class="alt-baslik" data-i18n="brief.istek.baslik">Ne istiyoruz</h3>
         <ul class="izgara izgara-2">
         <li class="kart"><span class="kart-ust"><span class="ikon-kutu"><svg class="ikon" aria-hidden="true" focusable="false"><use href="assets/img/ikonlar.svg#ay"></use></svg></span></span><h3 data-i18n="brief.ne.baslik">Ne yapıyoruz?</h3><p class="soluk-metin" data-i18n="brief.ne.metin">Takım hâlinde bir Ay üssü tasarlayıp tarayıcıda çalışan 3D bir simülasyon yapıyorsunuz. Yerleşim kararları sonucu değiştirir.</p></li>
-        <li class="kart"><span class="kart-ust"><span class="ikon-kutu"><svg class="ikon" aria-hidden="true" focusable="false"><use href="assets/img/ikonlar.svg#takim"></use></svg></span></span><h3 data-i18n="brief.kim.baslik">Kimler için?</h3><p class="soluk-metin" data-i18n="brief.kim.metin">Lisans ve lisansüstü öğrenciler. Her takım 10 kişi.</p></li>
         </ul>
+        <div id="nihai-sonuc">
         <h3 class="alt-baslik" data-i18n="nihai.baslik">Nihai sonuç</h3>
         <ul class="izgara izgara-3">
           <li class="kart"><span class="no-buyuk">24</span><h3 data-i18n="nihai.zorunlu.baslik">Zorunlu 24 yapı</h3><p class="soluk-metin" data-i18n="nihai.zorunlu.metin">Jürinin değerlendirdiği seviye.</p></li>
           <li class="kart"><span class="no-buyuk">35</span><h3 data-i18n="nihai.ust.baslik">Üst 35 yapı</h3><p class="soluk-metin" data-i18n="nihai.ust.metin">Ek puan getirir.</p></li>
           <li class="kart"><span class="kart-ust"><span class="ikon-kutu"><svg class="ikon" aria-hidden="true" focusable="false"><use href="assets/img/ikonlar.svg#bilgi"></use></svg></span><span class="cip cip--hazir" data-i18n="cip.hazir">Hazırlanıyor</span></span><h3 data-i18n="nihai.not.baslik">Jüri notu</h3><p class="soluk-metin" data-i18n="nihai.not.metin">Seviye ağırlığı jüriyle netleşecek.</p></li>
         </ul>
+        </div>
         <h3 class="alt-baslik" data-i18n="brief.faktor.baslik">Üç faktör grubu</h3>
         <ul class="izgara izgara-3">
           <li class="kart"><span class="kart-ust"><span class="ikon-kutu"><svg class="ikon" aria-hidden="true" focusable="false"><use href="assets/img/ikonlar.svg#ay"></use></svg></span></span><h3 data-i18n="brief.faktor.yasam">Yaşamsal</h3><p class="soluk-metin" data-i18n="brief.faktor.yasam-metin">Oksijen, su, gıda, enerji.</p></li>
@@ -118,33 +174,18 @@
           <li class="kart"><span class="kart-ust"><span class="ikon-kutu"><svg class="ikon" aria-hidden="true" focusable="false"><use href="assets/img/ikonlar.svg#plan"></use></svg></span></span><h3 data-i18n="brief.faktor.yapi">Yapısal</h3><p class="soluk-metin" data-i18n="brief.faktor.yapi-metin">Bağlanma, mesafe, komşuluk.</p></li>
         </ul>
         <p class="kucuk soluk-metin" data-i18n="nihai.kit">Kaynak: başlangıç kiti. Kit ile site çelişirse kit geçerlidir.</p>
-      </section>
-      <section class="bolum-blok" id="nasil" aria-labelledby="nasil-b">
-        <h2 id="nasil-b" data-i18n="brief.nasil.baslik">Nasıl çalışacaksın</h2>
+        <h3 class="alt-baslik" id="nasil" data-i18n="brief.nasil.baslik">Nasıl çalışacaksın</h3>
         <ul class="izgara izgara-3">
           <li class="kart"><span class="kart-ust"><span class="ikon-kutu"><svg class="ikon" aria-hidden="true" focusable="false"><use href="assets/img/ikonlar.svg#plan"></use></svg></span></span><h3 data-i18n="brief.nasil.kart">Karar kartları</h3><p class="soluk-metin" data-i18n="brief.nasil.kart-metin">Claude her kararı kartla sorar, sen seçersin. Kartta olmayan bir şeyi de isteyebilirsin.</p></li>
           <li class="kart kart-dikey"><span class="kart-ust"><span class="ikon-kutu"><svg class="ikon" aria-hidden="true" focusable="false"><use href="assets/img/ikonlar.svg#teslim"></use></svg></span></span><h3 data-i18n="brief.nasil.faz">Fazlar</h3><p class="soluk-metin" data-i18n="brief.nasil.faz-metin">Sekiz faz, her birinin sonunda "bitti sayılır" listesi.</p><p class="alt-bag"><a href="yol-haritasi.html" data-i18n="brief.nasil.faz-bag">Fazlar →</a></p></li>
           <li class="kart"><span class="kart-ust"><span class="ikon-kutu"><svg class="ikon" aria-hidden="true" focusable="false"><use href="assets/img/ikonlar.svg#takim"></use></svg></span></span><h3 data-i18n="brief.nasil.kim">Kime ne zaman sorulur</h3><p class="soluk-metin" data-i18n="brief.nasil.kim-metin">Karar ve prompt: Claude sohbet. Kod ve kurulum: Claude Code. Takım içi iş bölümü: DR ve YL. Site ve süreç: geri bildirim düğmesi.</p></li>
         </ul>
-      </section>
-      <section class="bolum-blok" id="teslim-ozet" aria-labelledby="teslim-ozet-b">
-        <h2 id="teslim-ozet-b" data-i18n="brief.teslim-bolum">Ne teslim edeceksin</h2>
+        <h3 class="alt-baslik" id="teslim-ozet" data-i18n="brief.teslim-bolum">Ne teslim edeceksin</h3>
         <ul class="izgara izgara-2">
         <li class="kart kart-dikey"><span class="kart-ust"><span class="ikon-kutu"><svg class="ikon" aria-hidden="true" focusable="false"><use href="assets/img/ikonlar.svg#teslim"></use></svg></span></span><h3 data-i18n="brief.teslim.baslik">Ne teslim edilir?</h3><p class="soluk-metin" data-i18n="brief.teslim.metin">Çalışan simülasyon, yedek demo, veri sayfası ve kısa sunum.</p><p class="alt-bag"><a href="teslim.html" data-i18n="brief.teslim.bag">Teslim →</a></p></li>
         </ul>
-      </section>
-      <section class="bolum-blok" id="rehber" aria-labelledby="rehber-b" data-rehber>
-        <h2 id="rehber-b" data-i18n="rehber.baslik">Bilgilendirme yönergesi</h2>
-        <p class="soluk-metin"><a href="giris.html" data-i18n="rehber.giris-gerek">Belgeyi görmek için giriş yap</a></p>
-      </section>
-      <details class="ayrintilar bolum-blok" id="ayrintilar">
-        <summary><span data-i18n="brief.ayrintilar">Ayrıntılar</span></summary>
         <p class="not-kutu sadece-tr-notu" data-sadece-tr hidden data-i18n="genel.sadece-tr">This page is available in Turkish only.</p>
         <div id="gorev-icerik" lang="tr" aria-live="polite"></div>
-      </details>
-      <section class="bolum-blok" id="sss" aria-labelledby="sss-b">
-        <h2 id="sss-b" data-i18n="sss.baslik">Sık sorulanlar</h2>
-        <div class="sss-liste" data-sss><p data-i18n="genel.yukleniyor">Yükleniyor...</p></div>
       </section>
     </div>
 <!-- /icerik -->
@@ -156,14 +197,12 @@
       <p data-i18n="alt.metin" data-i18n-html>Bu site <a class="son-kisi" href="https://www.linkedin.com/in/said-bilal-dar%C4%B1yemez/" target="_blank" rel="noopener noreferrer">Said Bilal Darıyemez</a> tarafından hazırlanmıştır. Etkinliğin hakları EarthBase (Kanada) ve Mimar Sait Aynacı'ya aittir; <a class="son-kisi" href="https://www.linkedin.com/in/said-bilal-dar%C4%B1yemez/" target="_blank" rel="noopener noreferrer">Said Bilal Darıyemez</a> konsorsiyum üyesidir. Öğrenci projelerinin hakları sahiplerine aittir; organizatörler projeleri sosyal medya platformlarında sunma hakkını saklı tutar.</p>
     </div>
   </footer>
-  <script src="assets/js/i18n.js?v=20261217-0053"></script>
-  <script src="assets/js/giris-ayar.js?v=20261217-0053"></script>
-  <script src="assets/js/auth.js?v=20261217-0053"></script>
-  <script src="assets/js/main.js?v=20261217-0053"></script>
-  <script src="assets/js/geri-bildirim.js?v=20261217-0053"></script>
-  <script src="assets/js/ortak.js?v=20261217-0053"></script>
-  <script src="assets/js/gorev.js?v=20261217-0053"></script>
-  <script src="assets/js/rehber.js?v=20261217-0053"></script>
-  <script src="assets/js/sss.js?v=20261217-0053"></script>
+  <script src="assets/js/i18n.js?v=20261217-0057"></script>
+  <script src="assets/js/giris-ayar.js?v=20261217-0057"></script>
+  <script src="assets/js/auth.js?v=20261217-0057"></script>
+  <script src="assets/js/main.js?v=20261217-0057"></script>
+  <script src="assets/js/geri-bildirim.js?v=20261217-0057"></script>
+  <script src="assets/js/ortak.js?v=20261217-0057"></script>
+  <script src="assets/js/gorev.js?v=20261217-0057"></script>
 </body>
 </html>

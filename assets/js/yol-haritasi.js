@@ -580,7 +580,7 @@
     if (!kap || !veriKok) return;
     var ory = veriKok.oryantasyon || {};
     var dil = dilAl(), bas = t('yol.ory.baslik', 'Oryantasyon');
-    var baglar = [['gorev.html', t('nav.brief', 'Brief')], ['gorev.html#rehber', t('nav.rehber', 'Yönerge')],
+    var baglar = [['gorev.html', t('nav.brief', 'Program')], ['ic.html', t('nav.rehber', 'Yönerge')],
       ['takim-rolleri.html', t('nav.takim-rolleri', 'Takım rolleri')], ['teslim.html', t('yol.ory.teslim', 'Teslim nerede')],
       ['sss.html', t('nav.sss', 'Sık sorulanlar')]];
     kap.innerHTML = '<section class="kart ory-kart" id="oryantasyon" lang="' + dil + '" aria-labelledby="ory-b">' +

@@ -1,4 +1,4 @@
-/* Görev sayfası: data/site.json → gorev.bolumler. */
+/* Program sayfası (gorev.html; eski adı Brief): data/site.json → gorev.bolumler. */
 (function () {
   'use strict';
   var Y = window.Yuzey;
@@ -44,14 +44,11 @@
     takvim = r[1];
     var g = d.gorev || {};
     var bol = g.bolumler || [];
-    // Brief sayfasında "Ayrıntılar" (details) içinde durur; sayfa başlığı HTML'dedir.
-    var h = '<p class="giris">' + Y.fmt(g.giris) + '</p>';
-    h += '<nav class="icindekiler" aria-label="Bu sayfada"><p class="etiket">Bu sayfada</p><ol>' +
-      bol.map(function (b) { return '<li><a href="#' + Y.esc(b.id) + '">' + Y.fmt(b.baslik) + '</a></li>'; }).join('') +
-      '</ol></nav>';
-    bol.forEach(function (b, i) {
+    // Program sayfasında açık "Ayrıntılar" bölümünün sonunda durur; sayfa başlığı HTML'dedir.
+    var h = '';
+    bol.forEach(function (b) {
       h += '<section class="kart bolum kraterli" id="' + Y.esc(b.id) + '" aria-labelledby="b-' + Y.esc(b.id) + '">' +
-        '<h2 id="b-' + Y.esc(b.id) + '"><span class="no">' + String(i + 1).padStart(2, '0') + '</span> ' + Y.fmt(b.baslik) + '</h2>' +
+        '<h3 id="b-' + Y.esc(b.id) + '">' + Y.fmt(b.baslik) + '</h3>' +
         (b.bloklar || []).map(blok).join('') + '</section>';
     });
     hedef.innerHTML = h;

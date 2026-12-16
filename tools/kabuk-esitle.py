@@ -50,7 +50,7 @@ SAYFALAR = {
     "404":                    ("dis", None,            "Sayfa bulunamadı", []),
     "panel":                  ("ic",  None,            "Hesabım", ["panel.js"]),
     "ic":                     ("ic",  None,            "Yönerge", ["rehber.js"]),
-    "gorev":                  ("ic",  "gorev",         "Brief", ["ortak.js", "gorev.js", "rehber.js", "sss.js"]),
+    "gorev":                  ("ic",  "gorev",         "Program", ["ortak.js", "gorev.js"]),
     "kaynaklar":              ("ic",  "kaynaklar",     "Kaynaklar", ["ortak.js", "kaynaklar.js"]),
     "vaka-analizleri":        ("ic",  "kaynaklar",     "Vaka analizleri", []),
     "ic-takimlar":            ("ic",  "ic-takimlar",   "Takımlar", ["takimlar.js"]),
@@ -74,7 +74,7 @@ NOINDEX = {"giris", "panel", "teslim", "takimlar", "ic-takimlar", "404", "puant"
 GIRISLI = {"panel", "teslim"}
 # Yalnızca jüri: oturum yoksa ipucu vermeden ana sayfaya gider (rol denetimi puant.js ve veritabanı kurallarında).
 JURI_SAYFA = {"puant"}
-# nihai-sonuc.html artık Brief'e (gorev.html#nihai-sonuc) yönlendiren ayrı, kabuksuz bir sayfadır.
+# nihai-sonuc.html artık Program'a (gorev.html#nihai-sonuc) yönlendiren ayrı, kabuksuz bir sayfadır.
 
 # Herkese açık menü: (hedef, i18n anahtarı, TR etiket)
 MENU_DIS = [
@@ -86,7 +86,7 @@ MENU_DIS = [
 ]
 # İç menü: hepsi eşit seviyede (hocanın Canva haritası)
 MENU_IC = [
-    ("gorev", "nav.brief", "Brief"),
+    ("gorev", "nav.brief", "Program"),
     ("kaynaklar", "nav.kaynaklar", "Kaynaklar"),
     ("ic-takimlar", "nav.ic-takimlar", "Takımlar"),
     ("adimlar", "nav.adimlar", "Adımlar"),
