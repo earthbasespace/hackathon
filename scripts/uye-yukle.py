@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Takım listesi PDF'inden üye adlarını ve statülerini okuyup "uyeler" tablosuna yazar (soru formu ve Fazlar'daki ad listesi).
-Statü (unvan) rol ve unvan ekinden üretilir: "Takım Lideri · Yüksek lisans", "Koordinatör · Doktora", "Lisans", "Genç Kâşif" ...
-Lise öğrencisinin sınıfı ve okulu yazılmaz; yalnızca "Genç Kâşif" (lise takımında lider ise "Takım Lideri · Lise").
+Statü (unvan) rol ve unvan ekinden üretilir, hocanın kısaltmalarıyla: "DR · Koordinatör", "YL · Takım Lideri", "L · Lisans", "K12 · Genç Kâşif" ...
+Lise öğrencisinin sınıfı ve okulu yazılmaz; yalnızca "K12 · Genç Kâşif" (lise takımında lider ise "K12 · Takım Lideri").
 Adlar repoya ve ekrana yazılmaz; yalnızca takım başına sayı gösterilir.
 
 Kullanım:  python3 scripts/uye-yukle.py PDF_YOLU            (yalnızca sayar)
@@ -25,15 +25,16 @@ takim, adlar, beklenen, koor, unvanlar, lise_takimi = None, {}, {}, {}, {}, Fals
 
 
 def unvan(ek, rol):
+    """Statü, hocanın kısaltmalarıyla (DR / YL / L / K12) başlar: "DR · Koordinatör", "YL · Takım Lideri", "L · Lisans", "K12 · Genç Kâşif"."""
     ek = (ek or "").strip("()")
     if rol.startswith("Koordinatör"):
-        return "Koordinatör · Doktora"
-    duzey = {"YL": "Yüksek lisans", "YL mezunu": "YL mezunu", "DR": "Doktora", "L": "Lisans"}.get(ek)
+        return "DR · Koordinatör"
+    kod = {"YL": "YL", "YL mezunu": "YL mezunu", "DR": "DR", "L": "L"}.get(ek)
     if rol.startswith("Takım Lideri"):
-        return "Takım Lideri · " + (duzey or "Lise") if (duzey or lise_takimi or ek) else "Takım Lideri"
+        return (kod or "K12") + " · Takım Lideri" if (kod or lise_takimi or ek) else "Takım Lideri"
     if rol.startswith("Genç Kâşif") or lise_takimi:
-        return "Genç Kâşif"
-    return duzey or "Takım Üyesi"
+        return "K12 · Genç Kâşif"
+    return {"YL": "YL · Yüksek lisans", "L": "L · Lisans", "DR": "DR · Doktora"}.get(kod, kod) or "Takım Üyesi"
 
 
 for sayfa in pymupdf.open(sys.argv[1]):
