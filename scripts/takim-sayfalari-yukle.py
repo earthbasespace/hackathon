@@ -25,11 +25,11 @@ GENISLIK, KALITE = 1600, 82
 GIZLI = os.path.join(KOK, "_gizli")
 LACIVERT, YAZI, GRI, TURUNCU, KIRMIZI = "#0b2a5b", "#1d2330", "#5a6474", (.8902, .6392, .2314), (.7529, .2235, .1686)
 KOYU = (.1137, .1373, .1882)
-UNVAN = ("(DR)", "(YL)", "(L)")
+UNVAN = ("(DR)", "(YL)", "(YL mezunu)", "(L)")
 SEHIR = ("Adana Ankara Antalya Balıkesir Bursa Çanakkale Denizli Diyarbakır Edirne Erzurum Eskişehir Gaziantep Hatay İstanbul İzmir "
          "Kayseri Keçiören Kırıkkale Kocaeli Konya Kütahya Malatya Manisa Mersin Muğla Sakarya Samsun Sivas Tekirdağ Trabzon Zonguldak").split()
 # Büyük harfle başlayan kurum adı, sınıf düzeyi. "üniversite öğrencisi" gibi genel sözler kalır.
-OKUL = re.compile(r"Üniversite|Kolej|Lisesi|MTAL|\d+\.\s*sınıf|Hazırlık|Mezun", re.I)
+OKUL = re.compile(r"Üniversite|Kolej|Lisesi|MTAL|\d+\.\s*sınıf|Hazırlık|(?<!YL )(?<!lisans )Mezun", re.I)
 OKUL_GENEL = re.compile(r"üniversite (öğrencisi|takım)", re.I)
 
 
@@ -239,7 +239,7 @@ def ozet_sayfa(hedef, kaynak, girisli):
     satir = [[metin(hucre(ps, k, y)) for k in sutun] for y in satirlar]
     basliklar = [metin([p for p in ps if k.y0 <= p["r"].y0 < k.y1 and k.x0 <= p["r"].x0 < k.x1]) for k in sutun]
     lise_no = [r[0] for r in satir if r[2] == "0"]
-    koor = len({r[-1] for r in satir})
+    koor = len({a.strip() for r in satir for a in re.split(r",| ve ", r[-1]) if a.strip()})
     yaz(s, x0, 29.8, x1, "<b>Özet</b>", 14, LACIVERT, 1.16)
     yaz(s, x0, 49.3, x1, "%d üniversite takımı + %d lise takımı · %d koordinatör" % (len(satir) - len(lise_no), len(lise_no), koor), 8.3, GRI, 1.16)
     s.draw_rect(pymupdf.Rect(x0, 62.2, x1, 63.8), color=None, fill=TURUNCU)
@@ -277,7 +277,7 @@ def denetle(belge, kume, yasak_ad):
     for n, s in enumerate(belge, 1):
         m = re.sub(r"\s+", " ", s.get_text(flags=BAYRAK & ~pymupdf.TEXT_PRESERVE_IMAGES))
         sorun = [x for x in SEHIR if re.search(r"\b%s\b" % x, m)]
-        sorun += re.findall(r"\d+\. ?sınıf|Kolej\w*|Lisesi|MTAL|Mezun|Hazırlık|\w+ Üniversitesi|veremem|Pasif|\S+@\S+|(?:\+?90|0)?\s?5\d\d[\s-]?\d{3}[\s-]?\d\d[\s-]?\d\d", m, re.I)
+        sorun += re.findall(r"\d+\. ?sınıf|Kolej\w*|Lisesi|MTAL|(?<!YL )(?<!lisans )Mezun|Hazırlık|\w+ Üniversitesi|veremem|Pasif|\S+@\S+|(?:\+?90|0)?\s?5\d\d[\s-]?\d{3}[\s-]?\d\d[\s-]?\d\d", m, re.I)
         if kume == "acik":
             sorun += [x for x in ("Neden?", "neden böyle", "Dikkat edilecekler", "Tercihleri") if x in m]
         if n == len(belge):

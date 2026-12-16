@@ -39,7 +39,10 @@ for sayfa in pymupdf.open(sys.argv[1]):
                 koor[takim] = koor.get(takim, 0) + L[i + 1].startswith("Koordinatör")
 sorun = False
 for t in sorted(adlar):
-    ok = len(adlar[t]) == beklenen.get(t, -1) + koor.get(t, 0) and koor.get(t, 0) >= 1
+    # Birden çok takımda yer alan (ör. iki takımın lideri) kişiler yalnızca bir takımın sayısına katılmış olabilir.
+    ortak = sum(1 for a in adlar[t] if any(a in adlar[u] for u in adlar if u != t))
+    uye = len(adlar[t]) - koor.get(t, 0)
+    ok = beklenen.get(t, -1) <= uye <= beklenen.get(t, -1) + ortak and koor.get(t, 0) >= 1
     sorun |= not ok
     print("Takım %2d: %2d ad%s" % (t, len(adlar[t]), "" if ok else "  (beklenen %s + %d koordinatör)" % (beklenen.get(t), koor.get(t, 0))))
 if sorun:
