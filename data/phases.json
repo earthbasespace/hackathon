@@ -984,7 +984,12 @@
         "Test notları yazıldı.",
         "Belirlenen hatalar giderildi."
       ],
-      "video": "",
+      "video": [
+        {
+          "url": "https://youtu.be/wah738cQtdA",
+          "baslik": "Faz 6 · Test ve cila"
+        }
+      ],
       "dosyalar": [],
       "faz_sonu": {
         "baslik": "Faz bitti, şimdi ne yapacaksın?",
@@ -1018,7 +1023,12 @@
         "Yedek demo ve ekran kaydı hazır.",
         "Veri sayfası ve sunum hazır."
       ],
-      "video": "",
+      "video": [
+        {
+          "url": "https://youtu.be/fltZGDaYFa4",
+          "baslik": "Faz 7 · Yayın ve sunum"
+        }
+      ],
       "dosyalar": [],
       "faz_sonu": {
         "baslik": "Çalışma bitti, şimdi ne yapacaksın?",
