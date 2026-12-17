@@ -1,86 +1,452 @@
 {
   "baslik": "Kaynaklar",
-  "giris": "Simülasyonda kullanabileceğin veri kaynakları, esin kaynakları, örnek oyunlar, araçlar ve başlangıç kiti. Her kartta kaynağın ne işe yaradığı ve simülasyonda neye dönüşebileceği yazıyor.",
+  "giris": "Bir başlığa bas; ilgili bölüm aynı sayfada açılır.",
   "bilgi_notu": "Bu kaynaklar zaten başlangıç kitinde var; burada yalnızca bilgilendirme amaçlıdır. Bir şey eklemene ya da çıkarmana gerek yok.",
   "uyari": "Simülasyonda kullandığın her NASA bilgisinin kaynağını göster. Emin olmadığın bilgiyi NASA verisi gibi yazma; takımın uydurduğu kuralı \"oyun kuralı\" diye belirt.",
   "gruplar": [
     {
-      "id": "nasa-verileri",
-      "kod": "A",
-      "baslik": "NASA verileri",
+      "id": "space-apps-junior-astronaut",
+      "ust": "space-apps",
+      "baslik": "Build a Junior Astronaut Mission Trainer",
       "kartlar": [
         {
-          "ad": "NASA Açık API",
-          "ne_ise_yarar": "Birçok NASA veri setine tek bir girişten erişim sağlar.",
-          "oyunda": "Verileri elle kopyalamak yerine simülasyonun otomatik çekmesi.",
-          "url": "https://api.nasa.gov"
+          "ad": "NASA Open APIs",
+          "ne_ise_yarar": {
+            "tr": "NASA veri setlerine ücretsiz anahtarla tek girişten erişim.",
+            "en": "Free key-based access to many NASA datasets from one portal."
+          },
+          "oyunda": {
+            "tr": "Verinin kopyasını otomatik çekmek.",
+            "en": "Fetching data snapshots automatically."
+          },
+          "url": "https://api.nasa.gov/"
         },
         {
-          "ad": "OSDR (Açık Bilim Veri Deposu)",
-          "ne_ise_yarar": "Uzayda yaşam ve astronot sağlığı araştırmalarının verilerini barındırır.",
-          "oyunda": "Mürettebat sağlığı kuralları için dayanak.",
-          "url": "https://osdr.nasa.gov"
+          "ad": "DONKI (Space Weather Database)",
+          "ne_ise_yarar": {
+            "tr": "Güneş patlaması ve koronal kütle atımı kayıtları.",
+            "en": "Records of solar flares and coronal mass ejections."
+          },
+          "oyunda": {
+            "tr": "Güneş patlaması olayı ve ön uyarı, gerçek kayda dayalı.",
+            "en": "Solar flare events and warnings grounded in real records."
+          },
+          "url": "https://ccmc.gsfc.nasa.gov/tools/DONKI/"
         },
         {
-          "ad": "RadLab",
-          "ne_ise_yarar": "Radyasyon dozu ölçümleri.",
-          "oyunda": "Doz sınırı ve korunma kuralları.",
-          "url": "",
-          "url_notu": "Bağlantı: TEYİT BEKLİYOR (OSDR içinde aranabilir)"
+          "ad": "NASA OSDR",
+          "ne_ise_yarar": {
+            "tr": "Uzay biyolojisi ve astronot sağlığı araştırma arşivi.",
+            "en": "Archive of space biology and astronaut health research."
+          },
+          "oyunda": {
+            "tr": "Uyku, kemik ve kas etkileri: moral ve sağlık kuralı.",
+            "en": "Sleep, bone and muscle effects: morale and health rules."
+          },
+          "url": "https://osdr.nasa.gov/bio/repo/"
+        },
+        {
+          "ad": "OSDR search API",
+          "url": "https://osdr.nasa.gov/osdr/data/search?term=KEYWORD"
+        },
+        {
+          "ad": "RadLab (OSDR)",
+          "ne_ise_yarar": {
+            "tr": "ISS'teki dozimetrelerin ölçtüğü radyasyon dozu.",
+            "en": "Radiation dose measured by dosimeters on the ISS."
+          },
+          "oyunda": {
+            "tr": "Radyasyon sığınağı ve kalkan kuralı.",
+            "en": "Radiation shelter and shielding rules."
+          },
+          "url": "https://visualization.osdr.nasa.gov/radlab/gui/data-api/"
         },
         {
           "ad": "Mars Trek",
-          "ne_ise_yarar": "Gerçek Mars yüzeyi ve arazi haritalarını gösterir.",
-          "oyunda": "Yerleşim alanı ve arazi seçimi.",
+          "ne_ise_yarar": {
+            "tr": "Mars yüzey görüntüsü, yükselti ve arazi verisi.",
+            "en": "Mars surface imagery, elevation and terrain data."
+          },
+          "oyunda": {
+            "tr": "Gezegen Mars seçilirse bölge ve arazi.",
+            "en": "Regions and terrain if Mars is chosen."
+          },
           "url": "https://trek.nasa.gov/mars/"
         },
         {
+          "ad": {
+            "tr": "CSA: STEM ve gençlik kaynakları",
+            "en": "CSA: Space resources for STEM and youth"
+          },
+          "ne_ise_yarar": {
+            "tr": "Ücretsiz, iki dilli uzay ve STEM etkinlikleri.",
+            "en": "Free bilingual space and STEM activities."
+          },
+          "oyunda": {
+            "tr": "Bilgi notları için esin.",
+            "en": "Inspiration for info notes."
+          },
+          "url": "https://www.asc-csa.gc.ca/eng/youth-educators/resources-stem-and-youth-organizations.asp"
+        },
+        {
+          "ad": {
+            "tr": "CSA: Ay'da ve uzak bölgelerde gıda üretimi",
+            "en": "CSA: Food production on the Moon and in remote areas"
+          },
+          "ne_ise_yarar": {
+            "tr": "Uzayda gıda üretimi ve beslenme üzerine öğretim paketi.",
+            "en": "Teaching toolkit on food production and nutrition in space."
+          },
+          "oyunda": {
+            "tr": "Sera ve gıda döngüsü.",
+            "en": "Greenhouse and food loop."
+          },
+          "url": "https://www.asc-csa.gc.ca/eng/youth-educators/toolkits/food-production/"
+        },
+        {
+          "ad": {
+            "tr": "Kendi kaynağını ekle",
+            "en": "Add your own source"
+          },
+          "ne_ise_yarar": {
+            "tr": "Listede olmayan, doğrulanabilir bir kaynak da kullanılabilir.",
+            "en": "You can also use a verifiable source that is not on this list."
+          },
+          "adimlar": [
+            {
+              "tr": "Kaynağı aç, adres çubuğundaki bağlantıyı kopyala.",
+              "en": "Open the source and copy the link from the address bar."
+            },
+            {
+              "tr": "Bağlantıyı Claude sohbetine ya da Claude Code'a yapıştır.",
+              "en": "Paste the link into the Claude chat or Claude Code."
+            },
+            {
+              "tr": "Claude Code veriyi kopya olarak alır, kaynağını yazar; doğrulanamayan sayı \"Oyun\" olur.",
+              "en": "Claude Code stores a copy of the data with its source; an unverifiable number is labelled \"Game\"."
+            }
+          ],
+          "url": "",
+          "url_notu": {
+            "tr": "Kendi bağlantın",
+            "en": "Your own link"
+          }
+        }
+      ],
+      "bolum": "nasa",
+      "bizim": true
+    },
+    {
+      "id": "space-apps-abandoned",
+      "ust": "space-apps",
+      "baslik": "Abandoned but not Forgotten: Storytelling about NASA's Discarded Equipment on the Moon and Mars",
+      "kartlar": [
+        {
+          "ad": "NASA Space Science Data Coordinated Archive (NSSDCA)",
+          "url": "https://nssdc.gsfc.nasa.gov/"
+        },
+        {
+          "ad": "Apollo Lunar Modules",
+          "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1969-059C"
+        },
+        {
+          "ad": "Lunar Roving Vehicles (LRVs)",
+          "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1971-063C"
+        },
+        {
+          "ad": "ALSEP Scientific Packages",
+          "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1969-099C"
+        },
+        {
+          "ad": "Surveyor Landers",
+          "url": "https://science.nasa.gov/mission/surveyor-3/"
+        },
+        {
+          "ad": "Sojourner Rover",
+          "url": "https://science.nasa.gov/mission/mars-pathfinder/"
+        },
+        {
+          "ad": "Spirit & Opportunity",
+          "url": "https://science.nasa.gov/mission/mars-exploration-rovers-spirit-and-opportunity/"
+        },
+        {
+          "ad": "Viking 1 & 2 Landers",
+          "url": "https://science.nasa.gov/mission/viking-1/"
+        },
+        {
+          "ad": "Phoenix & InSight Landers",
+          "url": "https://science.nasa.gov/mission/insight/"
+        },
+        {
+          "ad": "Dawn Spacecraft",
+          "url": "https://science.nasa.gov/mission/dawn/"
+        },
+        {
+          "ad": "NEAR Shoemaker",
+          "url": "https://science.nasa.gov/mission/near-shoemaker/"
+        },
+        {
+          "ad": "Pioneer 10 & 11",
+          "url": "https://science.nasa.gov/mission/pioneer-10/"
+        },
+        {
+          "ad": "Ingenuity Helicopter",
+          "url": "https://science.nasa.gov/mission/mars-2020-perseverance/ingenuity-mars-helicopter/"
+        },
+        {
+          "ad": "Kepler Space Telescope",
+          "url": "https://science.nasa.gov/mission/kepler/"
+        }
+      ],
+      "bolum": "nasa"
+    },
+    {
+      "id": "space-apps-health-monitoring",
+      "ust": "space-apps",
+      "baslik": "Create Health Monitoring Software for Astronauts on Space Missions",
+      "kartlar": [
+        {
+          "ad": "5 Hazards of Human Spaceflight",
+          "url": "https://www.nasa.gov/hrp/hazards/"
+        },
+        {
+          "ad": "Risks of Human Spaceflight",
+          "url": "https://www.nasa.gov/hrp/risks/"
+        },
+        {
+          "ad": "Ongoing HRP Research in Space",
+          "url": "https://www.nasa.gov/hrp/ongoing-hrp-research/"
+        },
+        {
+          "ad": "Monitoring Radiation for Astronaut Health (CSA)",
+          "url": "https://www.asc-csa.gc.ca/eng/news/articles/2026/2026-02-26-monitoring-radiation-astronaut-health.asp"
+        },
+        {
+          "ad": "Why Do We Conduct Science Experiments in Space (CSA)",
+          "url": "https://www.asc-csa.gc.ca/eng/iss/science/why-do-we-conduct-science-experiments-in-space.asp"
+        }
+      ],
+      "bolum": "nasa"
+    },
+    {
+      "id": "space-apps-earth-analog",
+      "ust": "space-apps",
+      "baslik": "Identify Earth Locations that Analog the Permanent Moon Base Locations and Mars",
+      "kartlar": [
+        {
+          "ad": "NASA Earthdata Search",
+          "url": "https://search.earthdata.nasa.gov/"
+        },
+        {
+          "ad": "NASA Worldview",
+          "url": "https://worldview.earthdata.nasa.gov/index.html"
+        },
+        {
+          "ad": "NASA Planetary Data System (PDS)",
+          "url": "https://pds.nasa.gov/"
+        },
+        {
+          "ad": "NASA Lunar Reconnaissance Orbiter (LRO)",
+          "url": "https://pds-geosciences.wustl.edu/missions/lro/"
+        },
+        {
+          "ad": "NASA LRO Diviner Lunar Data",
+          "url": "https://pds-geosciences.wustl.edu/missions/lro/diviner.htm"
+        },
+        {
+          "ad": "RADARSAT Constellation Mission (RCM) Data",
+          "url": "https://donnees-data.asc-csa.gc.ca/en/dataset/rcm"
+        },
+        {
+          "ad": "RADARSAT 1 Data",
+          "url": "https://donnees-data.asc-csa.gc.ca/en/dataset/radarsat1"
+        },
+        {
+          "ad": "Synthetic Aperture Radar (SAR) Python Tutorial",
+          "url": "https://github.com/asc-csa/Synthetic_Aperture_Radar_Tutorial"
+        },
+        {
+          "ad": "Copernicus Data Space Ecosystem",
+          "url": "https://dataspace.copernicus.eu/"
+        },
+        {
+          "ad": "ESA Open Science Catalog",
+          "url": "https://opensciencedata.esa.int/"
+        },
+        {
+          "ad": "JAXA G-Portal",
+          "url": "https://gportal.jaxa.jp/gpr/index/index"
+        }
+      ],
+      "bolum": "nasa"
+    },
+    {
+      "id": "space-apps-martian-map",
+      "ust": "space-apps",
+      "baslik": "Interplanetary Survival Guide: Martian Map",
+      "kartlar": [
+        {
+          "ad": "JPL Mars Trek",
+          "url": "https://trek.nasa.gov/mars/"
+        },
+        {
+          "ad": "USGS-NASA Planetary Geologic Mapping Program",
+          "url": "https://astrogeology-usgs.hub.arcgis.com/pages/interactive-maps-mars"
+        },
+        {
+          "ad": "Curiosity's proposed path up Mount Sharp",
+          "url": "https://science.nasa.gov/resource/curiositys-proposed-path-up-mount-sharp/"
+        },
+        {
+          "ad": "NASA Worldview",
+          "url": "https://worldview.earthdata.nasa.gov/"
+        },
+        {
+          "ad": "Mars Perseverance Raw Images Gallery",
+          "url": "https://mars.nasa.gov/mars2020/multimedia/raw-images/"
+        }
+      ],
+      "bolum": "nasa"
+    },
+    {
+      "id": "space-apps-landing-site",
+      "ust": "space-apps",
+      "baslik": "Lunar Landing Site Navigator",
+      "kartlar": [
+        {
+          "ad": "Quickmap (LROC)",
+          "url": "https://quickmap.lroc.asu.edu/"
+        },
+        {
           "ad": "Moon Trek",
-          "ne_ise_yarar": "Gerçek Ay yüzeyi verisini gösterir.",
-          "oyunda": "İniş bölgesi seçimi.",
           "url": "https://trek.nasa.gov/moon/"
         },
         {
-          "ad": "NASA Moon Base",
-          "ne_ise_yarar": "NASA'nın Ay üssü planı: 3 faz (2032'ye kadar), önce güneşli sırtlarda paneller (direk 20 m'ye kadar), sonra fisyon.",
-          "oyunda": "Bölge, güç ve yerleşim kuralları.",
-          "url": "https://www.nasa.gov/moonbase-systems/"
+          "ad": "Horizons System (JPL)",
+          "url": "https://ssd.jpl.nasa.gov/horizons/"
         },
         {
-          "ad": "Moon Base User's Guide (PDF)",
-          "ne_ise_yarar": "Ay üssü mimarisinin kullanıcı kılavuzu.",
-          "oyunda": "Fazlar, yerleşim ve güç.",
-          "url": "https://nasa.gov/wp-content/uploads/2026/04/moon-base-architecture-users-guide.pdf",
-          "url_metni": "PDF'i aç"
-        },
-        {
-          "ad": "Building the Moon Base (PDF)",
-          "ne_ise_yarar": "Ay üssünün adım adım nasıl kurulacağı.",
-          "oyunda": "Yerleşim sırası ve modül bağlantıları.",
-          "url": "https://www.nasa.gov/wp-content/uploads/2026/03/building-the-moon-base.pdf",
-          "url_metni": "PDF'i aç"
-        },
-        {
-          "ad": "CSA (Kanada Uzay Ajansı) kaynakları",
-          "ne_ise_yarar": "Kanada Uzay Ajansı'nın açık veri ve içerikleri.",
-          "oyunda": "Ek içerik ve karşılaştırma için ikinci bir kaynak.",
-          "url": "https://www.asc-csa.gc.ca"
-        },
-        {
-          "ad": "TÜBİTAK UZAY sunumu",
-          "ne_ise_yarar": "Ay'da yaklaşık 14 gün gündüz, 14 gün gece olur; gece güneş enerjisi kesilir. Su, elektrolizle oksijene ve yakıta dönüştürülebilir.",
-          "oyunda": "Ay'da \"uzun gece\" olayı; su ile yaşam desteği arasındaki bağ.",
-          "url": "https://www.youtube.com/watch?v=pBWFY5Sm9AA",
-          "url_metni": "Sunumu izle"
+          "ad": "Moon Exploration (CSA)",
+          "url": "https://www.asc-csa.gc.ca/eng/astronomy/moon-exploration/"
         }
-      ]
+      ],
+      "bolum": "nasa"
+    },
+    {
+      "id": "space-apps-mission-design",
+      "ust": "space-apps",
+      "baslik": "Space Mission Design Game",
+      "kartlar": [
+        {
+          "ad": "Design and Develop Science Missions (PDF)",
+          "ne_ise_yarar": {
+            "tr": "Bir görevin ihtiyaçtan tasarıma ve doğrulamaya ilerleyişi; fırlatma, uzay, yer ve kullanıcı bölümleri.",
+            "en": "How a mission moves from need to design and verification; launch, space, ground and user segments."
+          },
+          "oyunda": {
+            "tr": "Sunumda yöntem ve ihtiyaç programı.",
+            "en": "Method and needs programme in the presentation."
+          },
+          "url": "https://www.nasa.gov/wp-content/uploads/2025/04/250323-design-and-develop-science-mission.pdf"
+        },
+        {
+          "ad": "GMAT (General Mission Analysis Tool)",
+          "ne_ise_yarar": {
+            "tr": "Uzay aracı yörüngesi tasarım ve analiz yazılımı.",
+            "en": "Software to design and analyse spacecraft trajectories."
+          },
+          "oyunda": {
+            "tr": "Doğrudan kullanılmaz; ikmal zamanlamasına esin.",
+            "en": "Not used directly; inspiration for resupply timing."
+          },
+          "url": "https://software.nasa.gov/software/GSC-19468-1"
+        },
+        {
+          "ad": "Concept Maturity Levels (JPL)",
+          "ne_ise_yarar": {
+            "tr": "Bir görev fikrinin olgunluğunu aşama aşama ölçen çerçeve.",
+            "en": "Framework that measures a mission concept's maturity in stages."
+          },
+          "oyunda": {
+            "tr": "Fazların ve karar kartlarının mantığı.",
+            "en": "The logic of phases and decision cards."
+          },
+          "url": "https://dataverse.jpl.nasa.gov/dataset.xhtml?persistentId=hdl:2014/44299"
+        },
+        {
+          "ad": "Mission Design Lab (NASA GSFC)",
+          "ne_ise_yarar": {
+            "tr": "Görev fikirlerini seçenek karşılaştırmasıyla değerlendiren tasarım ortamı.",
+            "en": "Design environment that assesses mission ideas through trade studies."
+          },
+          "oyunda": {
+            "tr": "Kartlardaki A / B / C karşılaştırması.",
+            "en": "The A / B / C comparison on cards."
+          },
+          "url": "https://etd.gsfc.nasa.gov/capabilities/integrated-design-center/mission-design-lab/"
+        },
+        {
+          "ad": "NASA Mission Viz",
+          "ne_ise_yarar": {
+            "tr": "Görev ve yörüngeleri 3D gösteren web aracı.",
+            "en": "Web tool that shows missions and trajectories in 3D."
+          },
+          "oyunda": {
+            "tr": "Açılış sahnesi için esin.",
+            "en": "Inspiration for the opening scene."
+          },
+          "url": "https://nasa.github.io/mission-viz/"
+        },
+        {
+          "ad": {
+            "tr": "Teleskop tasarlama oyunu (NASA Webb)",
+            "en": "A Learning Game About Telescopes (NASA Webb)"
+          },
+          "ne_ise_yarar": {
+            "tr": "Bilimsel hedefe göre teleskop tasarlatan öğretici oyun.",
+            "en": "Educational game where science goals drive telescope design."
+          },
+          "oyunda": {
+            "tr": "Seçimin sonucu gösteren kart düzeni.",
+            "en": "Cards that show the outcome of a choice."
+          },
+          "url": "https://science.nasa.gov/mission/webb/game-build-it-yourself/"
+        },
+        {
+          "ad": "CubeSat 101 (PDF)",
+          "ne_ise_yarar": {
+            "tr": "İlk kez küp uydu geliştirenler için faz faz rehber.",
+            "en": "Phase-by-phase guide for first-time CubeSat developers."
+          },
+          "oyunda": {
+            "tr": "Faz ve teslim düzenine örnek.",
+            "en": "Example of phase and delivery structure."
+          },
+          "url": "https://www3.nasa.gov/sites/default/files/atoms/files/nasa_csli_cubesat_101_508.pdf"
+        },
+        {
+          "ad": {
+            "tr": "CSA: Dijital oyunlar ve etkinlikler",
+            "en": "CSA: Digital games and activities"
+          },
+          "ne_ise_yarar": {
+            "tr": "Kanada Uzay Ajansı'nın uzay temalı dijital oyunları.",
+            "en": "Space-themed digital games from the Canadian Space Agency."
+          },
+          "oyunda": {
+            "tr": "Oyun dili için esin.",
+            "en": "Inspiration for game language."
+          },
+          "url": "https://www.asc-csa.gc.ca/eng/youth-educators/digital-games-and-activities.asp"
+        }
+      ],
+      "bolum": "nasa"
     },
     {
       "id": "esin",
-      "kod": "B",
       "baslik": {
-        "tr": "Esin kaynağı",
-        "en": "Inspiration"
+        "tr": "Örnek oyunlar",
+        "en": "Sample games"
       },
       "kartlar": [
         {
@@ -215,12 +581,24 @@
           "url": "https://robotics.nasa.gov/moonbase-alpha-nasa-video-game/",
           "not": "Oynayın, mekaniklerini inceleyin."
         }
-      ]
+      ],
+      "bolum": "ornek",
+      "kisa": true,
+      "aciklama": {
+        "tr": "Ne öğrettikleri ve bizim oyuna ne aldığımız Vaka analizleri sayfasında.",
+        "en": "What they teach and what we took from them is on the Case studies page."
+      }
     },
     {
       "id": "ornek-oyunlar",
-      "baslik": "Örnek oyunlar",
-      "aciklama": "Daha önce yapılmış örnek oyunlar; ilham ve karşılaştırma için.",
+      "baslik": {
+        "tr": "Örnek projeler",
+        "en": "Sample projects"
+      },
+      "aciklama": {
+        "tr": "Daha önce yapılmış örnek projeler; ilham ve karşılaştırma için.",
+        "en": "Sample projects made earlier; for inspiration and comparison."
+      },
       "kartlar": [
         {
           "ad": "Seyir Defteri, versiyon 1",
@@ -304,12 +682,14 @@
           "gorsel": "assets/img/ornek-moon-base-commander.jpg"
         }
       ],
-      "kod": "C"
+      "bolum": "ornek"
     },
     {
       "id": "araclar",
-      "kod": "D",
-      "baslik": "Araçlar",
+      "baslik": {
+        "tr": "Örnek kullanılabilecek araçlar",
+        "en": "Tools you can use (examples)"
+      },
       "kartlar": [
         {
           "ad": "Claude",
@@ -342,11 +722,11 @@
           "oyunda": "Bu projede: Flow yerine modül görsellerini üretmek için.",
           "url": "https://gemini.google.com"
         }
-      ]
+      ],
+      "bolum": "araclar"
     },
     {
       "id": "baslangic-kiti",
-      "kod": "E",
       "baslik": "Başlangıç kiti",
       "kartlar": [
         {
@@ -395,444 +775,29 @@
             "url": "./kit/baslangic-kiti.zip"
           }
         }
-      ]
+      ],
+      "bolum": "kit"
     },
     {
-      "id": "space-apps-abandoned",
-      "kod": "F1",
-      "ust": "space-apps",
-      "baslik": "Abandoned but not Forgotten: Storytelling about NASA's Discarded Equipment on the Moon and Mars",
+      "id": "diger",
+      "bolum": "diger",
+      "baslik": {
+        "tr": "Diğer",
+        "en": "Other"
+      },
       "kartlar": [
         {
-          "ad": "NASA Space Science Data Coordinated Archive (NSSDCA)",
-          "url": "https://nssdc.gsfc.nasa.gov/"
-        },
-        {
-          "ad": "Apollo Lunar Modules",
-          "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1969-059C"
-        },
-        {
-          "ad": "Lunar Roving Vehicles (LRVs)",
-          "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1971-063C"
-        },
-        {
-          "ad": "ALSEP Scientific Packages",
-          "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1969-099C"
-        },
-        {
-          "ad": "Surveyor Landers",
-          "url": "https://science.nasa.gov/mission/surveyor-3/"
-        },
-        {
-          "ad": "Sojourner Rover",
-          "url": "https://science.nasa.gov/mission/mars-pathfinder/"
-        },
-        {
-          "ad": "Spirit & Opportunity",
-          "url": "https://science.nasa.gov/mission/mars-exploration-rovers-spirit-and-opportunity/"
-        },
-        {
-          "ad": "Viking 1 & 2 Landers",
-          "url": "https://science.nasa.gov/mission/viking-1/"
-        },
-        {
-          "ad": "Phoenix & InSight Landers",
-          "url": "https://science.nasa.gov/mission/insight/"
-        },
-        {
-          "ad": "Dawn Spacecraft",
-          "url": "https://science.nasa.gov/mission/dawn/"
-        },
-        {
-          "ad": "NEAR Shoemaker",
-          "url": "https://science.nasa.gov/mission/near-shoemaker/"
-        },
-        {
-          "ad": "Pioneer 10 & 11",
-          "url": "https://science.nasa.gov/mission/pioneer-10/"
-        },
-        {
-          "ad": "Ingenuity Helicopter",
-          "url": "https://science.nasa.gov/mission/mars-2020-perseverance/ingenuity-mars-helicopter/"
-        },
-        {
-          "ad": "Kepler Space Telescope",
-          "url": "https://science.nasa.gov/mission/kepler/"
-        }
-      ]
-    },
-    {
-      "id": "space-apps-junior-astronaut",
-      "kod": "F2",
-      "ust": "space-apps",
-      "baslik": "Build a Junior Astronaut Mission Trainer",
-      "kartlar": [
-        {
-          "ad": "NASA Open APIs",
-          "ne_ise_yarar": {
-            "tr": "NASA veri setlerine ücretsiz anahtarla tek girişten erişim.",
-            "en": "Free key-based access to many NASA datasets from one portal."
-          },
-          "oyunda": {
-            "tr": "Verinin kopyasını otomatik çekmek.",
-            "en": "Fetching data snapshots automatically."
-          },
-          "url": "https://api.nasa.gov/"
-        },
-        {
-          "ad": "DONKI (Space Weather Database)",
-          "ne_ise_yarar": {
-            "tr": "Güneş patlaması ve koronal kütle atımı kayıtları.",
-            "en": "Records of solar flares and coronal mass ejections."
-          },
-          "oyunda": {
-            "tr": "Güneş patlaması olayı ve ön uyarı, gerçek kayda dayalı.",
-            "en": "Solar flare events and warnings grounded in real records."
-          },
-          "url": "https://ccmc.gsfc.nasa.gov/tools/DONKI/"
-        },
-        {
-          "ad": "NASA OSDR",
-          "ne_ise_yarar": {
-            "tr": "Uzay biyolojisi ve astronot sağlığı araştırma arşivi.",
-            "en": "Archive of space biology and astronaut health research."
-          },
-          "oyunda": {
-            "tr": "Uyku, kemik ve kas etkileri: moral ve sağlık kuralı.",
-            "en": "Sleep, bone and muscle effects: morale and health rules."
-          },
-          "url": "https://osdr.nasa.gov/bio/repo/"
-        },
-        {
-          "ad": "OSDR search API",
-          "url": "https://osdr.nasa.gov/osdr/data/search?term=KEYWORD"
-        },
-        {
-          "ad": "RadLab (OSDR)",
-          "ne_ise_yarar": {
-            "tr": "ISS'teki dozimetrelerin ölçtüğü radyasyon dozu.",
-            "en": "Radiation dose measured by dosimeters on the ISS."
-          },
-          "oyunda": {
-            "tr": "Radyasyon sığınağı ve kalkan kuralı.",
-            "en": "Radiation shelter and shielding rules."
-          },
-          "url": "https://visualization.osdr.nasa.gov/radlab/gui/data-api/"
-        },
-        {
-          "ad": "Mars Trek",
-          "ne_ise_yarar": {
-            "tr": "Mars yüzey görüntüsü, yükselti ve arazi verisi.",
-            "en": "Mars surface imagery, elevation and terrain data."
-          },
-          "oyunda": {
-            "tr": "Gezegen Mars seçilirse bölge ve arazi.",
-            "en": "Regions and terrain if Mars is chosen."
-          },
-          "url": "https://trek.nasa.gov/mars/"
-        },
-        {
-          "ad": {
-            "tr": "CSA: STEM ve gençlik kaynakları",
-            "en": "CSA: Space resources for STEM and youth"
-          },
-          "ne_ise_yarar": {
-            "tr": "Ücretsiz, iki dilli uzay ve STEM etkinlikleri.",
-            "en": "Free bilingual space and STEM activities."
-          },
-          "oyunda": {
-            "tr": "Bilgi notları için esin.",
-            "en": "Inspiration for info notes."
-          },
-          "url": "https://www.asc-csa.gc.ca/eng/youth-educators/resources-stem-and-youth-organizations.asp"
-        },
-        {
-          "ad": {
-            "tr": "CSA: Ay'da ve uzak bölgelerde gıda üretimi",
-            "en": "CSA: Food production on the Moon and in remote areas"
-          },
-          "ne_ise_yarar": {
-            "tr": "Uzayda gıda üretimi ve beslenme üzerine öğretim paketi.",
-            "en": "Teaching toolkit on food production and nutrition in space."
-          },
-          "oyunda": {
-            "tr": "Sera ve gıda döngüsü.",
-            "en": "Greenhouse and food loop."
-          },
-          "url": "https://www.asc-csa.gc.ca/eng/youth-educators/toolkits/food-production/"
-        },
-        {
-          "ad": {
-            "tr": "Kendi kaynağını ekle",
-            "en": "Add your own source"
-          },
-          "ne_ise_yarar": {
-            "tr": "Listede olmayan, doğrulanabilir bir kaynak da kullanılabilir.",
-            "en": "You can also use a verifiable source that is not on this list."
-          },
-          "adimlar": [
-            {
-              "tr": "Kaynağı aç, adres çubuğundaki bağlantıyı kopyala.",
-              "en": "Open the source and copy the link from the address bar."
-            },
-            {
-              "tr": "Bağlantıyı Claude sohbetine ya da Claude Code'a yapıştır.",
-              "en": "Paste the link into the Claude chat or Claude Code."
-            },
-            {
-              "tr": "Claude Code veriyi kopya olarak alır, kaynağını yazar; doğrulanamayan sayı \"Oyun\" olur.",
-              "en": "Claude Code stores a copy of the data with its source; an unverifiable number is labelled \"Game\"."
-            }
-          ],
-          "url": "",
-          "url_notu": {
-            "tr": "Kendi bağlantın",
-            "en": "Your own link"
-          }
-        }
-      ]
-    },
-    {
-      "id": "space-apps-health-monitoring",
-      "kod": "F3",
-      "ust": "space-apps",
-      "baslik": "Create Health Monitoring Software for Astronauts on Space Missions",
-      "kartlar": [
-        {
-          "ad": "5 Hazards of Human Spaceflight",
-          "url": "https://www.nasa.gov/hrp/hazards/"
-        },
-        {
-          "ad": "Risks of Human Spaceflight",
-          "url": "https://www.nasa.gov/hrp/risks/"
-        },
-        {
-          "ad": "Ongoing HRP Research in Space",
-          "url": "https://www.nasa.gov/hrp/ongoing-hrp-research/"
-        },
-        {
-          "ad": "Monitoring Radiation for Astronaut Health (CSA)",
-          "url": "https://www.asc-csa.gc.ca/eng/news/articles/2026/2026-02-26-monitoring-radiation-astronaut-health.asp"
-        },
-        {
-          "ad": "Why Do We Conduct Science Experiments in Space (CSA)",
-          "url": "https://www.asc-csa.gc.ca/eng/iss/science/why-do-we-conduct-science-experiments-in-space.asp"
-        }
-      ]
-    },
-    {
-      "id": "space-apps-earth-analog",
-      "kod": "F4",
-      "ust": "space-apps",
-      "baslik": "Identify Earth Locations that Analog the Permanent Moon Base Locations and Mars",
-      "kartlar": [
-        {
-          "ad": "NASA Earthdata Search",
-          "url": "https://search.earthdata.nasa.gov/"
-        },
-        {
-          "ad": "NASA Worldview",
-          "url": "https://worldview.earthdata.nasa.gov/index.html"
-        },
-        {
-          "ad": "NASA Planetary Data System (PDS)",
-          "url": "https://pds.nasa.gov/"
-        },
-        {
-          "ad": "NASA Lunar Reconnaissance Orbiter (LRO)",
-          "url": "https://pds-geosciences.wustl.edu/missions/lro/"
-        },
-        {
-          "ad": "NASA LRO Diviner Lunar Data",
-          "url": "https://pds-geosciences.wustl.edu/missions/lro/diviner.htm"
-        },
-        {
-          "ad": "RADARSAT Constellation Mission (RCM) Data",
-          "url": "https://donnees-data.asc-csa.gc.ca/en/dataset/rcm"
-        },
-        {
-          "ad": "RADARSAT 1 Data",
-          "url": "https://donnees-data.asc-csa.gc.ca/en/dataset/radarsat1"
-        },
-        {
-          "ad": "Synthetic Aperture Radar (SAR) Python Tutorial",
-          "url": "https://github.com/asc-csa/Synthetic_Aperture_Radar_Tutorial"
-        },
-        {
-          "ad": "Copernicus Data Space Ecosystem",
-          "url": "https://dataspace.copernicus.eu/"
-        },
-        {
-          "ad": "ESA Open Science Catalog",
-          "url": "https://opensciencedata.esa.int/"
-        },
-        {
-          "ad": "JAXA G-Portal",
-          "url": "https://gportal.jaxa.jp/gpr/index/index"
-        }
-      ]
-    },
-    {
-      "id": "space-apps-martian-map",
-      "kod": "F5",
-      "ust": "space-apps",
-      "baslik": "Interplanetary Survival Guide: Martian Map",
-      "kartlar": [
-        {
-          "ad": "JPL Mars Trek",
-          "url": "https://trek.nasa.gov/mars/"
-        },
-        {
-          "ad": "USGS-NASA Planetary Geologic Mapping Program",
-          "url": "https://astrogeology-usgs.hub.arcgis.com/pages/interactive-maps-mars"
-        },
-        {
-          "ad": "Curiosity's proposed path up Mount Sharp",
-          "url": "https://science.nasa.gov/resource/curiositys-proposed-path-up-mount-sharp/"
-        },
-        {
-          "ad": "NASA Worldview",
-          "url": "https://worldview.earthdata.nasa.gov/"
-        },
-        {
-          "ad": "Mars Perseverance Raw Images Gallery",
-          "url": "https://mars.nasa.gov/mars2020/multimedia/raw-images/"
-        }
-      ]
-    },
-    {
-      "id": "space-apps-landing-site",
-      "kod": "F6",
-      "ust": "space-apps",
-      "baslik": "Lunar Landing Site Navigator",
-      "kartlar": [
-        {
-          "ad": "Quickmap (LROC)",
-          "url": "https://quickmap.lroc.asu.edu/"
-        },
-        {
-          "ad": "Moon Trek",
-          "url": "https://trek.nasa.gov/moon/"
-        },
-        {
-          "ad": "Horizons System (JPL)",
-          "url": "https://ssd.jpl.nasa.gov/horizons/"
-        },
-        {
-          "ad": "Moon Exploration (CSA)",
-          "url": "https://www.asc-csa.gc.ca/eng/astronomy/moon-exploration/"
-        }
-      ]
-    },
-    {
-      "id": "space-apps-mission-design",
-      "kod": "F7",
-      "ust": "space-apps",
-      "baslik": "Space Mission Design Game",
-      "kartlar": [
-        {
-          "ad": "Design and Develop Science Missions (PDF)",
-          "ne_ise_yarar": {
-            "tr": "Bir görevin ihtiyaçtan tasarıma ve doğrulamaya ilerleyişi; fırlatma, uzay, yer ve kullanıcı bölümleri.",
-            "en": "How a mission moves from need to design and verification; launch, space, ground and user segments."
-          },
-          "oyunda": {
-            "tr": "Sunumda yöntem ve ihtiyaç programı.",
-            "en": "Method and needs programme in the presentation."
-          },
-          "url": "https://www.nasa.gov/wp-content/uploads/2025/04/250323-design-and-develop-science-mission.pdf"
-        },
-        {
-          "ad": "GMAT (General Mission Analysis Tool)",
-          "ne_ise_yarar": {
-            "tr": "Uzay aracı yörüngesi tasarım ve analiz yazılımı.",
-            "en": "Software to design and analyse spacecraft trajectories."
-          },
-          "oyunda": {
-            "tr": "Doğrudan kullanılmaz; ikmal zamanlamasına esin.",
-            "en": "Not used directly; inspiration for resupply timing."
-          },
-          "url": "https://software.nasa.gov/software/GSC-19468-1"
-        },
-        {
-          "ad": "Concept Maturity Levels (JPL)",
-          "ne_ise_yarar": {
-            "tr": "Bir görev fikrinin olgunluğunu aşama aşama ölçen çerçeve.",
-            "en": "Framework that measures a mission concept's maturity in stages."
-          },
-          "oyunda": {
-            "tr": "Fazların ve karar kartlarının mantığı.",
-            "en": "The logic of phases and decision cards."
-          },
-          "url": "https://dataverse.jpl.nasa.gov/dataset.xhtml?persistentId=hdl:2014/44299"
-        },
-        {
-          "ad": "Mission Design Lab (NASA GSFC)",
-          "ne_ise_yarar": {
-            "tr": "Görev fikirlerini seçenek karşılaştırmasıyla değerlendiren tasarım ortamı.",
-            "en": "Design environment that assesses mission ideas through trade studies."
-          },
-          "oyunda": {
-            "tr": "Kartlardaki A / B / C karşılaştırması.",
-            "en": "The A / B / C comparison on cards."
-          },
-          "url": "https://etd.gsfc.nasa.gov/capabilities/integrated-design-center/mission-design-lab/"
-        },
-        {
-          "ad": "NASA Mission Viz",
-          "ne_ise_yarar": {
-            "tr": "Görev ve yörüngeleri 3D gösteren web aracı.",
-            "en": "Web tool that shows missions and trajectories in 3D."
-          },
-          "oyunda": {
-            "tr": "Açılış sahnesi için esin.",
-            "en": "Inspiration for the opening scene."
-          },
-          "url": "https://nasa.github.io/mission-viz/"
-        },
-        {
-          "ad": {
-            "tr": "Teleskop tasarlama oyunu (NASA Webb)",
-            "en": "A Learning Game About Telescopes (NASA Webb)"
-          },
-          "ne_ise_yarar": {
-            "tr": "Bilimsel hedefe göre teleskop tasarlatan öğretici oyun.",
-            "en": "Educational game where science goals drive telescope design."
-          },
-          "oyunda": {
-            "tr": "Seçimin sonucu gösteren kart düzeni.",
-            "en": "Cards that show the outcome of a choice."
-          },
-          "url": "https://science.nasa.gov/mission/webb/game-build-it-yourself/"
-        },
-        {
-          "ad": "CubeSat 101 (PDF)",
-          "ne_ise_yarar": {
-            "tr": "İlk kez küp uydu geliştirenler için faz faz rehber.",
-            "en": "Phase-by-phase guide for first-time CubeSat developers."
-          },
-          "oyunda": {
-            "tr": "Faz ve teslim düzenine örnek.",
-            "en": "Example of phase and delivery structure."
-          },
-          "url": "https://www3.nasa.gov/sites/default/files/atoms/files/nasa_csli_cubesat_101_508.pdf"
-        },
-        {
-          "ad": {
-            "tr": "CSA: Dijital oyunlar ve etkinlikler",
-            "en": "CSA: Digital games and activities"
-          },
-          "ne_ise_yarar": {
-            "tr": "Kanada Uzay Ajansı'nın uzay temalı dijital oyunları.",
-            "en": "Space-themed digital games from the Canadian Space Agency."
-          },
-          "oyunda": {
-            "tr": "Oyun dili için esin.",
-            "en": "Inspiration for game language."
-          },
-          "url": "https://www.asc-csa.gc.ca/eng/youth-educators/digital-games-and-activities.asp"
+          "ad": "TÜBİTAK UZAY sunumu",
+          "ne_ise_yarar": "Ay'da yaklaşık 14 gün gündüz, 14 gün gece olur; gece güneş enerjisi kesilir. Su, elektrolizle oksijene ve yakıta dönüştürülebilir.",
+          "oyunda": "Ay'da \"uzun gece\" olayı; su ile yaşam desteği arasındaki bağ.",
+          "url": "https://www.youtube.com/watch?v=pBWFY5Sm9AA",
+          "url_metni": "Sunumu izle"
         }
       ]
     }
-  ]
+  ],
+  "nasa_baslik": {
+    "tr": "Bu yarışma kapsamında kullanılacak NASA verileri",
+    "en": "NASA data for this competition"
+  }
 }

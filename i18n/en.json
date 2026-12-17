@@ -303,7 +303,7 @@
   "kaynak.oyun-tr": "The game itself is in Turkish.",
   "kaynak.simulasyonda": "In our simulation",
   "kaynak.tablo-ac": "Open the table",
-  "kaynak.po-kod": "Inspiration",
+  "kaynak.po-kod": "Sample game",
   "kaynak.kapat": "Close",
   "kaynak.po-giris": "Each row's link opens the video at that point in a new tab.",
   "kaynak.po-oge": "Item",
@@ -627,7 +627,6 @@
   "soru.konu-faz-7": "Phase 7 · Publishing and presentation",
   "hesap.misafir": "Guest",
   "panel.misafir": "Guest (view only)",
-  "kaynak.space-apps": "NASA Space Apps 2026 challenge resources",
   "yonerge.y-oryantasyon.baslik": "Orientation",
   "yonerge.y-oryantasyon.metin": "Get to know the site and the process; watch the orientation video.",
   "yonerge.bag-fazlar": "Go to Phases",
@@ -727,5 +726,14 @@
   "profil.hata-buyuk": "The photo is still over 200 KB after resizing; try another photo.",
   "profil.hata-tur": "This file could not be read as a photo.",
   "program.ozet-etiket": "EarthBase Hackathon · National Lunar Base",
-  "program.kurallar": "Game rules"
+  "program.kurallar": "Game rules",
+  "kaynak.bizim": "Our challenge",
+  "kaynak.etiket": "Resources",
+  "kaynak.baslik": "Resources",
+  "kaynak.menu": "Resource sections",
+  "kaynak.m.nasa": "NASA Space Apps 2026",
+  "kaynak.m.ornek": "Sample games",
+  "kaynak.m.araclar": "Tools",
+  "kaynak.m.kit": "Starter kit",
+  "kaynak.m.diger": "Other"
 }

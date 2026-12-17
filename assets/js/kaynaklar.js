@@ -74,35 +74,160 @@
       bag + '</li>';
   }
 
+  // Örnek oyunlar (eski "Esin kaynağı"): ayrıntı Vaka analizleri sayfasında; burada yalnızca ad ve bağlantı.
+  function kisaKart(k) {
+    var popup = k.popup && siteIci(k.popup)
+      ? ' <button type="button" class="dugme dugme-kucuk" aria-haspopup="dialog" data-popup="' + Y.esc(k.popup) + '">' + Y.esc(t('kaynak.tablo-ac', 'Tabloyu aç')) + '</button>'
+      : '';
+    return '<li class="kisa-oyun"' + (k.id ? ' id="' + Y.esc(k.id) + '"' : '') + '><span class="kisa-ad">' + Y.fmt(sec(k.ad)) + '</span>' +
+      (k.url ? Y.baglanti(k.url, sec(k.url_metni) || t('genel.resmi-sayfa', 'Resmî sayfa'), 'kisa-bag', false, true) : '') + popup + '</li>';
+  }
+
+  function grupHtml(g, bas) {
+    var ic;
+    if (g.kisa) {
+      ic = '<ul class="kisa-oyunlar">' + (g.kartlar || []).map(kisaKart).join('') + '</ul>' +
+        '<p class="alt-bag"><a href="vaka-analizleri.html">' + Y.esc(t('kaynak.vaka.baslik', 'Vaka analizleri')) + ' →</a></p>';
+    } else {
+      kartBas = bas === 'h2' ? 'h3' : 'h4';
+      ic = '<ul class="kartlar">' + (g.kartlar || []).map(kart).join('') + '</ul>';
+    }
+    return '<section class="grup" id="' + Y.esc(g.id) + '" aria-labelledby="g-' + Y.esc(g.id) + '">' +
+      '<' + bas + ' class="bolum-baslik" id="g-' + Y.esc(g.id) + '">' + Y.fmt(sec(g.baslik)) +
+      (g.bizim ? ' <span class="cip cip--tamam">' + Y.esc(t('kaynak.bizim', 'Bizim challenge')) + '</span>' : '') + '</' + bas + '>' +
+      (g.aciklama ? '<p class="soluk grup-aciklama">' + Y.fmt(sec(g.aciklama)) + '</p>' : '') + ic + '</section>';
+  }
+
+  var BOLUMLER = ['nasa', 'ornek', 'araclar', 'kit', 'diger'];
+  var durum = { bolum: 'nasa', challenge: null };
+
   function ciz() {
     var d = veri;
     var gr = d.gruplar || [];
-    var h = '<header class="sayfa-bas"><p class="etiket">Kaynaklar</p><h1>' + Y.fmt(d.baslik) + '</h1><p class="giris">' + Y.fmt(d.giris) + '</p></header>';
-    // Kaynaklar sayfasının iki ana kartı (veri ve araçlar · vaka analizleri) HTML şablonundan gelir.
-    var sablon = document.getElementById('kaynak-kartlar');
-    if (sablon) h += sablon.innerHTML;
-    if (d.bilgi_notu) h += '<p class="kutu kutu-uyari" role="note">' + Y.fmt(d.bilgi_notu) + '</p>';
-    // "ust" alanı olan gruplar (NASA Space Apps 2026 challenge'ları) tek üst başlık altında toplanır.
-    var UST = { 'space-apps': t('kaynak.space-apps', 'NASA Space Apps 2026 challenge kaynakları') };
-    function bag(g) { return '<li><a href="#' + Y.esc(g.id) + '">' + Y.esc(g.kod) + ' · ' + Y.fmt(sec(g.baslik)) + '</a>'; }
-    h += '<nav class="icindekiler" aria-label="Gruplar"><ol>' + gr.map(function (g, i) {
-      if (!g.ust) return bag(g) + '</li>';
-      if (i && gr[i - 1].ust === g.ust) return '';
-      var alt = gr.filter(function (x) { return x.ust === g.ust; });
-      return '<li><a href="#' + Y.esc(g.ust) + '">' + Y.esc(UST[g.ust] || g.ust) + '</a><ol>' + alt.map(function (x) { return bag(x) + '</li>'; }).join('') + '</ol></li>';
-    }).join('') + '</ol></nav>';
-    gr.forEach(function (g, i) {
-      var etiket = g.ust ? 'h3' : 'h2';
-      if (g.ust && !(i && gr[i - 1].ust === g.ust)) h += '<h2 class="bolum-baslik ust-grup" id="' + Y.esc(g.ust) + '">' + Y.esc(UST[g.ust] || g.ust) + '</h2>';
-      h += '<section class="grup' + (g.ust ? ' alt-grup' : '') + '" id="' + Y.esc(g.id) + '" aria-labelledby="g-' + Y.esc(g.id) + '">' +
-        '<' + etiket + ' class="bolum-baslik" id="g-' + Y.esc(g.id) + '"><span class="no">' + Y.esc(g.kod) + '</span> ' + Y.fmt(sec(g.baslik)) + '</' + etiket + '>' +
-        (g.aciklama ? '<p class="soluk grup-aciklama">' + Y.fmt(sec(g.aciklama)) + '</p>' : '') +
-        '<ul class="kartlar">' + (kartBas = g.ust ? 'h4' : 'h3', (g.kartlar || []).map(kart).join('')) + '</ul></section>';
+    var h = '';
+    BOLUMLER.forEach(function (b) {
+      var gruplar = gr.filter(function (g) { return g.bolum === b; });
+      h += '<div class="kaynak-bolum" role="tabpanel" id="bolum-' + b + '" aria-labelledby="sk-' + b + '" tabindex="-1"' + (b === durum.bolum ? '' : ' hidden') + '>';
+      if (b === 'nasa') {
+        if (!durum.challenge && gruplar[0]) durum.challenge = gruplar[0].id;
+        h += '<h2 class="kaynak-bolum-baslik">' + Y.esc(sec(d.nasa_baslik) || 'NASA') + '</h2>';
+        if (d.bilgi_notu) h += '<p class="soluk kucuk">' + Y.fmt(d.bilgi_notu) + '</p>';
+        h += '<div class="cip-ray" role="tablist" aria-label="Challenge">' + gruplar.map(function (g) {
+          var sec_ = g.id === durum.challenge;
+          return '<button type="button" role="tab" class="cip-sekme' + (g.bizim ? ' bizim' : '') + '" id="cs-' + Y.esc(g.id) + '" aria-controls="cp-' + Y.esc(g.id) + '" aria-selected="' + sec_ + '"' +
+            (sec_ ? '' : ' tabindex="-1"') + ' data-challenge="' + Y.esc(g.id) + '">' + Y.fmt(sec(g.baslik)) + '</button>';
+        }).join('') + '</div>';
+        h += gruplar.map(function (g) {
+          return '<div role="tabpanel" id="cp-' + Y.esc(g.id) + '" aria-labelledby="cs-' + Y.esc(g.id) + '"' + (g.id === durum.challenge ? '' : ' hidden') + '>' + grupHtml(g, 'h3') + '</div>';
+        }).join('');
+      } else {
+        h += gruplar.map(function (g) { return grupHtml(g, 'h2'); }).join('');
+      }
+      if (b === 'nasa' && d.uyari) h += '<p class="kutu kutu-uyari" role="note"><strong>Dikkat:</strong> ' + Y.fmt(d.uyari) + '</p>';
+      h += '</div>';
     });
-    if (d.uyari) h += '<p class="kutu kutu-uyari" role="note"><strong>Dikkat:</strong> ' + Y.fmt(d.uyari) + '</p>';
     hedef.innerHTML = h;
     if (I && I.uygula) I.uygula(hedef);
+    pillGuncelle(false);
     if (pop.el && pop.el.open) popupDoldur();
+  }
+
+  /* ---------- Yapışkan alt menü: 5 bölüm, kayan gösterge (pill) ---------- */
+  var menu = document.getElementById('kaynak-menu');
+  var sekmeler = menu ? Array.prototype.slice.call(menu.querySelectorAll('[role="tab"]')) : [];
+  var pill = menu ? menu.querySelector('.sekme-pill') : null;
+
+  function pillGuncelle(animasyon) {
+    if (!pill) return;
+    var a = menu.querySelector('[aria-selected="true"]');
+    if (!a) return;
+    pill.classList.toggle('anim', !!animasyon);
+    pill.style.width = a.offsetWidth + 'px';
+    pill.style.height = a.offsetHeight + 'px';
+    pill.style.transform = 'translate(' + a.offsetLeft + 'px,' + a.offsetTop + 'px)';
+  }
+
+  function ustYukseklik() {
+    var bas = document.querySelector('.bas');
+    if (menu) menu.style.top = (bas ? bas.offsetHeight : 0) + 'px';
+  }
+
+  function bolumAc(b, odak, kaydir) {
+    if (BOLUMLER.indexOf(b) < 0) return;
+    durum.bolum = b;
+    sekmeler.forEach(function (s) {
+      var on = s.getAttribute('data-bolum') === b;
+      s.setAttribute('aria-selected', on ? 'true' : 'false');
+      s.tabIndex = on ? 0 : -1;
+      if (on && odak) s.focus();
+    });
+    BOLUMLER.forEach(function (x) {
+      var p = document.getElementById('bolum-' + x);
+      if (p) p.hidden = x !== b;
+    });
+    pillGuncelle(true);
+    if (kaydir && menu) {
+      // Menü yapışkan kalır; içerik menünün hemen altından başlar.
+      var y = hedef.getBoundingClientRect().top + window.pageYOffset - (parseFloat(menu.style.top) || 0) - menu.offsetHeight - 16;
+      if (window.pageYOffset > y) window.scrollTo(0, Math.max(0, y));
+    }
+  }
+
+  function challengeAc(id, odak) {
+    durum.challenge = id;
+    Array.prototype.forEach.call(hedef.querySelectorAll('[data-challenge]'), function (c) {
+      var on = c.getAttribute('data-challenge') === id;
+      c.setAttribute('aria-selected', on ? 'true' : 'false');
+      c.tabIndex = on ? 0 : -1;
+      if (on && odak) c.focus();
+      var p = document.getElementById('cp-' + c.getAttribute('data-challenge'));
+      if (p) p.hidden = !on;
+    });
+  }
+
+  function hashYaz(h) { if (history.replaceState) history.replaceState(null, '', '#' + h); }
+
+  // Ok tuşlarıyla sekmeler arasında gezinme (WAI-ARIA tabs).
+  function okTusu(e, liste, ac) {
+    var i = liste.indexOf(document.activeElement);
+    if (i < 0) return;
+    var j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? liste.length - 1 : null;
+    if (j === null) return;
+    e.preventDefault();
+    ac(liste[(j + liste.length) % liste.length]);
+  }
+
+  if (menu) {
+    menu.addEventListener('click', function (e) {
+      var s = e.target.closest('[role="tab"]');
+      if (!s) return;
+      bolumAc(s.getAttribute('data-bolum'), false, true);
+      hashYaz(s.getAttribute('data-bolum'));
+    });
+    menu.addEventListener('keydown', function (e) {
+      okTusu(e, sekmeler, function (s) { bolumAc(s.getAttribute('data-bolum'), true, false); hashYaz(s.getAttribute('data-bolum')); });
+    });
+    window.addEventListener('resize', function () { ustYukseklik(); pillGuncelle(false); });
+    ustYukseklik();
+  }
+
+  function hashUygula() {
+    var h = decodeURIComponent((location.hash || '').slice(1));
+    if (!h) return;
+    if (h === 'possible-one-tablo') {
+      // Vaka analizleri sayfasından doğrudan Possible One tablosunu açar.
+      bolumAc('ornek', false, false);
+      var b = hedef.querySelector('[data-popup]');
+      if (b) { b.scrollIntoView({ block: 'center' }); popupAc(b.getAttribute('data-popup'), b); }
+      return;
+    }
+    if (BOLUMLER.indexOf(h) >= 0) { bolumAc(h, false, false); return; }
+    var g = (veri.gruplar || []).filter(function (x) { return x.id === h; })[0];
+    if (!g) return;
+    bolumAc(g.bolum, false, false);
+    if (g.bolum === 'nasa') challengeAc(g.id, false);
+    var el = document.getElementById(h);
+    if (el) el.scrollIntoView();
   }
 
   /* ---------- Possible One pop-up tablosu ----------
@@ -152,7 +277,7 @@
     var p = pop.veri[pop.yol];
     if (!p) return;
     var d = pop.el;
-    d.querySelector('#po-kod').textContent = t('kaynak.po-kod', 'Esin kaynağı');
+    d.querySelector('#po-kod').textContent = t('kaynak.po-kod', 'Örnek oyun');
     d.querySelector('#po-baslik').textContent = p.baslik;
     var kapat = d.querySelector('#po-kapat');
     kapat.setAttribute('aria-label', t('kaynak.kapat', 'Kapat'));
@@ -210,6 +335,8 @@
 
   // Düğmeye ya da kartın bağlantı olmayan bir yerine tıklayınca aç.
   hedef.addEventListener('click', function (e) {
+    var c = e.target.closest('[data-challenge]');
+    if (c) { challengeAc(c.getAttribute('data-challenge'), false); hashYaz(c.getAttribute('data-challenge')); return; }
     var b = e.target.closest('[data-popup]');
     if (!b) {
       var k = e.target.closest('.kart-popup');
@@ -219,15 +346,19 @@
     if (b) popupAc(b.getAttribute('data-popup'), b);
   });
 
+  hedef.addEventListener('keydown', function (e) {
+    if (!e.target.closest('[data-challenge]')) return;
+    var liste = Array.prototype.slice.call(hedef.querySelectorAll('[data-challenge]'));
+    okTusu(e, liste, function (c) { challengeAc(c.getAttribute('data-challenge'), true); hashYaz(c.getAttribute('data-challenge')); });
+  });
+
   // Sözlük hazır olunca çiz (yeni kartların TR/EN metinleri için); dil değişince yeniden çiz.
   Promise.all([Y.veri('data/kaynaklar.json'), Y.site.catch(function () { return null; }), I && I.hazir ? I.hazir.catch(function () {}) : null]).then(function (r) {
     veri = r[0];
     ciz();
-    document.addEventListener('dil-degisti', ciz);
-    // kaynaklar.html#possible-one-tablo: vaka analizleri sayfasından doğrudan tabloyu açar.
-    if (location.hash === '#possible-one-tablo') {
-      var b = hedef.querySelector('[data-popup]');
-      if (b) { b.scrollIntoView({ block: 'center' }); popupAc(b.getAttribute('data-popup'), b); }
-    }
+    hashUygula();
+    document.addEventListener('dil-degisti', function () { ciz(); pillGuncelle(false); });
+    window.addEventListener('hashchange', hashUygula);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { pillGuncelle(false); });
   }).catch(function () { Y.hataGoster(hedef); });
 })();

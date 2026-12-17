@@ -23,7 +23,7 @@
   <link rel="icon" href="assets/img/simge-512.png" type="image/png" sizes="512x512">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" sizes="180x180">
   <link rel="preload" href="assets/fonts/saira-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261217-1215">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261217-1218">
   <script>document.documentElement.className = 'js'; try { if (localStorage.getItem('ayussu-oturum')) document.documentElement.className += ' oturum-var'; } catch (e) { /* yok say */ }</script>
 </head>
 <body data-sayfa="kaynaklar" data-katman="ic">
@@ -93,14 +93,24 @@
   </header>
   <main id="icerik" tabindex="-1">
 <!-- icerik -->
-    <div class="kap"><p class="not-kutu sadece-tr-notu" data-sadece-tr hidden data-i18n="genel.sadece-tr">This page is available in Turkish only.</p></div>
-    <template id="kaynak-kartlar">
-        <ul class="izgara izgara-2 kaynak-secim">
-          <li><a class="kart kart-link kart-belirgin" href="kaynaklar.html" aria-current="page"><span class="kart-ust"><span class="ikon-kutu"><svg class="ikon" aria-hidden="true" focusable="false"><use href="assets/img/ikonlar.svg#veri"></use></svg></span><span class="cip cip--sirada" data-i18n="kaynak.bu-sayfa">Bu sayfa</span></span><h2 data-i18n="kaynak.veri.baslik">Veri kaynakları ve araçlar</h2><p class="soluk-metin" data-i18n="kaynak.veri.metin">NASA verileri, araçlar, başlangıç kiti.</p></a></li>
-          <li><a class="kart kart-link kart-belirgin" href="vaka-analizleri.html"><span class="kart-ust"><span class="ikon-kutu"><svg class="ikon" aria-hidden="true" focusable="false"><use href="assets/img/ikonlar.svg#oyun"></use></svg></span></span><h2 data-i18n="kaynak.vaka.baslik">Vaka analizleri</h2><p class="soluk-metin" data-i18n="kaynak.vaka.metin">Benzer oyunlardan ne öğrendik?</p></a></li>
-        </ul>
-    </template>
-    <div class="kap sayfa" id="kaynak-icerik" aria-live="polite"></div>
+    <div class="kap sayfa">
+      <header class="sayfa-bas">
+        <p class="ust-etiket" data-i18n="kaynak.etiket">Kaynaklar</p>
+        <h1 data-i18n="kaynak.baslik">Kaynaklar</h1>
+      </header>
+      <nav class="kaynak-menu" id="kaynak-menu" aria-label="Kaynak bölümleri" data-i18n-attr="aria-label:kaynak.menu">
+        <div class="sekme-ray" role="tablist">
+          <span class="sekme-pill" aria-hidden="true"></span>
+          <button type="button" role="tab" id="sk-nasa" aria-controls="bolum-nasa" aria-selected="true" data-bolum="nasa"><svg class="ikon" aria-hidden="true" focusable="false"><use href="assets/img/ikonlar.svg#yorunge"></use></svg><span data-i18n="kaynak.m.nasa">NASA Space Apps 2026</span></button>
+          <button type="button" role="tab" id="sk-ornek" aria-controls="bolum-ornek" aria-selected="false" tabindex="-1" data-bolum="ornek"><svg class="ikon" aria-hidden="true" focusable="false"><use href="assets/img/ikonlar.svg#oyun"></use></svg><span data-i18n="kaynak.m.ornek">Örnek oyunlar</span></button>
+          <button type="button" role="tab" id="sk-araclar" aria-controls="bolum-araclar" aria-selected="false" tabindex="-1" data-bolum="araclar"><svg class="ikon" aria-hidden="true" focusable="false"><use href="assets/img/ikonlar.svg#kod"></use></svg><span data-i18n="kaynak.m.araclar">Araçlar</span></button>
+          <button type="button" role="tab" id="sk-kit" aria-controls="bolum-kit" aria-selected="false" tabindex="-1" data-bolum="kit"><svg class="ikon" aria-hidden="true" focusable="false"><use href="assets/img/ikonlar.svg#kitap"></use></svg><span data-i18n="kaynak.m.kit">Başlangıç kiti</span></button>
+          <button type="button" role="tab" id="sk-diger" aria-controls="bolum-diger" aria-selected="false" tabindex="-1" data-bolum="diger"><svg class="ikon" aria-hidden="true" focusable="false"><use href="assets/img/ikonlar.svg#liste"></use></svg><span data-i18n="kaynak.m.diger">Diğer</span></button>
+        </div>
+      </nav>
+      <p class="not-kutu sadece-tr-notu" data-sadece-tr hidden data-i18n="genel.sadece-tr">This page is available in Turkish only.</p>
+      <div id="kaynak-icerik" aria-live="polite"></div>
+    </div>
 <!-- /icerik -->
   </main>
   <footer class="son">
@@ -110,12 +120,12 @@
       <p data-i18n="alt.metin" data-i18n-html>Bu site <a class="son-kisi" href="https://www.linkedin.com/in/said-bilal-dar%C4%B1yemez/" target="_blank" rel="noopener noreferrer">Said Bilal Darıyemez</a> tarafından hazırlanmıştır. Etkinliğin hakları EarthBase (Kanada) ve Mimar Sait Aynacı'ya aittir; <a class="son-kisi" href="https://www.linkedin.com/in/said-bilal-dar%C4%B1yemez/" target="_blank" rel="noopener noreferrer">Said Bilal Darıyemez</a> konsorsiyum üyesidir. Öğrenci projelerinin hakları sahiplerine aittir; organizatörler projeleri sosyal medya platformlarında sunma hakkını saklı tutar.</p>
     </div>
   </footer>
-  <script src="assets/js/i18n.js?v=20261217-1215"></script>
-  <script src="assets/js/giris-ayar.js?v=20261217-1215"></script>
-  <script src="assets/js/auth.js?v=20261217-1215"></script>
-  <script src="assets/js/main.js?v=20261217-1215"></script>
-  <script src="assets/js/geri-bildirim.js?v=20261217-1215"></script>
-  <script src="assets/js/ortak.js?v=20261217-1215"></script>
-  <script src="assets/js/kaynaklar.js?v=20261217-1215"></script>
+  <script src="assets/js/i18n.js?v=20261217-1218"></script>
+  <script src="assets/js/giris-ayar.js?v=20261217-1218"></script>
+  <script src="assets/js/auth.js?v=20261217-1218"></script>
+  <script src="assets/js/main.js?v=20261217-1218"></script>
+  <script src="assets/js/geri-bildirim.js?v=20261217-1218"></script>
+  <script src="assets/js/ortak.js?v=20261217-1218"></script>
+  <script src="assets/js/kaynaklar.js?v=20261217-1218"></script>
 </body>
 </html>
