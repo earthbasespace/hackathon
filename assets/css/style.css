@@ -1120,23 +1120,55 @@ a.geri-dugme { display: inline-flex; align-items: center; text-decoration: none;
 #gorev-icerik { margin-top: 2rem; }
 
 /* 17 Aralık: sıralama dashboard'u */
-.siralama { margin-top: 1.5rem; }
 .sekme-dugmeler { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1rem; }
 .sekme-dugmeler button { font: inherit; font-size: .9rem; padding: .45rem .9rem; border-radius: 999px; border: 1px solid var(--cizgi); background: transparent; color: var(--ikincil); cursor: pointer; }
 .sekme-dugmeler button[aria-selected="true"] { border-color: var(--cyan); color: var(--metin); background: rgba(95, 227, 255, .12); font-weight: 600; }
-.siralama-benim { margin: 0 0 1rem; display: flex; align-items: baseline; gap: .4rem; color: var(--ikincil); }
-.siralama-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
-.siralama-liste li { display: grid; grid-template-columns: 2rem 7.5rem 1fr 8.5rem; align-items: center; gap: .75rem; padding: .4rem .6rem; border-radius: 6px; }
-.siralama-liste li.kendi { background: rgba(95, 227, 255, .12); outline: 1px solid var(--cyan); }
-.sir-no { font-family: var(--baslik); font-weight: 700; color: var(--cyan); text-align: right; }
-.sir-takim { font-weight: 600; white-space: nowrap; }
-.sir-cubuk { height: .55rem; border-radius: 999px; background: rgba(255, 255, 255, .08); overflow: hidden; }
-.sir-cubuk span { display: block; height: 100%; border-radius: inherit; background: var(--cyan); }
-.sir-deger { font-size: .9rem; text-align: right; }
-.sir-deger small { display: block; color: var(--ikincil); font-size: .75rem; min-height: 1em; }
+/* Takım sıralaması: giriş sayfasındaki mimari görsel (Ay üssü) arka planda; satırlar sıkı; 15–26 Aralık zaman ekseni */
+.siralama { margin-top: 1.25rem; position: relative; overflow: hidden; isolation: isolate;
+  background: linear-gradient(180deg, rgba(4, 8, 13, .74), rgba(4, 8, 13, .88)), url("../img/ay-ussu-1382.webp") center 35% / cover no-repeat; }
+@media (max-width: 800px) { .siralama { background-image: linear-gradient(180deg, rgba(4, 8, 13, .74), rgba(4, 8, 13, .88)), url("../img/ay-ussu-800.webp"); } }
+.siralama h2 { margin: 0 0 .6rem; font-size: 1.25rem; }
+.siralama .sekme-dugmeler { margin-bottom: .6rem; }
+.siralama .sekme-dugmeler button { font-size: .82rem; padding: .3rem .8rem; }
+.siralama-benim { margin: 0 0 .5rem; display: flex; align-items: baseline; gap: .4rem; color: var(--ikincil); font-size: .9rem; }
+.siralama-benim .no-buyuk { font-size: 1.6rem; }
+.sir-tablo { --sol: 1.6rem 5.2rem; }
+.sir-bas, .siralama-liste li { display: grid; grid-template-columns: var(--sol) 1fr; align-items: center; column-gap: .5rem; }
+.sir-bas { position: relative; padding: 0 .4rem .25rem; }
+.sir-ay { font-size: .7rem; color: var(--ikincil); text-transform: uppercase; letter-spacing: .06em; }
+.sir-eksen { position: relative; height: 1.1rem; }
+.sir-eksen span { position: absolute; top: 0; text-align: center; font-size: .72rem; color: var(--ikincil); font-variant-numeric: tabular-nums; }
+.siralama-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+.siralama-liste li { padding: .12rem .4rem; border-radius: 4px; min-height: 1.75rem; }
+.siralama-liste li:nth-child(odd) { background: rgba(255, 255, 255, .025); }
+.siralama-liste li.kendi { background: rgba(95, 227, 255, .14); outline: 1px solid var(--cyan); }
+.sir-no { font-family: var(--baslik); font-weight: 700; font-size: .85rem; color: var(--cyan); text-align: right; }
+.sir-takim { font-weight: 600; font-size: .85rem; white-space: nowrap; }
+.sir-iz { position: relative; height: 1.5rem; }
+.sir-iz::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(255, 255, 255, .1); }
+.sir-gun { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(255, 255, 255, .05); }
+.sir-bugun { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--amber); opacity: .55; }
+.sir-son { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--uyari); opacity: .7; }
+.sir-yol { position: absolute; left: 0; top: calc(50% - 1.5px); height: 3px; border-radius: 3px; background: linear-gradient(90deg, rgba(95, 227, 255, .1), rgba(95, 227, 255, .6)); }
+.sir-bos { position: absolute; left: .3rem; top: 50%; transform: translateY(-50%); font-size: .72rem; color: var(--ikincil); background: rgba(4, 8, 13, .9); padding: 0 .3rem; }
+.sir-isaret { position: absolute; top: 50%; transform: translate(-50%, -50%); width: 1.25rem; height: 1.25rem; border-radius: 50%; display: grid; place-items: center;
+  background: var(--cyan); color: #03060a; font-size: .68rem; font-weight: 800; cursor: default; box-shadow: 0 0 0 2px rgba(4, 8, 13, .9); z-index: 1; }
+.siralama-liste li.kendi .sir-isaret { background: var(--yesil); }
+.sir-isaret:hover, .sir-isaret:focus-visible { z-index: 3; outline: 2px solid var(--metin); outline-offset: 1px; }
+.sir-isaret::after { content: attr(data-ipucu); position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); white-space: nowrap;
+  padding: .25rem .5rem; border-radius: 4px; background: #0c1622; border: 1px solid var(--cizgi-guclu); color: var(--metin); font-size: .75rem; font-weight: 600;
+  opacity: 0; pointer-events: none; transition: opacity .12s; }
+.sir-isaret:hover::after, .sir-isaret:focus::after { opacity: 1; }
+.siralama-liste li:first-child .sir-isaret::after { bottom: auto; top: calc(100% + 6px); }
+.sir-anahtar { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin: .3rem 0 0; font-size: .8rem; color: var(--ikincil); }
+.sir-anahtar b { display: inline-grid; place-items: center; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--cyan); color: #03060a; font-size: .65rem; margin-right: .2rem; }
+.siralama .alan-not { margin: .5rem 0 0; font-size: .8rem; }
 @media (max-width: 560px) {
-  .siralama-liste li { grid-template-columns: 1.6rem 1fr auto; }
-  .sir-cubuk { grid-column: 2 / -1; grid-row: 2; }
+  #sir-panel { overflow-x: auto; }
+  .sir-tablo { --sol: 1.2rem 3.6rem; min-width: 34rem; }
+  .sir-takim { font-size: .75rem; }
+  .sir-eksen span { font-size: .6rem; }
+  .sir-isaret { width: 1.05rem; height: 1.05rem; font-size: .6rem; }
 }
 
 /* 17 Aralık: takım kartı ve takım profili */

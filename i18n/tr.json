@@ -161,7 +161,7 @@
   "ic-takimlar.baslik": "Takımlar",
   "ic-takimlar.girissiz": "Giriş yapınca takımların kuruluş gerekçeleri de görünür.",
   "takimlar.ozet-dugme": "Özet ve kurallar",
-  "siralama.baslik": "Sıralama",
+  "siralama.baslik": "Takım sıralaması",
   "genel.yukleniyor": "Yükleniyor...",
   "baslik.ic": "Yönerge · EarthBase Hackathon: Milli Ay Üssü App Tasarımı Yarışması",
   "ic.etiket": "Yarışma",
@@ -720,8 +720,8 @@
   "siralama.faz-kisa": "Faz",
   "siralama.siran": "takımın sırası",
   "siralama.hata": "Sıralama yüklenemedi.",
-  "siralama.not-faz": "En yüksek biten faza göre; eşitlikte önce bitiren üstte.",
-  "siralama.not-teslim": "Kaydedilen teslim bağlantısı sayısına göre; eşitlikte önce teslim eden üstte.",
+  "siralama.not-faz": "Her işaret, takımın o fazı bitirdiği an. En yüksek biten faz üstte; eşitlikte önce bitiren. İşaretin üzerine gel ya da dokun: tarih ve saat.",
+  "siralama.not-teslim": "Her işaret, bir teslim bağlantısının kaydedildiği an. Çizgi: son teslim, 26 Aralık 07.00.",
   "takimlar.sekme-profil": "Profil",
   "takimlar.sekme-sayfa": "Takım sayfası",
   "takimlar.harita": "Takım hiyerarşisi",
@@ -744,5 +744,11 @@
   "takimlar.faz-lideri": "Faz lideri",
   "takimlar.faz-bos": "Henüz kimse yok",
   "profil.lider-dolu": "Bu fazın zaten bir lideri var",
-  "sifre.gizle": "Gizle"
+  "sifre.gizle": "Gizle",
+  "siralama.aralik": "Aralık",
+  "siralama.alan-simulasyon": "Çalışan simülasyon",
+  "siralama.alan-yedek": "Yedek demo",
+  "siralama.alan-veri": "Veri sayfası",
+  "siralama.alan-sunum": "Kısa sunum",
+  "siralama.teslim-yok": "Teslim yok"
 }
