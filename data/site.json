@@ -98,7 +98,7 @@
         "bloklar": [
           {
             "tur": "p",
-            "metin": "Konu şu: Uzun bir uzay görevinde bir habitat; hava, su, enerji ve yiyecek dengesini kurarak nasıl ayakta kalır, mürettebat yeni ortama nasıl uyum sağlar? Biz bu soruya mimarlık gözüyle bakıyoruz: yaşam alanı nasıl planlanır, modüller nasıl bir araya gelir, yerleşim kararları sonucu nasıl etkiler?"
+            "metin": "Uzun bir uzay görevinde bir üs nasıl ayakta kalır? Hava, su, enerji ve yiyecek dengede tutulmalı, mürettebat yeni ortama alışabilmeli. Biz bu soruya mimar gözüyle bakıyoruz: yaşam alanı nasıl planlanır, modüller nasıl bir araya gelir, yerleşim sonucu nasıl değiştirir?"
           }
         ]
       },
@@ -108,15 +108,11 @@
         "bloklar": [
           {
             "tur": "p",
-            "metin": "Bir uzay habitatı tasarlayıp tarayıcıda çalışan 3D bir simülasyon olarak yapıyorsunuz."
+            "metin": "**Kimin için:** lisans ve lisansüstü öğrenciler. Ürün bir çocuk oyunu değil; yerleşim kararlarının sonucunu gösteren bir simülasyon, yani bir tasarım test aracı. Puan, süre ve hikâye gibi oyun öğeleri istenirse eklenir, zorunlu değildir."
           },
           {
             "tur": "p",
-            "metin": "Kitle: lisans ve lisansüstü öğrenciler. Ürün bir çocuk oyunu değil; yerleşim kararlarının sonuçlarını gösteren bir simülasyon / tasarım test aracı. Puan, süre ve hikâye gibi oyun öğeleri istenirse eklenir, zorunlu değildir."
-          },
-          {
-            "tur": "p",
-            "metin": "Temel fikir: Kullanıcı (mimar) yapı listesinden istediklerini bir ızgaraya yerleştirir. Yerleşim sonucu değiştirir: koridorla bağlanan modül çalışır, yan yana gelenler birbirinin verimini etkiler, kaynaklar her gün hesaplanır, görev başarı yüzdesi yerleşimin kalitesini gösterir."
+            "metin": "**Nasıl çalışır:** Oyuncu (mimar) yapı listesinden seçtiği yapıları bir ızgaraya yerleştirir. Koridorla bağlanan modül çalışır, yan yana gelenler birbirinin verimini etkiler, kaynaklar her gün yeniden hesaplanır. Görev başarı yüzdesi, yerleşimin ne kadar iyi olduğunu gösterir."
           }
         ]
       },
@@ -126,7 +122,7 @@
         "bloklar": [
           {
             "tur": "p",
-            "metin": "Teknik işi Claude Code yapar. Sizin işiniz karar vermek, çıktıyı görmek ve düzelttirmek. Her fazda Claude sohbet size karar kartları sorar; önerisi hazır olur ama kendi seçeneğinizi yazabilirsiniz. Özgünlük kararlarınızdan gelir: bölge, kurallar, yapı tasarımları."
+            "metin": "Teknik işi Claude Code yapar. Sizin işiniz karar vermek, sonucu görmek ve gerekirse düzelttirmek. Her fazda Claude sohbet size karar kartlarıyla sorar; bir öneri hazır gelir ama kendi seçeneğinizi de yazabilirsiniz. Projenin özgünlüğü sizin kararlarınızdan gelir: bölge, kurallar ve yapı tasarımları."
           },
           {
             "tur": "liste",
@@ -140,15 +136,11 @@
       },
       {
         "id": "ilke",
-        "baslik": "İlke",
+        "baslik": "Temel kural",
         "bloklar": [
           {
             "tur": "p",
-            "metin": "**Her kararın bir bedeli olsun.** Bedava ve tamamen güvenli seçenek yoktur: her modül güç harcar ve yer kaplar, her yerleşim bir şey kazandırıp bir şey kaybettirir."
-          },
-          {
-            "tur": "not",
-            "metin": "Basit ama doğru, güzel ama yanlıştan iyidir."
+            "metin": "**Her kararın bir bedeli var.** Bir yapıyı Ay yüzeyine koymak enerji harcar ve yer kaplar. Enerjiyi bir yapıya verirsen başka bir yapıya, örneğin su rafinerisine, daha az kalır. Oyunda hiçbir seçenek tamamen bedava ya da tamamen risksiz olmamalı."
           }
         ]
       },
@@ -159,10 +151,10 @@
           {
             "tur": "liste",
             "ogeler": [
-              "**Zorunlu: 24 yapı.** Jüri değerlendirmesine girer (ağırlık: TEYİT BEKLİYOR).",
-              "**Üst: 35 yapı** (24 + 11). Ek puan getirir. Başka seviye yoktur.",
-              "Takım seçtiği seviyedeki yapıların hepsini Tripo ile hazırlar; oyuncu simülasyonda istediğini yerleştirir.",
-              "**Etiket:** NASA = resmî NASA kaynağında karşılığı var. Oyun = takımın oyun kuralı."
+              "**Zorunlu: 24 yapı.** Jüri bu seviyeye bakar (ağırlık: TEYİT BEKLİYOR).",
+              "**Üst: 35 yapı** (24 yapıya 11 yapı eklenir). Ek puan getirir. Başka seviye yok.",
+              "Takım, seçtiği seviyedeki yapıların hepsini Tripo ile 3D model olarak hazırlar. Oyuncu bunlardan istediğini yerleştirir.",
+              "**Etiket:** NASA = yapının resmî bir NASA kaynağında karşılığı var. Oyun = takımın koyduğu oyun kuralı."
             ]
           },
           {
@@ -409,8 +401,8 @@
             "tur": "liste",
             "ogeler": [
               "Araçlar yalnızca duran 3D modeldir, sürülmez.",
-              "Mürettebat Faz 2'de kartla seçilir (1–4 kişi, öneri 4); her astronot ayrı 3D model.",
-              "Ek modeller (sayıya girmez, isteğe bağlı): regolit kaya (küçük ve büyük), güneş paneli direği, iletişim anteni."
+              "Mürettebat Faz 2'de karar kartıyla seçilir: 1–4 kişi, öneri 4. Her astronot ayrı bir 3D modeldir.",
+              "Ek modeller (24 ve 35'e sayılmaz, isteğe bağlı): regolit kaya (küçük ve büyük), güneş paneli direği, iletişim anteni."
             ]
           }
         ]
@@ -420,136 +412,204 @@
         "baslik": "Çekirdek kurallar",
         "bloklar": [
           {
-            "tur": "tablo",
-            "basliklar": [
-              "Kural",
-              "Ne der?"
-            ],
-            "satirlar": [
-              [
-                "1. Bağlan ya da çalışma",
-                "Modüller koridor ya da hava kilidiyle bağlanır. Bağlı olmayan modül gri görünür ve çalışmaz. (NASA: modüller düğüm ve hava kilidiyle bağlanır; üs tek küme olmak zorunda değildir.)"
-              ],
-              [
-                "2. Günlük denge",
-                "Her gün modüller oksijen, su, yiyecek ve güç üretir ya da tüketir. Biri sıfıra inerse başarı yüzdesi hızla düşer."
-              ],
-              [
-                "3. Komşuluk",
-                "Yan yana gelen modüller birbirinin verimini değiştirir (aşağıdaki tablo)."
-              ],
-              [
-                "4. Mesafe",
-                "Güç (reaktör) yaşam alanından uzak olmalı. NASA: fisyon reaktörü habitattan 1 km'den uzak. Oyunda en az 3 kare (örnek oyun değeri, değiştirebilirsiniz)."
-              ],
-              [
-                "5. Bölge",
-                "Krater kenarı (güneşli sırt: güneş yüksek, su uzak; NASA Ay üssü planında paneller güneşli sırtlarda), kalıcı gölge (buz bol, güneş yok, ısı kaybı yüksek), Mars ekvator ovası (toz güneşi düşürür, CO2'den oksijen üretilebilir)."
-              ],
-              [
-                "6. Moral (0–100)",
-                "Uyku / özel alan, egzersiz ve hijyen varsa her gün artar, yoksa düşer; düşük moral verimi düşürür."
-              ],
-              [
-                "7. Seçilirse",
-                "Olaylar (geri sayımlı ön uyarıyla), ikmal (iniş alanı varsa), bilim puanı, kütle bütçesi. Ayrıntı yol haritasında Faz 2 ve 4."
-              ]
+            "tur": "kurallar",
+            "ogeler": [
+              {
+                "baslik": "1. Bağlan ya da çalışma",
+                "metin": "Her modül koridor ya da hava kilidiyle bağlanmalı. Bağlı olmayan modül gri görünür ve çalışmaz. NASA'da da modüller düğüm ve hava kilidiyle bağlanır; üssün tek parça olması gerekmez."
+              },
+              {
+                "baslik": "2. Günlük denge",
+                "metin": "Her gün modüller oksijen, su, yiyecek ve güç üretir ya da harcar. Bunlardan biri sıfıra inerse başarı yüzdesi hızla düşer."
+              },
+              {
+                "baslik": "3. Komşuluk",
+                "metin": "Yan yana konan modüller birbirinin verimini artırır ya da düşürür (aşağıda)."
+              },
+              {
+                "baslik": "4. Mesafe",
+                "metin": "Reaktör yaşam alanından uzak olmalı. NASA'da fisyon reaktörü habitattan 1 km'den uzaktadır; oyunda en az 3 kare önerilir, takım değiştirebilir."
+              },
+              {
+                "baslik": "5. Bölge",
+                "metin": "Seçilen bölge güneşi, suyu ve ısı kaybını değiştirir. Krater kenarı: güneş çok, su uzak (NASA Ay üssü planında paneller güneşli sırtlara kurulur). Kalıcı gölge: buz çok, güneş yok, ısı kaybı yüksek. Mars ekvator ovası: toz güneşi azaltır, CO2'den oksijen üretilebilir."
+              },
+              {
+                "baslik": "6. Moral (0–100)",
+                "metin": "Uyku alanı, egzersiz ve hijyen varsa moral her gün artar, yoksa düşer. Moral düşükse yapılar daha az verimli çalışır."
+              },
+              {
+                "baslik": "7. İsteğe bağlı",
+                "metin": "Takım isterse şunları ekler: olaylar (önceden geri sayımla uyarılır), ikmal (iniş alanı varsa), bilim puanı, kütle bütçesi. Ayrıntı Fazlar sayfasında, Faz 2 ve 4'te."
+              }
             ]
           },
           {
             "tur": "p",
-            "metin": "**Komşuluk tablosu** (hepsi örnek oyun değeri, ±%20). Temiz alan: uyku, mutfak ve gıda deposu, bilim. Kirli alan: hijyen ve egzersiz (NASA NextSTEP temiz/kirli bölge ilkesi)."
+            "metin": "**Komşuluk.** Bazı yapılar yan yana iyi çalışır (+), bazıları birbirini bozar (−). Etki en çok %20'dir; bu örnek bir oyun değeridir, takım değiştirebilir. Uyku, mutfak ve bilim istasyonu temiz alandır; hijyen ve egzersiz kirli alandır. Kirli alanı temiz alanın yanına koyma (NASA NextSTEP)."
           },
           {
-            "tur": "tablo",
-            "basliklar": [
-              "Yan yana",
-              "Etki"
-            ],
-            "satirlar": [
-              [
-                "mutfak ve gıda deposu + uyku alanı",
-                "+"
-              ],
-              [
-                "mutfak ve gıda deposu + bilim istasyonu",
-                "+"
-              ],
-              [
-                "sera + su geri kazanım",
-                "+"
-              ],
-              [
-                "sera + mutfak ve gıda deposu",
-                "+"
-              ],
-              [
-                "mutfak + hijyen/egzersiz",
-                "−"
-              ],
-              [
-                "uyku alanı + hijyen/egzersiz",
-                "−"
-              ],
-              [
-                "güç (reaktör) + uyku alanı",
-                "− (mesafe kuralıyla uyumlu)"
-              ]
+            "tur": "ciftler",
+            "ogeler": [
+              {
+                "a": "Mutfak ve gıda deposu",
+                "b": "Uyku alanı",
+                "etki": "+"
+              },
+              {
+                "a": "Mutfak ve gıda deposu",
+                "b": "Bilim istasyonu",
+                "etki": "+"
+              },
+              {
+                "a": "Sera",
+                "b": "Su geri kazanım",
+                "etki": "+"
+              },
+              {
+                "a": "Sera",
+                "b": "Mutfak ve gıda deposu",
+                "etki": "+"
+              },
+              {
+                "a": "Mutfak",
+                "b": "Hijyen ve egzersiz",
+                "etki": "-"
+              },
+              {
+                "a": "Uyku alanı",
+                "b": "Hijyen ve egzersiz",
+                "etki": "-"
+              },
+              {
+                "a": "Reaktör",
+                "b": "Uyku alanı",
+                "etki": "-",
+                "not": "mesafe kuralı"
+              }
             ]
           },
           {
             "tur": "p",
-            "metin": "**Başarı yüzdesi (örnek formül):** yaşam desteği %30 + yapı tamamlama (kurulan / 24 × %30) + mürettebat kapasitesi %15 + enerji dengesi %15 + az ikmal %10. Örnek: 12/24 yapı kuruluysa tamamlama 15 puan; sonuç sık sık %40–50 civarı çıkar. Hedef: sürenin sonunda %80. Formül örnektir, takım değiştirebilir."
+            "metin": "**Başarı yüzdesi.** Oyunun sonunda üssün ne kadar iyi çalıştığını gösterir. Örnek dağılım aşağıda; takım değiştirebilir."
+          },
+          {
+            "tur": "oranlar",
+            "ogeler": [
+              {
+                "ad": "Yaşam desteği",
+                "deger": 30
+              },
+              {
+                "ad": "Yapı tamamlama",
+                "deger": 30
+              },
+              {
+                "ad": "Mürettebat kapasitesi",
+                "deger": 15
+              },
+              {
+                "ad": "Enerji dengesi",
+                "deger": 15
+              },
+              {
+                "ad": "Az ikmal",
+                "deger": 10
+              }
+            ]
+          },
+          {
+            "tur": "p",
+            "metin": "Örnek: 24 yapının 12'si kuruluysa yapı tamamlamadan 15 puan gelir. Oyunlar çoğu zaman %40–50 civarında biter; hedef, süre dolduğunda %80."
           },
           {
             "tur": "uyari",
-            "metin": "Çarpanlar ve yüzdeler oyun kuralıdır, NASA verisi değildir; yüzdeler oyun puanıdır. Arayüzde \"oyun kuralı\" olarak belirtilir. Gerçek veri yalnızca 4-VERI-KAYNAKLARI.md'deki kaynaklardan gelir ve kaynağı gösterilir."
+            "metin": "Buradaki yüzdeler ve çarpanlar oyun kuralıdır, NASA verisi değildir. Oyunda bunları \"Oyun\" rozetiyle göster. Gerçek sayılar yalnızca NASA veri kaynaklarından alınır ve kaynağı yazılır."
           },
           {
             "tur": "p",
-            "metin": "**Zaman, sınır ve yerleşim** (hepsi Oyun değeri; takım karar kartıyla değiştirir). Açılma günü önerisi (14 günlük oyunda da aynı):"
+            "metin": "**Hangi yapı hangi gün açılır?** Her yapı oyunun belli bir gününde kullanılabilir hâle gelir. Öneri aşağıda; 10 ve 14 günlük oyunda aynıdır, takım değiştirebilir."
           },
           {
-            "tur": "tablo",
-            "basliklar": [
-              "Gün",
-              "Açılan yapılar"
-            ],
-            "satirlar": [
-              [
-                "1",
-                "İniş alanı, reaktör, koridor, hava kilidi, yaşam desteği, uyku alanı, yol"
-              ],
-              [
-                "2",
-                "Batarya, elektrik rölesi, su geri kazanım, mutfak ve gıda deposu, hijyen ve egzersiz, kargo deposu, merkez yapı"
-              ],
-              [
-                "3",
-                "Sera, revir, sıvı deposu, araç park, rover garajı, soğutma, radyasyon sığınağı, bilim istasyonu"
-              ],
-              [
-                "4",
-                "Su rafinerisi, menzil genişletici; üst: maden sahası, kargo iniş aracı, sensör dizisi"
-              ],
-              [
-                "5",
-                "Üst: dozer, ekskavatör, kamyon, forklift"
-              ],
-              [
-                "6",
-                "Üst: buggy, keşif rover, mobil 3D yazıcı, tarayıcı"
-              ]
+            "tur": "gunler",
+            "ogeler": [
+              {
+                "gun": 1,
+                "yapilar": [
+                  "İniş alanı",
+                  "Reaktör",
+                  "Koridor",
+                  "Hava kilidi",
+                  "Yaşam desteği",
+                  "Uyku alanı",
+                  "Yol"
+                ]
+              },
+              {
+                "gun": 2,
+                "yapilar": [
+                  "Batarya",
+                  "Elektrik rölesi",
+                  "Su geri kazanım",
+                  "Mutfak ve gıda deposu",
+                  "Hijyen ve egzersiz",
+                  "Kargo deposu",
+                  "Merkez yapı"
+                ]
+              },
+              {
+                "gun": 3,
+                "yapilar": [
+                  "Sera",
+                  "Revir",
+                  "Sıvı deposu",
+                  "Araç park",
+                  "Rover garajı",
+                  "Soğutma",
+                  "Radyasyon sığınağı",
+                  "Bilim istasyonu"
+                ]
+              },
+              {
+                "gun": 4,
+                "yapilar": [
+                  "Su rafinerisi",
+                  "Menzil genişletici"
+                ],
+                "ust": [
+                  "Maden sahası",
+                  "Kargo iniş aracı",
+                  "Sensör dizisi"
+                ]
+              },
+              {
+                "gun": 5,
+                "ust": [
+                  "Dozer",
+                  "Ekskavatör",
+                  "Kamyon",
+                  "Forklift"
+                ]
+              },
+              {
+                "gun": 6,
+                "ust": [
+                  "Buggy",
+                  "Keşif rover",
+                  "Mobil 3D yazıcı",
+                  "Tarayıcı"
+                ]
+              }
             ]
           },
           {
             "tur": "liste",
             "ogeler": [
-              "Bir tur = 1 gün = 24 saat; kısa inşaatlar aynı gün içinde sırayla bitebilir. Yapım süresi 2 saat ile 2 gün: koridor, yol, araç park 2 saat; reaktör ve su rafinerisi 2 gün (tam tablo kit 2'de). Yapı inşaat kuyruğuna girer, süre dolunca çalışır.",
-              "Aynı anda en fazla 2 inşaat. Üst seviyede ekskavatör ve dozer her biri +1; ikisi birlikte en çok 4 inşaat.",
-              "Adet sınırı: koridor ve yol sınırsız; iniş alanı, merkez yapı, revir 1; reaktör, su rafinerisi, radyasyon sığınağı, bilim istasyonu 1–2.",
-              "Sökme ve taşıma ayrı kurallardır, ikisi de süre alır: sökme yapım süresinin dörtte biri, taşıma yarısı. Sökülen yapıyı yeniden kurmak için malzemenin yarısı yeter (%50 geri gelir). Yön: 90 derece döner, süre almaz.",
-              "Aşınma: iniş alanının kaldırdığı toz ve taş yakındaki yapılara zarar verir (NASA: Apollo 12 inişi yaklaşık 160 m ötedeki Surveyor 3'ü aşındırdı). Bakım kartı yalnızca üst seviyede."
+              "Bir tur bir gündür (24 saat). Her yapının bir yapım süresi var: 2 saat ile 2 gün arası. Koridor, yol ve araç park 2 saat; reaktör ve su rafinerisi 2 gün sürer. Kısa işler aynı gün içinde art arda bitebilir.",
+              "Aynı anda en çok 2 yapı inşa edilir. Üst seviyede ekskavatör ve dozer bu sayıyı birer artırır; ikisi birlikte en çok 4.",
+              "Bazı yapılardan sınırlı sayıda kurulur. Koridor ve yol sınırsız; iniş alanı, merkez yapı ve revir 1 tane; reaktör, su rafinerisi, radyasyon sığınağı ve bilim istasyonu 1 ya da 2 tane.",
+              "Bir yapıyı sökmek yapım süresinin dörtte biri, taşımak yarısı kadar sürer. Söktüğün yapıyı yeniden kurmak için malzemenin yarısı yeter, çünkü yarısı geri gelir. Yapıyı 90 derece döndürmek süre almaz.",
+              "İniş alanı inişte toz ve taş savurur, yakındaki yapılar aşınır (NASA: Apollo 12 inişi yaklaşık 160 m ötedeki Surveyor 3'ü aşındırdı). Bakım kartı yalnızca üst seviyede var."
             ]
           }
         ]
@@ -560,7 +620,7 @@
         "bloklar": [
           {
             "tur": "p",
-            "metin": "Simülasyonun kaç gün süreceği Faz 2'de karar kartıyla seçilir."
+            "metin": "Simülasyonun kaç gün süreceğini takım Faz 2'de karar kartıyla seçer."
           },
           {
             "tur": "tablo",
@@ -571,17 +631,17 @@
             "satirlar": [
               [
                 "10 gün (öneri, zor)",
-                "Günde 1–1,5 dakika, toplam 10–15 dakika. Zorunlu 24 yaklaşık 9. günde biter; pay az."
+                "Günde 1–1,5 dakika, toplam 10–15 dakika. Zorunlu 24 yapı yaklaşık 9. günde biter; pay az."
               ],
               [
                 "14 gün (rahat)",
-                "Daha uzun bir tur; dengeyi sınamak için daha fazla gün."
+                "Dengeyi denemek için daha fazla gün."
               ]
             ]
           },
           {
             "tur": "not",
-            "metin": "Süre bir zorluk ayarıdır: iki sürede de zorunlu 24 yapı sığabilmeli (Faz 4 denge testi). Süre dolunca oyun biter; oksijen, su ya da gıda sıfırlanırsa erken biter."
+            "metin": "Süre, oyunun zorluğunu ayarlar. İki sürede de zorunlu 24 yapı kurulabilmeli (Faz 4'te denenir). Süre dolunca oyun biter; oksijen, su ya da gıda sıfıra inerse daha erken biter."
           }
         ]
       },
@@ -591,7 +651,7 @@
         "bloklar": [
           {
             "tur": "p",
-            "metin": "Hangi fazda hangi karar sorulur? Başlangıç önerileri yalnızca öneridir."
+            "metin": "Hangi fazda hangi karar sorulur? Son sütun yalnızca başlangıç önerisidir."
           },
           {
             "tur": "tablo",
@@ -678,8 +738,8 @@
               ],
               [
                 "4",
-                "Başta: eksik kart kontrolü",
-                "Seviye, mürettebat, olay, kütle, açılma, süre, sınır, yön, aşınma, astronot günlükte yoksa sor"
+                "Faz başında eksik karar kontrolü",
+                "Karar günlüğünde eksik olan kararlar sorulur (seviye, mürettebat, olay, süre gibi)"
               ],
               [
                 "4",
@@ -712,13 +772,13 @@
           {
             "tur": "liste",
             "ogeler": [
-              "Üst panel en fazla 3 grup: Yaşam (oksijen, su/yiyecek, moral) · Enerji (güç) · Görev (başarı %, gün, bilim puanı). Her göstergede bar + sayı + ± akış. Sürekli görünür: \"Mürettebat: N · Gün X/Y\".",
-              "Kaynak %20'nin altına inince göstergesi kırmızı yanıp söner; sorunlu modülün üstünde ikon belirir.",
-              "Yerleştirme önizlemesi: modülü koymadan önce \"önce → sonra\" etkisi görünür (yeşil +, kırmızı −).",
-              "Zaman kontrolü: gün 24 saatlik bütçedir, her iş saat harcar; her zaman \"Günü bitir\" düğmesi (önceki adı \"Gün geçir\"). Duraklat / 1x / 2x yalnız Faz 2'de otomatik akış seçildiyse. Olay seçildiyse geri sayımlı uyarı şeridi.",
-              "Oyun bitince kısa rapor: \"Zorunlu 24'ten X yapı tamamlandı\", eksik yapılar ve kaybettirdiği puan; \"tekrar dene\" düğmesi.",
-              "Harita ya işe yarar ya da yoktur. Mümkünse gerçek bir Ay ya da Mars bölgesi kullanılır.",
-              "Az yazı, az sayı: bir kartta en fazla 5 sayı, etiket 1–3 sözcük, her sayının yanında \"NASA\" ya da \"Oyun\" rozeti."
+              "Üst panelde en çok 3 grup olsun: Yaşam (oksijen, su ve yiyecek, moral), Enerji (güç), Görev (başarı yüzdesi, gün, bilim puanı). Her göstergede çubuk, sayı ve günlük artış ya da azalış görünür. \"Mürettebat: N · Gün X/Y\" yazısı her zaman ekranda kalır.",
+              "Bir kaynak %20'nin altına inerse göstergesi kırmızı yanıp söner; soruna yol açan modülün üstünde bir ikon çıkar.",
+              "Oyuncu bir modülü koymadan önce etkisini görür: neyin artıp neyin azalacağı yeşil + ve kırmızı − ile gösterilir.",
+              "Her gün 24 saatlik bir bütçedir; her iş saat harcar. \"Günü bitir\" düğmesi her zaman ekrandadır. Duraklat, 1x ve 2x düğmeleri yalnızca Faz 2'de otomatik akış seçildiyse olur. Olaylar seçildiyse geri sayımlı bir uyarı şeridi görünür.",
+              "Oyun bitince kısa bir rapor çıkar: zorunlu 24 yapının kaçı kuruldu, hangileri eksik ve bunun kaç puana mal olduğu. \"Tekrar dene\" düğmesi olur.",
+              "Haritayı yalnızca oyunda bir işe yarıyorsa kullan. Mümkünse gerçek bir Ay ya da Mars bölgesi seç.",
+              "Ekranda az yazı ve az sayı olsun: bir kartta en çok 5 sayı, etiketler 1–3 kelime. Her sayının yanında \"NASA\" ya da \"Oyun\" rozeti bulunur."
             ]
           }
         ]

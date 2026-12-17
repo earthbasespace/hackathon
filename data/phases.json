@@ -201,10 +201,10 @@
         }
       ],
       "ek_notlar": [
-        "Arazi ilkesi: yalnızca NASA'nın geçmiş ya da planlanan iniş ve görev noktaları ya da NASA'nın yayımladığı aday bölgeler; uydurma arazi yok (hocanın şartı).",
+        "Arazi kuralı: yalnızca NASA'nın geçmiş ya da planlanan iniş ve görev noktaları ya da NASA'nın yayımladığı aday bölgeler; uydurma arazi yok (hocanın şartı).",
         "Bölgeleri karşılaştırma ölçütleri (TÜBİTAK Uzay'ın iniş öncesi süzgeçleri gibi): eğim/topografya, güneş açısı/aydınlanma, buz olasılığı, iri kaya sayısı, düz alan. En fazla 5 sayı, kaynak adıyla; doğrulanamayan sayı yok.",
         "Faktör grupları: yaşamsal (oksijen, su, gıda, enerji), çevresel (güneş/gece, toz, radyasyon fırtınası, kalkan), yapısal (bağlanma, mesafe, komşuluk). Her gruptan en az bir veri.",
-        "Kapalı döngü ilkesi: bir kaynağın üretimi başka bir kaynağa bağlıdır (oksijen sudan elektrolizle, su buzlu regolitten).",
+        "Kapalı döngü kuralı: bir kaynağın üretimi başka bir kaynağa bağlıdır (oksijen sudan elektrolizle, su buzlu regolitten).",
         "Her verinin oyunda nerede kullanıldığı karar günlüğüne yazılır ve \"Faz bitti\" adımında kontrol edilir."
       ],
       "ek_video": [],
