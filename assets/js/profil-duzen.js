@@ -51,12 +51,15 @@
     if (m === 'buyuk' || /size|large|413/i.test(m)) return t('profil.hata-buyuk');
     if (m === 'tur') return t('profil.hata-tur');
     if (/foto-k12/.test(m)) return t('profil.foto-kapali');
+    if (/faz_lideri_tek|duplicate key/i.test(m)) return t('profil.lider-dolu');
     return t('profil.hata');
   }
 
   function uyeDoldur() {
     var ad = $('pd-kisi').value, u = uyeler.filter(function (x) { return x.ad === ad; })[0], p = up[ad] || {};
     $('pd-faz').value = p.faz || '';
+    $('pd-lider').checked = !!p.faz_lideri;
+    liderDurum();
     $('pd-tanitim').value = p.tanitim || '';
     $('pd-ufoto').value = '';
     $('pd-ufoto-alan').hidden = k12(u);
@@ -89,6 +92,13 @@
 
   function bos(v) { v = v.trim(); return v ? v : null; }
 
+  // Faz lideri yalnızca bir faz seçiliyken işaretlenebilir.
+  function liderDurum() {
+    var faz = $('pd-faz').value;
+    $('pd-lider').disabled = !faz;
+    if (!faz) $('pd-lider').checked = false;
+  }
+
   $('pd-takim').addEventListener('submit', function (e) {
     e.preventDefault();
     mesaj(t('profil.kaydediliyor'));
@@ -110,19 +120,24 @@
     e.preventDefault();
     var ad = $('pd-kisi').value, u = uyeler.filter(function (x) { return x.ad === ad; })[0];
     if (!u) return;
+    var faz = $('pd-faz').value || null, lider = !!faz && $('pd-lider').checked;
+    // Her fazda en çok 1 lider (veritabanı da benzersiz dizinle reddeder).
+    var baska = lider && Object.keys(up).filter(function (k) { return k !== ad && up[k].faz === faz && up[k].faz_lideri; })[0];
+    if (baska) { mesaj(t('profil.lider-dolu') + ': ' + baska, true); return; }
     mesaj(t('profil.kaydediliyor'));
     var eski = up[ad] && up[ad].foto || null, yol = eski, dosya = $('pd-ufoto').files[0];
     (dosya && !k12(u) ? kucult(dosya).then(function (b) {
       yol = 'takim-' + no + '/uye-' + rastgele() + '.jpg';
       return c.storage.from(KOVA).upload(yol, b, { contentType: 'image/jpeg' }).then(function (r) { if (r.error) throw r.error; });
     }) : Promise.resolve()).then(function () {
-      return c.from('uye_profil').upsert({ takim_no: no, ad: ad, faz: bos($('pd-faz').value), tanitim: bos($('pd-tanitim').value), foto: yol });
+      return c.from('uye_profil').upsert({ takim_no: no, ad: ad, faz: faz, faz_lideri: lider, tanitim: bos($('pd-tanitim').value), foto: yol });
     }).then(function (r) {
       if (r.error) { if (yol !== eski) c.storage.from(KOVA).remove([yol]); throw r.error; }
       if (eski && yol !== eski) return c.storage.from(KOVA).remove([eski]);   // tek fotoğraf: eskisi silinir
     }).then(yukle).then(function () { mesaj(t('profil.kaydedildi')); }).catch(function (e) { mesaj(hataMetni(e), true); });
   });
   $('pd-kisi').addEventListener('change', uyeDoldur);
+  $('pd-faz').addEventListener('change', liderDurum);
 
   if (!A.oturumVar()) return;
   Promise.all([A.profil(), A.istemci(), I.hazir]).then(function (r) {

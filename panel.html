@@ -24,7 +24,7 @@
   <link rel="icon" href="assets/img/simge-512.png" type="image/png" sizes="512x512">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" sizes="180x180">
   <link rel="preload" href="assets/fonts/saira-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261217-1218">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261217-1222">
   <script>document.documentElement.className = 'js'; try { if (localStorage.getItem('ayussu-oturum')) document.documentElement.className += ' oturum-var'; else location.replace('giris.html?donus=' + encodeURIComponent('panel.html' + location.hash)); } catch (e) { /* yok say */ }</script>
 </head>
 <body data-sayfa="panel" data-katman="ic" data-giris>
@@ -105,17 +105,18 @@
         <a class="dugme dugme-ana" href="teslim.html" data-i18n="nav.teslim">Teslim</a>
         <a class="dugme" href="puant.html" id="puant-bag" hidden data-i18n="puant.baslik">Puanlama</a>
       </p>
-      <section class="kart sifre-durum" id="sifre-durum" hidden aria-labelledby="sd-baslik">
-        <h2 id="sd-baslik" data-i18n="sifre.durum-baslik">Takımın şifresi</h2>
+      <div class="hesap-araclar">
+      <details class="ayrintilar hesap-arac sifre-durum" id="sifre-durum" hidden>
+        <summary id="sd-baslik" data-i18n="sifre.durum-baslik">Takımın şifresi</summary>
         <dl class="sifre-dl">
-          <div><dt data-i18n="sifre.guncel">Güncel şifre</dt><dd id="sd-sifre" class="sifre-metin"></dd></div>
+          <div><dt data-i18n="sifre.guncel">Güncel şifre</dt><dd><span id="sd-sifre" class="sifre-metin">••••••••</span> <button type="button" class="dugme dugme-kucuk" id="sd-goster" aria-pressed="false" data-i18n="sifre.goster">Göster</button></dd></div>
           <div><dt data-i18n="sifre.kim">Kim güncelledi</dt><dd id="sd-kim"></dd></div>
           <div><dt data-i18n="sifre.nasil">Nasıl</dt><dd id="sd-nasil"></dd></div>
           <div><dt data-i18n="sifre.ne-zaman">Ne zaman</dt><dd id="sd-zaman"></dd></div>
         </dl>
         <p class="alan-not" id="sd-not" hidden data-i18n="sifre.kayit-yok">Şifre bu bölüm eklenmeden önce değiştirildi; bu yüzden güncel şifre ve kimin değiştirdiği burada görünmüyor. Bir sonraki güncellemede dolar.</p>
-      </section>
-      <details class="ayrintilar profil-duzen" id="profil-duzen" hidden>
+      </details>
+      <details class="ayrintilar hesap-arac profil-duzen" id="profil-duzen" hidden>
         <summary data-i18n="profil.baslik">Takım profilini düzenle</summary>
         <p class="alan-not" data-i18n="profil.not">Takım adı, künye ve açıklama herkese açıktır. Fotoğraflar, üye künyeleri ve tanıtımlar yalnızca giriş yapanlara görünür.</p>
         <form class="form" id="pd-takim" novalidate>
@@ -138,8 +139,9 @@
             <legend data-i18n="profil.uye-baslik">Üye künyesi</legend>
             <label for="pd-kisi" data-i18n="profil.kisi">Kim olduğunu seç</label>
             <select id="pd-kisi"></select>
-            <label for="pd-faz" data-i18n="profil.faz">Faz (çalıştığın faz veya görev)</label>
-            <input id="pd-faz" type="text" maxlength="40">
+            <label for="pd-faz" data-i18n="profil.faz">Sorumlu olduğun faz</label>
+            <select id="pd-faz"><option value="" data-i18n="profil.faz-yok">Faz atanmadı</option><option value="0">Faz 0</option><option value="1">Faz 1</option><option value="2">Faz 2</option><option value="3">Faz 3</option><option value="4">Faz 4</option><option value="5">Faz 5</option><option value="6">Faz 6</option><option value="7">Faz 7</option></select>
+            <label class="onay-kutu"><input id="pd-lider" type="checkbox"> <span data-i18n="profil.faz-lideri">Bu fazın lideriyim (her fazda en çok 1 kişi)</span></label>
             <label for="pd-tanitim" data-i18n="profil.tanitim">Kendini tanıt (1 paragraf)</label>
             <textarea id="pd-tanitim" maxlength="600"></textarea>
             <div id="pd-ufoto-alan">
@@ -154,7 +156,7 @@
         </form>
         <p id="pd-mesaj" role="status" class="alan-not"></p>
       </details>
-      <details class="ayrintilar sifre-kutu" id="sifre">
+      <details class="ayrintilar hesap-arac sifre-kutu" id="sifre">
         <summary id="sifre-ozet" data-i18n="sifre.baslik">Şifreni değiştir</summary>
         <form id="sifre-form" class="form" novalidate>
           <p data-i18n="sifre.not">Yeni şifre hesabı kullanan herkes için geçerli olur; takımınla paylaş. ID değişmez.</p>
@@ -178,6 +180,7 @@
           <p class="form-mesaj" id="sifre-mesaj" role="status"></p>
         </form>
       </details>
+      </div>
     </div>
 <!-- /icerik -->
   </main>
@@ -188,13 +191,13 @@
       <p data-i18n="alt.metin" data-i18n-html>Bu site <a class="son-kisi" href="https://www.linkedin.com/in/said-bilal-dar%C4%B1yemez/" target="_blank" rel="noopener noreferrer">Said Bilal Darıyemez</a> tarafından hazırlanmıştır. Etkinliğin hakları EarthBase (Kanada) ve Mimar Sait Aynacı'ya aittir; <a class="son-kisi" href="https://www.linkedin.com/in/said-bilal-dar%C4%B1yemez/" target="_blank" rel="noopener noreferrer">Said Bilal Darıyemez</a> konsorsiyum üyesidir. Öğrenci projelerinin hakları sahiplerine aittir; organizatörler projeleri sosyal medya platformlarında sunma hakkını saklı tutar.</p>
     </div>
   </footer>
-  <script src="assets/js/i18n.js?v=20261217-1218"></script>
-  <script src="assets/js/giris-ayar.js?v=20261217-1218"></script>
-  <script src="assets/js/auth.js?v=20261217-1218"></script>
-  <script src="assets/js/main.js?v=20261217-1218"></script>
-  <script src="assets/js/geri-bildirim.js?v=20261217-1218"></script>
-  <script src="assets/js/panel.js?v=20261217-1218"></script>
-  <script src="assets/js/siralama.js?v=20261217-1218"></script>
-  <script src="assets/js/profil-duzen.js?v=20261217-1218"></script>
+  <script src="assets/js/i18n.js?v=20261217-1222"></script>
+  <script src="assets/js/giris-ayar.js?v=20261217-1222"></script>
+  <script src="assets/js/auth.js?v=20261217-1222"></script>
+  <script src="assets/js/main.js?v=20261217-1222"></script>
+  <script src="assets/js/geri-bildirim.js?v=20261217-1222"></script>
+  <script src="assets/js/panel.js?v=20261217-1222"></script>
+  <script src="assets/js/siralama.js?v=20261217-1222"></script>
+  <script src="assets/js/profil-duzen.js?v=20261217-1222"></script>
 </body>
 </html>

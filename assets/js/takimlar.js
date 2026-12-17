@@ -184,23 +184,68 @@
     return (unvan || '').split(' · ').map(function (p) { return EN[p] || p; }).join(' · ');
   }
 
-  function harita(g, uyeler) {   // SVG hiyerarşi: takım → DR → YL → L / K12 (+ diğer)
-    var sayi = { DR: g ? g.dr : 0, YL: g ? g.yl : 0, L: g ? g.l : 0, K12: g ? g.k12 : 0, diger: g ? g.diger : 0 };
-    if (uyeler) { sayi = { DR: 0, YL: 0, L: 0, K12: 0, diger: 0 }; uyeler.forEach(function (u) { sayi[kod(u.unvan)]++; }); }
-    var alt = [['L', t('takimlar.h-l')], ['K12', t('takimlar.h-k12')], ['diger', t('takimlar.h-diger')]].filter(function (x) { return sayi[x[0]]; });
-    var W = 640, H = 250, x0 = W / 2;
-    function dugum(x, y, etiket, n, vurgu) {
-      return '<g class="h-dugum' + (vurgu ? ' vurgu' : '') + '"><rect x="' + (x - 78) + '" y="' + (y - 22) + '" width="156" height="44" rx="10"/>' +
-        '<text x="' + x + '" y="' + (y - 2) + '">' + S.esc(etiket) + '</text>' + (n != null ? '<text class="h-sayi" x="' + x + '" y="' + (y + 15) + '">' + n + '</text>' : '') + '</g>';
+  function lider(u) { return /Takım Lideri/.test(u.unvan || ''); }
+
+  /* SVG hiyerarşi: takım → Koordinatör (DR) → Takım lideri → L / K12 / diğer.
+     Girişliye DR ve lider adları düğümün içinde; girişsize yalnızca sayılar (takim_profil_genel). */
+  function harita(g, uyeler) {
+    var dr, ld, sayi;
+    if (uyeler) {
+      dr = uyeler.filter(function (u) { return kod(u.unvan) === 'DR'; }).map(function (u) { return u.ad; });
+      ld = uyeler.filter(function (u) { return kod(u.unvan) !== 'DR' && lider(u); }).map(function (u) { return u.ad; });
+      sayi = { L: 0, K12: 0, diger: 0 };
+      uyeler.forEach(function (u) { var k = kod(u.unvan); if (k !== 'DR' && !lider(u)) sayi[k === 'YL' ? 'diger' : k]++; });
+    } else {
+      dr = g ? g.dr : 0; ld = g ? g.yl : 0;
+      sayi = { L: g ? g.l : 0, K12: g ? g.k12 : 0, diger: g ? g.diger : 0 };
     }
-    function cizgi(x1, y1, x2, y2) { return '<path d="M' + x1 + ' ' + y1 + ' C' + x1 + ' ' + (y1 + y2) / 2 + ' ' + x2 + ' ' + (y1 + y2) / 2 + ' ' + x2 + ' ' + y2 + '"/>'; }
-    var h = '<g class="h-cizgi">' + cizgi(x0, 47, x0, 83) + cizgi(x0, 127, x0, 143);
-    var xs = alt.map(function (_, i) { return alt.length === 1 ? x0 : 100 + i * (W - 200) / (alt.length - 1); });
-    xs.forEach(function (x) { h += cizgi(x0, 187, x, 203); });
-    h += '</g>' + dugum(x0, 25, ad(pop.no), null, true) + dugum(x0, 105, t('takimlar.h-dr'), sayi.DR) + dugum(x0, 165, t('takimlar.h-yl'), sayi.YL);
-    alt.forEach(function (a, i) { h += dugum(xs[i], 225, a[1], sayi[a[0]]); });
-    return '<figure class="takim-harita"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + S.esc(t('takimlar.harita') + ': ' +
-      [t('takimlar.h-dr') + ' ' + sayi.DR, t('takimlar.h-yl') + ' ' + sayi.YL].concat(alt.map(function (a) { return a[1] + ' ' + sayi[a[0]]; })).join(', ')) + '">' + h + '</svg></figure>';
+    var alt = [['L', t('takimlar.h-l')], ['K12', t('takimlar.h-k12')], ['diger', t('takimlar.h-diger')]].filter(function (x) { return sayi[x[0]]; });
+    var W = 640, x0 = W / 2, y = 4, govde = '', cizgi = '';
+    function satirlar(v) { return Array.isArray(v) ? (v.length ? v : ['—']) : [String(v)]; }
+    function dugum(x, yy, w, etiket, ic, vurgu, adli) {
+      var hh = 32 + ic.length * 17;
+      govde += '<g class="h-dugum' + (vurgu ? ' vurgu' : '') + '"><rect x="' + (x - w / 2) + '" y="' + yy + '" width="' + w + '" height="' + hh + '" rx="10"/>' +
+        '<text x="' + x + '" y="' + (yy + 20) + '">' + S.esc(etiket) + '</text>' +
+        ic.map(function (s, i) { return '<text class="' + (adli ? 'h-ad' : 'h-sayi') + '" x="' + x + '" y="' + (yy + 37 + i * 17) + '">' + S.esc(s) + '</text>'; }).join('') + '</g>';
+      return hh;
+    }
+    function bag(x1, y1, x2, y2) { cizgi += '<path d="M' + x1 + ' ' + y1 + ' C' + x1 + ' ' + (y1 + y2) / 2 + ' ' + x2 + ' ' + (y1 + y2) / 2 + ' ' + x2 + ' ' + y2 + '"/>'; }
+    var adli = Array.isArray(dr);
+    var h1 = dugum(x0, y, 220, ad(pop.no), [], true); y += h1 + 26; bag(x0, y - 26, x0, y);
+    var h2 = dugum(x0, y, 300, t('takimlar.h-dr'), satirlar(dr), false, adli); y += h2 + 26; bag(x0, y - 26, x0, y);
+    var h3 = dugum(x0, y, 300, t('takimlar.h-yl'), satirlar(ld), false, adli); y += h3;
+    if (alt.length) {
+      var xs = alt.map(function (_, i) { return alt.length === 1 ? x0 : 100 + i * (W - 200) / (alt.length - 1); });
+      xs.forEach(function (x) { bag(x0, y, x, y + 26); });
+      y += 26;
+      var hm = 0;
+      alt.forEach(function (a, i) { hm = Math.max(hm, dugum(xs[i], y, 170, a[1], [String(sayi[a[0]])])); });
+      y += hm;
+    }
+    var etiket = t('takimlar.harita') + ': ' + t('takimlar.h-dr') + ' ' + (adli ? dr.join(', ') || '—' : dr) + '; ' +
+      t('takimlar.h-yl') + ' ' + (adli ? ld.join(', ') || '—' : ld) + alt.map(function (a) { return '; ' + a[1] + ' ' + sayi[a[0]]; }).join('');
+    return '<figure class="takim-harita"><svg viewBox="0 0 ' + W + ' ' + (y + 4) + '" role="img" aria-label="' + S.esc(etiket) + '"><g class="h-cizgi">' + cizgi + '</g>' + govde + '</svg></figure>';
+  }
+
+  // Proje ekibi: Faz 0–7 blokları alt alta, her blokta önce faz lideri; fazı olmayanlar en sonda.
+  function ekip(uyeler, up) {
+    var gr = {};
+    uyeler.forEach(function (u) { var f = (up[u.ad] || {}).faz; f = /^[0-7]$/.test(f || '') ? f : '-'; (gr[f] = gr[f] || []).push(u); });
+    var sira = ['0', '1', '2', '3', '4', '5', '6', '7'].concat(gr['-'] ? ['-'] : []);
+    return sira.map(function (f) {
+      var l = (gr[f] || []).slice().sort(function (a, b) { return ((up[b.ad] || {}).faz_lideri ? 1 : 0) - ((up[a.ad] || {}).faz_lideri ? 1 : 0); });
+      var bas = f === '-' ? t('takimlar.faz-yok') : t('takimlar.faz') + ' ' + f;
+      return '<section class="faz-blok' + (l.length ? '' : ' bos') + '"><h4><span class="faz-no">' + S.esc(bas) + '</span>' +
+        (l.length ? ' <span class="faz-sayi">' + l.length + '</span>' : '') + '</h4>' +
+        (l.length ? '<ul class="uye-kunyeler">' + l.map(function (u) { return uyeKart(u, up[u.ad] || {}); }).join('') + '</ul>'
+          : '<p class="soluk-metin kucuk">' + S.esc(t('takimlar.faz-bos')) + '</p>') + '</section>';
+    }).join('');
+  }
+  function uyeKart(u, p) {
+    return '<li class="kart uye-kunye' + (p.faz_lideri ? ' lider' : '') + '"><div class="uye-foto" data-foto="' + S.esc(p.foto || '') + '"><span aria-hidden="true">' + S.esc(basHarf(u.ad)) + '</span></div>' +
+      '<div><p class="uye-ad">' + S.esc(u.ad) + (p.faz_lideri ? ' <span class="cip cip--tamam">' + S.esc(t('takimlar.faz-lideri')) + '</span>' : '') + '</p>' +
+      '<p class="uye-statu">' + S.esc(statu(u.unvan)) + '</p>' +
+      (p.tanitim ? '<p class="uye-tanitim">' + S.esc(p.tanitim) + '</p>' : '') + '</div></li>';
   }
 
   function profilCiz() {
@@ -221,12 +266,7 @@
         '<div>' + (ust || bos) + '</div></div>' + harita(g, uyeler) + '<h3>' + S.esc(t('takimlar.ekip')) + '</h3>';
       if (!gi) h += '<p class="not-kutu">' + S.esc(t('takimlar.ekip-giris')) + ' <a href="giris.html?donus=' + encodeURIComponent(location.pathname.split('/').pop() + '#takim-' + no) + '">' + S.esc(t('giris.dugme')) + '</a></p>';
       else if (!uyeler.length) h += bos;
-      else h += '<ul class="uye-kunyeler">' + uyeler.map(function (u) {
-        var p = up[u.ad] || {};
-        return '<li class="kart uye-kunye"><div class="uye-foto" data-foto="' + S.esc(p.foto || '') + '"><span aria-hidden="true">' + S.esc(basHarf(u.ad)) + '</span></div>' +
-          '<div><p class="uye-ad">' + S.esc(u.ad) + '</p><p class="uye-statu">' + S.esc(statu(u.unvan)) + (p.faz ? ' · ' + S.esc(p.faz) : '') + '</p>' +
-          (p.tanitim ? '<p class="uye-tanitim">' + S.esc(p.tanitim) + '</p>' : '<p class="soluk-metin">' + S.esc(t('takimlar.henuz')) + '</p>') + '</div></li>';
-      }).join('') + '</ul>';
+      else h += ekip(uyeler, up);
       kutu.innerHTML = h + '</div>';
       if (gi) kutu.querySelectorAll('[data-foto]').forEach(function (el) {
         fotoUrl(gi.c, el.getAttribute('data-foto')).then(function (u) {

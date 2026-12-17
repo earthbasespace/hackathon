@@ -698,7 +698,7 @@
   "takimlar.sekme-sayfa": "Team page",
   "takimlar.harita": "Team hierarchy",
   "takimlar.h-dr": "Coordinator · PhD",
-  "takimlar.h-yl": "Team leader · MSc",
+  "takimlar.h-yl": "Team leader",
   "takimlar.h-l": "Undergraduate",
   "takimlar.h-k12": "Young Explorer · K12",
   "takimlar.h-diger": "Other",
@@ -715,7 +715,7 @@
   "profil.kaydet": "Save",
   "profil.uye-baslik": "Member credits",
   "profil.kisi": "Choose who you are",
-  "profil.faz": "Phase (the phase or task you work on)",
+  "profil.faz": "Your phase",
   "profil.tanitim": "Introduce yourself (1 paragraph)",
   "profil.uye-foto": "Photo (optional)",
   "profil.foto-not": "The photo is resized before upload (max 400 px). A new photo replaces the old one.",
@@ -735,5 +735,14 @@
   "kaynak.m.ornek": "Sample games",
   "kaynak.m.araclar": "Tools",
   "kaynak.m.kit": "Starter kit",
-  "kaynak.m.diger": "Other"
+  "kaynak.m.diger": "Other",
+  "takimlar.faz": "Phase",
+  "takimlar.faz-yok": "No phase assigned",
+  "takimlar.faz-lideri": "Phase lead",
+  "takimlar.faz-bos": "No one yet",
+  "profil.lider-dolu": "This phase already has a lead",
+  "profil.faz-yok": "No phase assigned",
+  "profil.faz-lideri": "I lead this phase (at most 1 per phase)",
+  "sifre.gizle": "Hide",
+  "sifre.goster": "Show"
 }

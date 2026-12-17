@@ -29,12 +29,23 @@
     if (kutu.hidden) return;
     var d = durum || {}, yok = !durumHata && durum !== null && !d.sifre, bos = '—';
     var nasil = { guncelle: t('sifre.nasil-guncelle'), sifirla: t('sifre.nasil-sifirla'), baslangic: t('sifre.nasil-baslangic') };
-    document.getElementById('sd-sifre').textContent = durumHata ? t('giris.hata-ag') : durum === null ? t('genel.yukleniyor') : d.sifre || bos;
+    // Şifre varsayılan olarak gizli; yalnızca "Göster"e basınca açılır, panel kapanınca yeniden gizlenir.
+    var goster = document.getElementById('sd-goster'), acik = goster.getAttribute('aria-pressed') === 'true';
+    goster.hidden = !d.sifre;
+    goster.textContent = acik ? t('sifre.gizle') : t('sifre.goster');
+    document.getElementById('sd-sifre').textContent = durumHata ? t('giris.hata-ag') : durum === null ? t('genel.yukleniyor') : !d.sifre ? bos : acik ? d.sifre : '••••••••';
     document.getElementById('sd-kim').textContent = d.guncelleyen || bos;
     document.getElementById('sd-nasil').textContent = d.sifre ? nasil[d.islem] || bos : bos;
     document.getElementById('sd-zaman').textContent = d.sifre && d.zaman ? zamanYaz(d.zaman) : bos;
     document.getElementById('sd-not').hidden = !yok;
   }
+
+  document.getElementById('sd-goster').addEventListener('click', function () {
+    this.setAttribute('aria-pressed', this.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); durumCiz();
+  });
+  document.getElementById('sifre-durum').addEventListener('toggle', function () {
+    if (!this.open) { document.getElementById('sd-goster').setAttribute('aria-pressed', 'false'); durumCiz(); }
+  });
 
   function ciz() {
     document.getElementById('panel-rol').textContent = hata ? t('giris.hata-ag') : !p ? t('genel.yukleniyor')
