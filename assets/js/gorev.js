@@ -92,9 +92,16 @@
         return harita[id] ? bolumHtml(harita[id]) : '';
       }).join('');
     });
-    if (location.hash) {
-      var el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-      if (el) el.scrollIntoView();
-    }
+    hashAc();
+    window.addEventListener('hashchange', hashAc);
   }).catch(function () { kaplar.forEach(function (k) { Y.hataGoster(k); }); });
+  // Bağlantı "Ayrıntılar" içindeki bir bölümü gösteriyorsa kutu açılır, sonra o bölüme gidilir.
+  function hashAc() {
+    if (!location.hash) return;
+    var el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!el) return;
+    var d = el.closest('details');
+    if (d) d.open = true;
+    el.scrollIntoView();
+  }
 })();

@@ -23,7 +23,7 @@
   <link rel="icon" href="assets/img/simge-512.png" type="image/png" sizes="512x512">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" sizes="180x180">
   <link rel="preload" href="assets/fonts/saira-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261217-1313">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261217-1329">
   <script>document.documentElement.className = 'js'; try { if (localStorage.getItem('ayussu-oturum')) document.documentElement.className += ' oturum-var'; } catch (e) { /* yok say */ }</script>
 </head>
 <body data-sayfa="gorev" data-katman="ic">
@@ -111,7 +111,7 @@
         </ul>
       </section>
       <section class="bolum-blok" id="arka-plan" aria-labelledby="arka-plan-b">
-        <h2 id="arka-plan-b" data-i18n="program.arka-plan">Arka plan</h2>
+        <h2 id="arka-plan-b" data-i18n="program.arka-plan">Görev özeti</h2>
         <div class="kart program-ozet">
           <p class="etiket" data-i18n="program.ozet-etiket">EarthBase Hackathon · Milli Ay Üssü</p>
           <p class="program-ozet-metin" data-i18n="program.ozet">Mimarlık öğrencileri takım hâlinde bir Ay üssü tasarlıyor ve onu tarayıcıda çalışan 3D bir simülasyona dönüştürüyor. Yapıları nereye koyduğun sonucu değiştirir. Sayılar uydurulmaz, gerçek NASA verisinden alınır.</p>
@@ -128,17 +128,17 @@
           <video controls preload="none" playsinline poster="assets/img/ay-ussu-komutani-nasil-yaptim.jpg" width="1280" height="720" data-i18n-attr="aria-label:program.video" aria-label="Proje tanıtım videosu (örnek proje)"><source src="assets/video/ay-ussu-komutani-nasil-yaptim.mp4" type="video/mp4"></video>
         </figure>
         <div class="program-nasa">
-          <section aria-labelledby="bg-b"><h3 id="bg-b" lang="en">Background</h3>
+          <section aria-labelledby="bg-b"><h3 id="bg-b" data-i18n="program.bg">Arka plan</h3>
             <p data-i18n="program.bg.1">Ay'da bir üs kurmak yalnızca bina yapmak değildir. Oksijen, su, gıda ve enerji birbirine bağlıdır: su buzlu topraktan çıkarılır, oksijen sudan üretilir, ikisi için de enerji gerekir. Biri azalınca diğerleri de etkilenir.</p>
             <p data-i18n="program.bg.2">Yapıların nereye konduğu da sonucu değiştirir. Koridora bağlı olmayan modül çalışmaz, reaktör yaşam alanına yakın olamaz, bazı yapılar yan yana daha iyi çalışır. Yerleşim, bağlantı ve mesafe mimari kararlardır.</p>
             <p data-i18n="program.bg.3">Bu yarışmada mimarlık öğrencileri bu kararları bir oyunda deniyor: üssü yerleştiriyor, günleri ilerletiyor ve her kararın sonucunu ekranda görüyor.</p>
           </section>
-          <section aria-labelledby="ob-b"><h3 id="ob-b" lang="en">Objectives</h3>
+          <section aria-labelledby="ob-b"><h3 id="ob-b" data-i18n="program.ob">Hedefler</h3>
             <p data-i18n="program.ob.1">Her takım tarayıcıda çalışan 3D bir Ay üssü simülasyonu yapar. Oyuncu yapıları bir ızgaraya yerleştirir; simülasyon her gün oksijen, su, gıda ve enerjiyi yeniden hesaplar.</p>
             <p data-i18n="program.ob.2">Zorunlu seviye 24 yapıdır ve jüri buna bakar. İsteyen takım 35 yapıya çıkar, bu ek puan getirir. Sayılar gerçek NASA verisinden alınır ve kaynağı oyunda yazılır.</p>
             <p data-i18n="program.ob.3">Sonunda dört şey teslim edilir: çalışan simülasyonun bağlantısı, internetsiz çalışan yedek demo, hangi veriyi neden kullandığınızı anlatan tek sayfa ve kısa bir sunum.</p>
           </section>
-          <section aria-labelledby="pc-b"><h3 id="pc-b" lang="en">Potential Considerations</h3>
+          <section aria-labelledby="pc-b"><h3 id="pc-b" data-i18n="program.pc">Dikkat edilecekler</h3>
             <p data-i18n="program.pc.1">Her sayının nereden geldiğini göster. NASA verisini "NASA", takımın koyduğu değeri "Oyun" rozetiyle ayır. Uydurma sayı kullanma.</p>
             <p data-i18n="program.pc.2">Kolay yol bırakma. Örneğin enerjiyi seraya verirsen yaşam desteğine daha az kalır; reaktörü uzağa koyarsan güvenli olur ama elektriği taşımak için röle gerekir.</p>
             <p data-i18n="program.pc.3">Kural sayısını az tut. Oyuncu bir kuralı ekranda ilk bakışta anlamalı: bir kartta en çok 5 sayı, kısa etiketler.</p>
@@ -148,7 +148,7 @@
       <section class="bolum-blok" id="ne-yapiyoruz" aria-labelledby="ne-b">
         <h2 id="ne-b" data-i18n="brief.ne.baslik">Ne yapıyoruz?</h2>
         <p class="soluk-metin" data-i18n="brief.ne.metin">Takım hâlinde bir Ay üssü tasarlayıp tarayıcıda çalışan 3D bir simülasyon yapıyorsunuz. Yerleşim kararları sonucu değiştirir.</p>
-        <div class="gorev-bolumler" data-gorev-bolum="konu gorev" lang="tr"></div>
+        <div class="gorev-bolumler" data-gorev-bolum="konu gorev yontem" lang="tr"></div>
       </section>
       <section class="bolum-blok" id="nihai-sonuc" aria-labelledby="nihai-b">
         <h2 id="nihai-b" data-i18n="nihai.baslik">Nihai sonuç</h2>
@@ -166,6 +166,8 @@
           <li class="kart"><span class="kart-ust"><span class="ikon-kutu"><svg class="ikon" aria-hidden="true" focusable="false"><use href="assets/img/ikonlar.svg#plan"></use></svg></span></span><h3 data-i18n="brief.faktor.yapi">Yapısal</h3><p class="soluk-metin" data-i18n="brief.faktor.yapi-metin">Bağlanma, mesafe, komşuluk.</p></li>
         </ul>
       </section>
+      <details class="ayrintilar program-ayrintilar" id="ayrintilar">
+        <summary data-i18n="program.ayrintilar">Ayrıntılar</summary>
       <section class="bolum-blok" id="oyun-kurallari" aria-labelledby="kurallar-b">
         <h2 id="kurallar-b" data-i18n="program.kurallar">Oyun kuralları</h2>
         <p class="not-kutu sadece-tr-notu" data-sadece-tr hidden data-i18n="genel.sadece-tr">This page is available in Turkish only.</p>
@@ -178,7 +180,7 @@
           <li class="kart kart-dikey"><span class="kart-ust"><span class="ikon-kutu"><svg class="ikon" aria-hidden="true" focusable="false"><use href="assets/img/ikonlar.svg#teslim"></use></svg></span></span><h3 data-i18n="brief.nasil.faz">Fazlar</h3><p class="soluk-metin" data-i18n="brief.nasil.faz-metin">Proje sekiz fazda ilerler. Her fazın sonunda, o faz bitmiş sayılmak için neyin hazır olması gerektiğini gösteren kısa bir liste var.</p><p class="alt-bag"><a href="yol-haritasi.html" data-i18n="brief.nasil.faz-bag">Fazlar →</a></p></li>
           <li class="kart"><span class="kart-ust"><span class="ikon-kutu"><svg class="ikon" aria-hidden="true" focusable="false"><use href="assets/img/ikonlar.svg#takim"></use></svg></span></span><h3 data-i18n="brief.nasil.kim">Kime ne zaman sorulur</h3><p class="soluk-metin" data-i18n="brief.nasil.kim-metin">Kararlar ve promptlar için Claude sohbete, kod ve kurulum için Claude Code'a sor. Takım içindeki iş bölümünü DR ve YL yapar. Site ve süreçle ilgili sorular için geri bildirim düğmesini kullan.</p></li>
         </ul>
-        <div class="gorev-bolumler" data-gorev-bolum="yontem calisma-duzeni" lang="tr"></div>
+        <div class="gorev-bolumler" data-gorev-bolum="calisma-duzeni" lang="tr"></div>
       </section>
       <section class="bolum-blok" id="teslim-ozet" aria-labelledby="teslim-b">
         <h2 id="teslim-b" data-i18n="brief.teslim-bolum">Ne teslim edeceksin</h2>
@@ -187,6 +189,7 @@
         </ul>
         <div class="gorev-bolumler" data-gorev-bolum="teslim degerlendirme takvim" lang="tr"></div>
       </section>
+      </details>
       <p class="kucuk soluk-metin program-not" data-i18n="nihai.kit">Bu sayfa başlangıç kitinin özetidir. Kit ile site çelişirse kit geçerlidir.</p>
     </div>
 <!-- /icerik -->
@@ -198,12 +201,12 @@
       <p data-i18n="alt.metin" data-i18n-html>Bu site <a class="son-kisi" href="https://www.linkedin.com/in/said-bilal-dar%C4%B1yemez/" target="_blank" rel="noopener noreferrer">Said Bilal Darıyemez</a> tarafından hazırlanmıştır. Etkinliğin hakları EarthBase (Kanada) ve Mimar Sait Aynacı'ya aittir; <a class="son-kisi" href="https://www.linkedin.com/in/said-bilal-dar%C4%B1yemez/" target="_blank" rel="noopener noreferrer">Said Bilal Darıyemez</a> konsorsiyum üyesidir. Öğrenci projelerinin hakları sahiplerine aittir; organizatörler projeleri sosyal medya platformlarında sunma hakkını saklı tutar.</p>
     </div>
   </footer>
-  <script src="assets/js/i18n.js?v=20261217-1313"></script>
-  <script src="assets/js/giris-ayar.js?v=20261217-1313"></script>
-  <script src="assets/js/auth.js?v=20261217-1313"></script>
-  <script src="assets/js/main.js?v=20261217-1313"></script>
-  <script src="assets/js/geri-bildirim.js?v=20261217-1313"></script>
-  <script src="assets/js/ortak.js?v=20261217-1313"></script>
-  <script src="assets/js/gorev.js?v=20261217-1313"></script>
+  <script src="assets/js/i18n.js?v=20261217-1329"></script>
+  <script src="assets/js/giris-ayar.js?v=20261217-1329"></script>
+  <script src="assets/js/auth.js?v=20261217-1329"></script>
+  <script src="assets/js/main.js?v=20261217-1329"></script>
+  <script src="assets/js/geri-bildirim.js?v=20261217-1329"></script>
+  <script src="assets/js/ortak.js?v=20261217-1329"></script>
+  <script src="assets/js/gorev.js?v=20261217-1329"></script>
 </body>
 </html>
