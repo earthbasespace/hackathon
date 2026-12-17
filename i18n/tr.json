@@ -759,5 +759,12 @@
   "soru.gorsel-not": "Görseli Drive'a yükle, paylaşım bağlantısını yapıştır.",
   "soru.gorsel-hata": "Link https:// ile başlamalı ve en çok 500 karakter olmalı.",
   "soru.gorsel-bag": "Ekran görüntüsü",
-  "kurum.belirlenme": "Belirlenme aşamasında"
+  "kurum.belirlenme": "Belirlenme aşamasında",
+  "faz.faz": "Faz",
+  "faz.m-tamam-oto": "Takım kaydına işlendi. Önceki fazlar da işaretlendi; gerçek bitirme zamanlarını sayfanın üstündeki kutudan girebilirsin.",
+  "faz.oto-baslik": "Zamanları güncelleyelim mi?",
+  "faz.oto-metin": "Bu fazlar, sonraki bir faz işaretlenince kendiliğinden işaretlendi ve zamanları o fazla aynı yazıldı. Gerçekte ne zaman bitirdiğinizi girmek isteğe bağlıdır.",
+  "faz.oto-kaydet": "Zamanları kaydet",
+  "faz.oto-dogru": "Zamanlar doğru, böyle kalsın",
+  "faz.m-sira": "Zamanlar faz sırasına uymalı: bir faz, önceki fazdan önce bitmiş olamaz."
 }

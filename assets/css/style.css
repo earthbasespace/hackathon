@@ -1268,3 +1268,10 @@ a.geri-dugme { display: inline-flex; align-items: center; text-decoration: none;
 /* Program: oyun kuralları ve sonrası "Ayrıntılar" altında */
 .program-ayrintilar { margin-top: 2rem; }
 .program-ayrintilar > .bolum-blok:first-of-type { margin-top: 0; }
+/* Fazlar: kendiliğinden işaretlenen fazların zamanını güncelleme kutusu */
+.faz-tarih p { margin: 0 0 .6rem; }
+.faz-tarih-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); gap: .5rem .9rem; margin-bottom: .75rem; }
+.faz-tarih-liste label { display: grid; gap: .2rem; font-size: .85rem; font-weight: 600; }
+.faz-tarih-liste input { min-height: 40px; }
+.faz-tarih-dugmeler { display: flex; flex-wrap: wrap; gap: .5rem; }
+.faz-tarih .form-mesaj:empty { display: none; }

@@ -92,6 +92,7 @@
     el.ilerleme.setAttribute('aria-valuetext', sayi + '/' + top + ' faz tamamlandı');
     if (acikFaz) modalDugmeGuncelle();
     yerelNotCiz();
+    tarihCiz();
   }
 
   /* ---------- takım kaydı ---------- */
@@ -104,7 +105,7 @@
   function kimEtiket(ad) { var u = uyeList.filter(function (x) { return x.ad === ad; })[0]; return u ? adEtiket(u) : ad; }
   function kayitAl() {
     return Promise.all([
-      db.from('faz_bitis').select('faz,bitis,elle,kim').eq('takim_no', profil.takim_no),
+      db.from('faz_bitis').select('faz,bitis,elle,kim,otomatik').eq('takim_no', profil.takim_no),
       db.from('uyeler').select('ad,unvan').eq('takim_no', profil.takim_no)
     ]).then(function (r) {
       if (r[0].error) throw new Error(r[0].error.message);
@@ -143,6 +144,57 @@
       });
     }).catch(function (e) { console.warn('[fazlar] ' + e.message); });
   }
+  /* Kendiliğinden işaretlenen fazlar: zamanları, sonradan işaretlenen fazın zamanıyla aynı yazıldı.
+     Takım isterse gerçek zamanları girer ya da "zamanlar doğru" der; ikisi de isteğe bağlıdır, kutu o zamana kadar görünür. */
+  var tarihImza = '', tarihMesaj = '';
+  function otoFazlar() {
+    return Object.keys(kayit).filter(function (id) { return kayit[id].otomatik; }).sort(function (a, b) { return a - b; });
+  }
+  function tarihCiz() {
+    var k = el.fazTarih;
+    if (!k) return;
+    var l = takimMod ? otoFazlar() : [];
+    k.hidden = !l.length;
+    var imza = l.map(function (id) { return id + kayit[id].bitis; }).join('|') + tarihMesaj;
+    if (!l.length || imza === tarihImza) return;
+    tarihImza = imza;
+    var simdi = yerelDeger(Date.now());
+    k.innerHTML = '<p id="faz-tarih-b"><strong>' + Y.esc(t('faz.oto-baslik', 'Zamanları güncelleyelim mi?')) + '</strong> ' +
+      Y.esc(t('faz.oto-metin', 'Bu fazlar, sonraki bir faz işaretlenince kendiliğinden işaretlendi ve zamanları o fazla aynı yazıldı. Gerçekte ne zaman bitirdiğinizi girmek isteğe bağlıdır.')) + '</p>' +
+      '<div class="faz-tarih-liste">' + l.map(function (id) {
+        return '<label><span>' + Y.esc(t('faz.faz', 'Faz') + ' ' + id) + '</span><input type="datetime-local" data-faz="' + id + '" min="2026-12-01T00:00" max="' + simdi + '" value="' + yerelDeger(kayit[id].bitis) + '"></label>';
+      }).join('') + '</div>' +
+      '<div class="faz-tarih-dugmeler"><button type="button" class="dugme dugme-ana dugme-kucuk" id="faz-tarih-kaydet">' + Y.esc(t('faz.oto-kaydet', 'Zamanları kaydet')) + '</button>' +
+      '<button type="button" class="dugme dugme-kucuk" id="faz-tarih-dogru">' + Y.esc(t('faz.oto-dogru', 'Zamanlar doğru, böyle kalsın')) + '</button></div>' +
+      '<p class="form-mesaj" role="status">' + Y.esc(tarihMesaj) + '</p>';
+  }
+  function tarihKaydet(dogru) {
+    if (islem) return;
+    var girdiler = Array.prototype.slice.call(el.fazTarih.querySelectorAll('input[data-faz]'));
+    var yeni = {};
+    girdiler.forEach(function (g) { if (g.value) yeni[g.getAttribute('data-faz')] = new Date(g.value + ':00+03:00').toISOString(); });
+    if (!dogru) {
+      if (Object.keys(yeni).length !== girdiler.length) { tarihMesaj = t('faz.m-zaman', 'Bitirme zamanını gir (1 Aralık ile şimdi arası).'); tarihImza = ''; tarihCiz(); return; }
+      // Sıra denetimi: bir faz, önceki fazdan önce bitmiş olamaz.
+      var z = Object.keys(kayit).sort(function (a, b) { return a - b; }).map(function (id) { return yeni[id] || kayit[id].bitis; });
+      for (var i = 1; i < z.length; i++) if (Date.parse(z[i]) < Date.parse(z[i - 1])) {
+        tarihMesaj = t('faz.m-sira', 'Zamanlar faz sırasına uymalı: bir faz, önceki fazdan önce bitmiş olamaz.'); tarihImza = ''; tarihCiz(); return;
+      }
+    }
+    islem = true; tarihMesaj = '';
+    Promise.all(girdiler.map(function (g) {
+      var id = g.getAttribute('data-faz'), r = kayit[id], v = { otomatik: false };
+      if (!dogru && yeni[id] !== new Date(yerelDeger(r.bitis) + ':00+03:00').toISOString()) { v.elle = true; v.bitis = yeni[id]; }
+      return db.from('faz_bitis').update(v).eq('takim_no', profil.takim_no).eq('faz', Number(id));
+    })).then(function (s) {
+      s.forEach(function (r) { if (r.error) throw new Error(r.error.message); });
+      return kayitAl();
+    }).catch(function (e) {
+      tarihMesaj = /gecersiz-zaman/.test(e.message) ? t('faz.m-zaman', 'Bitirme zamanını gir (1 Aralık ile şimdi arası).') : t('faz.m-hata', 'Kaydedilemedi. Bağlantını denetleyip yeniden dene.');
+      console.warn('[fazlar] ' + e.message);
+      return kayitAl().catch(function () {});
+    }).then(function () { islem = false; tarihImza = ''; guncelle(); if (acikFaz) kayitCiz(); });
+  }
   function kayitCiz() {
     var k = el.fazKayit;
     if (!k) return;
@@ -166,16 +218,17 @@
         '<div id="faz-elle-alan"' + (elleAcik ? '' : ' hidden') + '><label for="faz-zaman">' + Y.esc(t('faz.zaman', 'Bitirme zamanı')) + '</label>' +
         '<input id="faz-zaman" type="datetime-local" min="2026-12-01T00:00" max="' + simdi + '"></div>';
     }
-    k.innerHTML = '<div class="form faz-form">' + h + '<p class="form-mesaj' + (fazMesaj === 'tamam' ? ' form-mesaj--tamam' : '') + '" role="status">' + Y.esc(mesajMetin()) + '</p></div>';
+    k.innerHTML = '<div class="form faz-form">' + h + '<p class="form-mesaj' + (/^tamam/.test(fazMesaj) ? ' form-mesaj--tamam' : '') + '" role="status">' + Y.esc(mesajMetin()) + '</p></div>';
   }
   function mesajMetin() {
-    return { '': '', tamam: t('faz.m-tamam', 'Takım kaydına işlendi.'), kim: t('faz.m-kim', 'Önce adını seç.'), zaman: t('faz.m-zaman', 'Bitirme zamanını gir (1 Aralık ile şimdi arası).'),
+    return { '': '', tamam: t('faz.m-tamam', 'Takım kaydına işlendi.'),
+      'tamam-oto': t('faz.m-tamam-oto', 'Takım kaydına işlendi. Önceki fazlar da işaretlendi; gerçek bitirme zamanlarını sayfanın üstündeki kutudan girebilirsin.'), kim: t('faz.m-kim', 'Önce adını seç.'), zaman: t('faz.m-zaman', 'Bitirme zamanını gir (1 Aralık ile şimdi arası).'),
       hata: t('faz.m-hata', 'Kaydedilemedi. Bağlantını denetleyip yeniden dene.'), silindi: t('faz.m-silindi', 'Faz işareti kaldırıldı.') }[fazMesaj] || '';
   }
   function takimIslem(soz) {
     islem = true; fazMesaj = ''; modalDugmeGuncelle();
     soz.then(function (r) { if (r && r.error) throw new Error(r.error.message); return kayitAl(); })
-      .then(function () { fazMesaj = fazMesaj || 'tamam'; elleAcik = false; }, function (e) {
+      .then(function () { fazMesaj = fazMesaj || (otoFazlar().length ? 'tamam-oto' : 'tamam'); elleAcik = false; }, function (e) {
         fazMesaj = /gecersiz-zaman/.test(e.message) ? 'zaman' : /ad-listede-yok/.test(e.message) ? 'kim' : 'hata';
         console.warn('[fazlar] ' + e.message);
         return kayitAl().catch(function () {});
@@ -611,7 +664,8 @@
       '<p class="ilerleme-metin" id="ilerleme-metin"></p>' +
       '<div class="ilerleme" id="ilerleme" role="progressbar" aria-labelledby="ilerleme-metin" aria-valuemin="0" aria-valuemax="' + fazlar.length + '" aria-valuenow="0">' +
       '<span class="ilerleme-dolgu"></span></div></div>';
-    h += '<p class="soluk-metin" id="takim-faz-not" hidden></p><p class="kutu kutu-uyari" id="yerel-not" hidden></p>';
+    h += '<p class="soluk-metin" id="takim-faz-not" hidden></p><p class="kutu kutu-uyari" id="yerel-not" hidden></p>' +
+      '<div class="kutu kutu-uyari faz-tarih" id="faz-tarih" role="region" aria-labelledby="faz-tarih-b" hidden></div>';
     h += '<p class="kutu kutu-uyari" id="depo-uyari" hidden>Tarayıcın ilerlemeyi kaydetmeye izin vermiyor. İşaretlerin sayfa yenilenince kaybolur.</p>';
     h += '<div class="yuzey"><ol class="rota" aria-label="Sekiz faz">' + fazlar.map(durakHtml).join('') + '</ol></div>';
     h += '<div class="sifirla-kap"><button type="button" class="dugme dugme-sade" id="sifirla">İlerlemeyi sıfırla</button></div>';
@@ -623,6 +677,11 @@
     el.ilerlemeDolgu = hedef.querySelector('.ilerleme-dolgu');
     el.depoUyari = hedef.querySelector('#depo-uyari');
     el.yerelNot = hedef.querySelector('#yerel-not');
+    el.fazTarih = hedef.querySelector('#faz-tarih');
+    el.fazTarih.addEventListener('click', function (e) {
+      if (e.target.closest('#faz-tarih-kaydet')) tarihKaydet(false);
+      else if (e.target.closest('#faz-tarih-dogru')) tarihKaydet(true);
+    });
 
     // Kaydın çalışıp çalışmadığını baştan dene.
     var test = Y.depo.yaz(ANAHTAR + '-test', 1);

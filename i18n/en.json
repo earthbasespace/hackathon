@@ -759,5 +759,12 @@
   "program.bg": "Background",
   "program.ob": "Objectives",
   "program.pc": "Potential considerations",
-  "program.ayrintilar": "Details"
+  "program.ayrintilar": "Details",
+  "faz.faz": "Phase",
+  "faz.m-tamam-oto": "Saved to the team record. Earlier phases were marked too; you can enter their real finish times in the box at the top of the page.",
+  "faz.oto-baslik": "Update the times?",
+  "faz.oto-metin": "These phases were marked automatically when a later phase was marked, so they got that phase's time. Entering when you really finished them is optional.",
+  "faz.oto-kaydet": "Save times",
+  "faz.oto-dogru": "Times are right, keep them",
+  "faz.m-sira": "Times must follow phase order: a phase cannot finish before the previous one."
 }
