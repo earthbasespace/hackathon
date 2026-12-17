@@ -64,7 +64,8 @@
         "tr": "Uzay politikalarını ve Milli Uzay Programı'nı yürüten kamu kurumu. 2018'de Ankara'da kuruldu.",
         "en": "Public agency that runs Türkiye's space policy and National Space Program. Founded in 2018 in Ankara."
       },
-      "url": "https://tua.gov.tr/"
+      "url": "https://tua.gov.tr/",
+      "durum": "belirlenme"
     },
     {
       "id": "tubitak-uzay",
@@ -77,7 +78,8 @@
         "tr": "Uzay teknolojileri araştırma enstitüsü: uydu sistemleri, haberleşme ve test altyapısı.",
         "en": "Space technologies research institute: satellite systems, communications and test facilities."
       },
-      "url": "https://uzay.tubitak.gov.tr/"
+      "url": "https://uzay.tubitak.gov.tr/",
+      "durum": "belirlenme"
     },
     {
       "id": "tusas",
@@ -90,7 +92,8 @@
         "tr": "Havacılık ve uzay sistemlerinin tasarım, üretim ve entegrasyon merkezi.",
         "en": "Design, production and integration center for aviation and space systems."
       },
-      "url": "https://www.tusas.com/"
+      "url": "https://www.tusas.com/",
+      "durum": "belirlenme"
     }
   ]
 }

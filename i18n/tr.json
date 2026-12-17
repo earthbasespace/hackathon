@@ -754,5 +754,6 @@
   "soru.gorsel": "Ekran görüntüsü linki (isteğe bağlı)",
   "soru.gorsel-not": "Görseli Drive'a yükle, paylaşım bağlantısını yapıştır.",
   "soru.gorsel-hata": "Link https:// ile başlamalı ve en çok 500 karakter olmalı.",
-  "soru.gorsel-bag": "Ekran görüntüsü"
+  "soru.gorsel-bag": "Ekran görüntüsü",
+  "kurum.belirlenme": "Belirlenme aşamasında"
 }

@@ -754,5 +754,6 @@
   "soru.gorsel": "Screenshot link (optional)",
   "soru.gorsel-not": "Put the image on Drive and paste the share link.",
   "soru.gorsel-hata": "The link must start with https:// and be at most 500 characters.",
-  "soru.gorsel-bag": "Screenshot"
+  "soru.gorsel-bag": "Screenshot",
+  "kurum.belirlenme": "Being finalized"
 }
