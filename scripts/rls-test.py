@@ -274,7 +274,7 @@ else:
         denetle("herkese açık özet: yalnızca ad, künye, açıklama ve sayılar; tanıtım takımı yok", isinstance(genel, list)
                 and [x["takim_no"] for x in genel] == TAKIMLAR and all(set(x) == {"takim_no", "ad", "kunye", "mini_aciklama", "dr", "yl", "l", "k12", "diger"} for x in genel))
         denetle("üye profili: listede olmayan ad reddedilir", cagir(t12, "POST", UP, {"ad": "Listede Olmayan Ad"}) == 400)
-        u = cagir(t12, "POST", UP, {"ad": AD12, "faz": "Faz 1", "tanitim": "rls-test"})
+        u = cagir(t12, "POST", UP, {"ad": AD12, "faz": "1", "tanitim": "rls-test"})
         denetle("üye profili yazılır ve girişli hesap okur", isinstance(u, list) and len(u) == 1
                 and len(cagir(juri, "GET", UP + "?takim_no=eq.%d" % ORNEK)) == 1)
         denetle("K12 üyeye fotoğraf yazılamaz", not K12 or cagir(t1, "POST", UP, {"ad": K12[0]["ad"], "foto": "takim-%d/uye-0123456789abcdef.jpg" % NO}) == 400)
@@ -296,6 +296,24 @@ else:
             pass
         denetle("profil test verisi temizlendi", istek(ayar, "GET", UP + "?takim_no=eq.%d" % ORNEK) == [] and istek(ayar, "GET", TP + "?takim_no=eq.%d" % ORNEK) == []
                 and istek(ayar, "POST", "/storage/v1/object/list/profil-foto", {"prefix": "takim-%d/" % ORNEK}) == [])
+
+# Soru: isteğe bağlı ekran görüntüsü linki (yalnızca https, en çok 500 karakter). Tanıtım takımı (Takım 12) hesabıyla; eklenenler silinir.
+SR, SR_TEST = "/rest/v1/soru", "/rest/v1/soru?takim_no=eq.12&soru=eq.rls-test"
+_, ts = gecici_hesap("takim", 12)
+SORU = {"ad": istek(ayar, "GET", "/rest/v1/uyeler?select=ad&limit=1&takim_no=eq.12")[0]["ad"], "secilen_takim": 12, "konu": "diger", "soru": "rls-test"}
+LINK = "https://drive.google.com/file/d/rls-test/view"
+try:
+    denetle("ekran görüntüsü linki: https olmayan ve 500 karakterden uzun reddedilir",
+            all(cagir(ts, "POST", SR, dict(SORU, gorsel_link=x)) == 400 for x in ("http://ornek.com/a.png", "javascript:alert(1)", "ftp://ornek.com/a", "https://" + "a" * 493)))
+    r = cagir(ts, "POST", SR, dict(SORU, gorsel_link=LINK))
+    denetle("https linkli soru eklenir; link boş da olabilir", isinstance(r, list) and len(r) == 1 and isinstance(cagir(ts, "POST", SR, SORU), list))
+    denetle("düzenlemede de https olmayan link reddedilir", cagir(ts, "PATCH", SR + "?id=eq.%d" % r[0]["id"], {"gorsel_link": "http://ornek.com"}) == 400)
+    kendi, anon = cagir(ts, "POST", "/rest/v1/rpc/sss_sorular", {}), cagir(ANON, "POST", "/rest/v1/rpc/sss_sorular", {})
+    denetle("link soruyla aynı görünürlükte döner (tanıtım takımının sorusu girişsize dönmez)", any(x["gorsel_link"] == LINK for x in kendi)
+            and not any(x["soru"] == "rls-test" for x in anon))
+finally:
+    istek(ayar, "DELETE", SR_TEST, basliklar={"Prefer": "return=minimal"})
+    denetle("soru test verisi temizlendi", istek(ayar, "GET", SR_TEST + "&select=id") == [])
 
 denetle("yeni kayıt (sign up) kapalı", istek(ayar, "GET", "/auth/v1/settings", anahtar=ANON)["disable_signup"] is True)
 

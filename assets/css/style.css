@@ -942,6 +942,8 @@ a.geri-dugme { display: inline-flex; align-items: center; text-decoration: none;
 .hesap-satir { margin: -.25rem 0 0; color: var(--cyan-acik); font-weight: 600; }
 .hesap-bag .ikon { width: 16px; height: 16px; vertical-align: -3px; margin-right: .3rem; }
 .gb-metin { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.gb-gorsel { margin: .35rem 0 0; font-size: .85rem; }
+.gb-gorsel a { color: var(--cyan); }
 [data-kisiler]:not(:empty) + .juri-not { margin-top: 1.5rem; }
 .tum-tablo { min-width: 64rem; }
 .tum-tablo .durum-var { color: var(--yesil); font-weight: 600; white-space: nowrap; }

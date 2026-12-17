@@ -24,6 +24,13 @@
     return u && u.unvan ? ad + ' (' + u.unvan + ')' : ad;
   }
   function adi(no) { return no ? t('takim.ad') + ' ' + no : t('panel.juri'); }
+  // Ekran görüntüsü linki: yalnızca https, en çok 500 karakter (veritabanı da aynı kuralla denetler).
+  function gecerliLink(v) { return /^https:\/\/\S+$/.test(v) && v.length <= 500; }
+  function gorselBag(g) {
+    return g.gorsel_link && gecerliLink(g.gorsel_link) ? '<p class="gb-gorsel"><a href="' + S.esc(g.gorsel_link) + '" target="_blank" rel="noopener noreferrer">' +
+      S.esc(t('soru.gorsel-bag')) + '<span class="gizli"> ' + S.esc(t('genel.yeni-sekme')) + '</span></a></p>' : '';
+  }
+  window.SoruGorsel = gorselBag;
   function sssBag(sinif, id) { return '<a href="sss.html#' + (id ? 's-' + id : 'katilimci-sorulari') + '"' + (sinif ? ' class="' + sinif + '"' : '') + '>' + S.esc(t('geri.sss-bag')) + '</a>'; }
 
   /* Konular: fazlar ve menü başlıkları (veritabanındaki listeyle aynı). Sık sorulanlar bu sırayla gruplar. */
@@ -60,10 +67,12 @@
       '<div class="gb-kim"><div><label for="' + on + '-konu"></label><select id="' + on + '-konu" required></select></div>' +
       '<div><label for="' + on + '-kime"></label><select id="' + on + '-kime"></select><input id="' + on + '-kimeyaz" type="text" maxlength="120" hidden></div></div>' +
       '<label for="' + on + '-mesaj"></label><textarea id="' + on + '-mesaj" rows="5" maxlength="' + EN_COK + '" aria-describedby="' + on + '-sayac ' + on + '-not" required></textarea>' +
-      '<p class="alan-not" id="' + on + '-sayac"></p><p class="alan-not" id="' + on + '-not"></p><p class="form-mesaj" role="status"></p><div class="gb-dugmeler"><button type="submit" class="dugme dugme-ana"></button>' +
+      '<p class="alan-not" id="' + on + '-sayac"></p><p class="alan-not" id="' + on + '-not"></p>' +
+      '<label for="' + on + '-gorsel"></label><input id="' + on + '-gorsel" type="url" maxlength="500" inputmode="url" autocomplete="off" placeholder="https://" aria-describedby="' + on + '-gorsel-not">' +
+      '<p class="alan-not" id="' + on + '-gorsel-not"></p><p class="form-mesaj" role="status"></p><div class="gb-dugmeler"><button type="submit" class="dugme dugme-ana"></button>' +
       '<button type="button" class="dugme gb-vazgec" hidden></button></div></form>';
     var form = hedef.firstChild, sec = form.querySelectorAll('select'), takim = sec[0], adSec = sec[1], adYaz = document.getElementById(on + '-adyaz'), alan = form.querySelector('textarea');
-    var konu = sec[2], kime = sec[3], kimeYaz = document.getElementById(on + '-kimeyaz');
+    var konu = sec[2], kime = sec[3], kimeYaz = document.getElementById(on + '-kimeyaz'), gorsel = document.getElementById(on + '-gorsel');
     konu.innerHTML = '<option value=""></option>' + KONU.map(function (k) { return '<option value="' + k + '"></option>'; }).join('');
     kime.innerHTML = '<option value=""></option>' + KIME.map(function (k) { return '<option value="' + k + '"></option>'; }).join('') + '<option value="baska"></option>';
     function kimeDeger() { return kime.value === 'baska' ? kimeYaz.value.trim() : kime.value ? kimeMetin(kime.value) : ''; }
@@ -104,16 +113,17 @@
       konu.value = g.konu || 'diger';
       kimeKur(g.kime || '');
       alan.value = g.soru;
+      gorsel.value = g.gorsel_link || '';
       f.ciz();
       form.scrollIntoView({ block: 'center' });
       alan.focus();
     };
-    function bitir() { f.id = null; alan.value = ''; kimeKur(''); konu.value = sayfaKonu(); f.ciz(); }
+    function bitir() { f.id = null; alan.value = ''; gorsel.value = ''; kimeKur(''); konu.value = sayfaKonu(); f.ciz(); }
     form.querySelector('.gb-vazgec').addEventListener('click', function () { bitir(); f.sonuc = null; f.ciz(); });
     f.ilk = function () { (takim.value ? ad() : takim).focus(); };
     f.temizle = function () { f.sonuc = null; f.ciz(); };
     f.konuTazele = function () { if (!f.id && !alan.value) konu.value = sayfaKonu() || konu.value; };
-    f.birak = function () { f.id = null; alan.value = ''; f.sonuc = null; f.ciz(); };
+    f.birak = function () { f.id = null; alan.value = ''; gorsel.value = ''; f.sonuc = null; f.ciz(); };
     f.ciz = function () {
       var e = form.querySelectorAll('label'), m = form.querySelector('.form-mesaj'), d = form.querySelector('[type=submit]');
       e[0].textContent = t('geri.takim'); e[1].textContent = t('geri.ad'); e[2].textContent = t('soru.konu'); e[3].textContent = t('soru.kime'); e[4].textContent = t('geri.etiket');
@@ -127,20 +137,23 @@
       v.hidden = !f.id; v.textContent = t('geri.vazgec');
       document.getElementById(on + '-sayac').textContent = alan.value.length + ' / ' + EN_COK;
       document.getElementById(on + '-not').textContent = t('soru.sor-not');
+      e[5].textContent = t('soru.gorsel');
+      document.getElementById(on + '-gorsel-not').textContent = t('soru.gorsel-not');
       m.className = 'form-mesaj' + (f.sonuc === 'tamam' || f.sonuc === 'kaydedildi' ? ' form-mesaj--tamam' : '');
       m.innerHTML = !f.sonuc ? '' : f.sonuc === 'tamam' ? S.esc(t('geri.tamam')) + ' ' + sssBag('', f.yeniId) : S.esc(f.sonuc === 'kaydedildi' ? t('geri.kaydedildi') :
-        f.sonuc === 'eksik' ? t('geri.eksik') : f.sonuc === 'sinir' ? t('geri.sinir') : t('geri.hata'));
+        f.sonuc === 'eksik' ? t('geri.eksik') : f.sonuc === 'link' ? t('soru.gorsel-hata') : f.sonuc === 'sinir' ? t('geri.sinir') : t('geri.hata'));
     };
     form.addEventListener('input', f.temizle);
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (f.gidiyor) return;
-      var kim = ad().value.trim(), mesaj = alan.value.trim();
+      var kim = ad().value.trim(), mesaj = alan.value.trim(), link = gorsel.value.trim();
       var eksik = !takim.value ? takim : kim.length < 2 ? ad() : !konu.value ? konu : kime.value === 'baska' && !kimeYaz.value.trim() ? kimeYaz : !mesaj ? alan : null;
       if (eksik) { f.sonuc = 'eksik'; f.ciz(); eksik.focus(); return; }
+      if (link && !gecerliLink(link)) { f.sonuc = 'link'; f.ciz(); gorsel.focus(); return; }
       if (!f.id && gonderilen().length >= GUNLUK) { f.sonuc = 'sinir'; f.ciz(); return; }
       f.gidiyor = true; f.sonuc = null; f.ciz();
-      var v = { ad: kim, secilen_takim: Number(takim.value), konu: konu.value, kime: kimeDeger() || null, soru: mesaj }, id = f.id;
+      var v = { ad: kim, secilen_takim: Number(takim.value), konu: konu.value, kime: kimeDeger() || null, soru: mesaj, gorsel_link: link || null }, id = f.id;
       A.istemci().then(function (c) {
         return id ? c.from('soru').update(v, { count: 'exact' }).eq('id', id) : c.from('soru').insert(v).select('id');
       }).then(function (r) {
@@ -226,7 +239,7 @@
       var cevapli = !!g.cevap_zaman;
       return '<li class="kart"><p class="gb-ust"><strong>' + S.esc(adi(g.secilen_takim)) + ' · ' + S.esc(adEtiket(g.secilen_takim, g.ad)) + '</strong> · ' + S.esc(zamanYaz(g.zaman)) +
         (g.duzenlendi ? ' · ' + S.esc(t('geri.duzenlendi')) : '') + ' <span class="cip ' + (cevapli ? 'cip--tamam' : 'cip--yakinda') + '">' +
-        S.esc(cevapli ? t('soru.cevaplandi') : t('soru.bekliyor')) + '</span></p>' + konuSatir(g) + '<p class="gb-metin">' + S.esc(g.soru) + '</p>' +
+        S.esc(cevapli ? t('soru.cevaplandi') : t('soru.bekliyor')) + '</span></p>' + konuSatir(g) + '<p class="gb-metin">' + S.esc(g.soru) + '</p>' + gorselBag(g) +
         (cevapli ? '<p class="gb-islem">' + sssBag('dugme dugme-kucuk', g.id) + '</p>' :
           '<p class="gb-islem"><button type="button" class="dugme dugme-kucuk" data-duzenle="' + i + '">' + S.esc(t('geri.duzenle')) + '</button>' +
           '<button type="button" class="dugme dugme-kucuk gb-sil" data-sil="' + i + '">' + S.esc(t('geri.sil')) + '</button></p>') + '</li>';
@@ -234,7 +247,7 @@
   }
   function benimAl() {
     if (!kutuForm) return;
-    A.istemci().then(function (c) { return c.from('soru').select('id,secilen_takim,ad,konu,kime,soru,zaman,duzenlendi,cevap_zaman').order('zaman', { ascending: false }).limit(200); })
+    A.istemci().then(function (c) { return c.from('soru').select('id,secilen_takim,ad,konu,kime,soru,gorsel_link,zaman,duzenlendi,cevap_zaman').order('zaman', { ascending: false }).limit(200); })
       .then(function (r) { if (r.error) throw new Error(r.error.message); benim = r.data; benimHata = false; })
       .catch(function (e) { benimHata = true; console.warn('[soru] ' + e.message); }).then(benimCiz);
   }
@@ -268,7 +281,7 @@
       return '<li class="kart" id="cv-' + s.id + '"><p class="gb-ust"><strong>' + S.esc(adi(s.secilen_takim)) + ' · ' + S.esc(adEtiket(s.secilen_takim, s.ad)) + '</strong> · ' + S.esc(zamanYaz(s.zaman)) +
         (s.secilen_takim !== s.takim_no ? ' · ' + S.esc(t('geri.hesap')) + ': ' + S.esc(adi(s.takim_no)) : '') +
         ' <span class="cip ' + (s.cevap ? 'cip--tamam' : 'cip--hazir') + '">' + S.esc(s.cevap ? t('soru.cevaplandi') : t('soru.bekliyor')) + '</span></p>' +
-        konuSatir(s) + '<p class="gb-metin">' + S.esc(s.soru) + '</p>' +
+        konuSatir(s) + '<p class="gb-metin">' + S.esc(s.soru) + '</p>' + gorselBag(s) +
         '<form class="form gb-form cv-form" data-id="' + s.id + '" novalidate>' +
         '<label for="cv-ad-' + s.id + '">' + S.esc(t('soru.cevaplayan')) + '</label><input id="cv-ad-' + s.id + '" type="text" maxlength="80" autocomplete="name" value="' + S.esc(kim) + '" aria-describedby="cv-adnot-' + s.id + '">' +
         '<p class="alan-not" id="cv-adnot-' + s.id + '">' + S.esc(t('soru.cevaplayan-not')) + '</p>' +
@@ -281,7 +294,7 @@
     if (odak && document.getElementById(odak)) document.getElementById(odak).focus();
   }
   function panelAl() {
-    return A.istemci().then(function (c) { return c.from('soru').select('id,takim_no,secilen_takim,ad,konu,kime,soru,zaman,cevap,cevaplayan,cevap_zaman').order('zaman', { ascending: false }).limit(500); })
+    return A.istemci().then(function (c) { return c.from('soru').select('id,takim_no,secilen_takim,ad,konu,kime,soru,gorsel_link,zaman,cevap,cevaplayan,cevap_zaman').order('zaman', { ascending: false }).limit(500); })
       .then(function (r) {
         if (r.error) throw new Error(r.error.message);
         sorular = r.data.filter(function (s) { return !s.cevap; }).concat(r.data.filter(function (s) { return s.cevap; }));

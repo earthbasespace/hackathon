@@ -750,5 +750,9 @@
   "siralama.alan-yedek": "Yedek demo",
   "siralama.alan-veri": "Veri sayfası",
   "siralama.alan-sunum": "Kısa sunum",
-  "siralama.teslim-yok": "Teslim yok"
+  "siralama.teslim-yok": "Teslim yok",
+  "soru.gorsel": "Ekran görüntüsü linki (isteğe bağlı)",
+  "soru.gorsel-not": "Görseli Drive'a yükle, paylaşım bağlantısını yapıştır.",
+  "soru.gorsel-hata": "Link https:// ile başlamalı ve en çok 500 karakter olmalı.",
+  "soru.gorsel-bag": "Ekran görüntüsü"
 }

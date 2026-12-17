@@ -29,6 +29,7 @@
       ' <span class="cip ' + (cevapli ? 'cip--tamam' : 'cip--yakinda') + '">' + S.esc(cevapli ? I.t('soru.cevaplandi') : I.t('soru.bekliyor')) + '</span></summary>' +
       '<p class="soluk-metin sss-kimden">' + S.esc(I.t('soru.kimden')) + ': ' + S.esc(c.secilen_takim ? I.t('takim.ad') + ' ' + c.secilen_takim : I.t('panel.juri')) +
       (c.ad ? ' · ' + S.esc(c.ad + (c.unvan ? ' (' + c.unvan + ')' : '')) : '') + ' · ' + S.esc(tarih(c.zaman)) + (c.kime ? ' · ' + S.esc(I.t('soru.kime')) + ': ' + S.esc(c.kime) : '') + '</p>' +
+      (window.SoruGorsel ? window.SoruGorsel(c) : '') +
       (cevapli ? '<p class="gb-metin">' + S.esc(c.cevap) + '</p><p class="soluk-metin sss-cevaplayan">' + S.esc(I.t('soru.cevaplayan-etiket')) + ': ' +
         S.esc(c.cevaplayan || I.t('panel.juri')) + ' · ' + S.esc(tarih(c.cevap_zaman)) + '</p>' : '<p class="soluk-metin">' + S.esc(I.t('soru.bekliyor-metin')) + '</p>') + '</details>';
   }
