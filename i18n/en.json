@@ -616,7 +616,7 @@
   "faz.m-zaman": "Enter the finish time (between 1 December and now).",
   "faz.m-hata": "Could not save. Check your connection and try again.",
   "faz.m-silindi": "Phase mark removed.",
-  "faz.geri-onay": "Remove this phase and all later phases from the team record?",
+  "faz.geri-onay": "Remove this phase from the team record? Other phases stay as they are.",
   "soru.konu-faz-0": "Phase 0 · Setup",
   "soru.konu-faz-1": "Phase 1 · Understanding and research",
   "soru.konu-faz-2": "Phase 2 · Planning",

@@ -707,7 +707,7 @@
   "faz.m-zaman": "Bitirme zamanını gir (1 Aralık ile şimdi arası).",
   "faz.m-hata": "Kaydedilemedi. Bağlantını denetleyip yeniden dene.",
   "faz.m-silindi": "Faz işareti kaldırıldı.",
-  "faz.geri-onay": "Bu fazın ve sonraki fazların işareti takım kaydından silinsin mi?",
+  "faz.geri-onay": "Bu fazın işareti takım kaydından kaldırılsın mı? Diğer fazlar değişmez.",
   "soru.konu-faz-0": "Faz 0 · Kurulum",
   "soru.konu-faz-1": "Faz 1 · Anlama ve araştırma",
   "soru.konu-faz-2": "Faz 2 · Planlama",

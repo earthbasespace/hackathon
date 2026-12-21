@@ -248,7 +248,7 @@
     var id = acikFaz.id, r = kayit[id];
     if (islem) return;
     if (r) {
-      if (!window.confirm(t('faz.geri-onay', 'Bu fazın ve sonraki fazların işareti takım kaydından silinsin mi?'))) return;
+      if (!window.confirm(t('faz.geri-onay', 'Bu fazın işareti takım kaydından kaldırılsın mı? Diğer fazlar değişmez.'))) return;
       fazMesaj = 'silindi';
       takimIslem(db.from('faz_bitis').delete().eq('takim_no', profil.takim_no).eq('faz', id));
       return;
@@ -512,12 +512,10 @@
     el.fazDugme.addEventListener('click', function () {
       if (!acikFaz) return;
       if (takimMod) { takimTikla(); return; }
-      // Faz sırası: işaretlenen fazdan öncekiler de biter; işareti kalkan fazdan sonrakiler de kalkar.
-      var sira = fazlar.map(function (f) { return f.id; }), k = sira.indexOf(acikFaz.id), kaldir = !!bitenler[acikFaz.id];
-      sira.forEach(function (id, i) {
-        if (kaldir && i >= k) delete bitenler[id];
-        else if (!kaldir && i <= k) bitenler[id] = true;
-      });
+      // Faz sırası: işaretlenen fazdan öncekiler de biter. İşareti kaldırmak yalnızca o fazı değiştirir.
+      var sira = fazlar.map(function (f) { return f.id; }), k = sira.indexOf(acikFaz.id);
+      if (bitenler[acikFaz.id]) delete bitenler[acikFaz.id];
+      else sira.forEach(function (id, i) { if (i <= k) bitenler[id] = true; });
       kaydet();
       guncelle();
     });
