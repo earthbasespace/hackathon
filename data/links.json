@@ -52,6 +52,25 @@
         "en": "The Ankara branch of the professional body of architects in Türkiye."
       },
       "url": "https://www.mimarlarodasiankara.org/"
+    },
+    {
+      "id": "mimod-ankara-genc",
+      "grup": "paydas",
+      "ad": {
+        "tr": "MİMOD Ankara Genç",
+        "en": "MİMOD Ankara Genç"
+      },
+      "tanitim": {
+        "tr": "Mimarlar Odası Ankara Şubesi'nin genç topluluğu.",
+        "en": "The youth community of the Chamber of Architects, Ankara Branch."
+      },
+      "baglantilar": [
+        {
+          "ad": "Instagram",
+          "ikon": "instagram",
+          "url": "https://www.instagram.com/mimodankaragenc/"
+        }
+      ]
     }
   ]
 }
