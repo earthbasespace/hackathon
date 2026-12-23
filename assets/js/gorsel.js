@@ -4,8 +4,8 @@ window.Gorsel = {
     var a = new Uint8Array(8); crypto.getRandomValues(a);
     return Array.prototype.map.call(a, function (x) { return (x < 16 ? '0' : '') + x.toString(16); }).join('');
   },
-  jpeg: function (cv) {
-    var HEDEF = 150 * 1024, SINIR = 200 * 1024;
+  jpeg: function (cv, hedefKb, sinirKb) {
+    var HEDEF = (hedefKb || 150) * 1024, SINIR = (sinirKb || 200) * 1024;
     return new Promise(function (tamam, hata) {
       (function dene(q) {
         cv.toBlob(function (b) {
@@ -15,6 +15,26 @@ window.Gorsel = {
           else tamam(b);
         }, 'image/jpeg', q);
       })(.85);
+    });
+  },
+  /* Ekran görüntüsü: kırpılmaz; uzun kenar en çok 1600 px, hedef 300 KB (kova sınırı 400 KB). Sığmazsa kenar küçültülür. */
+  kucult: function (dosya) {
+    return new Promise(function (tamam, hata) {
+      if (!/^image\//.test(dosya.type)) { hata(new Error('tur')); return; }
+      var url = URL.createObjectURL(dosya), img = new Image();
+      img.onerror = function () { URL.revokeObjectURL(url); hata(new Error('tur')); };
+      img.onload = function () {
+        (function dene(kenar) {
+          var k = Math.min(1, kenar / Math.max(img.naturalWidth, img.naturalHeight)), cv = document.createElement('canvas'), cx;
+          cv.width = Math.max(1, Math.round(img.naturalWidth * k)); cv.height = Math.max(1, Math.round(img.naturalHeight * k));
+          cx = cv.getContext('2d'); cx.fillStyle = '#03060a'; cx.fillRect(0, 0, cv.width, cv.height);
+          cx.imageSmoothingQuality = 'high'; cx.drawImage(img, 0, 0, cv.width, cv.height);
+          Gorsel.jpeg(cv, 290, 300).then(function (b) { URL.revokeObjectURL(url); tamam(b); }, function (e) {
+            if (e.message === 'buyuk' && kenar > 700) dene(kenar - 300); else { URL.revokeObjectURL(url); hata(e); }
+          });
+        })(1600);
+      };
+      img.src = url;
     });
   },
   /* Kırpma penceresi: sürükleyerek konum, kaydırıcı / - ve + / tekerlek / iki parmakla boyut. Çerçeveyi JPEG verir; vazgeçilirse null.

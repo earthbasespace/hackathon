@@ -3,7 +3,7 @@
    - takimlar.html: herkese açık küme, oturum olsa da.
    - ic-takimlar.html: oturum varsa girişli küme (gerekçeler ve notlar), yoksa herkese açık küme.
    Takım sayısı data/teams.json → adet; özet, takımlardan sonraki sayfadır.
-   Pencerenin "Profil" sekmesi: hiyerarşi haritası (sayılar herkese açık, takim_profil_genel RPC), takım adı/künye/açıklama;
+   Pencerenin "Profil" sekmesi: herkese açık Proje bölümü (takim_proje_genel RPC, görüntüler "takim-ekran" kovasında), hiyerarşi haritası (sayılar herkese açık, takim_profil_genel RPC), takım adı/künye/açıklama;
    girişliye takım fotoğrafı ve üye künyeleri (uyeler + uye_profil, fotoğraflar "profil-foto" kovasında imzalı bağlantıyla). */
 (function () {
   'use strict';
@@ -156,15 +156,65 @@
     });
     return genelSozu;
   }
+  var projeSozu = null, ekranImza = {};
+  function proje() {   // herkese açık: proje adı, künye, ekran görüntüleri
+    if (!projeSozu) projeSozu = A.istemci().then(function (c) { return c.rpc('takim_proje_genel').then(function (r) {
+      if (r.error) throw r.error;
+      var m = { c: c }; (r.data || []).forEach(function (x) { m[x.takim_no] = x; }); return m;
+    }); });
+    projeSozu.catch(function () { projeSozu = null; });
+    return projeSozu;
+  }
+  function projeHtml(p) {
+    if (!p || !(p.proje_adi || p.ozet || p.araclar || p.oyun || p.ekranlar.length)) return '';
+    var arac = (p.araclar || '').split(/[,;\n]/).map(function (x) { return x.trim(); }).filter(Boolean);
+    return '<section class="proje" aria-labelledby="proje-b"><h3 id="proje-b">' + S.esc(t('takimlar.proje')) + '</h3>' +
+      (p.proje_adi || p.ozet || arac.length || p.oyun ? '<div class="kart proje-kunye">' + (p.proje_adi ? '<h4>' + S.esc(p.proje_adi) + '</h4>' : '') + (p.ozet ? '<p>' + S.esc(p.ozet) + '</p>' : '') +
+        (arac.length ? '<p class="proje-et">' + S.esc(t('takimlar.araclar')) + '</p><ul class="kriter-cipler">' + arac.map(function (x) { return '<li class="cip">' + S.esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+        (p.oyun ? '<p><a class="dugme dugme-kucuk" href="' + S.esc(S.guvenliUrl(p.oyun)) + '" target="_blank" rel="noopener noreferrer">' + S.esc(t('takimlar.oyun')) + '<span class="gizli"> ' + S.esc(t('genel.yeni-sekme')) + '</span></a></p>' : '') + '</div>' : '') +
+      (p.ekranlar.length ? '<ul class="galeri" aria-label="' + S.esc(t('profil.ekran')) + '">' + p.ekranlar.map(function (e, i) {
+        return '<li><button type="button" data-ekran="' + i + '" aria-label="' + (i + 1) + ' / ' + p.ekranlar.length + (e.aciklama ? ', ' + S.esc(e.aciklama) : '') + '"></button>' + (e.aciklama ? '<p>' + S.esc(e.aciklama) + '</p>' : '') + '</li>';
+      }).join('') + '</ul>' : '') + '</section>';
+  }
+  function galeriYukle(kutu, c, l) {
+    var eksik = l.filter(function (e) { return !ekranImza[e.yol]; }).map(function (e) { return e.yol; });
+    (eksik.length ? c.storage.from('takim-ekran').createSignedUrls(eksik, 3600) : Promise.resolve({ data: [] })).then(function (r) {
+      (r.data || []).forEach(function (x) { if (x.signedUrl) ekranImza[x.path] = x.signedUrl; });
+      l.forEach(function (e, i) {
+        var b = kutu.querySelector('[data-ekran="' + i + '"]');
+        if (!b || !ekranImza[e.yol]) return;
+        var img = new Image(); img.alt = ''; img.loading = 'lazy'; img.src = ekranImza[e.yol]; b.innerHTML = ''; b.appendChild(img);
+        b.onclick = function () { buyut(l, i, b); };
+      });
+    });
+  }
+  /* Büyütülmüş görüntü: oklar, ok tuşları ve kaydırma ile gezilir. */
+  function buyut(l, i, donus) {
+    var d = document.createElement('dialog'), x0 = null;
+    d.className = 'modal galeri-buyuk';
+    d.setAttribute('aria-label', t('profil.ekran'));
+    d.innerHTML = '<button type="button" class="kapat" data-k aria-label="' + S.esc(t('genel.kapat')) + '">×</button><img alt=""><div><button type="button" class="kapat" data-y="-1" aria-label="' + S.esc(t('takimlar.onceki')) + '">‹</button><p aria-live="polite"></p><button type="button" class="kapat" data-y="1" aria-label="' + S.esc(t('takimlar.sonraki')) + '">›</button></div>';
+    function goster(n) {
+      i = (n + l.length) % l.length;
+      var im = d.querySelector('img'); im.src = ekranImza[l[i].yol] || ''; im.alt = l[i].aciklama || t('profil.ekran') + ' ' + (i + 1);
+      d.querySelector('p').textContent = (i + 1) + ' / ' + l.length + (l[i].aciklama ? ' · ' + l[i].aciklama : '');
+    }
+    d.addEventListener('click', function (e) { var y = e.target.closest('[data-y]'); if (y) goster(i + Number(y.getAttribute('data-y'))); else if (e.target === d || e.target.closest('[data-k]')) d.close(); });
+    d.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') goster(i - 1); else if (e.key === 'ArrowRight') goster(i + 1); });
+    d.addEventListener('touchstart', function (e) { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    d.addEventListener('touchend', function (e) { if (x0 === null) return; var f = e.changedTouches[0].clientX - x0; if (Math.abs(f) > 45) goster(i + (f < 0 ? 1 : -1)); });
+    d.addEventListener('close', function () { d.remove(); if (document.contains(donus)) donus.focus(); });
+    document.body.appendChild(d); goster(i); d.showModal();
+  }
   function giris() {   // girişliye: takım profili, üye listesi ve üye profilleri
     if (!A.oturumVar()) return Promise.resolve(null);
     if (!girisSozu) girisSozu = A.profil().then(function (p) {
       if (!p) return null;
       return A.istemci().then(function (c) {
-        return Promise.all([c.from('takim_profil').select('*'), c.from('uyeler').select('takim_no,ad,unvan'), c.from('uye_profil').select('*'), c]);
+        return Promise.all([c.from('takim_profil').select('*'), c.from('uyeler').select('takim_no,ad,unvan'), c.from('uye_profil').select('*'), c, p]);
       }).then(function (r) {
         if (r[0].error || r[1].error || r[2].error) throw (r[0].error || r[1].error || r[2].error);
-        return { takim: r[0].data, uyeler: r[1].data, uye: r[2].data, c: r[3] };
+        return { takim: r[0].data, uyeler: r[1].data, uye: r[2].data, c: r[3], benim: r[4].rol === 'takim' && !r[4].misafir ? r[4].takim_no : null };
       });
     }).catch(function (e) { console.warn('[takimlar] ' + e.message); return null; });
     return girisSozu;
@@ -251,7 +301,7 @@
   function profilCiz() {
     var no = pop.no, sira = pop.istek, kutu = pop.profil;
     kutu.innerHTML = '<p>' + S.esc(t('genel.yukleniyor')) + '</p>';
-    Promise.all([genel().catch(function () { return {}; }), giris()]).then(function (r) {
+    Promise.all([genel().catch(function () { return {}; }), giris(), proje().catch(function (e) { console.warn('[takimlar] ' + e.message); return null; })]).then(function (r) {
       if (sira !== pop.istek || pop.no !== no) return;
       var g = r[0][no], gi = r[1], tp = gi && gi.takim.filter(function (x) { return x.takim_no === no; })[0];
       var uyeler = gi && gi.uyeler.filter(function (u) { return u.takim_no === no; }).sort(function (a, b) {
@@ -259,15 +309,16 @@
       });
       var up = {}; if (gi) gi.uye.forEach(function (x) { if (x.takim_no === no) up[x.ad] = x; });
       var bos = '<p class="soluk-metin">' + S.esc(t('takimlar.henuz')) + '</p>';
+      var pr = r[2] && r[2][no] || (g && g.kunye ? { ozet: g.kunye, ekranlar: [] } : null);
       var ust = (g && g.ad ? '<h3 class="takim-adi">' + S.esc(g.ad) + '</h3>' : '') +
-        (g && g.kunye ? '<p class="takim-kunye">' + S.esc(g.kunye) + '</p>' : '') +
         (g && g.mini_aciklama ? '<p class="takim-aciklama">' + S.esc(g.mini_aciklama) + '</p>' : '');
       var h = '<div class="takim-profil"><div class="takim-profil-bas">' + (gi ? '<div class="takim-foto" data-foto="' + S.esc(tp && tp.foto || '') + '"></div>' : '') +
-        '<div>' + (ust || bos) + '</div></div>' + harita(g, uyeler) + '<h3>' + S.esc(t('takimlar.ekip')) + '</h3>';
+        '<div>' + (ust || bos) + (gi && gi.benim === no ? '<p><a class="dugme dugme-ana dugme-kucuk" href="profil.html#profil-duzen">' + S.esc(t('profil.baslik')) + '</a></p>' : '') + '</div></div>' + projeHtml(pr) + harita(g, uyeler) + '<h3>' + S.esc(t('takimlar.ekip')) + '</h3>';
       if (!gi) h += '<p class="not-kutu">' + S.esc(t('takimlar.ekip-giris')) + ' <a href="giris.html?donus=' + encodeURIComponent(location.pathname.split('/').pop() + '#takim-' + no) + '">' + S.esc(t('giris.dugme')) + '</a></p>';
       else if (!uyeler.length) h += bos;
       else h += ekip(uyeler, up);
       kutu.innerHTML = h + '</div>';
+      if (pr && pr.ekranlar.length) galeriYukle(kutu, r[2].c, pr.ekranlar);
       if (gi) kutu.querySelectorAll('[data-foto]').forEach(function (el) {
         fotoUrl(gi.c, el.getAttribute('data-foto')).then(function (u) {
           if (!u) return;
