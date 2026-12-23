@@ -55,7 +55,9 @@
         "tr": "Mimarların meslek örgütü olan Mimarlar Odası'nın Ankara şubesi.",
         "en": "The Ankara branch of the professional body of architects in Türkiye."
       },
-      "url": "https://www.mimarlarodasiankara.org/"
+      "url": "https://www.mimarlarodasiankara.org/",
+      "logo": "assets/img/kurum-mo.webp",
+      "logo_beyaz": true
     },
     {
       "id": "mimod-ankara-genc",
@@ -74,7 +76,9 @@
           "ikon": "instagram",
           "url": "https://www.instagram.com/mimodankaragenc/"
         }
-      ]
+      ],
+      "logo": "assets/img/kurum-mimod.webp",
+      "logo_beyaz": true
     }
   ]
 }

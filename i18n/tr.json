@@ -830,5 +830,10 @@
   "teslim.rapor": "GÜN SONU AI RAPORU",
   "teslim.rapor-bicim": "tek bağlantı",
   "teslim.rapor-bilgi": "Takımın tek Google Doc'u. Her gün aynı belge güncellenir, bağlantı değişmez.|Hazır komut: Prompt'lar sayfası",
-  "kurum.direktor": "Direktör"
+  "kurum.direktor": "Direktör",
+  "takvim.oturum": "Oturum {n}",
+  "takvim.sunum": "Sunum",
+  "takvim.juri": "Jüri ve soru-cevap",
+  "teslim.konsept-kisa": "KONSEPT",
+  "teslim.rapor-kisa": "AI RAPORU"
 }

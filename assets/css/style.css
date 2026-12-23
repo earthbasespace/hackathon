@@ -240,10 +240,10 @@ a.kart:hover, .kart-link:hover { border-color: var(--cizgi-guclu); color: inheri
 .afis { --hack: clamp(2.5rem, 7.6vw, 5.6rem); }
 /* Simge ile yazı birlikte HACKATHON genişliğini doldurur. */
 .afis-marka { display: flex; align-items: center; gap: 3%; width: calc(var(--hack) * 6.88); max-width: 100%; margin: 0 0 1.5rem calc(var(--hack) * .07); border-radius: 4px; }
-.afis-simge { flex: none; display: block; width: 16.5%; height: auto; }
-.afis-logo { display: block; flex: 1 1 0; min-width: 0; width: 100%; height: auto; filter: drop-shadow(0 0 10px rgba(3, 6, 10, .9)); transition: filter .2s; }
-.afis-marka:hover .afis-logo { filter: drop-shadow(0 0 10px rgba(95, 227, 255, .7)); }
-.afis-marka:focus-visible { outline: 2px solid var(--cyan); outline-offset: 6px; }
+.afis-simge, .afis-yazi { display: block; border-radius: 4px; } .afis-simge { flex: none; width: 16.5%; } .afis-simge img { display: block; width: 100%; height: auto; transition: filter .2s; } .afis-yazi { flex: 1 1 0; min-width: 0; }
+.afis-logo { display: block; width: 100%; height: auto; filter: drop-shadow(0 0 10px rgba(3, 6, 10, .9)); transition: filter .2s; }
+.afis-yazi:hover .afis-logo, .afis-simge:hover img { filter: drop-shadow(0 0 10px rgba(95, 227, 255, .7)); }
+.afis-marka a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 6px; }
 .afis-hack { font-size: var(--hack); font-weight: 800; color: #fff; text-shadow: 0 0 18px rgba(95, 227, 255, .4), 0 0 2px rgba(255, 255, 255, .8); }
 .afis-ad { --ad-oran: .2795; font-size: calc(var(--hack) * var(--ad-oran)); margin-left: calc(var(--hack) * .07); font-weight: 650; line-height: 1.12; margin-top: .5em; text-wrap: balance; color: var(--cyan-acik); animation: parla 5s ease-in-out infinite alternate;
   text-shadow: 0 0 10px rgba(95, 227, 255, .75), 0 0 28px rgba(95, 227, 255, .45); }
@@ -1436,3 +1436,20 @@ html.juri-var .yalniz-juri { display: revert !important; }
 .hesap-logo { margin-right: .4rem; }
 @media (min-width: 1400px) { .bas:not(.bas--ic) .logo { --ad-en: 372px; --ad-yuk: 36px; } .bas:not(.bas--ic) .logo img { height: 36px; width: auto; } html.oturum-var .bas:not(.bas--ic) .logo { --ad-en: 300px; --ad-yuk: 30px; } html.oturum-var .bas:not(.bas--ic) .logo img { height: 30px; } }
 @media (max-width: 768px) { .arka--sahne:has(~ main .ay-giris)::after { background: linear-gradient(180deg, rgba(3, 6, 10, .85) 0%, rgba(3, 6, 10, .7) 50%, rgba(3, 6, 10, .45) 100%); } }
+
+/* ---------- Kurum logoları, teslim tablosu başlığı, kolokyum oturumları ---------- */
+.logo-beyaz { background: #fff; padding: .3rem; border-radius: 6px; object-fit: contain; }
+.cip-logo { width: 2.25rem; height: 2.25rem; object-fit: contain; flex: none; } .cip-logo.logo-beyaz { padding: .15rem; border-radius: 4px; }
+.juri-tablo thead th { vertical-align: middle; }
+.sutun-bas { display: flex; align-items: center; gap: .45rem; white-space: nowrap; } .sutun-eski .sutun-bas { white-space: normal; min-width: 4.5rem; }
+.sutun-bas .bilgi { width: 1.15rem; height: 1.15rem; font-size: .72rem; border-color: rgba(95, 227, 255, .45); background: transparent; }
+.olay-yer { display: flex; align-items: center; gap: .7rem; } .olay-yer img { flex: none; }
+.olay-oturumlu .oturumlar { grid-column: 1 / -1; flex-basis: 100%; }
+.oturumlar { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1.25rem; align-items: start; margin-top: .75rem; }
+.oturum { width: 100%; min-width: 0; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.oturum caption { text-align: left; font-family: var(--baslik); font-weight: 700; font-size: 1.05rem; padding: 0 0 .5rem; color: var(--metin); } .oturum caption span { color: var(--cyan); margin-left: .4rem; white-space: nowrap; }
+.oturum tr { display: table-row; } .oturum th, .oturum td { display: table-cell; width: auto; padding: .45rem .5rem; border: 0; border-bottom: 1px solid var(--cizgi); white-space: nowrap; text-align: left; font-size: .9rem; }
+.oturum thead { position: static; width: auto; height: auto; clip: auto; display: table-header-group; } .oturum tbody { display: table-row-group; } .oturum thead th { white-space: normal; font-size: .74rem; background: transparent; }
+.oturum .ot-sunum { box-shadow: inset 3px 0 0 var(--cyan); } .oturum .ot-juri { box-shadow: inset 3px 0 0 var(--amber); color: var(--ikincil); }
+.oturum th::before, .oturum td::before { content: none !important; }
+@media (min-width: 560px) { .juri-tablo:not(.tum-tablo) { min-width: 68rem; } .juri-tablo:not(.tum-tablo) th, .juri-tablo:not(.tum-tablo) td { padding-left: .55rem; padding-right: .4rem; } .juri-tablo:not(.tum-tablo) .sutun-bas { gap: .3rem; font-size: .72rem; } .juri-tablo:not(.tum-tablo) td small { white-space: normal; } }

@@ -166,7 +166,7 @@
       var grup = hedef.getAttribute('data-kurumlar');
       var liste = (kurumVerisi.kurumlar || []).filter(function (k) { return k.grup === grup; });
       hedef.innerHTML = liste.map(function (k) {
-        return '<li class="kart kart-dikey"><span class="kart-ust">' + (k.logo ? '<img class="kurum-logo" src="' + esc(k.logo) + '" alt="" width="88" height="88">' : '<span class="ikon-kutu">' + ikon('kurum') + '</span>') +
+        return '<li class="kart kart-dikey"><span class="kart-ust">' + (k.logo ? '<img class="kurum-logo' + (k.logo_beyaz ? ' logo-beyaz' : '') + '" src="' + esc(k.logo) + '" alt="" width="88" height="88">' : '<span class="ikon-kutu">' + ikon('kurum') + '</span>') +
           (k.durum === 'belirlenme' ? '<span class="cip cip--yakinda">' + esc(I.t('kurum.belirlenme')) + '</span>' : '') + '</span>' +
           '<h3>' + esc(I.sec(k.ad)) + '</h3>' + (k.direktor ? '<p class="kurum-direktor"><span>' + esc(I.t('kurum.direktor')) + '</span> ' + esc(k.direktor) + '</p>' : '') + '<p class="soluk-metin">' + esc(I.sec(k.tanitim)) + '</p>' +
           '<p class="alt-bag kurum-baglar">' + disBag(k.url, I.t('genel.resmi-site', 'Resmî site')) +

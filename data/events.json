@@ -63,15 +63,41 @@
       "id": "kolokyum",
       "tarih": "2026-12-26",
       "bas": "10:00",
-      "bit": "18:00",
+      "bit": "18:30",
       "baslik": {
         "tr": "Kolokyum",
         "en": "Colloquium"
       },
       "yer": {
-        "tr": "TMMOB Mimarlar Odası Ankara Şubesi, Kızılay",
-        "en": "Chamber of Architects (TMMOB), Ankara Branch, Kızılay"
-      }
+        "tr": "TMMOB Mimarlar Odası Ankara Şubesi, 5. Kat Toplantı Salonu, Kızılay",
+        "en": "Chamber of Architects (TMMOB), Ankara Branch, 5th Floor Meeting Room, Kızılay"
+      },
+      "logo": "assets/img/kurum-mo-siyah.webp",
+      "sunum_dk": 10,
+      "juri_dk": 15,
+      "oturumlar": [
+        {
+          "bas": "10:25",
+          "takimlar": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "bas": "13:30",
+          "takimlar": [
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        }
+      ]
     }
   ]
 }

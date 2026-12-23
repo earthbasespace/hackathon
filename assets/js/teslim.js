@@ -21,6 +21,11 @@
     return { simulasyon: t('teslim.simulasyon'), yedek: t('teslim.yedek'), showreel: t('teslim.showreel'), pitch: t('teslim.pitch'), sunum: t('teslim.sunum'),
       veri: t('teslim.veri'), kurallar: t('teslim.kurallar'), konsept: t('teslim.konsept'), rapor: t('teslim.rapor') }[a];
   }
+  // Tablo başlığı: kısa ad ve bilgi düğmesi tek satırda.
+  function sutunBas(a, bilgi) {
+    var eski = ESKI.indexOf(a) >= 0, ad = a === 'konsept' ? t('teslim.konsept-kisa') : a === 'rapor' ? t('teslim.rapor-kisa') : alanAd(a);
+    return '<th scope="col"' + (eski ? ' class="sutun-eski"' : '') + '><span class="sutun-bas"><span>' + esc(ad) + '</span>' + (bilgi && !eski ? S.bilgi(alanBilgi(a), alanAd(a)) : '') + '</span></th>';
+  }
   // Biçim: alan adının altındaki çipler ("|" ile ayrılır).
   function alanBicim(a) {
     return ({ simulasyon: t('teslim.simulasyon-bicim'), yedek: t('teslim.yedek-bicim'), showreel: t('teslim.showreel-bicim'), pitch: t('teslim.pitch-bicim'), sunum: t('teslim.sunum-bicim'),
@@ -98,7 +103,7 @@
     if (!ozet) return h + '<p role="status">' + esc(ozetHata ? t('teslim.tum-hata') : t('genel.yukleniyor')) + '</p></div>';
     var yok = '<span class="durum-yok">' + esc(t('teslim.yok')) + '</span>';
     return h + '<div class="tablo-kap" tabindex="0" role="region" aria-labelledby="tum-b"><table class="juri-tablo tum-tablo"><thead><tr><th scope="col">' + esc(t('takim.ad')) + '</th>' +
-      ALANLAR.map(function (a) { return '<th scope="col">' + esc(alanAd(a)) + '</th>'; }).join('') +
+      ALANLAR.map(function (a) { return sutunBas(a, false); }).join('') +
       '<th scope="col">' + esc(t('teslim.faz')) + '</th><th scope="col">' + esc(t('teslim.son-guncelleme')) + '</th></tr></thead><tbody>' +
       ozet.map(function (o) {
         var ben = o.takim_no === profil.takim_no;
@@ -131,7 +136,7 @@
         }).join('') + '</tr>';
     });
     return '<h2 id="teslim-b">' + esc(t('teslim.juri-baslik')) + '</h2><div class="tablo-kap" tabindex="0" role="region" aria-labelledby="teslim-b"><table class="juri-tablo"><thead><tr><th scope="col">' +
-      esc(t('takim.ad')) + '</th><th scope="col">' + esc(t('teslim.faz')) + '</th>' + SUTUN.map(function (a) { return '<th scope="col">' + esc(alanAd(a)) + ' ' + (ESKI.indexOf(a) < 0 ? S.bilgi(alanBilgi(a), alanAd(a)) : '') + '</th>'; }).join('') +
+      esc(t('takim.ad')) + '</th><th scope="col">' + esc(t('teslim.faz')) + '</th>' + SUTUN.map(function (a) { return sutunBas(a, true); }).join('') +
       '</tr></thead><tbody>' + h + '</tbody></table></div>';
   }
 
