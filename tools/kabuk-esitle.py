@@ -59,7 +59,8 @@ SAYFALAR = {
     "vaka-analizleri":        ("ic",  "kaynaklar",     "Vaka analizleri", []),
     "ic-takimlar":            ("ic",  "ic-takimlar",   "Takımlar", ["takimlar.js"]),
     "adimlar":                ("ic",  "adimlar",       "Adımlar", []),
-    "takvim":                 ("ic",  "takvim",        "Takvim", ["calendar.js"]),
+    "takvim":                 ("ic",  "takvim",        "Takvim", ["bilgi.js", "alan.js", "calendar.js", "kolokyum.js"]),
+    "kolokyum":               ("ic",  "kolokyum",      "Kolokyum", ["bilgi.js", "alan.js", "kolokyum.js"]),
     "teslim":                 ("ic",  "teslim",        "Teslim", ["bilgi.js", "teslim.js"]),
     "promptlar":              ("ic",  "promptlar",     "Prompt'lar", ["promptlar.js"]),
     "degerlendirme":          ("ic",  "degerlendirme", "Değerlendirme", ["bilgi.js", "alan.js", "degerlendirme.js", "juri.js"]),
@@ -74,9 +75,9 @@ SAYFALAR = {
     "puant":                  ("ic",  None,            "Puanlama", ["puant.js"]),
 }
 # Arama motorlarına kapalı sayfalar.
-NOINDEX = {"giris", "panel", "teslim", "takimlar", "ic-takimlar", "404", "puant", "puanlama", "profil", "promptlar", "siralama", "ic-siralama"}
+NOINDEX = {"giris", "panel", "teslim", "takimlar", "ic-takimlar", "404", "puant", "puanlama", "profil", "promptlar", "siralama", "ic-siralama", "kolokyum"}
 # Oturum isteyen sayfalar: head içindeki betik, içerik çizilmeden giriş ekranına yönlendirir.
-GIRISLI = {"panel", "teslim", "profil", "promptlar"}
+GIRISLI = {"panel", "teslim", "profil", "promptlar", "kolokyum"}
 # Yalnızca jüri: oturum yoksa ipucu vermeden ana sayfaya gider (rol denetimi puant.js, puanlama.js ve veritabanı kurallarında).
 JURI_SAYFA = {"puant", "puanlama"}
 # nihai-sonuc.html artık Program'a (gorev.html#nihai-sonuc) yönlendiren ayrı, kabuksuz bir sayfadır.
@@ -98,6 +99,7 @@ MENU_IC = [
     ("ic-takimlar", "nav.ic-takimlar", "Takımlar"),
     ("adimlar", "nav.adimlar", "Adımlar"),
     ("takvim", "nav.takvim", "Takvim"),
+    ("kolokyum", "nav.kolokyum", "Kolokyum"),   # yalnızca giriş yapınca
     ("degerlendirme", "nav.degerlendirme", "Değerlendirme"),
     ("takim-rolleri", "nav.takim-rolleri", "Takım rolleri"),
     ("yol-haritasi", "nav.yol-haritasi", "Fazlar"),
@@ -153,7 +155,7 @@ def li(hedef, anahtar, etiket, aktif, sinif=""):
     c = ' class="%s"' % sinif if sinif else ""
     if anahtar == "nav.teslim":
         return '        <li><a class="sekme-teslim" href="%s.html"%s data-i18n="%s">%s</a></li>' % (hedef, cur, anahtar, etiket)
-    if anahtar == "nav.promptlar":
+    if anahtar in ("nav.promptlar", "nav.kolokyum"):
         return '        <li class="oturum-ici"><a href="%s.html"%s data-i18n="%s">%s</a></li>' % (hedef, cur, anahtar, etiket)
     if anahtar == "nav.puanlama":
         return '        <li class="yalniz-juri"><a class="sekme-teslim sekme-puanlama" href="%s.html"%s data-i18n="%s">%s</a></li>' % (hedef, cur, anahtar, etiket)

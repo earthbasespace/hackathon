@@ -32,6 +32,7 @@
       el.innerHTML = '<ul class="lejant" aria-label="' + S.esc(t('alan.lejant')) + '">' + Alan.HARF.map(function (h) { return '<li>' + Alan.cip(h) + '<span>' + S.esc(Alan.ad(h)) + '</span></li>'; }).join('') + '</ul>';
     });
   }
+  Alan.lejant = ciz;   // sonradan çizilen sayfalar (kolokyum.js) yeniden çağırır
   I.hazir.then(ciz);
   document.addEventListener('dil-degisti', ciz);
 })();

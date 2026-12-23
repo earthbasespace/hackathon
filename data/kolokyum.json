@@ -1,0 +1,34 @@
+{
+ "not": "Kolokyum içeriği (kolokyum.html ve takvim.html). Takım sırası ve oturum başlangıçları data/events.json'daki kolokyum olayındadır.",
+ "baslik": { "tr": "EARTH BASE HACKATHON: MİLLİ AY ÜSSÜ AI APP TASARIMI", "en": "EARTH BASE HACKATHON: NATIONAL LUNAR BASE AI APP DESIGN" },
+ "tarih": { "tr": "26 Aralık 2026", "en": "26 December 2026" },
+ "kriter": [
+  { "ikon": "takim", "metin": {
+   "tr": "EarthBase (Kanada), Gazi Üniversitesi Mimarlık Bölümü, TMMOB Mimarlar Odası Ankara Şubesi ve MİMOD Genç iş birliğiyle 15–26 Aralık 2026 tarihlerinde düzenlenen EarthBase Hackathon: Milli Ay Üssü AI APP Tasarımı Yarışması, sınırlı katılımlı bir pilot uygulamadır.",
+   "en": "EarthBase Hackathon: National Lunar Base AI APP Design Challenge is a pilot event with limited participation. It is held on 15–26 December 2026 by EarthBase (Canada), Gazi University Department of Architecture, the Chamber of Architects (TMMOB) Ankara Branch and MİMOD Genç." } },
+  { "ikon": "ay", "metin": {
+   "tr": "Etkinliğin amacı, Milli Ay Misyonu'na yönelik Milli Ay Üssü Tasarımı Projesi'ni takımlara ödev olarak vermektir. Takımların Ay üssünü uzay mimarisi diliyle tasarlaması ve Milli Ay Misyonu kapsamında etkileşimli oyun formatında, dijital ortamda simüle etmesi amaçlanır. Takımlar, NASA verilerine dayanarak geliştirdikleri Ay üssü tasarımlarını yapay zekâ kodlama ajanlarıyla (Claude Code ve Tripo) üç boyutlu, etkileşimli bir Milli Ay Üssü oyun-simülasyonuna dönüştürür.",
+   "en": "The aim of the event is to give teams the National Lunar Base Design Project, for the National Lunar Mission, as an assignment. Teams are expected to design the lunar base in the language of space architecture and simulate it digitally as an interactive game within the National Lunar Mission. Using AI coding agents (Claude Code and Tripo), teams turn their lunar base designs, based on NASA data, into a three-dimensional, interactive National Lunar Base game-simulation." } },
+  { "ikon": "takvim", "metin": {
+   "tr": "Jüri değerlendirme kriterleri, hackathonun amacı ve kapsamı doğrultusunda belirlenmiştir. Değerlendirme sürecinde etkinliğin pilot uygulama niteliği, sınırlı proje geliştirme süresi (15–26 Aralık 2026) ve takımların farklı eğitim kademelerinden gelen öğrencilerden oluşması (doktora, yüksek lisans, lisans, K12) göz önünde bulundurulur.",
+   "en": "The jury criteria were set in line with the aim and scope of the hackathon. The assessment takes into account that the event is a pilot, that project time is limited (15–26 December 2026) and that teams are made up of students from different levels of education (doctorate, master's, bachelor's, K12)." } },
+  { "ikon": "gosterge", "metin": {
+   "tr": "Değerlendirmede öğrencilerin Ay'ın fiziksel ve çevresel koşullarını doğru yorumlama ve bu koşulları mimari tasarım kararlarına dönüştürme becerileri esas alınır. Ayrıntılı mühendislik hesapları beklenmeksizin tasarım kararlarının bilimsel ve teknik dayanakları, gerekçeleri, birbiriyle tutarlılığı ve dijital simülasyona yansıtılma düzeyi dikkate alınır.",
+   "en": "The assessment is based on how well students interpret the Moon's physical and environmental conditions and turn them into architectural design decisions. Detailed engineering calculations are not expected. What counts is the scientific and technical basis of the design decisions, the reasons behind them, how consistent they are with each other, and how well they are reflected in the digital simulation." } }
+ ],
+ "gun": { "tr": "26 Aralık 2026 Cumartesi", "en": "Saturday, 26 December 2026" },
+ "yer": { "tr": "TMMOB Mimarlar Odası, 5. Kat Toplantı Salonu, Kızılay/Ankara", "en": "Chamber of Architects (TMMOB), 5th Floor Meeting Room, Kızılay/Ankara" },
+ "ev": { "tr": "TMMOB Mimarlar Odası Ankara Şubesi", "en": "Chamber of Architects (TMMOB) Ankara Branch" },
+ "akis": [
+  { "tur": "adim", "ikon": "kisi", "bas": "10:00", "bit": "10:25", "ad": { "tr": "Açılış Konuşmaları", "en": "Opening Speeches" }, "kisiler": [
+   { "ad": "Prof. Dr. Arzuhan Burcu Aydın", "gorev": { "tr": "Etkinlik Ev Sahibi Direktörü, Jüri Başkanı", "en": "Event Host Director, Jury Chair" }, "konu": { "tr": "Gazi Üniversitesi ve Ankara Mimarlar Odası adına açılış konuşması", "en": "Opening speech on behalf of Gazi University and the Ankara Chamber of Architects" } },
+   { "ad": "Mimar Sait Aynacı", "gorev": { "tr": "Etkinlik Organizasyon Direktörü, Jüri Başkan Yardımcısı", "en": "Event Organisation Director, Deputy Jury Chair" }, "konu": { "tr": "EARTH BASE Canada adına açılış sunumu", "en": "Opening presentation on behalf of EARTH BASE Canada" } } ] },
+  { "tur": "oturum", "no": 0, "ad": { "tr": "I. Oturum", "en": "Session I" } },
+  { "tur": "ara", "bas": "12:55", "bit": "13:30", "ad": { "tr": "Öğle arası", "en": "Lunch break" } },
+  { "tur": "oturum", "no": 1, "ad": { "tr": "II. Oturum", "en": "Session II" } },
+  { "tur": "ara", "bas": "15:35", "bit": "16:00", "ad": { "tr": "Kahve arası", "en": "Coffee break" } },
+  { "tur": "adim", "ikon": "gosterge", "bas": "16:00", "bit": "17:00", "ad": { "tr": "Jüri Nihai Değerlendirme Toplantısı", "en": "Final Jury Meeting" } },
+  { "tur": "adim", "ikon": "odul", "bas": "17:00", "bit": "18:30", "ad": { "tr": "Sonuçların Açıklanması, Ödül Töreni ve Kapanış", "en": "Results, Award Ceremony and Closing" } }
+ ],
+ "program_not": { "tr": "Her takıma proje sunumu için 10 dakika, jüri değerlendirmesi ve soru-cevap için 15 dakika olmak üzere toplam 25 dakika ayrılmıştır. Programın zamanında tamamlanabilmesi için takımların kendilerine ayrılan süreye uymaları beklenmektedir.", "en": "Each team has 25 minutes in total: 10 minutes for the project presentation and 15 minutes for jury assessment and questions. Teams are expected to keep to their time so that the program can finish on schedule." }
+}

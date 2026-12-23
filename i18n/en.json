@@ -818,7 +818,6 @@
   "hakkinda.p2": "The event gives teams the National Lunar Base Design Project, set for the National Lunar Mission, as their assignment. Teams design the lunar base in the language of space architecture and simulate it digitally as an interactive game within that mission. They turn lunar base designs grounded in NASA data into a three-dimensional, interactive National Lunar Base game-simulation using AI coding agents (Claude Code and Tripo).",
   "hakkinda.p3": "The jury criteria follow the purpose and scope of the hackathon. The evaluation takes into account that this is a pilot event, that project time is limited (December 15–26, 2026), and that teams bring together students from different levels of education (doctoral, master's, undergraduate, K12).",
   "hakkinda.p4": "The evaluation centres on how well students interpret the Moon's physical and environmental conditions and turn them into architectural design decisions. Detailed engineering calculations are not expected; what counts is the scientific and technical basis of the design decisions, their reasoning, their consistency with each other, and how well they carry over into the digital simulation.",
-  "takvim.oturum": "Session {n}",
   "takvim.sunum": "Presentation",
   "takvim.juri": "Jury and Q&A",
   "teslim.konsept-kisa": "CONCEPT",
@@ -874,5 +873,12 @@
   "puanlama.kriter": "Criterion",
   "puanlama.tablo": "Scoring table",
   "puanlama.sec": "Choose a score",
-  "puanlama.geri-al": "Remove the score"
+  "puanlama.geri-al": "Remove the score",
+  "baslik.kolokyum": "Colloquium · EarthBase Hackathon: National Lunar Base AI APP Design Challenge",
+  "kolokyum.kriter": "JURY ASSESSMENT CRITERIA",
+  "kolokyum.program": "COLLOQUIUM PROGRAMME",
+  "kolokyum.program-kisa": "Programme",
+  "kolokyum.dk": "min",
+  "kolokyum.yer": "Place",
+  "kolokyum.ev": "Host"
 }
