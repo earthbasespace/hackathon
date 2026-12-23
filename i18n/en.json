@@ -852,5 +852,10 @@
   "kirp.buyut": "Zoom in",
   "profil.sil-takim-foto": "Delete the team photo? This cannot be undone.",
   "profil.sil-logo": "Delete the team logo? This cannot be undone.",
-  "profil.sil-uye-foto": "Delete the photo of {ad}? This cannot be undone."
+  "profil.sil-uye-foto": "Delete the photo of {ad}? This cannot be undone.",
+  "juri-profil.hata-alan": "Not saved.",
+  "juri-profil.hata-uzun": "{n} characters at most, now {x}.",
+  "juri-profil.hata-kabul": "this value was not accepted.",
+  "panel.kisayollar": "Shortcuts",
+  "nav.kolokyum": "Colloquium"
 }

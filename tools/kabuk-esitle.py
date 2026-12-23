@@ -49,7 +49,7 @@ SAYFALAR = {
     "oduller":                ("dis", None,            "Ödüller", []),
     "giris":                  ("dis", None,            "Giriş", ["giris.js"]),
     "404":                    ("dis", None,            "Sayfa bulunamadı", []),
-    "panel":                  ("ic",  None,            "Hesabım", ["panel.js", "siralama.js"]),
+    "panel":                  ("ic",  None,            "Hesabım", ["panel.js"]),
     "profil":                 ("ic",  None,            "Profil", ["gorsel.js", "sifre.js", "profil-duzen.js", "juri-profil.js"]),
     "ic-siralama":            ("ic",  "ic-siralama",   "Sıralama", ["siralama.js"]),
     "puanlama":               ("ic",  "puanlama",      "Puanlama", ["bilgi.js", "puanlama.js"]),
