@@ -1,5 +1,5 @@
 {
- "not": "Kaynak: Jüri Değerlendirme Föyü. Kriter sayıları veritabanındaki juri_kriter_araligi kuralıyla aynı olmalı. D ve E toplama katılmaz.",
+ "not": "Kaynak: Jüri Değerlendirme Föyü. Kriter sayıları veritabanındaki juri_kriter_araligi kuralıyla aynı olmalı. Jüri puanı A+B+C; AI puanı D+E+F+G (F ve G assets/js/alan.js'de hesaplanır).",
  "olcek": [
   {
    "puan": 1,
@@ -48,7 +48,6 @@
     "tr": "EARTH BASE Canada",
     "en": "EARTH BASE Canada"
    },
-   "toplama": true,
    "kriterler": [
     {
      "ad": {
@@ -206,7 +205,6 @@
     "tr": "Gazi Üniversitesi Mimarlık Fakültesi",
     "en": "Gazi University Faculty of Architecture"
    },
-   "toplama": true,
    "not": {
     "tr": "Hususlar ayrı ayrı puanlanmaz, bütüncül değerlendirmeye rehberlik eder. Başlangıçta bildirilmeyen teknik gerekliliklerin karşılanmaması tek başına puan kaybettirmez.",
     "en": "The points to consider are guidance for an overall judgement and are not scored one by one. Missing a technical requirement that was not announced at the start does not by itself cost points."
@@ -368,7 +366,6 @@
     "tr": "EARTH BASE Canada",
     "en": "EARTH BASE Canada"
    },
-   "toplama": true,
    "kriterler": [
     {
      "ad": {
@@ -482,7 +479,6 @@
     "tr": "EARTH BASE Canada",
     "en": "EARTH BASE Canada"
    },
-   "toplama": false,
    "ai": true,
    "kriterler": [
     {
@@ -569,7 +565,6 @@
     "tr": "EARTH BASE Canada",
     "en": "EARTH BASE Canada"
    },
-   "toplama": false,
    "ai": true,
    "kriterler": [
     {

@@ -8,7 +8,7 @@
   var TAKIM = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], ROL = ['DR', 'YL', 'L', 'K12'];
   var c = null, puanlar = [], uyeler = [], kirli = {};
   var secim = document.getElementById('puant-uye'), tablo = document.getElementById('puant-tablo'),
-    ozet = document.getElementById('puant-ozet'), mesaj = document.getElementById('puant-mesaj');
+    mesaj = document.getElementById('puant-mesaj');
 
   function anahtar(n, r) { return n + '|' + r; }
   function uye() { return secim.value; }
@@ -35,28 +35,7 @@
     });
     tablo.innerHTML = h + '</tbody>';
   }
-  function ort(l) { return l.length ? l.reduce(function (a, b) { return a + b; }, 0) / l.length : null; }
-  function yaz(x) { return x == null ? '–' : x.toFixed(1).replace('.', I.dil === 'en' ? '.' : ','); }
-  function ozetCiz() {
-    var satir = TAKIM.map(function (n) {
-      var rolOrt = ROL.map(function (r) { return ort(puanlar.filter(function (p) { return p.takim_no === n && p.rol === r; }).map(function (p) { return p.puan; })); });
-      var dolu = rolOrt.filter(function (x) { return x != null; });
-      var juri = {};
-      puanlar.forEach(function (p) { if (p.takim_no === n) juri[p.juri_uyesi] = 1; });
-      return { n: n, rolOrt: rolOrt, ort: ort(dolu), juri: Object.keys(juri).length };
-    });
-    var sirali = satir.filter(function (s) { return s.ort != null; }).sort(function (a, b) { return b.ort - a.ort; });
-    satir.forEach(function (s) { var i = sirali.indexOf(s); s.sira = i < 0 ? null : i + 1; });
-    satir.sort(function (a, b) { return (a.sira || 99) - (b.sira || 99) || a.n - b.n; });
-    ozet.innerHTML = '<thead><tr><th scope="col">' + S.esc(t('puant.sira')) + '</th><th scope="col">' + S.esc(t('puant.takim')) + '</th>' +
-      ROL.map(function (r) { return '<th scope="col">' + r + '</th>'; }).join('') +
-      '<th scope="col">' + S.esc(t('puant.ortalama')) + '</th><th scope="col">' + S.esc(t('puant.juri-sayisi')) + '</th></tr></thead><tbody>' +
-      satir.map(function (s) {
-        return '<tr><td>' + (s.sira || '–') + '</td><th scope="row">' + S.esc(t('takim.ad')) + ' ' + s.n + '</th>' +
-          s.rolOrt.map(function (x) { return '<td>' + yaz(x) + '</td>'; }).join('') + '<td><strong>' + yaz(s.ort) + '</strong></td><td>' + s.juri + '</td></tr>';
-      }).join('') + '</tbody>';
-  }
-  function ciz() { uyeCiz(); tabloCiz(); ozetCiz(); }
+  function ciz() { uyeCiz(); tabloCiz(); }
 
   function yukle() {
     return c.from('juri_puan').select('takim_no,rol,juri_uyesi,puan').then(function (r) {
@@ -86,7 +65,7 @@
     kirli = {};
     var s;
     try { s = kaydet(l); } catch (e) { dur(t('puant.aralik')); return; }
-    s.then(function () { ozetCiz(); dur(l.length ? t('puant.kaydedildi') : '', true); }, function () { dur(t('puant.hata')); });
+    s.then(function () { dur(l.length ? t('puant.kaydedildi') : '', true); }, function () { dur(t('puant.hata')); });
   }
 
   tablo.addEventListener('change', function (e) {

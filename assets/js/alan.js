@@ -1,0 +1,37 @@
+/* Puan alanları A–G: ad, balon, renk, en çok puan ve F/G hesabı. Değerlendirme, Jüri, Puanlama, Sıralama ve Kolokyum ortak kullanır.
+   Lejant: <div data-lejant></div>. Rozet: Alan.cip('A') (üzerine gelince ya da dokununca bilgi.js balonu açılır). */
+(function () {
+  'use strict';
+  var I = window.I18N, t = I.t, S = window.Site;
+  var YUZDE_BOLEN = 20;   // F ve G puanı = yüzde / 20 → 0–5. Ölçek değişecekse yalnızca bu sayı değişir.
+  var FAZ_SAYI = 8, TESLIM = ['simulasyon', 'yedek', 'showreel', 'pitch', 'sunum', 'veri', 'kurallar', 'konsept', 'rapor'];
+  var Alan = window.Alan = {
+    HARF: ['A', 'B', 'C', 'D', 'E', 'F', 'G'], JURI: ['A', 'B', 'C'], AI: ['D', 'E', 'F', 'G'], TESLIM: TESLIM,
+    AZAMI: { A: 40, B: 30, C: 15, D: 20, E: 50, F: 100 / YUZDE_BOLEN, G: 100 / YUZDE_BOLEN },
+    azami: function (l) { return l.reduce(function (a, h) { return a + Alan.AZAMI[h]; }, 0); },
+    // siralama() satırından: biten en yüksek faz (Faz 0–7) ve dolu teslim alanı sayısı
+    fg: function (r) {
+      var fy = r.faz == null ? 0 : (r.faz + 1) / FAZ_SAYI * 100, gy = r.teslim_sayisi / TESLIM.length * 100;
+      return { fy: fy, gy: gy, f: fy / YUZDE_BOLEN, g: gy / YUZDE_BOLEN };
+    },
+    sayi: function (x) { return (Math.round(x * 10) / 10).toFixed(1).replace('.', I.dil === 'en' ? '.' : ','); },
+    ad: function (h) { return { A: t('alan.a'), B: t('alan.b'), C: t('alan.c'), D: t('alan.d'), E: t('alan.e'), F: t('alan.f'), G: t('alan.g') }[h]; },
+    ipucu: function (h) { return Alan.ad(h) + '|' + { A: t('alan.a-ne'), B: t('alan.b-ne'), C: t('alan.c-ne'), D: t('alan.d-ne'), E: t('alan.e-ne'), F: t('alan.f-ne'), G: t('alan.g-ne') }[h]; },
+    teslimAd: function (a) {
+      return { simulasyon: t('teslim.simulasyon'), yedek: t('teslim.yedek'), showreel: t('teslim.showreel'), pitch: t('teslim.pitch'), sunum: t('teslim.sunum'),
+        veri: t('teslim.veri'), kurallar: t('teslim.kurallar'), konsept: t('teslim.konsept'), rapor: t('teslim.rapor') }[a] || a;
+    },
+    cip: function (h) {
+      return '<button type="button" class="alan-cip kat-' + h + '" aria-expanded="false" data-bilgi="' + S.esc(Alan.ipucu(h)) + '" aria-label="' + S.esc(h + ': ' + Alan.ad(h)) + '">' + h + '</button>';
+    },
+    cipler: function (l) { return '<span class="alan-cipler">' + l.map(Alan.cip).join('') + '</span>'; },
+    rozet: function (h) { return '<span class="alan-cip kat-' + h + '">' + h + '</span>'; }   // düğme içinde kullanılan, balonsuz hâli
+  };
+  function ciz() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-lejant]'), function (el) {
+      el.innerHTML = '<ul class="lejant" aria-label="' + S.esc(t('alan.lejant')) + '">' + Alan.HARF.map(function (h) { return '<li>' + Alan.cip(h) + '<span>' + S.esc(Alan.ad(h)) + '</span></li>'; }).join('') + '</ul>';
+    });
+  }
+  I.hazir.then(ciz);
+  document.addEventListener('dil-degisti', ciz);
+})();

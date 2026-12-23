@@ -54,12 +54,17 @@
 
   var fare = window.matchMedia && window.matchMedia('(hover: hover)').matches;
   document.addEventListener('mouseover', function (e) {
-    var b = fare && e.target.closest && e.target.closest('.bilgi');
+    var b = fare && e.target.closest && e.target.closest('[data-bilgi]');
     if (b && b !== acik) ac(b, false); else if (b) clearTimeout(sayac);
   });
-  document.addEventListener('mouseout', function (e) { if (fare && e.target.closest && e.target.closest('.bilgi')) gecikmeliKapat(); });
+  document.addEventListener('mouseout', function (e) { if (fare && e.target.closest && e.target.closest('[data-bilgi]')) gecikmeliKapat(); });
   document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('.bilgi');
+    var b = e.target.closest && e.target.closest('[data-bilgi]');
+    if (b && b.getAttribute('role') === 'tab') {   // sekme: seçim de çalışır; sekme yeniden çizildiyse yenisine bağlanır
+      if (!document.contains(b)) b = document.getElementById(b.id);
+      if (b) ac(b, false);
+      return;
+    }
     if (b) { e.preventDefault(); if (acik === b && sabit) kapat(); else ac(b, true); return; }
     if (acik && !balon.contains(e.target)) kapat();
   });

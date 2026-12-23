@@ -10,6 +10,14 @@
    }
   },
   {
+   "id": "ai",
+   "ikon": "kivilcim",
+   "ad": {
+    "tr": "EarthBase AI (Sanal AI ajanı)",
+    "en": "EarthBase AI (Virtual AI agent)"
+   }
+  },
+  {
    "id": "mimarlik",
    "ikon": "mimari",
    "ad": {

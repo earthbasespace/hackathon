@@ -23,7 +23,7 @@
   <link rel="icon" href="assets/img/simge-512.png" type="image/png" sizes="512x512">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" sizes="180x180">
   <link rel="preload" href="assets/fonts/saira-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261223-1858">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261223-1905">
   <script>document.documentElement.className = 'js'; try { if (localStorage.getItem('ayussu-oturum')) document.documentElement.className += ' oturum-var' + (sessionStorage.getItem('ayussu-juri') ? ' juri-var' : ''); } catch (e) { /* yok say */ }</script>
 </head>
 <body data-sayfa="degerlendirme" data-katman="ic">
@@ -105,8 +105,9 @@
       <header class="sayfa-bas">
         <p class="ust-etiket" data-i18n="degerlendirme.etiket">Yarışma</p>
         <h1 data-i18n="degerlendirme.baslik">Değerlendirme</h1>
-        <p class="giris" data-i18n="degerlendirme.giris">Her kriter 1–5 puan. Toplam: A + B + C.</p>
+        <p class="giris" data-i18n="degerlendirme.giris">Jüri puanı A + B + C, AI puanı D + E + F + G.</p>
       </header>
+      <div data-lejant></div>
       <div data-kriterler><p data-i18n="genel.yukleniyor">Yükleniyor...</p></div>
       <section class="bolum-blok" aria-labelledby="dg-juri">
         <h2 id="dg-juri" data-i18n="degerlendirme.juri">Jüri ve puanlayacağı alan</h2>
@@ -123,13 +124,14 @@
       <p data-i18n="alt.metin" data-i18n-html>Bu site <a class="son-kisi" href="https://www.linkedin.com/in/said-bilal-dar%C4%B1yemez/" target="_blank" rel="noopener noreferrer">Said Bilal Darıyemez</a> tarafından hazırlanmıştır. Etkinliğin hakları EarthBase (Kanada) ve Mimar Sait Aynacı'ya aittir; <a class="son-kisi" href="https://www.linkedin.com/in/said-bilal-dar%C4%B1yemez/" target="_blank" rel="noopener noreferrer">Said Bilal Darıyemez</a> konsorsiyum üyesidir. Öğrenci projelerinin hakları sahiplerine aittir; organizatörler projeleri sosyal medya platformlarında sunma hakkını saklı tutar.</p>
     </div>
   </footer>
-  <script src="assets/js/i18n.js?v=20261223-1858"></script>
-  <script src="assets/js/giris-ayar.js?v=20261223-1858"></script>
-  <script src="assets/js/auth.js?v=20261223-1858"></script>
-  <script src="assets/js/main.js?v=20261223-1858"></script>
-  <script src="assets/js/geri-bildirim.js?v=20261223-1858"></script>
-  <script src="assets/js/bilgi.js?v=20261223-1858"></script>
-  <script src="assets/js/degerlendirme.js?v=20261223-1858"></script>
-  <script src="assets/js/juri.js?v=20261223-1858"></script>
+  <script src="assets/js/i18n.js?v=20261223-1905"></script>
+  <script src="assets/js/giris-ayar.js?v=20261223-1905"></script>
+  <script src="assets/js/auth.js?v=20261223-1905"></script>
+  <script src="assets/js/main.js?v=20261223-1905"></script>
+  <script src="assets/js/geri-bildirim.js?v=20261223-1905"></script>
+  <script src="assets/js/bilgi.js?v=20261223-1905"></script>
+  <script src="assets/js/alan.js?v=20261223-1905"></script>
+  <script src="assets/js/degerlendirme.js?v=20261223-1905"></script>
+  <script src="assets/js/juri.js?v=20261223-1905"></script>
 </body>
 </html>

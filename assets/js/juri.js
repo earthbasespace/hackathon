@@ -13,9 +13,7 @@
   function tamAd(k) { var u = unvanBol(k)[0]; return (u ? u + ' ' : '') + k.ad; }
   function altUnvan(k) { return cev(unvanBol(k)[1]); }
   function basHarf(ad) { return ad.split(/\s+/).slice(0, 2).map(function (x) { return x.charAt(0); }).join(''); }
-  function alanlar(l) {
-    return '<span class="alan-cipler" role="img" aria-label="' + esc(t('juri.alan') + ': ' + l.join(', ')) + '">' + l.map(function (a) { return '<span class="alan-cip kat-' + a + '" aria-hidden="true">' + a + '</span>'; }).join('') + '</span>';
-  }
+  var alanlar = window.Alan.cipler;
   function gorsel(yol, sinif, ad) {
     return yol && url[yol] ? '<img class="' + sinif + '" src="' + esc(url[yol]) + '" alt="' + esc(ad) + '" loading="lazy">' : '';
   }
@@ -36,13 +34,19 @@
     return '<li class="kart juri-kart juri-ai"><div class="juri-ust"><div class="juri-foto">' + S.ikon('kivilcim') + '</div><div><p class="juri-konum">' + esc(t('juri.ai-konum')) + '</p><h3>EarthBase AI</h3></div>' + alanlar(['D', 'E']) + '</div>' +
       '<div class="juri-is"><p>EARTH BASE Canada</p></div></li>';
   }
+  // Hangi alanı kaç jüri puanlar
+  function sayilar() {
+    return '<ul class="juri-sayilar">' + window.Alan.JURI.map(function (h) {
+      return '<li class="kat-' + h + '">' + window.Alan.cip(h) + '<b>' + kisiler.filter(function (k) { return k.alanlar.indexOf(h) >= 0; }).length + '</b><span>' + esc(t('juri.kisi')) + '</span></li>';
+    }).join('') + '<li class="kat-D">' + alanlar(['D', 'E']) + '<b>AI</b><span>EarthBase AI</span></li></ul>';
+  }
   function ciz() {
     if (hata) { if (kap) kap.innerHTML = '<p class="not-kutu" role="alert">' + esc(t('juri.hata')) + '</p>'; if (tablo) tablo.innerHTML = '<p class="not-kutu">' + esc(t('juri.hata')) + '</p>'; return; }
     if (!kisiler) return;
-    if (kap) kap.innerHTML = tanim.gruplar.map(function (g) {
+    if (kap) kap.innerHTML = sayilar() + tanim.gruplar.map(function (g) {
       var l = kisiler.filter(function (k) { return k.grup === g.id; });
-      return '<section class="juri-grup" aria-labelledby="jg-' + g.id + '"><h2 id="jg-' + g.id + '">' + S.ikon(g.ikon) + ' ' + esc(I.sec(g.ad)) + '</h2><ul class="juri-izgara">' +
-        l.map(kart).join('') + (g.id === 'dijital' ? aiKart() : '') + '</ul></section>';
+      return '<section class="juri-grup juri-grup-' + g.id + '" aria-labelledby="jg-' + g.id + '"><h2 id="jg-' + g.id + '">' + S.ikon(g.ikon) + ' ' + esc(I.sec(g.ad)) + '</h2><ul class="juri-izgara">' +
+        l.map(kart).join('') + (g.id === 'ai' ? aiKart() : '') + '</ul></section>';
     }).join('');
     if (tablo) {
       var sat = function (ad, kurum, l) {
@@ -50,7 +54,10 @@
           '<td data-etiket="' + esc(t('juri.alan')) + '">' + alanlar(l) + '</td></tr>';
       };
       tablo.innerHTML = '<div class="tablo-kap" tabindex="0" role="region" aria-labelledby="dg-juri"><table class="alan-tablo"><thead><tr><th scope="col">' + esc(t('juri.uye')) + '</th><th scope="col">' + esc(t('juri.kurum')) + '</th><th scope="col">' + esc(t('juri.alan')) + '</th></tr></thead><tbody>' +
-        kisiler.map(function (k) { return sat(tamAd(k), cev(k.kurum), k.alanlar); }).join('') + sat('EarthBase AI', 'EARTH BASE Canada', ['D', 'E']) + '</tbody></table></div>';
+        tanim.gruplar.map(function (g) {
+          return '<tr class="alan-grup juri-grup-' + g.id + '"><th colspan="3" scope="colgroup">' + S.ikon(g.ikon) + ' ' + esc(I.sec(g.ad)) + '</th></tr>' + (g.id === 'ai' ? sat('EarthBase AI', 'EARTH BASE Canada', ['D', 'E'])
+            : kisiler.filter(function (k) { return k.grup === g.id; }).map(function (k) { return sat(tamAd(k), cev(k.kurum), k.alanlar); }).join(''));
+        }).join('') + '</tbody></table></div>';
     }
   }
   Promise.all([A.istemci(), S.veri('data/juri.json'), I.hazir]).then(function (r) {

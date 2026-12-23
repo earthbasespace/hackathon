@@ -1,60 +1,54 @@
-/* Puanlama (puanlama.html): kişisel jüri hesabı, atandığı A–E kategorilerinde her kritere 1–5 puan verir (data/kriterler.json).
+/* Puanlama (puanlama.html): sütunlar takımlar, satırlar kriterler (data/kriterler.json). Jüri yalnızca atandığı kategorilere 1–5 puan verir.
    Yetki ve gizlilik veritabanındadır (juri_kriter_puan: herkes yalnızca kendi puanını okur ve yazar). Ortak jüri hesabı puant.html'e gider.
-   Kayıt kendiliğindendir: dokununca hemen, sayı yazınca Enter ile. Bağlantı koparsa puan sırada bekler ve yeniden denenir. */
+   Hücreye dokununca 1–5 düğmeleri açılır; bilgisayarda sayı yazılıp Enter'a da basılabilir. Kayıt kendiliğindendir; bağlantı koparsa
+   puan sırada bekler ve yeniden denenir. F ve G yazılmaz: siralama() verisinden hesaplanır (alan.js). */
 (function () {
   'use strict';
-  var I = window.I18N, t = I.t, A = window.Auth, S = window.Site, esc = S.esc;
+  var I = window.I18N, t = I.t, A = window.Auth, S = window.Site, L = window.Alan, esc = S.esc;
   if (!A.oturumVar()) { location.replace('index.html'); return; }
   var TAKIM = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
-  var c = null, profil = null, tanim = null, puan = {}, bekleyen = {}, gidiyor = false, durum = '', saat = null, deneme = 0;
-  var takim = 1, kategori = null;
-  var takimlar = document.getElementById('pl-takimlar'), sekmeler = document.getElementById('pl-kategoriler'),
-    liste = document.getElementById('pl-kriterler'), gosterge = document.getElementById('pl-durum');
+  var c = null, profil = null, tanim = null, puan = {}, bekleyen = {}, gidiyor = false, durum = '', saat = null, deneme = 0, sira = {}, secili = null;
+  var tablo = document.getElementById('pl-tablo'), gosterge = document.getElementById('pl-durum'), secici = document.getElementById('pl-secici');
+  var dokunma = window.matchMedia('(pointer: coarse)');
 
   function anahtar(n, k, i) { return n + '|' + k + '|' + i; }
-  function kat(id) { return tanim.kategoriler.filter(function (k) { return k.id === id; })[0]; }
   function benim() { return tanim.kategoriler.filter(function (k) { return profil.alanlar.indexOf(k.id) >= 0; }); }
-  function verilen(n, k) { return k.kriterler.filter(function (_, i) { return puan[anahtar(n, k.id, i + 1)]; }).length; }
-  function toplam(n, k) { return k.kriterler.reduce(function (a, _, i) { return a + (puan[anahtar(n, k.id, i + 1)] || 0); }, 0); }
-  function olcek(v) { return I.sec(tanim.olcek[v - 1].ad); }
+  function hucre(a) { return tablo.querySelector('[data-a="' + a + '"]'); }
 
-  function takimCiz() {
-    takimlar.innerHTML = TAKIM.map(function (n) {
-      var hepsi = 0, var_ = 0;
-      benim().forEach(function (k) { hepsi += k.kriterler.length; var_ += verilen(n, k); });
-      return '<button type="button" class="pl-takim' + (var_ === hepsi ? ' tamam' : '') + '" data-takim-no="' + n + '" aria-pressed="' + (n === takim) + '">' +
-        '<span>' + esc(t('takim.ad')) + '</span><b>' + n + '</b><small>' + var_ + ' / ' + hepsi + '</small>' +
-        '<i aria-hidden="true" style="width:' + (var_ / hepsi * 100) + '%"></i></button>';
-    }).join('');
+  function hucreHtml(n, k, x, i) {
+    var a = anahtar(n, k.id, i + 1), v = puan[a] || '';
+    return '<td><input type="text" class="pl-hucre' + (v ? ' dolu' : '') + '" data-a="' + a + '" value="' + v + '" inputmode="numeric" maxlength="1" autocomplete="off" tabindex="' + (a === secili ? 0 : -1) + '"' +
+      (dokunma.matches ? ' readonly' : '') + ' aria-label="' + esc(t('takim.ad') + ' ' + n + ', ' + k.id + (i + 1) + ' ' + I.sec(x.ad)) + '"></td>';
   }
-  function sekmeCiz() {
-    sekmeler.innerHTML = benim().map(function (k) {
-      return '<button type="button" role="tab" id="pl-s-' + k.id + '" aria-controls="pl-kriterler" aria-selected="' + (k.id === kategori) + '"' + (k.id === kategori ? '' : ' tabindex="-1"') +
-        ' class="kat-' + k.id + '" data-kategori="' + k.id + '"><b>' + k.id + '</b> <span>' + esc(I.sec(k.ad)) + '</span> <small>' + verilen(takim, k) + ' / ' + k.kriterler.length + '</small></button>';
-    }).join('');
-    liste.setAttribute('aria-labelledby', 'pl-s-' + kategori);
+  function hesapSatir(h) {   // F, G: salt okunur
+    return '<tr class="pl-grup pl-hesap kat-' + h + '"><th scope="row"><span class="pl-ad">' + L.cip(h) + '<span>' + esc(L.ad(h)) + '</span></span></th>' + TAKIM.map(function (n) {
+      var r = sira[n];
+      return '<td>' + (r ? '<b>' + L.sayi(L.fg(r)[h.toLowerCase()]) + '</b>' : '–') + '</td>';
+    }).join('') + '</tr>';
   }
-  function ustCiz() {
-    var k = kat(kategori);
-    document.getElementById('pl-baslik').textContent = t('takim.ad') + ' ' + takim + ' · ' + k.id;
-    document.getElementById('pl-toplam').innerHTML = '<b>' + toplam(takim, k) + '</b> / ' + k.kriterler.length * 5;
-    var ai = document.getElementById('pl-ai');
-    ai.hidden = profil.aiAdina.indexOf(kategori) < 0;
+  function tabloCiz() {
+    tablo.innerHTML = '<thead><tr><th scope="col">' + esc(t('puanlama.kriter')) + '</th>' + TAKIM.map(function (n) {
+      return '<th scope="col"><small>' + esc(t('takim.ad')) + '</small><b>' + n + '</b></th>';
+    }).join('') + '</tr></thead>' + benim().map(function (k) {
+      return '<tbody class="kat-' + k.id + '"><tr class="pl-grup"><th scope="rowgroup"><span class="pl-ad">' + L.cip(k.id) + '<span>' + esc(L.ad(k.id)) +
+        (profil.aiAdina.indexOf(k.id) >= 0 ? '<small>' + esc(t('puanlama.ai-adina')) + '</small>' : '') + '</span></span></th>' + TAKIM.map(function (n) { return '<td data-toplam="' + n + '|' + k.id + '"></td>'; }).join('') + '</tr>' +
+        k.kriterler.map(function (x, i) {
+          return '<tr><th scope="row"><span class="pl-ad"><b>' + k.id + (i + 1) + '</b><span>' + esc(I.sec(x.ad)) + '</span>' + S.bilgi([I.sec(x.soru)].concat(I.sec(x.husus)).join('|'), I.sec(x.ad)) + '</span></th>' +
+            TAKIM.map(function (n) { return hucreHtml(n, k, x, i); }).join('') + '</tr>';
+        }).join('') + '</tbody>';
+    }).join('') + '<tbody>' + hesapSatir('F') + hesapSatir('G') + '</tbody>';
   }
-  function satir(k, x, i) {
-    var v = puan[anahtar(takim, k.id, i + 1)] || 0, ad = I.sec(x.ad), id = k.id + (i + 1);
-    var h = '<li class="kart pl-kriter kat-' + k.id + (v ? ' dolu' : '') + '" data-kriter="' + (i + 1) + '"><div class="pl-ust"><span class="pl-no">' + id + '</span><h3 id="pl-' + id + '">' + esc(ad) + '</h3>' +
-      S.bilgi([I.sec(x.soru)].concat(I.sec(x.husus)).join('|'), ad) +
-      '<button type="button" class="pl-deger" data-yaz title="' + esc(t('puanlama.yaz')) + '" aria-label="' + esc(ad + ': ' + (v || t('puanlama.bos')) + '. ' + t('puanlama.yaz')) + '">' + (v || '–') + '</button></div>' +
-      '<div class="pl-dugmeler" role="radiogroup" aria-labelledby="pl-' + id + '">';
-    for (var p = 1; p <= 5; p++) {
-      h += '<button type="button" role="radio" data-puan="' + p + '" aria-checked="' + (v === p) + '" tabindex="' + (v === p || (!v && p === 1) ? 0 : -1) + '"' + (p <= v ? ' class="dolu"' : '') + '><b>' + p + '</b><span>' + esc(olcek(p)) + '</span></button>';
-    }
-    return h + '</div></li>';
-  }
-  function kriterCiz() {
-    var k = kat(kategori);
-    liste.innerHTML = k.kriterler.map(function (x, i) { return satir(k, x, i); }).join('');
+  function toplamCiz() {
+    var hepsi = 0, var_ = 0;
+    benim().forEach(function (k) {
+      TAKIM.forEach(function (n) {
+        var top = 0;
+        k.kriterler.forEach(function (_, i) { var v = puan[anahtar(n, k.id, i + 1)]; hepsi++; if (v) { var_++; top += v; } });
+        tablo.querySelector('[data-toplam="' + n + '|' + k.id + '"]').innerHTML = '<b>' + (top || '–') + '</b><small>/' + k.kriterler.length * 5 + '</small>';
+      });
+    });
+    document.getElementById('pl-toplam').innerHTML = '<b>' + var_ + '</b> / ' + hepsi;
+    document.getElementById('pl-cubuk').style.width = var_ / hepsi * 100 + '%';
   }
   function durumCiz() {
     gosterge.className = 'pl-durum pl-durum--' + (durum || 'hazir');
@@ -62,7 +56,7 @@
       : durum === 'tamam' ? t('puanlama.kaydedildi') + ' ' + saat.toLocaleTimeString(I.dil === 'en' ? 'en-GB' : 'tr-TR', { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'Europe/Istanbul' })
       : t('puanlama.otomatik');
   }
-  function ciz() { if (!tanim || !profil) return; takimCiz(); sekmeCiz(); ustCiz(); kriterCiz(); durumCiz(); }
+  function ciz() { if (!tanim || !profil) return; kapat(); tabloCiz(); toplamCiz(); durumCiz(); }
 
   /* ---------- Kayıt ---------- */
   function gonder() {
@@ -73,6 +67,7 @@
     c.from('juri_kriter_puan').upsert(k.map(function (a) { return paket[a]; }), { onConflict: 'juri_id,takim_no,kategori,kriter' })
       .then(function (r) { if (r.error) throw new Error(r.error.message); }).then(function () {
         gidiyor = false; deneme = 0; saat = new Date(); durum = 'tamam'; durumCiz();
+        k.forEach(function (a) { var h = hucre(a); if (h && !bekleyen[a]) { h.classList.remove('bekler'); h.classList.add('yazildi'); setTimeout(function () { h.classList.remove('yazildi'); }, 900); } });
         gonder();
       }).catch(function (e) {
         console.warn('[puanlama] ' + e.message);
@@ -84,77 +79,79 @@
   window.addEventListener('online', gonder);
   window.addEventListener('beforeunload', function (e) { if (gidiyor || Object.keys(bekleyen).length) { e.preventDefault(); e.returnValue = ''; } });
 
-  function ver(kriter, v, odak) {
-    var a = anahtar(takim, kategori, kriter), k = kat(kategori);
-    if ((puan[a] || null) !== v) {
-      puan[a] = v;
-      bekleyen[a] = { takim_no: takim, kategori: kategori, kriter: kriter, puan: v };
-      gonder();
-    }
-    var li = liste.querySelector('[data-kriter="' + kriter + '"]');
-    li.outerHTML = satir(k, k.kriterler[kriter - 1], kriter - 1);
-    takimCiz(); sekmeCiz(); ustCiz();
-    li = liste.querySelector('[data-kriter="' + kriter + '"]');
-    if (odak) (odak === 'deger' ? li.querySelector('.pl-deger') : li.querySelector('[role=radio][tabindex="0"]')).focus({ preventScroll: true });
+  function ver(a, v) {   // v: 1–5 ya da null (puan geri alınır, satır silinmez)
+    var h = hucre(a), p = a.split('|');
+    h.value = v || ''; h.removeAttribute('aria-invalid');
+    if ((puan[a] || null) === v) return;
+    puan[a] = v;
+    h.classList.toggle('dolu', !!v); h.classList.add('bekler');
+    bekleyen[a] = { takim_no: Number(p[0]), kategori: p[1], kriter: Number(p[2]), puan: v };
+    toplamCiz(); gonder();
   }
 
-  /* Sayıya çift tıklayınca (klavyede Enter, telefonda dokununca) yazılır; Enter kaydeder, Escape vazgeçer, boş bırakmak puanı geri alır. */
-  function yazdir(b) {
-    var li = b.closest('[data-kriter]'), kriter = Number(li.getAttribute('data-kriter')), bitti = false;
-    var g = document.createElement('input');
-    g.type = 'text'; g.inputMode = 'numeric'; g.maxLength = 1; g.className = 'pl-deger pl-giris';
-    g.value = puan[anahtar(takim, kategori, kriter)] || '';
-    g.setAttribute('aria-label', b.getAttribute('aria-label'));
-    b.replaceWith(g); g.focus(); g.select();
-    function bitir(kaydet, odak) {
-      if (bitti) return;
-      var v = g.value.trim();
-      if (kaydet && v !== '' && !/^[1-5]$/.test(v)) {
-        if (odak) { g.setAttribute('aria-invalid', 'true'); g.select(); return; }
-        kaydet = false;
-      }
-      bitti = true;
-      ver(kriter, kaydet ? (v === '' ? null : Number(v)) : puan[anahtar(takim, kategori, kriter)] || null, odak ? 'deger' : null);
-    }
-    g.addEventListener('input', function () { g.removeAttribute('aria-invalid'); });
-    g.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') { e.preventDefault(); bitir(true, true); }
-      if (e.key === 'Escape') { e.preventDefault(); bitir(false, true); }
-    });
-    g.addEventListener('blur', function () { bitir(true, false); });
+  /* ---------- 1–5 düğmeleri ---------- */
+  function ac(h) {
+    var a = h.getAttribute('data-a'), v = puan[a] || 0, p = a.split('|');
+    secici.setAttribute('data-a', a);
+    secici.className = 'pl-secici kat-' + p[1];
+    secici.innerHTML = '<p>' + esc(h.getAttribute('aria-label')) + '</p><div class="pl-secenek">' + tanim.olcek.map(function (o) {
+      return '<button type="button" data-puan="' + o.puan + '" aria-pressed="' + (o.puan === v) + '"><b>' + o.puan + '</b><span>' + esc(I.sec(o.ad)) + '</span></button>';
+    }).join('') + '</div>' + (v ? '<button type="button" class="pl-geri" data-puan="0">' + esc(t('puanlama.geri-al')) + '</button>' : '');
+    secici.hidden = false;
+    yerles(h);
   }
+  function yerles(h) {   // telefonda ekranın altında (CSS), bilgisayarda hücrenin altında
+    if (window.innerWidth < 700) { secici.style.left = secici.style.top = ''; return; }
+    var r = h.getBoundingClientRect(), b = secici.getBoundingClientRect();
+    secici.style.left = Math.max(8, Math.min(document.documentElement.clientWidth - b.width - 8, r.left + r.width / 2 - b.width / 2)) + 'px';
+    secici.style.top = (r.bottom + 6 + b.height > window.innerHeight ? Math.max(8, r.top - 6 - b.height) : r.bottom + 6) + 'px';
+  }
+  function kapat() { secici.hidden = true; secici.removeAttribute('data-a'); }
 
-  var dokunma = window.matchMedia('(pointer: coarse)');
-  liste.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-puan]');
-    if (b) { ver(Number(b.closest('[data-kriter]').getAttribute('data-kriter')), Number(b.getAttribute('data-puan')), 'radyo'); return; }
-    var y = e.target.closest('[data-yaz]');
-    if (y && (dokunma.matches || e.detail === 0)) yazdir(y);   // telefonda dokunma, klavyede Enter
+  function odakla(h) {
+    if (!h) return;
+    var o = secili && hucre(secili);
+    if (o) o.tabIndex = -1;
+    secili = h.getAttribute('data-a'); h.tabIndex = 0; h.focus();
+  }
+  function komsu(h, dx, dy) {
+    var td = h.closest('td'), tr = td.parentNode, i = Array.prototype.indexOf.call(tr.children, td) + dx;
+    if (dy) { var l = Array.prototype.filter.call(tablo.querySelectorAll('tr'), function (x) { return x.querySelector('.pl-hucre'); }); tr = l[l.indexOf(tr) + dy]; }
+    return tr && tr.children[i] && tr.children[i].querySelector('.pl-hucre');
+  }
+  tablo.addEventListener('focusin', function (e) {
+    if (!e.target.matches('.pl-hucre')) return;
+    if (secili !== e.target.getAttribute('data-a')) odakla(e.target);
+    if (!dokunma.matches) e.target.select();
+    if (secici.getAttribute('data-a') !== secili) kapat();
   });
-  liste.addEventListener('dblclick', function (e) { var y = e.target.closest('[data-yaz]'); if (y) yazdir(y); });
-  liste.addEventListener('keydown', function (e) {
-    var b = e.target.closest('[data-puan]');
-    if (!b) return;
-    var kriter = Number(b.closest('[data-kriter]').getAttribute('data-kriter')), v = puan[anahtar(takim, kategori, kriter)] || 0, y = null;
-    if (/^[1-5]$/.test(e.key)) y = Number(e.key);
-    else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') y = Math.min(5, v + 1);
-    else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') y = Math.max(1, v - 1);
-    if (y) { e.preventDefault(); ver(kriter, y, 'radyo'); }
+  tablo.addEventListener('click', function (e) { if (e.target.matches('.pl-hucre')) ac(e.target); });
+  tablo.addEventListener('input', function (e) {
+    var h = e.target, v = h.value.trim();
+    if (!h.matches('.pl-hucre')) return;
+    if (v === '' || /^[1-5]$/.test(v)) { ver(h.getAttribute('data-a'), v ? Number(v) : null); kapat(); h.select(); }
+    else { h.setAttribute('aria-invalid', 'true'); h.select(); }
   });
-  takimlar.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-takim-no]');
-    if (!b) return;
-    takim = Number(b.getAttribute('data-takim-no')); ciz();
-    takimlar.querySelector('[data-takim-no="' + takim + '"]').focus({ preventScroll: true });
+  tablo.addEventListener('focusout', function (e) { if (e.target.matches('.pl-hucre[aria-invalid]')) { e.target.value = puan[e.target.getAttribute('data-a')] || ''; e.target.removeAttribute('aria-invalid'); } });
+  tablo.addEventListener('keydown', function (e) {
+    var h = e.target, yon = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1], Enter: [0, 1] }[e.key];
+    if (!h.matches('.pl-hucre')) return;
+    if (e.key === ' ') { e.preventDefault(); ac(h); return; }
+    if (!yon || h.hasAttribute('aria-invalid')) return;
+    e.preventDefault(); kapat(); odakla(komsu(h, yon[0], yon[1]));   // Enter: puan zaten kayıtta, alttaki kritere geçer
   });
-  function kategoriSec(id) { kategori = id; ciz(); document.getElementById('pl-s-' + id).focus({ preventScroll: true }); }
-  sekmeler.addEventListener('click', function (e) { var b = e.target.closest('[data-kategori]'); if (b) kategoriSec(b.getAttribute('data-kategori')); });
-  sekmeler.addEventListener('keydown', function (e) {
-    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-    var l = benim(), i = l.indexOf(kat(kategori));
-    e.preventDefault();
-    kategoriSec(l[(i + (e.key === 'ArrowRight' ? 1 : l.length - 1)) % l.length].id);
+  secici.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-puan]'), a = secici.getAttribute('data-a');
+    if (!b || !a) return;
+    ver(a, Number(b.getAttribute('data-puan')) || null);
+    kapat(); odakla(hucre(a));
   });
+  document.addEventListener('click', function (e) { if (!secici.hidden && !secici.contains(e.target) && !(e.target.matches && e.target.matches('.pl-hucre'))) kapat(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !secici.hidden) { var a = secici.getAttribute('data-a'); kapat(); odakla(hucre(a)); } });
+  function izle() { var h = !secici.hidden && hucre(secici.getAttribute('data-a')); if (h) yerles(h); }   // kayınca kutu hücreyi izler
+  document.querySelector('.pl-kap').addEventListener('scroll', izle, { passive: true });
+  window.addEventListener('scroll', izle, { passive: true });
+  window.addEventListener('resize', izle);
 
   Promise.all([A.profil(), I.hazir]).then(function (r) {
     profil = r[0];
@@ -162,20 +159,18 @@
     if (!profil.juriNo) { location.replace('puant.html'); return null; }
     return Promise.all([A.istemci(), S.veri('data/kriterler.json')]).then(function (x) {
       c = x[0]; tanim = x[1];
-      return c.from('juri_kriter_puan').select('takim_no,kategori,kriter,puan');
+      return Promise.all([c.from('juri_kriter_puan').select('takim_no,kategori,kriter,puan'), c.rpc('siralama')]);
     }).then(function (y) {
-      if (y.error) throw new Error(y.error.message);
-      y.data.forEach(function (p) { puan[anahtar(p.takim_no, p.kategori, p.kriter)] = p.puan; });
-      kategori = benim()[0].id;
+      if (y[0].error) throw new Error(y[0].error.message);
+      y[0].data.forEach(function (p) { puan[anahtar(p.takim_no, p.kategori, p.kriter)] = p.puan; });
+      if (y[1].error) console.warn('[puanlama] ' + y[1].error.message); else y[1].data.forEach(function (s) { sira[s.takim_no] = s; });
+      secili = anahtar(1, benim()[0].id, 1);
       ciz();
       document.body.classList.add('puant-tamam');
     });
   }).catch(function (e) {
     console.warn('[puanlama] ' + e.message);
-    I.hazir.then(function () { liste.innerHTML = '<li class="not-kutu" role="alert">' + esc(t('giris.hata-ag')) + '</li>'; document.body.classList.add('puant-tamam'); });
+    I.hazir.then(function () { document.querySelector('.pl-kap').innerHTML = '<p class="not-kutu" role="alert">' + esc(t('giris.hata-ag')) + '</p>'; document.body.classList.add('puant-tamam'); });
   });
   document.addEventListener('dil-degisti', ciz);
-  // Durum şeridi üst çubuğun altında yapışık kalır.
-  function basYuksek() { var b = document.querySelector('.bas'); document.documentElement.style.setProperty('--bas-y', (b ? b.offsetHeight : 0) + 6 + 'px'); }
-  basYuksek(); window.addEventListener('resize', basYuksek);
 })();
