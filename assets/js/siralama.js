@@ -9,13 +9,14 @@
   var I = window.I18N, t = I.t, S = window.Site, A = window.Auth;
   var kutu = document.querySelector('[data-siralama]');
   if (!kutu) return;
-  var TESLIM_ALAN = ['simulasyon', 'yedek', 'veri', 'sunum'];
+  var TESLIM_ALAN = ['simulasyon', 'yedek', 'showreel', 'pitch', 'sunum', 'veri', 'kurallar', 'konsept', 'rapor'];
   // Eksen: 15 Aralık 00:00 – 27 Aralık 00:00 (İstanbul); 12 eşit gün sütunu, son sütun 26 Aralık.
   var BAS = Date.parse('2026-12-15T00:00:00+03:00'), GUN = 864e5, GUN_SAYI = 12, BIT = BAS + GUN_SAYI * GUN;
   var SON_TESLIM = Date.parse('2026-12-26T07:00:00+03:00');
   var veri = null, kendi = null, secili = 'faz', hata = false;
   function alanAd(a) {   // sözlük anahtarları açık yazılır (i18n-esitle dinamik anahtarı silmesin)
-    return { simulasyon: t('siralama.alan-simulasyon'), yedek: t('siralama.alan-yedek'), veri: t('siralama.alan-veri'), sunum: t('siralama.alan-sunum') }[a] || a;
+    return { simulasyon: t('teslim.simulasyon'), yedek: t('teslim.yedek'), showreel: t('teslim.showreel'), pitch: t('teslim.pitch'), sunum: t('teslim.sunum'),
+      veri: t('teslim.veri'), kurallar: t('teslim.kurallar'), konsept: t('teslim.konsept'), rapor: t('teslim.rapor') }[a] || a;
   }
 
   function zaman(z) {

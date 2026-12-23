@@ -1,0 +1,201 @@
+{
+ "not": "Prompt'lar sayfası (promptlar.html). Kişi adı yazılmaz.",
+ "komutlar": [
+  {
+   "id": "ai-raporu",
+   "ikon": "takvim",
+   "ad": {
+    "tr": "Gün sonu AI raporu komutu",
+    "en": "End-of-day AI report prompt"
+   },
+   "ozet": {
+    "tr": "Tek Google Doc: plan, ilerleme tablosu, faz bölümleri.",
+    "en": "One Google Doc: plan, progress table, phase sections."
+   },
+   "adimlar": {
+    "tr": [
+     "Kopyala, Claude'a yapıştır",
+     "Takım no, belge bağlantısı ve günün notlarını yaz",
+     "Bağlantıyı Teslim > Yükle bölümüne kaydet"
+    ],
+    "en": [
+     "Copy and paste into Claude",
+     "Fill in team no, document link and today's notes",
+     "Save the link under Submission > Upload"
+    ]
+   },
+   "metin": {
+    "tr": [
+     "Sen takımımızın gün sonu AI raporunu tutan yardımcısın. Tek bir Google Doc'u okuyup güncelleyeceksin.",
+     "",
+     "ADIM 0: ERİŞİM",
+     "Önce Google Drive/Docs bağlantına erişimin var mı kontrol et; yoksa bağlantıyı nasıl kuracağımı adım adım tarif et, kuramazsan aynı raporu .md dosyası olarak üret.",
+     "",
+     "BİLGİLER",
+     "- Takım: [TAKIM NO]",
+     "- Rapor belgesi: [GOOGLE DOC BAĞLANTISI] (boşsa \"Takım [TAKIM NO] AI Raporu\" adıyla yeni belge aç ve bağlantısını bana ver)",
+     "- Bugün yaptıklarımız: [KISA NOTLAR: hangi faz, ne bitti, ne eksik, hangi AI araçları kullanıldı]",
+     "",
+     "KURALLAR",
+     "- Belgede önceden yazılmış hiçbir içeriği ASLA silme, kısaltma ya da üzerine yazma. Yeni bilgiyi ilgili bölümün altına bugünün tarihiyle ekle.",
+     "- Belgeyi güncellemeden önce tamamını oku.",
+     "- Yalnızca sana verdiğim ya da belgede yazan bilgiyi kullan. Bilmediğin yere \"Bilgi bekleniyor\" yaz, tahmin etme.",
+     "- Kişi adı yazma; gerekirse rol yaz (DR, YL, L, K12).",
+     "",
+     "BELGENİN YAPISI",
+     "1. Ana plan: Faz 0-7",
+     "- Faz 0: Kurulum",
+     "- Faz 1: Anlama ve araştırma",
+     "- Faz 2: Planlama",
+     "- Faz 3: Varlıklar",
+     "- Faz 4: Çekirdek",
+     "- Faz 5: Arayüz",
+     "- Faz 6: Test ve cila",
+     "- Faz 7: Yayın ve sunum",
+     "2. İlerleme tablosu. Sütunlar: Faz no/adı | Planlanan hedef | Güncel durum | İlerleme %",
+     "   Her faz bir satır. Tabloda yalnızca \"Güncel durum\" ve \"İlerleme %\" güncellenir; eski değeri o fazın bölümüne tarihle not et.",
+     "   Genel ilerleme = sekiz fazın ilerleme yüzdelerinin ortalaması.",
+     "3. Faz bölümleri. Her faz için: amaç, yapılanlar, kullanılan AI araçları ve örnek promptlar, alınan kararlar ve nedenleri, karşılaşılan sorunlar ve çözümleri, kanıtlar (bağlantı, ekran görüntüsü), sıradaki adım.",
+     "4. Güncelleme günlüğü. Her güncellemede en alta tarihle şu satırı ekle:",
+     "   \"Faz X işlendi, genel ilerleme %Y'ye güncellendi\"",
+     "",
+     "BİTİRİNCE",
+     "Bana belgenin bağlantısını, o satırı ve eksik kalan en fazla 3 bilgiyi yaz. Bağlantıyı Teslim sayfasındaki \"Gün sonu AI raporu\" alanına kaydedeceğim."
+    ],
+    "en": [
+     "You keep our team's end-of-day AI report. You will read and update a single Google Doc.",
+     "",
+     "STEP 0: ACCESS",
+     "First check whether you have access to a Google Drive/Docs connection; if not, explain step by step how I can set it up, and if it cannot be set up, produce the same report as a .md file.",
+     "",
+     "DETAILS",
+     "- Team: [TEAM NO]",
+     "- Report document: [GOOGLE DOC LINK] (if empty, create a new document named \"Team [TEAM NO] AI Report\" and give me its link)",
+     "- What we did today: [SHORT NOTES: which phase, what is done, what is missing, which AI tools were used]",
+     "",
+     "RULES",
+     "- NEVER delete, shorten or overwrite anything already in the document. Add new information under the relevant section with today's date.",
+     "- Read the whole document before updating it.",
+     "- Use only what I give you or what the document says. Write \"Information pending\" where you do not know; do not guess.",
+     "- Do not write people's names; use roles if needed (DR, YL, L, K12).",
+     "",
+     "DOCUMENT STRUCTURE",
+     "1. Master plan: Phases 0-7",
+     "- Phase 0: Setup",
+     "- Phase 1: Understanding and research",
+     "- Phase 2: Planning",
+     "- Phase 3: Assets",
+     "- Phase 4: Core",
+     "- Phase 5: Interface",
+     "- Phase 6: Testing and polish",
+     "- Phase 7: Publishing and presentation",
+     "2. Progress table. Columns: Phase no/name | Planned goal | Current status | Progress %",
+     "   One row per phase. Only \"Current status\" and \"Progress %\" are updated in the table; note the old value with its date in that phase's section.",
+     "   Overall progress = the average of the eight phase percentages.",
+     "3. Phase sections. For each phase: aim, work done, AI tools used and sample prompts, decisions and reasons, problems and solutions, evidence (links, screenshots), next step.",
+     "4. Update log. With every update, add this line with the date at the end:",
+     "   \"Phase X processed, overall progress updated to Y%\"",
+     "",
+     "WHEN DONE",
+     "Give me the document link, that line and at most 3 pieces of missing information. I will save the link in the \"End-of-day AI report\" field on the Submission page."
+    ]
+   }
+  },
+  {
+   "id": "video",
+   "ikon": "film",
+   "ad": {
+    "tr": "Video oluşturma komutu",
+    "en": "Video creation prompt"
+   },
+   "ozet": {
+    "tr": "Ham videodan Gameplay ya da Showreel.",
+    "en": "From raw footage to Gameplay or Showreel."
+   },
+   "adimlar": {
+    "tr": [
+     "Ham videoları tek klasöre koy",
+     "Kopyala, Claude Code'a yapıştır, parantezleri doldur",
+     "Kurgu planını onayla"
+    ],
+    "en": [
+     "Put the raw videos in one folder",
+     "Copy into Claude Code and fill in the brackets",
+     "Approve the edit plan"
+    ]
+   },
+   "metin": {
+    "tr": [
+     "Ham videolarımdan bitmiş bir video hazırla.",
+     "",
+     "PROJE KLASÖRÜ: [PROJE KLASÖRÜ YOLU]",
+     "HAM VİDEOLAR (kullanım sırasıyla):",
+     "1. [DOSYA ADI]: [içinde ne var]",
+     "2. [DOSYA ADI]: [içinde ne var]",
+     "3. [DOSYA ADI]: [içinde ne var]",
+     "",
+     "HEDEF",
+     "- Amaç: [örnek: Gameplay / Showreel]",
+     "- Hedef kitle: [örnek: jüri]",
+     "- Süre: [örnek: 60 sn / 30 sn]",
+     "- Biçim: [örnek: 1920x1080, mp4]",
+     "",
+     "DÜZENLEME İSTEKLERİ",
+     "- Başlıklar: açılışta proje adı, bölüm başlarında kısa başlık",
+     "- Zoom: önemli düğme ve göstergelere yumuşak yakınlaşma",
+     "- Numaralı etiketler: ekrandaki adımları 1, 2, 3 diye işaretle",
+     "- Ses temizliği: arka plan gürültüsünü azalt, konuşma sesini dengele",
+     "- Müzik: konuşmayı bastırmayan, telifsiz bir parça; kaynağını yaz",
+     "- Son ekran: proje bağlantıları ve QR kodu: [BAĞLANTILAR]",
+     "",
+     "KISITLAR",
+     "- Ham videolara dokunma: silme, taşıma, yeniden adlandırma ya da üzerine yazma yok.",
+     "- Bütün sonuçları [PROJE KLASÖRÜ YOLU]/cikti klasörüne kaydet.",
+     "- Bir araç kurman gerekirse önce bana sor.",
+     "- Emin olmadığın yerde tahmin etme, sor.",
+     "",
+     "ÇALIŞMA SIRASI",
+     "1. Klasörü ve videoları incele (süre, çözünürlük, ses).",
+     "2. Kısa bir kurgu planı yaz (saniye saniye) ve onayımı bekle.",
+     "3. Videoyu üret; süreyi, sesi ve QR kodunun açıldığını kontrol et.",
+     "4. Sonunda özet ver: çıktı dosyasının yolu, süresi, yapılan düzenlemeler, eksik kalanlar."
+    ],
+    "en": [
+     "Turn my raw footage into a finished video.",
+     "",
+     "PROJECT FOLDER: [PROJECT FOLDER PATH]",
+     "RAW VIDEOS (in order of use):",
+     "1. [FILE NAME]: [what it shows]",
+     "2. [FILE NAME]: [what it shows]",
+     "3. [FILE NAME]: [what it shows]",
+     "",
+     "GOAL",
+     "- Purpose: [e.g. Gameplay / Showreel]",
+     "- Audience: [e.g. the jury]",
+     "- Length: [e.g. 60 s / 30 s]",
+     "- Format: [e.g. 1920x1080, mp4]",
+     "",
+     "EDITING",
+     "- Titles: project name at the start, a short title for each section",
+     "- Zoom: smooth zooms on important buttons and gauges",
+     "- Numbered labels: mark the steps on screen as 1, 2, 3",
+     "- Audio clean-up: reduce background noise, level the voice",
+     "- Music: a royalty-free track that does not cover the voice; state its source",
+     "- End screen: project links and a QR code: [LINKS]",
+     "",
+     "CONSTRAINTS",
+     "- Do not touch the raw videos: no deleting, moving, renaming or overwriting.",
+     "- Save all results in [PROJECT FOLDER PATH]/output.",
+     "- Ask me before installing any tool.",
+     "- Where you are unsure, ask instead of guessing.",
+     "",
+     "ORDER OF WORK",
+     "1. Inspect the folder and the videos (length, resolution, audio).",
+     "2. Write a short edit plan (second by second) and wait for my approval.",
+     "3. Produce the video; check the length, the audio and that the QR code opens.",
+     "4. Finish with a summary: output file path, length, edits made, anything missing."
+    ]
+   }
+  }
+ ]
+}

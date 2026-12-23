@@ -60,7 +60,8 @@ SAYFALAR = {
     "ic-takimlar":            ("ic",  "ic-takimlar",   "Takımlar", ["takimlar.js", "siralama.js"]),
     "adimlar":                ("ic",  "adimlar",       "Adımlar", []),
     "takvim":                 ("ic",  "takvim",        "Takvim", ["calendar.js"]),
-    "teslim":                 ("ic",  "teslim",        "Teslim", ["teslim.js"]),
+    "teslim":                 ("ic",  "teslim",        "Teslim", ["bilgi.js", "teslim.js"]),
+    "promptlar":              ("ic",  "promptlar",     "Prompt'lar", ["promptlar.js"]),
     "degerlendirme":          ("ic",  "degerlendirme", "Değerlendirme", ["bilgi.js", "degerlendirme.js", "juri.js"]),
     "takim-rolleri":          ("ic",  "takim-rolleri", "Takım rolleri", []),
     "yol-haritasi":           ("ic",  "yol-haritasi",  "Fazlar", ["ortak.js", "yol-haritasi.js", "sss.js"]),
@@ -73,9 +74,9 @@ SAYFALAR = {
     "puant":                  ("ic",  None,            "Puanlama", ["puant.js"]),
 }
 # Arama motorlarına kapalı sayfalar.
-NOINDEX = {"giris", "panel", "teslim", "takimlar", "ic-takimlar", "404", "puant", "puanlama", "profil", "siralama", "ic-siralama"}
+NOINDEX = {"giris", "panel", "teslim", "takimlar", "ic-takimlar", "404", "puant", "puanlama", "profil", "promptlar", "siralama", "ic-siralama"}
 # Oturum isteyen sayfalar: head içindeki betik, içerik çizilmeden giriş ekranına yönlendirir.
-GIRISLI = {"panel", "teslim", "profil"}
+GIRISLI = {"panel", "teslim", "profil", "promptlar"}
 # Yalnızca jüri: oturum yoksa ipucu vermeden ana sayfaya gider (rol denetimi puant.js, puanlama.js ve veritabanı kurallarında).
 JURI_SAYFA = {"puant", "puanlama"}
 # nihai-sonuc.html artık Program'a (gorev.html#nihai-sonuc) yönlendiren ayrı, kabuksuz bir sayfadır.
@@ -103,6 +104,7 @@ MENU_IC = [
     ("referanslar", "nav.referanslar", "Referanslar"),
     ("medya", "nav.medya", "Medya"),
     ("sss", "nav.sss", "SSS"),
+    ("promptlar", "nav.promptlar", "Prompt'lar"),   # yalnızca giriş yapınca
     ("teslim", "nav.teslim", "Teslim"),   # mavi düğme
     ("puanlama", "nav.puanlama", "Puanlama"),   # mor düğme, yalnızca jüri girişinde
 ]
@@ -151,6 +153,8 @@ def li(hedef, anahtar, etiket, aktif, sinif=""):
     c = ' class="%s"' % sinif if sinif else ""
     if anahtar == "nav.teslim":
         return '        <li><a class="sekme-teslim" href="%s.html"%s data-i18n="%s">%s</a></li>' % (hedef, cur, anahtar, etiket)
+    if anahtar == "nav.promptlar":
+        return '        <li class="oturum-ici"><a href="%s.html"%s data-i18n="%s">%s</a></li>' % (hedef, cur, anahtar, etiket)
     if anahtar == "nav.puanlama":
         return '        <li class="yalniz-juri"><a class="sekme-teslim sekme-puanlama" href="%s.html"%s data-i18n="%s">%s</a></li>' % (hedef, cur, anahtar, etiket)
     if anahtar == "nav.giris":   # büyük harfe çevrilince "LOGİN" olmasın: her sözcük kendi dilinde

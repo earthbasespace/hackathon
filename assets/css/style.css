@@ -1395,3 +1395,27 @@ html.juri-var .yalniz-juri { display: revert !important; }
 .ic-sekmeler a { padding-left: .32rem; padding-right: .32rem; font-size: .82rem; } .sekme-liste .sekme-teslim { padding-left: .6rem; padding-right: .6rem; margin-left: .3rem; }
 @media (max-width: 1399px) { .hesap-bag span { max-width: 7.5rem; } }
 @media (max-width: 1239px) { .ic-sekmeler { gap: 0; } .ic-sekmeler a { padding-left: .26rem; padding-right: .26rem; font-size: .78rem; } }
+
+/* ---------- Teslim (iki bölüm) ve Prompt'lar ---------- */
+.teslim-son { display: inline-flex; align-items: center; gap: .6rem; padding: .5rem .9rem; border: 1px solid var(--amber); border-radius: 8px; background: var(--panel-koyu); font-weight: 700; } .teslim-son .ikon { color: var(--amber); }
+.teslim-sekmeler { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; max-width: 40rem; margin: 0 0 1.1rem; }
+.teslim-sekmeler button { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .25rem .6rem; min-height: 60px; border: 1px solid var(--cizgi-guclu); border-radius: 8px; background: var(--panel-koyu); color: var(--metin); font: 700 1.05rem/1.2 var(--baslik); cursor: pointer; }
+.teslim-sekmeler button:hover { border-color: var(--cyan); }
+.teslim-sekmeler button[aria-selected="true"] { background: #1f6feb; border-color: #1f6feb; color: #fff; }
+.teslim-sekmeler small { font-weight: 500; font-family: var(--govde); }
+.teslim-ust { display: flex; align-items: flex-start; gap: .8rem; margin-bottom: .7rem; } .teslim-ust > div { flex: 1; min-width: 0; } .teslim-ust .ikon-kutu { flex: none; }
+.alan-kart .teslim-ust label { margin: 0 0 .25rem; font-family: var(--baslik); font-size: 1.05rem; letter-spacing: .02em; line-height: 1.25; }
+.teslim-bicim { display: flex; flex-wrap: wrap; gap: .3rem; margin: 0; font-size: .82rem; color: var(--ikincil); } .teslim-bicim span { padding: .05rem .5rem; border: 1px solid var(--cizgi-guclu); border-radius: 999px; color: var(--metin); }
+.alan-kart.dolu { border-left: 4px solid var(--yesil); }
+.onceki-alan .alan-kart { border-style: dashed; } .onceki-alan { margin-top: 1rem; }
+.teslim-faz { margin: 1.2rem 0; font-size: .92rem; }
+.tum-tablo, .juri-tablo { min-width: 84rem; } .juri-tablo thead th { vertical-align: bottom; }
+@media (max-width: 559px) { .tum-tablo, .juri-tablo { min-width: 0; } }
+.prompt-kartlar { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr)); align-items: start; }
+.prompt-kart { padding: 1.1rem; } .prompt-kart h2 { margin: 0; font-size: 1.1rem; } .prompt-kart p { margin: .15rem 0 0; font-size: .9rem; color: var(--ikincil); }
+.prompt-kart .teslim-ust { flex-wrap: wrap; } .prompt-kart .teslim-ust > div { flex: 1 1 11rem; }
+.prompt-adim { margin: 0 0 .8rem; padding: 0; list-style: none; counter-reset: a; display: grid; gap: .4rem; font-size: .92rem; } .prompt-adim li { counter-increment: a; display: flex; gap: .6rem; align-items: baseline; }
+.prompt-adim li::before { content: counter(a); flex: none; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; border: 1px solid var(--cyan); color: var(--cyan); font-weight: 700; font-size: .8rem; }
+.prompt-kart summary { cursor: pointer; min-height: 2rem; color: var(--cyan-acik); }
+.prompt-kart pre { margin: .4rem 0 0; max-height: 26rem; overflow: auto; padding: .8rem; border: 1px solid var(--cizgi); border-radius: 8px; background: #060b12; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--mono); font-size: .8rem; line-height: 1.55; }
+.juri-tablo tbody th { white-space: nowrap; }
