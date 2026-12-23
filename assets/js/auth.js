@@ -150,7 +150,7 @@
   }
 
   window.Auth = {
-    logoYenile: function (yol) { if (yol) logoYukle(yol); },
+    logoYenile: function (yol) { if (yol) logoYukle(yol); else { logoUrl = null; hesapGoster(); } },
     istemci: istemci, oturumVar: oturumVar, giris: giris, cikis: cikis, profil: profil,
     sifreDegistir: sifreDegistir, sifreSifirla: sifreSifirla, giriseGit: giriseGit
   };

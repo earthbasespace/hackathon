@@ -847,5 +847,10 @@
   "kirp.not": "Drag to move it, use the slider to resize it.",
   "kirp.boyut": "Size",
   "kirp.vazgec": "Cancel",
-  "kirp.kullan": "Save"
+  "kirp.kullan": "Save",
+  "kirp.kucult": "Zoom out",
+  "kirp.buyut": "Zoom in",
+  "profil.sil-takim-foto": "Delete the team photo? This cannot be undone.",
+  "profil.sil-logo": "Delete the team logo? This cannot be undone.",
+  "profil.sil-uye-foto": "Delete the photo of {ad}? This cannot be undone."
 }

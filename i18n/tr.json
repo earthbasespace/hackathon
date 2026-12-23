@@ -847,5 +847,10 @@
   "kirp.not": "Sürükleyerek yerini, alttaki çubukla boyutunu ayarla.",
   "kirp.boyut": "Boyut",
   "kirp.vazgec": "Vazgeç",
-  "kirp.kullan": "Kaydet"
+  "kirp.kullan": "Kaydet",
+  "kirp.kucult": "Küçült",
+  "kirp.buyut": "Büyüt",
+  "profil.sil-takim-foto": "Takım fotoğrafı silinsin mi? Bu işlem geri alınamaz.",
+  "profil.sil-logo": "Takım logosu silinsin mi? Bu işlem geri alınamaz.",
+  "profil.sil-uye-foto": "{ad} için yüklenen fotoğraf silinsin mi? Bu işlem geri alınamaz."
 }

@@ -59,7 +59,7 @@
       var dosya = giris.files[0];
       if (!dosya) return;
       gorselMesaj(ne);
-      G.kirp(dosya, ne === 'logo').then(function (b) { return b && gorselKaydet(ne, b); }, function (e) { gorselMesaj(ne, hataMetni(e), true); })
+      G.kirp(dosya, ne).then(function (b) { return b && gorselKaydet(ne, b); }, function (e) { gorselMesaj(ne, hataMetni(e), true); })
         .then(function () { giris.value = ''; sec.focus(); });
     });
     $('jp-' + ne + '-sil').addEventListener('click', function () {
