@@ -63,7 +63,7 @@ Site statiktir; tarayıcı doğrudan Supabase'e bağlanır. Veriyi sayfadaki kod
 - **Jüri profili:** `profil.html` → `juri_profil`; herkese açık `juri.html` ve `degerlendirme.html` aynı kayıttan çizilir. Hesap adları gibi alanlar repoda değildir.
 - **Teslim alanları:** Teslim Paketi (AI APP, Gameplay, Showreel, Pitch Deck, Sunum) ve Yükle (Veri, Kurallar, Konsept, Gün sonu AI raporu). AI APP = `simulasyon`, Gameplay = `yedek`; yeni beş alan `teslim_ek` tablosunda. Listeden çıkan eski alanlarda kayıt varsa "Önceki alan" olarak görünür kalır.
 - **Takım logosu:** `takim_profil.logo` (dosya `profil-foto` kovasında takımın klasöründe); Profil sayfasından yüklenir, üst menüde takım adının yanında görünür.
-- **Giriş sonrası ana sayfa:** `panel.html`; Ay çizimi `assets/img/ay.svg` (fotoğraf değildir).
+- **Giriş sonrası ana sayfa:** `panel.html`; arka planı açılış sayfasıyla aynı görseldir.
 - **Prompt'lar:** `promptlar.html`, metinler `data/promptlar.json`; giriş yapan herkes görür.
 - **Sıralama:** `siralama.html` (herkese açık) ve `ic-siralama.html`; jüri girişinde jüri toplamı ve A–E sekmeleri eklenir.
 - **Kod:** `assets/js/giris-ayar.js` (proje adresi ve herkese açık anahtar), `auth.js`, `giris.js`, `panel.js`, `teslim.js`, `takimlar.js`, `geri-bildirim.js`, `rehber.js`.

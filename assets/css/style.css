@@ -1422,22 +1422,17 @@ html.juri-var .yalniz-juri { display: revert !important; }
 .prompt-kart pre { margin: .4rem 0 0; max-height: 26rem; overflow: auto; padding: .8rem; border: 1px solid var(--cizgi); border-radius: 8px; background: #060b12; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--mono); font-size: .8rem; line-height: 1.55; }
 .juri-tablo tbody th { white-space: nowrap; }
 
-/* ---------- Kurum kartları (Hakkında), giriş sonrası ana sayfa (Ay) ve takım logosu ---------- */
+/* ---------- Kurum kartları (Hakkında), giriş sonrası ana sayfa ve takım logosu ---------- */
 .kurum-logo { display: block; width: 5.5rem; height: 5.5rem; object-fit: contain; }
 .kurum-direktor { margin: 0 0 .5rem; color: var(--metin); font-weight: 600; } .kurum-direktor span { color: var(--cyan); font-weight: 500; margin-right: .35rem; }
 .hakkinda-metin { max-width: 46rem; margin-bottom: 2rem; }
 .hesap-logo { width: 1.5rem; height: 1.5rem; object-fit: contain; border-radius: 4px; background: #fff; vertical-align: middle; flex: none; }
-.arka--ay { background:
-  radial-gradient(1.5px 1.5px at 12% 22%, #fff, transparent), radial-gradient(1px 1px at 27% 64%, #cfe, transparent), radial-gradient(1.5px 1.5px at 41% 14%, #fff, transparent),
-  radial-gradient(1px 1px at 8% 81%, #fff, transparent), radial-gradient(1px 1px at 55% 42%, #cfe, transparent), radial-gradient(1.5px 1.5px at 92% 12%, #fff, transparent),
-  radial-gradient(1px 1px at 33% 38%, #fff, transparent), radial-gradient(1px 1px at 49% 88%, #fff, transparent), radial-gradient(60vw 60vw at 80% 40%, rgba(95, 227, 255, .1), transparent 70%), #03060a; }
-.arka--ay::after, .arka--ay:not(.arka--sahne)::after { background: linear-gradient(90deg, rgba(3, 6, 10, .72) 0%, rgba(3, 6, 10, 0) 60%); }
-.ay-disk { position: absolute; top: calc(var(--ust-yuk) + 5vh); right: max(-8vw, -9rem); width: min(56vw, 92vh); height: auto; filter: drop-shadow(0 0 46px rgba(190, 220, 235, .22)); }
 .ay-giris { min-height: min(56vh, 30rem); display: flex; flex-direction: column; justify-content: center; max-width: 34rem; }
-.ay-giris h1 { font-size: clamp(2.8rem, 8vw, 5.6rem); font-weight: 800; line-height: 1; margin: 0 0 .75rem; color: #fff; overflow-wrap: anywhere; text-shadow: 0 0 18px rgba(3, 6, 10, .9); }
+.ay-giris h1 { font-size: clamp(2.2rem, 5.4vw, 4rem); font-weight: 800; line-height: 1.02; margin: 0 0 .75rem; color: #fff; text-shadow: 0 0 18px rgba(3, 6, 10, .9); }
 .ay-ad { font-family: var(--baslik); font-stretch: 118%; font-weight: 650; text-transform: uppercase; letter-spacing: .04em; color: var(--cyan-acik); margin: 0 0 .6rem; }
 .ay-takim { font-size: 1.4rem; font-weight: 600; margin: 0 0 .75rem; color: var(--metin); overflow-wrap: anywhere; }
 .ay-tarih { font-family: var(--baslik); font-weight: 700; margin: .4rem 0 0; color: #fff; }
-@media (max-width: 768px) { .ay-disk { top: calc(var(--ust-yuk) + 1rem); right: -34vw; width: 96vw; } .ay-giris { min-height: 21rem; } }
+@media (max-width: 768px) { .ay-giris { min-height: 21rem; } }
 .hesap-logo { margin-right: .4rem; }
 @media (min-width: 1400px) { .bas:not(.bas--ic) .logo { --ad-en: 372px; --ad-yuk: 36px; } .bas:not(.bas--ic) .logo img { height: 36px; width: auto; } html.oturum-var .bas:not(.bas--ic) .logo { --ad-en: 300px; --ad-yuk: 30px; } html.oturum-var .bas:not(.bas--ic) .logo img { height: 30px; } }
+@media (max-width: 768px) { .arka--sahne:has(~ main .ay-giris)::after { background: linear-gradient(180deg, rgba(3, 6, 10, .85) 0%, rgba(3, 6, 10, .7) 50%, rgba(3, 6, 10, .45) 100%); } }

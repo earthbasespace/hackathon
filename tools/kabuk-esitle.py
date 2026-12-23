@@ -242,15 +242,12 @@ def serit(sid, aktif):
 
 
 def arka(sid):
-    if sid == "index":
+    if sid in ("index", "panel"):   # açılış ve giriş sonrası ana sayfa aynı görseli kullanır
         return """  <div class="arka arka--sahne">
     <picture>
       <img class="arka-medya" src="assets/img/ay-ussu-1382.webp" srcset="assets/img/ay-ussu-800.webp 800w, assets/img/ay-ussu-1382.webp 1382w" sizes="max(100vw, 195vh)" width="1382" height="768" alt="Ay yüzeyinde astronotlar, bir gezici araç ve modüler bir Ay üssü; gökyüzünde Dünya." data-i18n-attr="alt:index.gorsel-alt" fetchpriority="high">
     </picture>
   </div>
-"""
-    if sid == "panel":   # girişten sonraki ana sayfa: çizim Ay (fotoğraf ve video yok)
-        return """  <div class="arka arka--ay" aria-hidden="true"><img class="ay-disk" src="assets/img/ay.svg" width="800" height="800" alt=""></div>
 """
     return """  <div class="arka" aria-hidden="true">
     <picture>

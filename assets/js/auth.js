@@ -222,7 +222,8 @@
       el.removeAttribute('data-i18n');
       el.innerHTML = '<svg class="ikon" aria-hidden="true" focusable="false"><use href="assets/img/ikonlar.svg#kisi"></use></svg><span></span>';
       if (logoUrl) { var im = new Image(); im.className = 'hesap-logo'; im.alt = ''; im.src = logoUrl; el.replaceChild(im, el.firstChild); }
-      el.lastChild.textContent = a.kisa;
+      // Herkese açık üst menü dar: kişi adı sığmaz, "Hesabım" yazar (tam ad ipucunda ve iç menüde).
+      el.lastChild.textContent = p.gorunenAd && el.closest('.bas:not(.bas--ic)') ? I.t('nav.panel') : a.kisa;
       el.classList.add('hesap-bag');
       el.title = etiket;
       el.setAttribute('aria-label', etiket);
