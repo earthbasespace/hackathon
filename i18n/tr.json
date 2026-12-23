@@ -244,6 +244,7 @@
   "juri-profil.not": "Doldurduğun alanlar herkese açık Jüri sayfasında görünür.",
   "juri-profil.gor": "Jüri sayfasını aç",
   "juri-profil.foto": "Fotoğraf",
+  "juri-profil.sil": "Sil",
   "juri-profil.logo": "Kurum logosu",
   "juri-profil.unvan": "Ünvan",
   "juri-profil.kurum": "Görev yeri (kurum)",
@@ -835,5 +836,16 @@
   "takvim.sunum": "Sunum",
   "takvim.juri": "Jüri ve soru-cevap",
   "teslim.konsept-kisa": "KONSEPT",
-  "teslim.rapor-kisa": "AI RAPORU"
+  "teslim.rapor-kisa": "AI RAPORU",
+  "juri-profil.sec": "Seç",
+  "juri-profil.degistir": "Değiştir",
+  "juri-profil.silindi": "Silindi.",
+  "juri-profil.sil-foto": "Fotoğrafın silinsin mi? Bu işlem geri alınamaz.",
+  "juri-profil.sil-logo": "Kurum logosu silinsin mi? Bu işlem geri alınamaz.",
+  "kirp.baslik": "Fotoğrafı ayarla",
+  "kirp.baslik-logo": "Logoyu ayarla",
+  "kirp.not": "Sürükleyerek yerini, alttaki çubukla boyutunu ayarla.",
+  "kirp.boyut": "Boyut",
+  "kirp.vazgec": "Vazgeç",
+  "kirp.kullan": "Kaydet"
 }

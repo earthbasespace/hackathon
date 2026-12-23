@@ -1453,3 +1453,18 @@ html.juri-var .yalniz-juri { display: revert !important; }
 .oturum .ot-sunum { box-shadow: inset 3px 0 0 var(--cyan); } .oturum .ot-juri { box-shadow: inset 3px 0 0 var(--amber); color: var(--ikincil); }
 .oturum th::before, .oturum td::before { content: none !important; }
 @media (min-width: 560px) { .juri-tablo:not(.tum-tablo) { min-width: 68rem; } .juri-tablo:not(.tum-tablo) th, .juri-tablo:not(.tum-tablo) td { padding-left: .55rem; padding-right: .4rem; } .juri-tablo:not(.tum-tablo) .sutun-bas { gap: .3rem; font-size: .72rem; } .juri-tablo:not(.tum-tablo) td small { white-space: normal; } }
+
+/* ---------- Jüri görselleri: seç, sil, kırpma penceresi ---------- */
+.jp-baslik { margin: 0; font-weight: 600; } .jp-gorsel { display: flex; align-items: center; gap: 1rem; } .jp-gorsel-dugme { display: flex; flex-wrap: wrap; gap: .5rem; }
+.jp-gorsel .foto-onizleme { flex: none; border: 1px dashed var(--cizgi-guclu); } .jp-gorsel .foto-onizleme.dolu { border-style: solid; }
+#jp-foto-on { border-radius: 50%; } #jp-foto-on img { object-fit: cover; } #jp-logo-on.dolu { background: #fff; }
+.dugme-sil { border-color: rgba(255, 138, 128, .6); color: #ffb4ab; } .dugme-sil:hover { background: #ffb4ab; color: #03060a; }
+.kirp { width: min(23rem, calc(100vw - 24px)); max-height: calc(100dvh - 16px); overflow-y: auto; padding: 1.1rem; } .kirp h2 { margin: 0 0 .3rem; font-size: 1.15rem; }
+.kirp-cerceve { position: relative; width: min(18rem, 100%, 48dvh); aspect-ratio: 1; margin: .7rem auto; overflow: hidden; border-radius: 8px; background: #03060a; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.kirp-cerceve:active { cursor: grabbing; } .kirp-cerceve:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.kirp-cerceve img { position: absolute; left: 0; top: 0; max-width: none; pointer-events: none; }
+.kirp-cerceve::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 200px rgba(3, 6, 10, .72); border: 2px solid var(--cyan); pointer-events: none; }
+.kirp-logo { background: #fff; } .kirp-logo::after { border-radius: 8px; box-shadow: none; }
+.kirp-boyut { display: flex; align-items: center; gap: .8rem; } .kirp-boyut input { flex: 1; min-width: 0; min-height: 36px; padding: 0; accent-color: var(--cyan); }
+.kirp-dugmeler { display: flex; justify-content: flex-end; gap: .6rem; margin-top: .8rem; }
+.modal.kirp[open] { display: block; }

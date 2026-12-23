@@ -835,5 +835,17 @@
   "takvim.sunum": "Presentation",
   "takvim.juri": "Jury and Q&A",
   "teslim.konsept-kisa": "CONCEPT",
-  "teslim.rapor-kisa": "AI REPORT"
+  "teslim.rapor-kisa": "AI REPORT",
+  "juri-profil.sil": "Delete",
+  "juri-profil.sec": "Choose",
+  "juri-profil.degistir": "Replace",
+  "juri-profil.silindi": "Deleted.",
+  "juri-profil.sil-foto": "Delete your photo? This cannot be undone.",
+  "juri-profil.sil-logo": "Delete the organization logo? This cannot be undone.",
+  "kirp.baslik": "Adjust the photo",
+  "kirp.baslik-logo": "Adjust the logo",
+  "kirp.not": "Drag to move it, use the slider to resize it.",
+  "kirp.boyut": "Size",
+  "kirp.vazgec": "Cancel",
+  "kirp.kullan": "Save"
 }
