@@ -13,7 +13,7 @@
   function hedef() {
     var s = new URLSearchParams(location.search).get('donus') || '';
     if (/^(teslim|ic-takimlar|ic-siralama|panel|promptlar|puanlama)\.html$|^(profil|panel)\.html(#sifre)?$/.test(s)) return s;
-    return secili === 'juri' ? 'panel.html' : 'ic.html';
+    return 'panel.html';
   }
   if (window.Auth.oturumVar()) { location.replace(hedef()); return; }
 

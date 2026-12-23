@@ -101,11 +101,11 @@ a:hover { color: var(--cyan-acik); }
 .logo-simge:hover { filter: drop-shadow(0 0 6px rgba(95, 227, 255, .9)); }
 .logo img { display: block; }
 /* Ad, simgeyle aynı yükseklikte (--ad-yuk): iki satır da --ad-en genişliğini doldurur, ilk satırın üstü ve son satırın altı simgeyle hizalıdır.
-   Sayılar Saira ölçüsüdür: büyük harf yüksekliği .69em; satır genişliği / yazı boyu 14.15 (ilk satır), 23.2 ve 27.6 (TR, EN alt satır). */
+   Sayılar Saira ölçüsüdür: büyük harf yüksekliği .69em; satır genişliği / yazı boyu 14.15 (ilk satır), 24.55 ve 28.8 (TR, EN alt satır). */
 .logo { --ad-yuk: 40px; --ad-en: 420px; }
 .logo-ad { color: var(--metin); text-decoration: none; display: flex; flex-direction: column; justify-content: space-between; height: var(--ad-yuk); white-space: nowrap; font-family: var(--baslik); font-stretch: 118%; font-weight: 700; font-size: calc(var(--ad-en) / 14.15); line-height: .69; text-transform: uppercase; letter-spacing: .03em; }
-.logo-ad small { display: block; font-weight: 600; font-size: calc(var(--ad-en) / 23.2); line-height: .69; color: var(--cyan); letter-spacing: .03em; }
-html[lang="en"] .logo-ad small { font-size: calc(var(--ad-en) / 27.6); }
+.logo-ad small { display: block; font-weight: 600; font-size: calc(var(--ad-en) / 24.55); line-height: .69; color: var(--cyan); letter-spacing: .03em; }
+html[lang="en"] .logo-ad small { font-size: calc(var(--ad-en) / 28.8); }
 @media (min-width: 1100px) and (max-width: 1199px) { .logo { --ad-en: 382px; } html.oturum-var .bas:not(.bas--ic) .logo { --ad-en: 320px; } }
 @media (min-width: 1200px) {   /* girişliyken üst çubukta hesabın adı da var */
   html.oturum-var .bas:not(.bas--ic) .logo { --ad-en: 372px; }
@@ -238,15 +238,17 @@ a.kart:hover, .kart-link:hover { border-color: var(--cizgi-guclu); color: inheri
 .afis-satir { display: block; }
 /* EarthBase logosu HACKATHON yazısıyla aynı genişlikte: harflerin kapladığı alan 6.88em, soldaki boşluk .07em. */
 .afis { --hack: clamp(2.5rem, 7.6vw, 5.6rem); }
-.afis-marka { display: block; width: calc(var(--hack) * 6.88); max-width: 100%; margin: 0 0 1.5rem calc(var(--hack) * .07); border-radius: 4px; }
-.afis-logo { display: block; width: 100%; height: auto; filter: drop-shadow(0 0 10px rgba(3, 6, 10, .9)); transition: filter .2s; }
+/* Simge ile yazı birlikte HACKATHON genişliğini doldurur. */
+.afis-marka { display: flex; align-items: center; gap: 3%; width: calc(var(--hack) * 6.88); max-width: 100%; margin: 0 0 1.5rem calc(var(--hack) * .07); border-radius: 4px; }
+.afis-simge { flex: none; display: block; width: 16.5%; height: auto; }
+.afis-logo { display: block; flex: 1 1 0; min-width: 0; width: 100%; height: auto; filter: drop-shadow(0 0 10px rgba(3, 6, 10, .9)); transition: filter .2s; }
 .afis-marka:hover .afis-logo { filter: drop-shadow(0 0 10px rgba(95, 227, 255, .7)); }
 .afis-marka:focus-visible { outline: 2px solid var(--cyan); outline-offset: 6px; }
 .afis-hack { font-size: var(--hack); font-weight: 800; color: #fff; text-shadow: 0 0 18px rgba(95, 227, 255, .4), 0 0 2px rgba(255, 255, 255, .8); }
-.afis-ad { font-size: clamp(1.5rem, 3.9vw, 2.75rem); font-weight: 650; line-height: 1.12; margin-top: .25em; text-wrap: balance; color: var(--cyan-acik); animation: parla 5s ease-in-out infinite alternate;
+.afis-ad { --ad-oran: .2795; font-size: calc(var(--hack) * var(--ad-oran)); margin-left: calc(var(--hack) * .07); font-weight: 650; line-height: 1.12; margin-top: .5em; text-wrap: balance; color: var(--cyan-acik); animation: parla 5s ease-in-out infinite alternate;
   text-shadow: 0 0 10px rgba(95, 227, 255, .75), 0 0 28px rgba(95, 227, 255, .45); }
-.afis-en { margin: -.5rem 0 1.5rem; font-family: var(--baslik); font-stretch: 112%; font-weight: 500; font-size: clamp(.85rem, 1.5vw, 1.1rem); letter-spacing: .04em; color: #dbe5eb; text-shadow: 0 0 6px rgba(3, 6, 10, .95); }
-html[lang="en"] .afis-en { display: none; }
+.afis-en { margin: -.7rem 0 1.5rem calc(var(--hack) * .07); font-family: var(--baslik); font-stretch: 125%; font-weight: 650; font-size: calc(var(--hack) * .238); line-height: 1.12; text-transform: uppercase; text-wrap: balance; color: var(--cyan-acik); text-shadow: 0 0 6px rgba(3, 6, 10, .95); }
+html[lang="en"] .afis-en { display: none; } html[lang="en"] .afis-ad { --ad-oran: .238; }
 @keyframes parla {
   from { text-shadow: 0 0 8px rgba(95, 227, 255, .6), 0 0 22px rgba(95, 227, 255, .3); }
   to { text-shadow: 0 0 14px rgba(95, 227, 255, .95), 0 0 40px rgba(95, 227, 255, .55); }
@@ -752,9 +754,9 @@ html.menu-kilit, html.menu-kilit body { overflow: hidden; }
   .afis { display: flex; flex-direction: column; align-items: center; text-align: center; width: 100%; max-width: none; }
   .afis { --hack: clamp(2.1rem, 10.6vw, 4.2rem); }
   .afis-marka { margin: 0 auto .9rem; }
-  .afis-ad { font-size: clamp(1.05rem, 5.5vw, 2.1rem); }
+  .afis-ad, .afis-en { width: calc(var(--hack) * 6.88); margin-left: auto; margin-right: auto; } .afis-ad { --ad-oran: .555; } html[lang="en"] .afis-ad { --ad-oran: .43; }   /* dar ekranda ad iki satır */
   .afis h1 { margin: 0 auto; }
-  .afis-en { margin: .5rem auto auto; font-size: clamp(.72rem, 3.2vw, 1rem); letter-spacing: .01em; }
+  .afis-en { margin: .5rem auto auto; font-size: calc(var(--hack) * .43); }
   html[lang="en"] .afis h1 { margin-bottom: auto; }
   .slogan { font-size: clamp(1rem, 4.6vw, 1.6rem); }
   .afis-tarih { margin: .4rem 0 1.1rem; font-size: clamp(.9rem, 3.8vw, 1.3rem); }
@@ -1419,3 +1421,23 @@ html.juri-var .yalniz-juri { display: revert !important; }
 .prompt-kart summary { cursor: pointer; min-height: 2rem; color: var(--cyan-acik); }
 .prompt-kart pre { margin: .4rem 0 0; max-height: 26rem; overflow: auto; padding: .8rem; border: 1px solid var(--cizgi); border-radius: 8px; background: #060b12; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--mono); font-size: .8rem; line-height: 1.55; }
 .juri-tablo tbody th { white-space: nowrap; }
+
+/* ---------- Kurum kartları (Hakkında), giriş sonrası ana sayfa (Ay) ve takım logosu ---------- */
+.kurum-logo { display: block; width: 5.5rem; height: 5.5rem; object-fit: contain; }
+.kurum-direktor { margin: 0 0 .5rem; color: var(--metin); font-weight: 600; } .kurum-direktor span { color: var(--cyan); font-weight: 500; margin-right: .35rem; }
+.hakkinda-metin { max-width: 46rem; margin-bottom: 2rem; }
+.hesap-logo { width: 1.5rem; height: 1.5rem; object-fit: contain; border-radius: 4px; background: #fff; vertical-align: middle; flex: none; }
+.arka--ay { background:
+  radial-gradient(1.5px 1.5px at 12% 22%, #fff, transparent), radial-gradient(1px 1px at 27% 64%, #cfe, transparent), radial-gradient(1.5px 1.5px at 41% 14%, #fff, transparent),
+  radial-gradient(1px 1px at 8% 81%, #fff, transparent), radial-gradient(1px 1px at 55% 42%, #cfe, transparent), radial-gradient(1.5px 1.5px at 92% 12%, #fff, transparent),
+  radial-gradient(1px 1px at 33% 38%, #fff, transparent), radial-gradient(1px 1px at 49% 88%, #fff, transparent), radial-gradient(60vw 60vw at 80% 40%, rgba(95, 227, 255, .1), transparent 70%), #03060a; }
+.arka--ay::after, .arka--ay:not(.arka--sahne)::after { background: linear-gradient(90deg, rgba(3, 6, 10, .72) 0%, rgba(3, 6, 10, 0) 60%); }
+.ay-disk { position: absolute; top: calc(var(--ust-yuk) + 5vh); right: max(-8vw, -9rem); width: min(56vw, 92vh); height: auto; filter: drop-shadow(0 0 46px rgba(190, 220, 235, .22)); }
+.ay-giris { min-height: min(56vh, 30rem); display: flex; flex-direction: column; justify-content: center; max-width: 34rem; }
+.ay-giris h1 { font-size: clamp(2.8rem, 8vw, 5.6rem); font-weight: 800; line-height: 1; margin: 0 0 .75rem; color: #fff; overflow-wrap: anywhere; text-shadow: 0 0 18px rgba(3, 6, 10, .9); }
+.ay-ad { font-family: var(--baslik); font-stretch: 118%; font-weight: 650; text-transform: uppercase; letter-spacing: .04em; color: var(--cyan-acik); margin: 0 0 .6rem; }
+.ay-takim { font-size: 1.4rem; font-weight: 600; margin: 0 0 .75rem; color: var(--metin); overflow-wrap: anywhere; }
+.ay-tarih { font-family: var(--baslik); font-weight: 700; margin: .4rem 0 0; color: #fff; }
+@media (max-width: 768px) { .ay-disk { top: calc(var(--ust-yuk) + 1rem); right: -34vw; width: 96vw; } .ay-giris { min-height: 21rem; } }
+.hesap-logo { margin-right: .4rem; }
+@media (min-width: 1400px) { .bas:not(.bas--ic) .logo { --ad-en: 372px; --ad-yuk: 36px; } .bas:not(.bas--ic) .logo img { height: 36px; width: auto; } html.oturum-var .bas:not(.bas--ic) .logo { --ad-en: 300px; --ad-yuk: 30px; } html.oturum-var .bas:not(.bas--ic) .logo img { height: 30px; } }

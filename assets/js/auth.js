@@ -150,6 +150,7 @@
   }
 
   window.Auth = {
+    logoYenile: function (yol) { if (yol) logoYukle(yol); },
     istemci: istemci, oturumVar: oturumVar, giris: giris, cikis: cikis, profil: profil,
     sifreDegistir: sifreDegistir, sifreSifirla: sifreSifirla, giriseGit: giriseGit
   };
@@ -199,7 +200,19 @@
     if (p.rol === 'takim') return { kisa: t('takim.ad') + ' ' + p.takim_no, uzun: t('takim.ad') + ' ' + p.takim_no };
     return { kisa: t('hesap.juri-kisa'), uzun: t('panel.juri') };
   }
-  var sonProfil = null;
+  var sonProfil = null, logoUrl = null;
+  /* Takım logosu, hesap düğmesindeki kişi simgesinin yerine geçer; logo yoksa ya da açılamazsa simge kalır. */
+  function logoYukle(yol) {
+    istemci().then(function (c) {
+      return (yol ? Promise.resolve(yol) : c.from('takim_profil').select('logo').eq('takim_no', sonProfil.takim_no).maybeSingle().then(function (r) { return r.data && r.data.logo; }))
+        .then(function (y) { return y ? c.storage.from('profil-foto').createSignedUrl(y, 3600) : null; });
+    }).then(function (r) {
+      if (!r || r.error) return;
+      var img = new Image();
+      img.onload = function () { logoUrl = img.src; hesapGoster(); };
+      img.src = r.data.signedUrl;
+    }).catch(function (e) { console.warn('[logo] ' + e.message); });
+  }
   function hesapGoster(p) {
     if (p) sonProfil = p;
     p = sonProfil;
@@ -208,6 +221,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-hesap]'), function (el) {
       el.removeAttribute('data-i18n');
       el.innerHTML = '<svg class="ikon" aria-hidden="true" focusable="false"><use href="assets/img/ikonlar.svg#kisi"></use></svg><span></span>';
+      if (logoUrl) { var im = new Image(); im.className = 'hesap-logo'; im.alt = ''; im.src = logoUrl; el.replaceChild(im, el.firstChild); }
       el.lastChild.textContent = a.kisa;
       el.classList.add('hesap-bag');
       el.title = etiket;
@@ -230,6 +244,7 @@
       goster();
       juriIsaret(!!p && p.rol === 'juri' && !p.misafir);
       if (p) hesapGoster(p);
+      if (p && p.rol === 'takim' && !p.misafir) logoYukle();
       if (p && (p.rol === 'takim' || p.geriOkur || p.juriNo) && p.baslangic) bant(p);   // ortak jüri hesabında bant yok
     }).catch(function (e) { goster(); console.warn('[giris] ' + e.message); });
   }

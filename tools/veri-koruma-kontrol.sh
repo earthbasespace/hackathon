@@ -27,7 +27,7 @@ done
 # 3) Yeni migration'larda tablo silme, boşaltma, yeniden adlandırma, takım tablolarından satır silme yok mu?
 #    Taban: 20261221120000_veri_koruma.sql (bu dosya ve öncesi denetlenmiş kabul edilir).
 TABAN=20261221120000
-TAKIM_TABLOLARI='takimlar|profiller|takim_faz|faz_bitis|faz_gecmis|teslim_baglanti|teslim_gecmis|onay_kayit|uyeler|uye_profil|takim_profil|soru|geri_bildirim|juri_puan'
+TAKIM_TABLOLARI='takimlar|profiller|takim_faz|faz_bitis|faz_gecmis|teslim_baglanti|teslim_ek|teslim_gecmis|onay_kayit|uyeler|uye_profil|takim_profil|soru|geri_bildirim|juri_puan'
 for f in supabase/migrations/*.sql; do
   ad=$(basename "$f"); no=${ad%%_*}
   [ "$no" -gt "$TABAN" ] 2>/dev/null || continue
@@ -41,7 +41,7 @@ done
 
 # 4) Teslim alanları: listeden alan çıkarılırsa veri veritabanında durur ama ekrandan kalkar.
 for a in simulasyon yedek veri sunum diger1; do
-  grep -E "var ALANLAR = \[" "$JS/teslim.js" | grep -qF "'$a'" || uyari "Teslim ALANLAR listesinden '$a' çıkarılmış: veri duruyor ama ekrandan kalkıyor."
+  grep -qE "'$a'|[{ ]$a: t\(" "$JS/teslim.js" || uyari "Teslim ALANLAR listesinden '$a' çıkarılmış: veri duruyor ama ekrandan kalkıyor."
 done
 
 if [ "$HATA" -ne 0 ]; then echo "Veri koruma kontrolü BAŞARISIZ."; exit 1; fi

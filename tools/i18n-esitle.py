@@ -20,7 +20,7 @@ os.chdir(KOK)
 
 
 def bosluk(s):
-    return re.sub(r"\s+", " ", s).strip()
+    return re.sub(r"[^\S\u00a0]+", " ", s).strip()   # bölünmez boşluk (AI APP) korunur
 
 
 html_anahtar = OrderedDict()

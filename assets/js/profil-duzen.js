@@ -60,6 +60,7 @@
       $('pd-tfoto-alan').hidden = lise;
       $('pd-tfoto-kapali').hidden = !lise;
       onizle($('pd-tfoto-on'), tp && tp.foto);
+      onizle($('pd-logo-on'), tp && tp.logo);
       var sec = $('pd-kisi').value;
       $('pd-kisi').innerHTML = uyeler.map(function (u) { var o = document.createElement('option'); o.value = o.textContent = u.ad; o.textContent += ' (' + u.unvan + ')'; return o.outerHTML; }).join('');
       if (sec) $('pd-kisi').value = sec;
@@ -79,16 +80,23 @@
   $('pd-takim').addEventListener('submit', function (e) {
     e.preventDefault();
     mesaj(t('profil.kaydediliyor'));
-    var dosya = $('pd-tfoto').files[0], yol = tp && tp.foto || null;
+    var dosya = $('pd-tfoto').files[0], yol = tp && tp.foto || null, logoDosya = $('pd-logo').files[0], logo = tp && tp.logo || null;
     (dosya && !lise ? kucult(dosya).then(function (b) {
       yol = 'takim-' + no + '/takim.jpg';
       return c.storage.from(KOVA).upload(yol, b, { upsert: true, contentType: 'image/jpeg', cacheControl: '60' }).then(function (r) { if (r.error) throw r.error; });
     }) : Promise.resolve()).then(function () {
+      if (!logoDosya) return;
+      return kucult(logoDosya, true).then(function (b) {
+        logo = 'takim-' + no + '/logo-' + rastgele() + '.jpg';
+        return c.storage.from(KOVA).upload(logo, b, { contentType: 'image/jpeg' }).then(function (r) { if (r.error) throw r.error; });
+      });
+    }).then(function () {
       var ad = bos($('pd-ad').value);
-      return c.from('takim_profil').upsert({ takim_no: no, ad: ad, kunye: bos($('pd-kunye').value), mini_aciklama: bos($('pd-aciklama').value), foto: yol });
+      return c.from('takim_profil').upsert({ takim_no: no, ad: ad, kunye: bos($('pd-kunye').value), mini_aciklama: bos($('pd-aciklama').value), foto: yol, logo: logo });
     }).then(function (r) {
       if (r.error) throw r.error;
       $('pd-tfoto').value = '';
+      if (logoDosya) { $('pd-logo').value = ''; A.logoYenile(logo); }
       return yukle();
     }).then(function () { mesaj(t('profil.kaydedildi')); }).catch(function (e) { mesaj(hataMetni(e), true); });
   });

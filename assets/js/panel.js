@@ -14,8 +14,15 @@
     goster('panel-juri', juri);
     goster('panel-profilim', !!p.juriNo);
     goster('panel-siralama', !juri);   // jüride sıralama ayrı sayfadadır
-    goster('panel-takim', !juri);
   }
-  Promise.all([A.profil(), I.hazir]).then(function (r) { p = r[0]; ciz(); }).catch(function () { hata = true; I.hazir.then(ciz); });
+  // Takımın kendi verdiği ad, "Takım N" altında durur.
+  function takimAdi() {
+    if (!p || p.rol !== 'takim' || p.misafir) return;
+    A.istemci().then(function (c) { return c.from('takim_profil').select('ad').eq('takim_no', p.takim_no).maybeSingle(); }).then(function (r) {
+      if (!r.data || !r.data.ad) return;
+      document.getElementById('panel-takim-ad').textContent = r.data.ad; goster('panel-takim-ad', true);
+    }).catch(function (e) { console.warn('[panel] ' + e.message); });
+  }
+  Promise.all([A.profil(), I.hazir]).then(function (r) { p = r[0]; ciz(); takimAdi(); }).catch(function () { hata = true; I.hazir.then(ciz); });
   document.addEventListener('dil-degisti', ciz);
 })();

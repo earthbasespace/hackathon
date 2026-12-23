@@ -31,8 +31,8 @@ def isimler(dil):
     return {
         "site.logo": ilk, "site.logo-alt": alt, "site.kisa-ad": ad,
         "meta.aciklama": "%s. %s" % (ad, SITE["aciklama"][dil]),
-        "index.afis1": buyuk(ilk.replace(SITE["marka"], "").strip(), dil), "index.afis2": buyuk(alt, dil),
-        "index.afis-en": SITE["ad"]["en"].partition(": ")[2],
+        "index.afis1": buyuk(ilk.replace(SITE["marka"], "").strip(), dil), "index.afis2": buyuk(alt, dil).replace("AI APP", "AI\u00a0APP"),
+        "index.afis-en": SITE["ad"]["en"].partition(": ")[2].replace("AI APP", "AI\u00a0APP"),
     }
 
 
@@ -248,6 +248,9 @@ def arka(sid):
       <img class="arka-medya" src="assets/img/ay-ussu-1382.webp" srcset="assets/img/ay-ussu-800.webp 800w, assets/img/ay-ussu-1382.webp 1382w" sizes="max(100vw, 195vh)" width="1382" height="768" alt="Ay yüzeyinde astronotlar, bir gezici araç ve modüler bir Ay üssü; gökyüzünde Dünya." data-i18n-attr="alt:index.gorsel-alt" fetchpriority="high">
     </picture>
   </div>
+"""
+    if sid == "panel":   # girişten sonraki ana sayfa: çizim Ay (fotoğraf ve video yok)
+        return """  <div class="arka arka--ay" aria-hidden="true"><img class="ay-disk" src="assets/img/ay.svg" width="800" height="800" alt=""></div>
 """
     return """  <div class="arka" aria-hidden="true">
     <picture>

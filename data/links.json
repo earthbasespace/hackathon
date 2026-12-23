@@ -25,7 +25,9 @@
           "url": "https://linktr.ee/saitaynaci"
         }
       ],
-      "hackathon_instagram": "https://www.instagram.com/earthbase.hackathon"
+      "hackathon_instagram": "https://www.instagram.com/earthbase.hackathon",
+      "logo": "assets/img/kurum-earthbase.webp",
+      "direktor": "Sait Aynacı"
     },
     {
       "id": "gazi-mimarlik",
@@ -38,7 +40,9 @@
         "tr": "Mimarlık, Şehir ve Bölge Planlama ve Endüstriyel Tasarım bölümlerinden oluşan fakülte.",
         "en": "Faculty with departments of Architecture, City and Regional Planning, and Industrial Design."
       },
-      "url": "https://mim.gazi.edu.tr/"
+      "url": "https://mim.gazi.edu.tr/",
+      "logo": "assets/img/kurum-gazi.webp",
+      "direktor": "Prof. Dr. Arzuhan Burcu Aydın"
     },
     {
       "id": "mimarlar-odasi-ankara",
@@ -57,8 +61,8 @@
       "id": "mimod-ankara-genc",
       "grup": "paydas",
       "ad": {
-        "tr": "MİMOD Ankara Genç",
-        "en": "MİMOD Ankara Genç"
+        "tr": "MİMOD Genç",
+        "en": "MİMOD Genç"
       },
       "tanitim": {
         "tr": "Mimarlar Odası Ankara Şubesi'nin genç topluluğu.",

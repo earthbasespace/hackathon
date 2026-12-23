@@ -1,7 +1,7 @@
 <!-- site-adi -->
-# EarthBase Hackathon: Milli Ay Üssü App Tasarımı Yarışması
+# EarthBase Hackathon: Milli Ay Üssü AI APP Tasarımı Yarışması
 
-*EarthBase Hackathon: National Lunar Base App Design Challenge*
+*EarthBase Hackathon: National Lunar Base AI APP Design Challenge*
 <!-- /site-adi -->
 
 <!-- telif: tools/telif-esitle.sh üretir, elle düzenleme -->
@@ -62,6 +62,8 @@ Site statiktir; tarayıcı doğrudan Supabase'e bağlanır. Veriyi sayfadaki kod
 - **Puanlama:** `puanlama.html`, kriterler `data/kriterler.json` (A–E, 1–5). Puanlar `juri_kriter_puan` tablosunda; her jüri yalnızca kendi puanını okur ve yazar. Toplamlar yalnızca jüriye açık `juri_toplam()` ile gelir (kriter başına ortalama; A + B + C). Ortak jüri hesabının ilk tablosu `puant.html` ve `juri_puan` olduğu gibi durur. İzin sınaması: `scripts/juri-rls-test.sql` (kendini geri alır).
 - **Jüri profili:** `profil.html` → `juri_profil`; herkese açık `juri.html` ve `degerlendirme.html` aynı kayıttan çizilir. Hesap adları gibi alanlar repoda değildir.
 - **Teslim alanları:** Teslim Paketi (AI APP, Gameplay, Showreel, Pitch Deck, Sunum) ve Yükle (Veri, Kurallar, Konsept, Gün sonu AI raporu). AI APP = `simulasyon`, Gameplay = `yedek`; yeni beş alan `teslim_ek` tablosunda. Listeden çıkan eski alanlarda kayıt varsa "Önceki alan" olarak görünür kalır.
+- **Takım logosu:** `takim_profil.logo` (dosya `profil-foto` kovasında takımın klasöründe); Profil sayfasından yüklenir, üst menüde takım adının yanında görünür.
+- **Giriş sonrası ana sayfa:** `panel.html`; Ay çizimi `assets/img/ay.svg` (fotoğraf değildir).
 - **Prompt'lar:** `promptlar.html`, metinler `data/promptlar.json`; giriş yapan herkes görür.
 - **Sıralama:** `siralama.html` (herkese açık) ve `ic-siralama.html`; jüri girişinde jüri toplamı ve A–E sekmeleri eklenir.
 - **Kod:** `assets/js/giris-ayar.js` (proje adresi ve herkese açık anahtar), `auth.js`, `giris.js`, `panel.js`, `teslim.js`, `takimlar.js`, `geri-bildirim.js`, `rehber.js`.
