@@ -100,7 +100,7 @@
   Promise.all([A.profil(), A.istemci(), I.hazir]).then(function (r) {
     if (!r[0] || !r[0].juriNo) return;
     c = r[1]; no = r[0].juriNo;
-    document.getElementById('juri-profil-kap').hidden = false;
-    return yukle();
+    // Form ancak kayıt geldikten sonra açılır; erken yazılan yazı ezilmesin, boş form kaydı silmesin.
+    return yukle().then(function () { document.getElementById('juri-profil-kap').hidden = false; });
   }).catch(function (e) { console.warn('[juri-profil] ' + e.message); });
 })();
