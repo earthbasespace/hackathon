@@ -45,8 +45,10 @@
       if (r.error || !r.data.length) { if (yol) c.storage.from(KOVA).remove([yol]); throw new Error(r.error ? r.error.message : 'satır yok'); }
       veri[ne] = yol;
       onizle(ne);
+      return eski ? c.storage.from(KOVA).remove([eski]) : {};
+    }).then(function (r) {   // "Silindi" ancak dosya da silinince yazar
+      if (r.error) { console.warn('[juri-profil] eski dosya: ' + r.error.message); if (!b) throw r.error; }
       gorselMesaj(ne, function () { return b ? t('juri-profil.kaydedildi') : t('juri-profil.silindi'); });
-      if (eski) return c.storage.from(KOVA).remove([eski]);
     }).catch(function (e) { console.warn('[juri-profil] ' + (e.message || e)); gorselMesaj(ne, hataMetni(e), true); })
       .then(function () { dugmeler.forEach(function (x) { x.disabled = false; }); });
   }
