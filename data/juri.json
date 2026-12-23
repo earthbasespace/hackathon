@@ -1,0 +1,69 @@
+{
+ "not": "Jüri sayfası grupları ve veritabanındaki ön bilgi metinlerinin İngilizcesi. Kişi bilgileri juri_profil_genel() RPC'sinden gelir.",
+ "gruplar": [
+  {
+   "id": "baskan",
+   "ikon": "odul",
+   "ad": {
+    "tr": "Jüri başkanlığı",
+    "en": "Jury chairs"
+   }
+  },
+  {
+   "id": "mimarlik",
+   "ikon": "mimari",
+   "ad": {
+    "tr": "Mimarlık ve peyzaj",
+    "en": "Architecture and landscape"
+   }
+  },
+  {
+   "id": "muhendislik",
+   "ikon": "gosterge",
+   "ad": {
+    "tr": "Mühendislik, enerji ve proje yönetimi",
+    "en": "Engineering, energy and project management"
+   }
+  },
+  {
+   "id": "dijital",
+   "ikon": "kod",
+   "ad": {
+    "tr": "Yapay zekâ ve dijital",
+    "en": "AI and digital"
+   }
+  }
+ ],
+ "en": {
+  "Jüri Başkanı ve moderatör": "Jury Chair and moderator",
+  "Jüri Başkan Yardımcısı": "Deputy Jury Chair",
+  "Jüri Üyesi": "Jury member",
+  "Mimar": "Architect",
+  "Y. Mimar": "Architect, MArch",
+  "Mühendis (MBA)": "Engineer (MBA)",
+  "Mimarlık": "Architecture",
+  "Uzay Mimarlığı": "Space architecture",
+  "Dijital uzmanlık": "Digital expertise",
+  "Yapay zekâ uygulama geliştirme": "AI application development",
+  "Savunma sanayi proje yönetimi": "Defence industry project management",
+  "Peyzaj, gayrimenkul": "Landscape, real estate",
+  "Karbon yakıtlar ve enerji uzmanı": "Carbon fuels and energy expert",
+  "Mimarlık ve inşaat mühendisliği": "Architecture and civil engineering",
+  "Yapay zekâ uzmanlığı": "AI expertise",
+  "Mimarlar Odası Ankara Şubesi": "Chamber of Architects, Ankara Branch",
+  "Ankara Medipol Üniversitesi": "Ankara Medipol University",
+  "Anka Mimarlık": "Anka Architecture",
+  "Spika Mimarlık": "Spika Architecture",
+  "Empati Atölyesi": "Empati Atölyesi",
+  "Özel Muratpaşa Yükseliş Koleji": "Muratpaşa Yükseliş College",
+  "Kurucu ortak, Baş Uzay Mimarı": "Co-founder, Chief Space Architect",
+  "Kurucu": "Founder",
+  "Kurucu ortak": "Co-founder",
+  "AI Builder, teknik altyapı ve eğitim içeriği": "AI Builder, technical infrastructure and learning content",
+  "Proje yöneticisi": "Project manager",
+  "Yönetim Kurulu Başkanı / 63. Komite Üyesi": "Chair of the Board / Member of Committee 63",
+  "Akademisyen": "Academic",
+  "Proje ve STEM koordinatörü": "Project and STEM coordinator",
+  "Peyzaj Y. Mimar": "Landscape Architect, MArch"
+ }
+}

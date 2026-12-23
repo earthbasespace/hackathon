@@ -1,8 +1,9 @@
-/* Dashboard (Hesabım ve Takımlar): takım sıralaması, veri public.siralama() RPC'sinden.
+/* Dashboard (Sıralama, Takımlar, Hesabım): takım sıralaması, veri public.siralama() RPC'sinden.
    Yalnızca takım numarası, faz/alan ve zamanlar; kişi adı ve bağlantı içeriği yoktur. Girişli takımın satırı vurgulanır.
    İnfografik: üstte 15–26 Aralık ortak tarih ekseni; her takım tek satır; her biten faz (ya da teslim) bittiği anda bir işaret.
    Ayrıntı (tarih, saat) işaretin üzerine gelince ya da dokununca ipucu olarak görünür; ayrı metin sütunu yoktur.
-   Kategori sekmeleri: şimdilik Faz ve Teslimat; yeni kategori KATEGORI listesine eklenir. */
+   Kategori sekmeleri: herkese Faz ve Teslimat. data-siralama="tam" sayfalarında jüri girişiyle ek sekmeler: jüri toplamı (A+B+C), A, B, C, D, E
+   (juri_toplam RPC'si; yalnızca takım toplamları, hangi jürinin ne verdiği dönmez; jüri dışına satır dönmez). 15 saniyede bir yenilenir. */
 (function () {
   'use strict';
   var I = window.I18N, t = I.t, S = window.Site, A = window.Auth;
@@ -48,6 +49,43 @@
       bos: function (r) { return !r.teslim_sayisi; }, bosMetin: function () { return t('siralama.teslim-yok'); },
       ozet: function (r) { return r.teslim_sayisi + ' / ' + TESLIM_ALAN.length; } }
   ];
+  // Jüri sekmeleri: çubuk = kriter ortalamalarının toplamı (kriter başına en çok 5).
+  var juriVeri = null, AZAMI = { A: 40, B: 30, C: 15, D: 20, E: 50 };
+  function sayi(x) { return (Math.round(x * 10) / 10).toFixed(1).replace('.', I.dil === 'en' ? '.' : ','); }
+  function juriKategori(id, harfler, ad) {
+    var azami = harfler.reduce(function (a, h) { return a + AZAMI[h]; }, 0);
+    function puan(r) {
+      var v = harfler.map(function (h) { return r[h.toLowerCase()]; }).filter(function (x) { return x != null; });
+      return v.length ? v.reduce(function (a, x) { return a + Number(x); }, 0) : null;
+    }
+    return { id: id, ad: ad, juri: true, harfler: harfler, azami: azami, puan: puan,
+      sirala: function (a, b) { var x = puan(a), y = puan(b); return (y == null ? -1 : y) - (x == null ? -1 : x) || a.takim_no - b.takim_no; } };
+  }
+  function juriSekmeleri() {
+    KATEGORI.push(juriKategori('juri', ['A', 'B', 'C'], function () { return t('siralama.juri-toplam'); }));
+    ['A', 'B', 'C', 'D', 'E'].forEach(function (h) { KATEGORI.push(juriKategori(h, [h], function () { return h; })); });
+  }
+  function juriSatir(r, i, k) {
+    var p = k.puan(r);
+    return '<li><span class="sir-no">' + (p == null ? '–' : i + 1) + '</span><span class="sir-takim">' + S.esc(t('takim.ad') + ' ' + r.takim_no) + '</span>' +
+      '<span class="sir-cubuk">' + (p == null ? '<span class="sir-bos">' + S.esc(t('siralama.puan-yok')) + '</span>' : k.harfler.map(function (h) {
+        var v = r[h.toLowerCase()];
+        return v == null ? '' : '<i class="kat-' + h + '" style="width:' + (v / k.azami * 100) + '%" title="' + h + ' ' + sayi(v) + '"></i>';
+      }).join('')) + '</span><span class="sir-puan">' + (p == null ? '' : '<b>' + sayi(p) + '</b> / ' + k.azami) + '</span></li>';
+  }
+  function juriYukle(c) {
+    return c.rpc('juri_toplam').then(function (r) {
+      if (r.error) throw new Error(r.error.message);
+      if (JSON.stringify(r.data) === JSON.stringify(juriVeri)) return;
+      juriVeri = r.data;
+      if (kat().juri) odakliCiz();
+    });
+  }
+  function odakliCiz() {   // yenileme klavye odağını düşürmesin
+    var o = document.activeElement, id = o && kutu.contains(o) && o.getAttribute('data-kat');
+    ciz();
+    if (id) kutu.querySelector('[data-kat="' + id + '"]').focus({ preventScroll: true });
+  }
   function kat() { return KATEGORI.filter(function (k) { return k.id === secili; })[0]; }
 
   function eksen() {
@@ -81,9 +119,14 @@
     var h = '<h2 id="siralama-b">' + S.esc(t('siralama.baslik')) + '</h2>' +
       '<div class="sekme-dugmeler" role="tablist" aria-labelledby="siralama-b">' + KATEGORI.map(function (k) {
         return '<button type="button" role="tab" id="sir-' + k.id + '" aria-controls="sir-panel" aria-selected="' + (k.id === secili) + '"' +
-          (k.id === secili ? '' : ' tabindex="-1"') + ' data-kat="' + k.id + '">' + S.esc(k.ad()) + '</button>';
+          (k.id === secili ? '' : ' tabindex="-1"') + ' data-kat="' + k.id + '"' + (k.juri ? ' class="sir-juri kat-' + k.id + '"' : '') + '>' + S.esc(k.ad()) + '</button>';
       }).join('') + '</div><div id="sir-panel" role="tabpanel" aria-labelledby="sir-' + secili + '">';
-    if (hata) h += '<p>' + S.esc(t('siralama.hata')) + '</p>';
+    var kj = kat();
+    if (kj.juri) {
+      h += juriVeri ? '<ol class="siralama-liste sir-juri-liste">' + juriVeri.slice().sort(kj.sirala).map(function (r, i) { return juriSatir(r, i, kj); }).join('') + '</ol>' : '<p>' + S.esc(t('genel.yukleniyor')) + '</p>';
+      h += '<p class="alan-not">' + S.esc(kj.id === 'juri' ? t('siralama.not-juri') : kj.id === 'D' || kj.id === 'E' ? t('siralama.not-ai') : t('siralama.not-ortalama')) + '</p>';
+    }
+    else if (hata) h += '<p>' + S.esc(t('siralama.hata')) + '</p>';
     else if (!veri) h += '<p>' + S.esc(t('genel.yukleniyor')) + '</p>';
     else {
       var k = kat(), sirali = veri.slice().sort(k.sirala), benim = null;
@@ -134,6 +177,11 @@
     var p = A.oturumVar() ? A.profil().catch(function () { return null; }) : Promise.resolve(null);
     return Promise.all([p, A.istemci()]).then(function (r) {
       if (r[0] && r[0].rol === 'takim') kendi = r[0].takim_no;
+      if (kutu.getAttribute('data-siralama') === 'tam' && r[0] && r[0].rol === 'juri' && !r[0].misafir) {
+        juriSekmeleri(); ciz();
+        juriYukle(r[1]).catch(function (e) { console.warn('[siralama] ' + e.message); });
+        setInterval(function () { if (!document.hidden) juriYukle(r[1]).catch(function () { /* bir sonraki turda yeniden dener */ }); }, 15000);
+      }
       return r[1].rpc('siralama');
     }).then(function (r) {
       if (r.error) throw new Error(r.error.message);

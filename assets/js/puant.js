@@ -1,4 +1,5 @@
-/* Jüri puanlama taslağı (puant.html): yalnızca jüri hesabı. Takım ve girişsiz ziyaretçi ipucu görmeden yönlendirilir.
+/* Ortak jüri hesabının ilk puanlama tablosu (puant.html, 1–10). Kişisel jüri hesapları A–E kriterlerini puanlama.html'de puanlar.
+   Takım ve girişsiz ziyaretçi ipucu görmeden yönlendirilir.
    Asıl koruma veritabanındadır (juri_puan tablosu, yalnızca ozel.juri_mi()). Öğrenci adı yoktur: takım no × rol × jüri üyesi. */
 (function () {
   'use strict';
@@ -106,6 +107,7 @@
   Promise.all([A.profil(), I.hazir]).then(function (r) {
     var p = r[0];
     if (!p || p.rol !== 'juri' || p.misafir) { location.replace(p ? 'panel.html' : 'index.html'); return null; }
+    if (p.juriNo) { location.replace('puanlama.html'); return null; }
     return Promise.all([A.istemci(), S.veri('data/people.json').catch(function () { return {}; })]).then(function (x) {
       c = x[0];
       // data/people.json boşsa "Jüri üyesi 1–3" kullanılır.

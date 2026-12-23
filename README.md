@@ -48,7 +48,7 @@ Yerel klonlarda uzak adresi yeni adla güncelle (`git remote set-url <uzak> <yen
 Site statiktir; tarayıcı doğrudan Supabase'e bağlanır. Veriyi sayfadaki kod değil, veritabanı kuralları (RLS) ve özel Storage kovası korur.
 
 - **Hesaplar:** 11 takım hesabı ve bir jüri / organizatör hesabı. Yeni kayıt kapalıdır. Şifre listesi repoda tutulmaz.
-- **Sayfalar:** `giris.html` (giriş ve üç zorunlu onay), `panel.html` (Hesabım: rol, şifre değiştirme), `teslim.html` (takım: kendi bağlantıları, fazı ve bütün takımların bağlantısız durum tablosu; jüri: bütün bağlantılar). Girişten sonra `ic.html`, ya da `?donus=` ile gelinen site içi sayfa açılır.
+- **Sayfalar:** `giris.html` (giriş ve üç zorunlu onay), `panel.html` (Hesabım: rol ve kısayollar), `profil.html` (profil düzenleme, şifre), `teslim.html` (takım: kendi bağlantıları, fazı ve bütün takımların bağlantısız durum tablosu; jüri: bütün bağlantılar). Girişten sonra `ic.html`, ya da `?donus=` ile gelinen site içi sayfa açılır.
 - **Takım sayfaları iki kümedir:** `takimlar.html` herkese açık kümeyi (`takim-sayfalari`) gösterir. `ic-takimlar.html` oturum varsa girişli kümeyi (`takim-sayfalari-giris`: gerekçeler ve notlar), yoksa açık kümeyi gösterir. İki kova da özeldir; iki sayfa da arama motorlarına kapalıdır.
 - **Onaylar:** her başarılı girişte `onay_kayit` tablosuna yeni satır düşer. Jüri hesabı okur.
 - **Geri bildirim:** girişli hesaplar takımını ve adını yazarak gönderir (`geri_bildirim` tablosu). Yalnızca profilinde `geri_okur` işareti olan hesap okur; liste o hesabın ana sayfasında çıkar. Hesabın kimliği repoda yazmaz (`.env.local` → `GERI_OKUR_ID`, isteğe bağlı); şifresi `sifre-sifirla.py geri` ile sıfırlanır.
@@ -56,8 +56,12 @@ Site statiktir; tarayıcı doğrudan Supabase'e bağlanır. Veriyi sayfadaki kod
 - **Hesap adı:** girişliyken üst çubukta "Hesabım" yerine hesabın adı (Takım N, Jüri) yazar; `profiller.gorunen_ad` doluysa o yazılır (yalnızca service_role koyar).
 - **Medya:** paylaşım için fotoğraflar `assets/medya/` içine konur ve `data/medya.json` → `ogeler` listesine `{"dosya": "assets/medya/ad.jpg", "baslik": {"tr": "...", "en": "..."}}` olarak eklenir; liste boşken sayfada kısa bir not görünür.
 - **Ad listesi:** geri bildirimde takım seçilince ad, o takımın listesinden seçilir (`uyeler` tablosu; yalnızca girişli hesaplar okur). Adlar repoya girmez; tabloyu `python3 scripts/uye-yukle.py TAKIM_LISTESI_PDF --yukle` doldurur. Jüri / organizatör adını yazar.
-- **Giriş sekmeleri:** takım hesabı yalnızca Katılımcı, jüri hesabı yalnızca Jüri / Organizatör sekmesinden girer. Üç onay yalnızca katılımcıdan istenir.
+- **Giriş sekmeleri:** takım hesabı yalnızca Katılımcı, jüri hesabı yalnızca Jüri / Organizatör sekmesinden girer. Katılımcıdan üç, jüriden iki onay (KVKK ve kurallar) istenir.
 - **Bilgilendirme rehberi:** girişten sonra ana sayfada (`rehber` kovası, `assets/js/rehber.js`). PDF siteye konmaz, sayfaları görüntü olarak açılır; indirme düğmesi yoktur. Yenilemek için: `python3 scripts/rehber-yukle.py PDF_YOLU --yukle`.
+- **Kişisel jüri hesapları:** `python3 tools/juri-hesap-olustur.py` açar (liste `_gizli/juri-kaynak.json`, repoda değildir). Puanlama alanları `juri_yetki` tablosundadır.
+- **Puanlama:** `puanlama.html`, kriterler `data/kriterler.json` (A–E, 1–5). Puanlar `juri_kriter_puan` tablosunda; her jüri yalnızca kendi puanını okur ve yazar. Toplamlar yalnızca jüriye açık `juri_toplam()` ile gelir (kriter başına ortalama; A + B + C). Ortak jüri hesabının ilk tablosu `puant.html` ve `juri_puan` olduğu gibi durur. İzin sınaması: `scripts/juri-rls-test.sql` (kendini geri alır).
+- **Jüri profili:** `profil.html` → `juri_profil`; herkese açık `juri.html` ve `degerlendirme.html` aynı kayıttan çizilir. Hesap adları gibi alanlar repoda değildir.
+- **Sıralama:** `siralama.html` (herkese açık) ve `ic-siralama.html`; jüri girişinde jüri toplamı ve A–E sekmeleri eklenir.
 - **Kod:** `assets/js/giris-ayar.js` (proje adresi ve herkese açık anahtar), `auth.js`, `giris.js`, `panel.js`, `teslim.js`, `takimlar.js`, `geri-bildirim.js`, `rehber.js`.
 - **Veritabanı:** `supabase/migrations/`. Bağlantı silinmez, boşaltılır; her değişiklik `teslim_gecmis` tablosuna düşer.
 - **Takım sayfalarını yeniden girişe bağlamak:** Supabase SQL Editor'da `drop policy takim_sayfalari_girissiz_oku on storage.objects;` çalıştır. Kova her zaman özeldir; görüntüler kısa süreli imzalı bağlantıyla açılır.

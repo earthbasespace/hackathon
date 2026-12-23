@@ -1,0 +1,810 @@
+{
+ "not": "Kaynak: Jüri Değerlendirme Föyü. Kriter sayıları veritabanındaki juri_kriter_araligi kuralıyla aynı olmalı. D ve E toplama katılmaz.",
+ "olcek": [
+  {
+   "puan": 1,
+   "ad": {
+    "tr": "Çok yetersiz",
+    "en": "Very poor"
+   }
+  },
+  {
+   "puan": 2,
+   "ad": {
+    "tr": "Yetersiz",
+    "en": "Poor"
+   }
+  },
+  {
+   "puan": 3,
+   "ad": {
+    "tr": "Yeterli",
+    "en": "Adequate"
+   }
+  },
+  {
+   "puan": 4,
+   "ad": {
+    "tr": "İyi",
+    "en": "Good"
+   }
+  },
+  {
+   "puan": 5,
+   "ad": {
+    "tr": "Çok iyi",
+    "en": "Very good"
+   }
+  }
+ ],
+ "kategoriler": [
+  {
+   "id": "A",
+   "ad": {
+    "tr": "Genel challenge kriterleri",
+    "en": "General challenge criteria"
+   },
+   "belirleyen": {
+    "tr": "EARTH BASE Canada",
+    "en": "EARTH BASE Canada"
+   },
+   "toplama": true,
+   "kriterler": [
+    {
+     "ad": {
+      "tr": "Etki",
+      "en": "Impact"
+     },
+     "soru": {
+      "tr": "Çözüm önemli bir problemi ele alıyor mu?",
+      "en": "Does the solution address an important problem?"
+     },
+     "husus": {
+      "tr": [
+       "Çözdüğü problem ve faydalanan kişiler (insanlar, bilim veya toplum)"
+      ],
+      "en": [
+       "The problem it solves and who benefits (people, science or society)"
+      ]
+     }
+    },
+    {
+     "ad": {
+      "tr": "Yaratıcılık",
+      "en": "Creativity"
+     },
+     "soru": {
+      "tr": "Fikir ne kadar özgün ve yenilikçi?",
+      "en": "How original and innovative is the idea?"
+     },
+     "husus": {
+      "tr": [
+       "Özgünlük veya mevcut olana anlamlı bir iyileştirme"
+      ],
+      "en": [
+       "Originality, or a meaningful improvement on what exists"
+      ]
+     }
+    },
+    {
+     "ad": {
+      "tr": "Geçerlilik",
+      "en": "Validity"
+     },
+     "soru": {
+      "tr": "Çözüm çalışıyor mu, veriyi etkin kullanıyor mu?",
+      "en": "Does the solution work, and does it use the data well?"
+     },
+     "husus": {
+      "tr": [
+       "Bilimsel veya teknik güvenilirlik, uygulanabilirlik ve kullanılabilirlik"
+      ],
+      "en": [
+       "Scientific or technical soundness, feasibility and usability"
+      ]
+     }
+    },
+    {
+     "ad": {
+      "tr": "İlgililik",
+      "en": "Relevance"
+     },
+     "soru": {
+      "tr": "Seçilen resmî challenge'a ne kadar yanıt veriyor?",
+      "en": "How well does it answer the chosen official challenge?"
+     },
+     "husus": {
+      "tr": [
+       "Challenge'a yanıt vermesi; NASA verisinin süs değil, merkezde olması"
+      ],
+      "en": [
+       "It answers the challenge; NASA data is central, not decoration"
+      ]
+     }
+    },
+    {
+     "ad": {
+      "tr": "Sunum",
+      "en": "Presentation"
+     },
+     "soru": {
+      "tr": "Fikir sayfada ve demoda ne kadar net aktarılıyor?",
+      "en": "How clearly do the page and the demo convey the idea?"
+     },
+     "husus": {
+      "tr": [
+       "Demonun ve proje sayfasının anlatımı"
+      ],
+      "en": [
+       "How the demo and the project page tell the story"
+      ]
+     }
+    },
+    {
+     "ad": {
+      "tr": "Dengeli kaynak yönetimi",
+      "en": "Balanced resource management"
+     },
+     "soru": {
+      "tr": "Oyun; güç, yaşam destek, radyasyon kalkanı ve gıda üretimi arasındaki ödünleşimleri somutlaştırıyor mu?",
+      "en": "Does the game make the trade-offs between power, life support, radiation shielding and food production tangible?"
+     },
+     "husus": {
+      "tr": [
+       "Ödünleşimlerin oyun içinde hissedilir olması"
+      ],
+      "en": [
+       "The trade-offs are felt inside the game"
+      ]
+     }
+    },
+    {
+     "ad": {
+      "tr": "Etkileşimli app/uygulama formatı",
+      "en": "Interactive app format"
+     },
+     "soru": {
+      "tr": "Öğrenci bir Ay veya Mars üssünü yönetebiliyor mu?",
+      "en": "Can a student run a Moon or Mars base?"
+     },
+     "husus": {
+      "tr": [
+       "Etkileşimli oyun veya simülasyonun çalışması"
+      ],
+      "en": [
+       "The interactive game or simulation works"
+      ]
+     }
+    },
+    {
+     "ad": {
+      "tr": "Kitleye uygunluk",
+      "en": "Fit for the audience"
+     },
+     "soru": {
+      "tr": "İçerik hem anlaşılır hem de ilgi çekici mi?",
+      "en": "Is the content both clear and engaging?"
+     },
+     "husus": {
+      "tr": [
+       "Beginner / Intermediate / Advanced seviyesine uygun; ne basitleştirilmiş ne de aşırı karmaşık içerik"
+      ],
+      "en": [
+       "Suits the Beginner / Intermediate / Advanced level; neither oversimplified nor too complex"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "B",
+   "ad": {
+    "tr": "Mimari tasarım kriterleri",
+    "en": "Architectural design criteria"
+   },
+   "belirleyen": {
+    "tr": "Gazi Üniversitesi Mimarlık Fakültesi",
+    "en": "Gazi University Faculty of Architecture"
+   },
+   "toplama": true,
+   "not": {
+    "tr": "Hususlar ayrı ayrı puanlanmaz, bütüncül değerlendirmeye rehberlik eder. Başlangıçta bildirilmeyen teknik gerekliliklerin karşılanmaması tek başına puan kaybettirmez.",
+    "en": "The points to consider are guidance for an overall judgement and are not scored one by one. Missing a technical requirement that was not announced at the start does not by itself cost points."
+   },
+   "kriterler": [
+    {
+     "ad": {
+      "tr": "Mimari konsept, tasarım niteliği ve çevresel koşullara uyum",
+      "en": "Architectural concept, design quality and response to the environment"
+     },
+     "soru": {
+      "tr": "Mimari tasarım, Ay'ın kendine özgü fiziksel ve çevresel koşullarına yanıt veren, özgün ve bütüncül bir yaklaşım ortaya koyuyor mu?",
+      "en": "Does the design offer an original, coherent approach that responds to the Moon's physical and environmental conditions?"
+     },
+     "husus": {
+      "tr": [
+       "Mimari konsept, biçim, estetik ve tasarım bütünlüğü",
+       "Yer seçimi, topografya ve yerleşim kararları",
+       "Güneş ışınımı, düşük yer çekimi ve atmosfer koşullarına uyum",
+       "Peyzaj, açık ve kapalı alan organizasyonu"
+      ],
+      "en": [
+       "Concept, form, aesthetics and design unity",
+       "Site selection, topography and layout decisions",
+       "Response to solar radiation, low gravity and atmospheric conditions",
+       "Landscape, open and enclosed space organisation"
+      ]
+     }
+    },
+    {
+     "ad": {
+      "tr": "Mekânsal kurgu, işlevsellik ve yaşanabilirlik",
+      "en": "Spatial design, function and habitability"
+     },
+     "soru": {
+      "tr": "Ay üssünün mekânsal organizasyonu, kullanıcıların işlevsel, fiziksel, psikolojik ve sosyal gereksinimlerine yanıt veriyor mu?",
+      "en": "Does the spatial organisation meet the users' functional, physical, psychological and social needs?"
+     },
+     "husus": {
+      "tr": [
+       "İhtiyaç programı ve işlevsel organizasyon",
+       "Mekânlar arası ilişkiler, dolaşım ve ergonomi",
+       "Görsel, işitsel ve ısıl konfor",
+       "Psikolojik ve sosyal gereksinimler, mahremiyet ve güvenlik"
+      ],
+      "en": [
+       "Programme and functional organisation",
+       "Relations between spaces, circulation and ergonomics",
+       "Visual, acoustic and thermal comfort",
+       "Psychological and social needs, privacy and safety"
+      ]
+     }
+    },
+    {
+     "ad": {
+      "tr": "Yapı malzemeleri, yapı sistemleri ve yapım teknolojileri",
+      "en": "Materials, building systems and construction technologies"
+     },
+     "soru": {
+      "tr": "Önerilen yapı malzemeleri, yapı sistemleri ve yapım yöntemleri Ay koşullarına uygun, güvenli ve uygulanabilir mi?",
+      "en": "Are the proposed materials, systems and construction methods suited to the Moon, safe and feasible?"
+     },
+     "husus": {
+      "tr": [
+       "Malzeme seçimi, taşıyıcı sistem ve yapı kabuğu",
+       "Basınç farkı, hava sızdırmazlığı ve güvenli giriş-çıkış",
+       "Radyasyon, mikrometeorit, sıcaklık değişimi ve Ay tozuna karşı korunma",
+       "Malzeme üretimi, taşıma, montaj ve yenilikçi yapım teknolojileri"
+      ],
+      "en": [
+       "Material choice, structure and envelope",
+       "Pressure difference, airtightness and safe entry and exit",
+       "Protection from radiation, micrometeorites, temperature swings and lunar dust",
+       "Material production, transport, assembly and innovative construction"
+      ]
+     }
+    },
+    {
+     "ad": {
+      "tr": "Sürdürülebilirlik, enerji ve kaynak yönetimi",
+      "en": "Sustainability, energy and resource management"
+     },
+     "soru": {
+      "tr": "Tasarım, sınırlı kaynaklarla uzun süreli yaşamı destekleyen ve Dünya'ya bağımlılığı azaltan çözümler sunuyor mu?",
+      "en": "Does the design support long stays with limited resources and reduce dependence on Earth?"
+     },
+     "husus": {
+      "tr": [
+       "Enerji üretimi, depolanması ve verimli kullanımı",
+       "Su, hava ve gıda yönetimi",
+       "Atık yönetimi, kaynakların döngüsel kullanımı ve yerinde kaynak kullanımı (ISRU)",
+       "Yaşam destek sistemlerinin mimari tasarımla bütünleşmesi"
+      ],
+      "en": [
+       "Energy generation, storage and efficient use",
+       "Water, air and food management",
+       "Waste management, circular use of resources and in-situ resource utilisation (ISRU)",
+       "Life support integrated with the architecture"
+      ]
+     }
+    },
+    {
+     "ad": {
+      "tr": "Modülerlik, uyarlanabilirlik ve gelişim potansiyeli",
+      "en": "Modularity, adaptability and growth potential"
+     },
+     "soru": {
+      "tr": "Ay üssü, zaman içinde değişen kullanıcı gereksinimlerine ve görev senaryolarına uyum sağlayabiliyor mu?",
+      "en": "Can the base adapt to changing user needs and mission scenarios?"
+     },
+     "husus": {
+      "tr": [
+       "Modüler tasarım, bağlantılar ve mekânsal esneklik",
+       "Etaplı yapım, büyüme ve genişleme potansiyeli",
+       "Sökülebilirlik, değiştirilebilirlik ve bakım-onarım",
+       "Sistem arızalarına karşı dayanıklılık ve kullanım sürekliliği"
+      ],
+      "en": [
+       "Modular design, connections and spatial flexibility",
+       "Phased construction, growth and expansion",
+       "Disassembly, replacement and maintenance",
+       "Resilience to system failures and continuity of use"
+      ]
+     }
+    },
+    {
+     "ad": {
+      "tr": "Tasarım sürecinin aktarımı ve mimari sunum",
+      "en": "Communicating the design process and architectural presentation"
+     },
+     "soru": {
+      "tr": "Tasarım problemi, bilimsel veriler, mimari tasarım kararları ve ortaya konulan çözümler arasındaki ilişki açık ve tutarlı biçimde aktarılıyor mu?",
+      "en": "Is the link between the design problem, scientific data, design decisions and solutions clear and consistent?"
+     },
+     "husus": {
+      "tr": [
+       "Problem, veri, tasarım kararı ve sonuç ilişkisi",
+       "Mimari ve teknik kararların gerekçelendirilmesi",
+       "Mimari görsellerin anlatım yeterliliği",
+       "Tasarım kararlarının dijital simülasyona yansıtılması"
+      ],
+      "en": [
+       "The link between problem, data, design decision and result",
+       "Reasons for architectural and technical decisions",
+       "How well the architectural visuals communicate",
+       "Design decisions reflected in the digital simulation"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "C",
+   "ad": {
+    "tr": "Uzay misyonu tasarım kriterleri",
+    "en": "Space mission design criteria"
+   },
+   "belirleyen": {
+    "tr": "EARTH BASE Canada",
+    "en": "EARTH BASE Canada"
+   },
+   "toplama": true,
+   "kriterler": [
+    {
+     "ad": {
+      "tr": "Proje yönetimi ve proje yaşam döngüsü (PMI: PMP + PMI-ACP)",
+      "en": "Project management and project life cycle (PMI: PMP + PMI-ACP)"
+     },
+     "soru": {
+      "tr": "Takım, AI APP uygulamasını ve tasarımını, gerekçelendirilmiş bir yaşam döngüsü ve gelişim yaklaşımıyla, PMI süreç gruplarına ve çevik ilkelere uygun biçimde planlayıp yürütmüş ve kapatmış mı?",
+      "en": "Did the team plan, run and close the AI APP and its design with a justified life cycle and development approach, in line with PMI process groups and agile principles?"
+     },
+     "husus": {
+      "tr": [
+       "Yaşam döngüsü seçimi: öngörülü, yinelemeli-artımlı, çevik veya hibrit yaklaşımlardan biri seçilmiş, gerekçesi yazılmış",
+       "Gelişim yaklaşımı ve faz mantığı: fazların giriş ve çıkış ölçütleri var",
+       "Başlatma: hedef, kapsam, paydaşlar ve rol dağılımı tanımlı; DR ve YL rolleri açık",
+       "Planlama: kapsam, iş kırılımı, zaman ve kaynak planı var; Faz 0'dan Faz 7'ye dağılım yapılmış",
+       "Yürütme: yaklaşık her fazın sonunda çalışan bir artım teslim edilmiş",
+       "İzleme ve kontrol: ilerleme, kapsam, risk ve kalite izlenmiş; değişiklikler karar günlüğünde",
+       "PMBOK performans alanlarının kullanıldığı görülüyor",
+       "Çevik zihniyet: değer odaklı çalışma, geri bildirime göre uyum, sürekli iyileştirme",
+       "Liderlik: hizmetkâr liderlik, görev paylaşımı, çatışma ve belirsizlik yönetimi",
+       "Ürün: ürün birikimi (backlog), öncelik sıralaması ve MVP kapsam kararları",
+       "Teslim: kısa döngüler, test ve geri bildirim, ilerlemenin ölçülmesi",
+       "Kapanış: nihai teslim, yedek demo, öğrenilen dersler ve sonraki iterasyon planı"
+      ],
+      "en": [
+       "Life cycle choice: predictive, iterative-incremental, agile or hybrid, with a written reason",
+       "Development approach and phase logic: phases have entry and exit criteria",
+       "Initiating: goal, scope, stakeholders and roles defined; DR and YL roles are clear",
+       "Planning: scope, work breakdown, schedule and resource plan; spread from Phase 0 to Phase 7",
+       "Executing: a working increment at the end of roughly every phase",
+       "Monitoring and control: progress, scope, risk and quality tracked; changes in the decision log",
+       "Use of the PMBOK performance domains is visible",
+       "Agile mindset: value focus, adapting to feedback, continuous improvement",
+       "Leadership: servant leadership, sharing work, handling conflict and uncertainty",
+       "Product: backlog, priorities and MVP scope decisions",
+       "Delivery: short cycles, testing and feedback, measured progress",
+       "Closing: final submission, backup demo, lessons learned and the next iteration plan"
+      ]
+     }
+    },
+    {
+     "ad": {
+      "tr": "CML (Konsept Olgunluk Seviyesi)",
+      "en": "CML (Concept Maturity Level)"
+     },
+     "soru": {
+      "tr": "Ay üssü konsepti, hackathon süresi ve öğrenci seviyesi göz önünde bulundurulduğunda, CML 1–4 (Pre-Phase A) aşamalarındaki ilgili çıktıları eksiksiz ve birbiriyle tutarlı biçimde ortaya koyuyor mu?",
+      "en": "Given the hackathon's length and the students' level, does the concept deliver the CML 1–4 (Pre-Phase A) outputs completely and consistently?"
+     },
+     "husus": {
+      "tr": [
+       "CML 1 (Cocktail Napkin): bilimsel soru veya amaç, konseptin özgün yanı, yaklaşık zaman çerçevesi ve hedef maliyet sınıfı",
+       "CML 2 (Initial Feasibility): alt hedefler, temel performans parametreleri ve temel hesaplar",
+       "CML 3 (Trade Space): yer seçimi, modül düzeni, enerji ve yaşam destek alternatiflerinin bilimsel getiri, maliyet ve risk açısından karşılaştırılması",
+       "CML 4 (Point Design): seçilen tasarımın ana alt sistemler düzeyinde marj ve rezervlerle tanımlanması; gereksinimler, ekipman listesi, bilimsel izlenebilirlik",
+       "CML 2–4 arasında yinelemeli ilerleme ve takımın kendi seviyesini doğru beyan etmesi olumlu değerlendirilir",
+       "CML 5 ve üzeri hackathon kapsamı dışındadır, beklenmez"
+      ],
+      "en": [
+       "CML 1 (Cocktail Napkin): science question or aim, what is original, rough timeframe and target cost class",
+       "CML 2 (Initial Feasibility): sub-goals, key performance parameters and basic calculations",
+       "CML 3 (Trade Space): alternatives for site, module layout, energy and life support compared by science return, cost and risk",
+       "CML 4 (Point Design): the chosen design defined at main subsystem level with margins and reserves; requirements, equipment list, science traceability",
+       "Iterating between CML 2 and 4, and stating the team's own level honestly, counts in its favour",
+       "CML 5 and above is outside the hackathon and not expected"
+      ]
+     }
+    },
+    {
+     "ad": {
+      "tr": "MVP (Minimum Viable Product)",
+      "en": "MVP (Minimum Viable Product)"
+     },
+     "soru": {
+      "tr": "Ay üssü AI uygulaması, hedef kullanıcıya değer sunabildiğini gösteren, hızlıca kurulmuş en yalın çalışan ürün (MVP) mü ve kısa, net bir anlatımla sunuluyor mu?",
+      "en": "Is the Moon base AI app the leanest working product that shows value to its user, presented briefly and clearly?"
+     },
+     "husus": {
+      "tr": [
+       "Yalınlık: ilk kullanıcıya değer sunup sunamadığını test edecek kadar basit; tam çözüm beklenmez",
+       "Kapsam disiplini: yapılacaklar listesi süreyle sınırlanmış; zorunlu olmayan özellikler çıkarılmış",
+       "Çalışan ürün: çekirdek döngü baştan sona çalışıyor; yayın bağlantısı başka cihazdan açılıyor",
+       "Kullanıcı testi: ürün gerçek kullanıcılara denetilmiş",
+       "Geri bildirim ve iterasyon: çözüm geri bildirime göre değiştirilmiş",
+       "Anlatı: tek cümlelik tanım, problem, çözüm, demo, kanıt, içgörü, ekip ve ihtiyaç",
+       "Netlik ve kısalık: yaklaşık 5–7 slayt; bir slayt bir fikir",
+       "Eksiklerin dürüstlüğü: bilinen eksikler ve sonraki iterasyon belirtilmiş; yedek demo hazır"
+      ],
+      "en": [
+       "Lean: simple enough to test whether it gives value to a first user; a full solution is not expected",
+       "Scope discipline: the to-do list is time-boxed; non-essential features removed",
+       "Working product: the core loop runs end to end; the link opens on another device",
+       "User testing: real users have tried the product",
+       "Feedback and iteration: the solution changed because of feedback",
+       "Story: one-line description, problem, solution, demo, evidence, insight, team and needs",
+       "Clear and short: about 5–7 slides; one idea per slide",
+       "Honest about gaps: known gaps and the next iteration stated; backup demo ready"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "D",
+   "ad": {
+    "tr": "Proje performansı kriterleri",
+    "en": "Project performance criteria"
+   },
+   "belirleyen": {
+    "tr": "EARTH BASE Canada",
+    "en": "EARTH BASE Canada"
+   },
+   "toplama": false,
+   "ai": true,
+   "kriterler": [
+    {
+     "ad": {
+      "tr": "Uçtan uca görev tasarımı",
+      "en": "End-to-end mission design"
+     },
+     "soru": {
+      "tr": "Oyuncu eksiksiz bir uzay görevini tasarlayıp yönetebiliyor ve simüle edebiliyor mu?",
+      "en": "Can the player design, run and simulate a complete space mission?"
+     },
+     "husus": {
+      "tr": [
+       "Görev hedefleri, araç, bilimsel enstrümanlar, fırlatma aracı ve yörünge kısıtlarının bir arada ele alınması"
+      ],
+      "en": [
+       "Mission goals, spacecraft, science instruments, launcher and orbit constraints handled together"
+      ]
+     }
+    },
+    {
+     "ad": {
+      "tr": "Kısıtlı kaynak yönetimi",
+      "en": "Constrained resource management"
+     },
+     "soru": {
+      "tr": "Bütçe, güç, kütle ve haberleşme sınırları gerçekten oyunu belirliyor mu?",
+      "en": "Do budget, power, mass and communication limits really shape the game?"
+     },
+     "husus": {
+      "tr": [
+       "Kısıtların oyuncu kararlarını zorlaması"
+      ],
+      "en": [
+       "The constraints force real player decisions"
+      ]
+     }
+    },
+    {
+     "ad": {
+      "tr": "Bilimsel hedeften mühendisliğe bağ",
+      "en": "From science goals to engineering"
+     },
+     "soru": {
+      "tr": "Bilimsel hedeflerin, aracın mühendislik özelliklerini nasıl belirlediği görülüyor mu?",
+      "en": "Does it show how science goals drive the engineering?"
+     },
+     "husus": {
+      "tr": [
+       "Hedeften tasarıma nedensel zincirin görünmesi"
+      ],
+      "en": [
+       "The causal chain from goal to design is visible"
+      ]
+     }
+    },
+    {
+     "ad": {
+      "tr": "Karar sonuçlarının değerlendirilmesi",
+      "en": "Evaluating the results of decisions"
+     },
+     "soru": {
+      "tr": "Her seçimin görev başarısını nasıl şekillendirdiği görülebiliyor mu?",
+      "en": "Can you see how each choice shapes mission success?"
+     },
+     "husus": {
+      "tr": [
+       "Karar–sonuç geri bildirimi ve deneme imkânı"
+      ],
+      "en": [
+       "Decision–result feedback and room to experiment"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "E",
+   "ad": {
+    "tr": "Faz performansı kriterleri",
+    "en": "Phase performance criteria"
+   },
+   "belirleyen": {
+    "tr": "EARTH BASE Canada",
+    "en": "EARTH BASE Canada"
+   },
+   "toplama": false,
+   "ai": true,
+   "kriterler": [
+    {
+     "ad": {
+      "tr": "DR",
+      "en": "DR"
+     },
+     "soru": {
+      "tr": "Projeye doğru yönetmenlik yaptı mı?",
+      "en": "Did they direct the project well?"
+     },
+     "husus": {
+      "tr": [
+       "Proje Direktörü olarak projenin fikir, konsept, vizyon, tasarım geliştirme ve bitmiş ürününden sorumludur."
+      ],
+      "en": [
+       "As Project Director, responsible for the idea, concept, vision, design development and finished product."
+      ]
+     }
+    },
+    {
+     "ad": {
+      "tr": "YL",
+      "en": "YL"
+     },
+     "soru": {
+      "tr": "Projeye doğru prodüktörlük yaptı mı?",
+      "en": "Did they produce the project well?"
+     },
+     "husus": {
+      "tr": [
+       "Proje Yöneticisi olarak kaynak yönetiminden ve tüm fazların yürütülmesinden operasyonel sorumludur."
+      ],
+      "en": [
+       "As Project Manager, operationally responsible for resources and for running all phases."
+      ]
+     }
+    },
+    {
+     "ad": {
+      "tr": "Faz 0 · Kurulum",
+      "en": "Phase 0 · Setup"
+     },
+     "soru": {
+      "tr": "Faz 0 sorumluları (L, K12) bu fazı nasıl yürüttü?",
+      "en": "How did the Phase 0 members (L, K12) carry out this phase?"
+     },
+     "husus": {
+      "tr": [
+       "Hangi araçlar kuruldu, hangi hesaplar açıldı?",
+       "Kurulumda hangi sorun çıktı, nasıl çözdünüz?"
+      ],
+      "en": [
+       "Which tools were installed and which accounts opened?",
+       "What went wrong during setup and how did you fix it?"
+      ]
+     }
+    },
+    {
+     "ad": {
+      "tr": "Faz 1 · Araştırma",
+      "en": "Phase 1 · Research"
+     },
+     "soru": {
+      "tr": "Faz 1 sorumluları (L, K12) bu fazı nasıl yürüttü?",
+      "en": "How did the Phase 1 members (L, K12) carry out this phase?"
+     },
+     "husus": {
+      "tr": [
+       "Görevi kendi cümlenizle anlatır mısınız?",
+       "Hangi bölgeyi seçtiniz, neden?",
+       "Hangi 3 kaynağı seçtiniz, her biri oyunda neye dönüştü?",
+       "Oyunun hikâyesi ne? Araştırma özetini ve karar günlüğünü gösterir misiniz?"
+      ],
+      "en": [
+       "Can you explain the mission in your own words?",
+       "Which region did you choose, and why?",
+       "Which 3 sources did you choose, and what did each become in the game?",
+       "What is the game's story? Can you show the research summary and decision log?"
+      ]
+     }
+    },
+    {
+     "ad": {
+      "tr": "Faz 2 · Planlama",
+      "en": "Phase 2 · Planning"
+     },
+     "soru": {
+      "tr": "Faz 2 sorumluları (L, K12) bu fazı nasıl yürüttü?",
+      "en": "How did the Phase 2 members (L, K12) carry out this phase?"
+     },
+     "husus": {
+      "tr": [
+       "Hangi seviye, kaç gün ve kaç kişilik mürettebat seçtiniz, neden?",
+       "Başarı yüzdesi nasıl hesaplanıyor? Oyun nasıl kaybediliyor?",
+       "Hangi kurallar gerçek veriden, hangileri sizin oyun kuralınız?",
+       "Yapılar nasıl bağlanıyor, komşuluk ve mesafe neyi değiştiriyor?",
+       "Hangi olayları seçtiniz? Karar kartları neye göre seçildi?"
+      ],
+      "en": [
+       "Which level, how many days and how many crew did you choose, and why?",
+       "How is the success percentage calculated? How is the game lost?",
+       "Which rules come from real data and which are your own game rules?",
+       "How do structures connect, and what do adjacency and distance change?",
+       "Which events did you choose? How were the decision cards chosen?"
+      ]
+     }
+    },
+    {
+     "ad": {
+      "tr": "Faz 3 · Varlıklar",
+      "en": "Phase 3 · Assets"
+     },
+     "soru": {
+      "tr": "Faz 3 sorumluları (L, K12) bu fazı nasıl yürüttü?",
+      "en": "How did the Phase 3 members (L, K12) carry out this phase?"
+     },
+     "husus": {
+      "tr": [
+       "Kaç yapı ve kaç astronot modeli ürettiniz? Liste tamam mı?",
+       "Bir yapının görselden modele yolculuğunu anlatır mısınız (prompt, 2D görsel, 3D model)?",
+       "Hangi AI uygulamalarını kullandınız?",
+       "Hangi modeller ilk seferde olmadı? Toplam ne kadar kredi harcadınız?",
+       "Detay ve stil olarak ne seçtiniz?"
+      ],
+      "en": [
+       "How many structures and astronaut models did you make? Is the list complete?",
+       "Can you walk through one structure from image to model (prompt, 2D image, 3D model)?",
+       "Which AI apps did you use?",
+       "Which models failed the first time? How many credits did you spend in total?",
+       "Which level of detail and style did you choose?"
+      ]
+     }
+    },
+    {
+     "ad": {
+      "tr": "Faz 4 · Çekirdek",
+      "en": "Phase 4 · Core"
+     },
+     "soru": {
+      "tr": "Faz 4 sorumluları (L, K12) bu fazı nasıl yürüttü?",
+      "en": "How did the Phase 4 members (L, K12) carry out this phase?"
+     },
+     "husus": {
+      "tr": [
+       "Bir oyun günü nasıl işliyor? Kaynaklar nasıl hesaplanıyor?",
+       "Faz 2'deki kurallardan hangileri koda geçti, hangileri geçmedi?",
+       "Denge testinde zorunlu yapıların hepsi seçilen sürede sığıyor mu?",
+       "Bağlantısız yapıya ne oluyor?",
+       "Hangi olaylar var, oyuncuya nasıl haber veriliyor? Bilinen eksikler neler?"
+      ],
+      "en": [
+       "How does a game day work? How are resources calculated?",
+       "Which Phase 2 rules made it into the code, and which did not?",
+       "In the balance test, do all required structures fit in the chosen time?",
+       "What happens to an unconnected structure?",
+       "Which events exist and how is the player told? What gaps are known?"
+      ]
+     }
+    },
+    {
+     "ad": {
+      "tr": "Faz 5 · Arayüz",
+      "en": "Phase 5 · Interface"
+     },
+     "soru": {
+      "tr": "Faz 5 sorumluları (L, K12) bu fazı nasıl yürüttü?",
+      "en": "How did the Phase 5 members (L, K12) carry out this phase?"
+     },
+     "husus": {
+      "tr": [
+       "Hangi göstergeleri seçtiniz, neden?",
+       "Uyarıları oyuncuya nasıl gösteriyorsunuz (renk, ikon, şerit)?",
+       "Yeni biri açıklama olmadan ekranı okuyabildi mi? Kim denedi?",
+       "Ekranı sadeleştirmek için neyi çıkardınız?"
+      ],
+      "en": [
+       "Which gauges did you choose, and why?",
+       "How do you show alerts to the player (colour, icon, banner)?",
+       "Could someone new read the screen without help? Who tried?",
+       "What did you remove to simplify the screen?"
+      ]
+     }
+    },
+    {
+     "ad": {
+      "tr": "Faz 6 · Test ve Cila",
+      "en": "Phase 6 · Testing and polish"
+     },
+     "soru": {
+      "tr": "Faz 6 sorumluları (L, K12) bu fazı nasıl yürüttü?",
+      "en": "How did the Phase 6 members (L, K12) carry out this phase?"
+     },
+     "husus": {
+      "tr": [
+       "Hangi göstergeleri seçtiniz, neden?",
+       "Uyarıları oyuncuya nasıl gösteriyorsunuz (renk, ikon, şerit)?",
+       "Yeni biri açıklama olmadan ekranı okuyabildi mi? Kim denedi?",
+       "Ekranı sadeleştirmek için neyi çıkardınız?"
+      ],
+      "en": [
+       "Which gauges did you choose, and why?",
+       "How do you show alerts to the player (colour, icon, banner)?",
+       "Could someone new read the screen without help? Who tried?",
+       "What did you remove to simplify the screen?"
+      ]
+     }
+    },
+    {
+     "ad": {
+      "tr": "Faz 7 · Yayın ve Sunum",
+      "en": "Phase 7 · Publishing and presentation"
+     },
+     "soru": {
+      "tr": "Faz 7 sorumluları (L, K12) bu fazı nasıl yürüttü?",
+      "en": "How did the Phase 7 members (L, K12) carry out this phase?"
+     },
+     "husus": {
+      "tr": [
+       "Yayın bağlantınız nedir, başka bir cihazdan açılıyor mu?",
+       "Hangi veriyi neden kullandınız? Veri sayfasını gösterir misiniz?",
+       "Sunumda oyunu nasıl anlatıyorsunuz?",
+       "Yedek demoyu ve 60 saniyelik ekran kaydını gösterir misiniz?",
+       "Karar günlüğünde en önemli 3 karar hangisi?"
+      ],
+      "en": [
+       "What is your live link, and does it open on another device?",
+       "Which data did you use, and why? Can you show the data page?",
+       "How do you present the game?",
+       "Can you show the backup demo and the 60-second screen recording?",
+       "Which 3 decisions in the decision log matter most?"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

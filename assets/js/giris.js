@@ -1,4 +1,4 @@
-/* Giriş ekranı: iki sekme (Katılımcı, Jüri / Organizatör), tek form. Üç onay yalnızca katılımcı sekmesinde vardır ve zorunludur.
+/* Giriş ekranı: iki sekme (Katılımcı, Jüri / Organizatör), tek form. Onaylar zorunludur: katılımcıda üç, jüride iki kutu (kayıt ücreti yok).
    Onay metinleri data/onaylar.json içindedir. */
 (function () {
   'use strict';
@@ -12,7 +12,8 @@
   // Yalnızca bilinen site içi sayfalara dön; yoksa iç ana sayfa.
   function hedef() {
     var s = new URLSearchParams(location.search).get('donus') || '';
-    return /^(teslim\.html|ic-takimlar\.html|panel\.html(#sifre)?)$/.test(s) ? s : 'ic.html';
+    if (/^(teslim|ic-takimlar|ic-siralama|panel|promptlar|puanlama)\.html$|^(profil|panel)\.html(#sifre)?$/.test(s)) return s;
+    return secili === 'juri' ? 'panel.html' : 'ic.html';
   }
   if (window.Auth.oturumVar()) { location.replace(hedef()); return; }
 
@@ -24,7 +25,8 @@
     kutular.forEach(function (k) { o[k.getAttribute('data-onay')] = k.checked; });
     return o;
   }
-  function hepsiOnayli() { return secili === 'juri' || kutular.every(function (k) { return k.checked; }); }
+  function gerekli(k) { return secili !== 'juri' || k.getAttribute('data-onay') !== 'ucret'; }
+  function hepsiOnayli() { return kutular.every(function (k) { return k.checked || !gerekli(k); }); }
   function dugmeDurumu() {
     if (!onayNot) return;
     dugme.disabled = bekliyor || !hepsiOnayli();
@@ -70,6 +72,7 @@
     if (b) metinAc(b.getAttribute('data-metin'), b);
   });
 
+  function onayMetni() { return secili === 'juri' ? t('giris.onay-not-juri') : t('giris.onay-not'); }
   function ciz() {
     sekmeler.forEach(function (b) {
       var ac = b.getAttribute('data-sekme') === secili;
@@ -78,11 +81,15 @@
       if (ac) form.setAttribute('aria-labelledby', b.id);
     });
     if (!sozluk) return;   // sözlük gelince yeniden çizilir
-    var of = form.querySelector('.onaylar');
-    of.hidden = of.disabled = secili === 'juri';   // kapalı alan tarayıcı denetimine de girmez
+    kutular.forEach(function (k) {   // jüride kayıt ücreti kutusu yok; kapalı alan tarayıcı denetimine de girmez
+      k.disabled = !gerekli(k);
+      k.closest('.onay-satir').hidden = !gerekli(k);
+    });
+    onayNot.removeAttribute('data-i18n');
+    onayNot.textContent = onayMetni();
     dugmeDurumu();
     document.getElementById('giris-id-etiket').textContent = secili === 'takim' ? t('giris.takim-id') : t('giris.juri-id');
-    mesaj.textContent = !hata ? '' : hata === 'bilgi' ? t('giris.hata-bilgi') : hata === 'onay' ? t('giris.onay-not') : hata === 'cok' ? t('giris.hata-cok') : hata === 'sekme-juri' ? t('giris.hata-sekme-juri') : hata === 'sekme-takim' ? t('giris.hata-sekme-takim') : t('giris.hata-ag');
+    mesaj.textContent = !hata ? '' : hata === 'bilgi' ? t('giris.hata-bilgi') : hata === 'onay' ? onayMetni() : hata === 'cok' ? t('giris.hata-cok') : hata === 'sekme-juri' ? t('giris.hata-sekme-juri') : hata === 'sekme-takim' ? t('giris.hata-sekme-takim') : t('giris.hata-ag');
   }
   function sec(b) { secili = b.getAttribute('data-sekme'); hata = null; ciz(); }
 

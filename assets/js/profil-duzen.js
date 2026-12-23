@@ -1,43 +1,20 @@
-/* Hesabım: takım hesabı kendi takımının profilini ve üye künyelerini düzenler (takim_profil, uye_profil, "profil-foto" kovası).
-   Fotoğraf tarayıcıda en çok 400 px'e küçültülür, JPEG ~150 KB altına sıkıştırılır; 200 KB üstü reddedilir (kova da reddeder).
+/* Profil: takım hesabı kendi takımının profilini ve üye künyelerini düzenler (takim_profil, uye_profil, "profil-foto" kovası).
+   Fotoğraf yüklenmeden önce küçültülür (gorsel.js).
    K12 üyede ve lise takımında fotoğraf alanı kapalıdır (veritabanı da reddeder: ozel.k12_foto_izinli). */
 (function () {
   'use strict';
   var I = window.I18N, t = I.t, A = window.Auth;
   var kutu = document.getElementById('profil-duzen');
   if (!kutu) return;
-  var KOVA = 'profil-foto', KENAR = 400, HEDEF = 150 * 1024, SINIR = 200 * 1024;
+  var KOVA = 'profil-foto';
   var c = null, no = null, uyeler = [], up = {}, tp = null, lise = false;
   var $ = function (id) { return document.getElementById(id); };
 
   function mesaj(m, hata) {
     kutu.querySelectorAll('[type=submit]').forEach(function (b) { b.disabled = m === t('profil.kaydediliyor'); }); var p = $('pd-mesaj'); p.textContent = m; p.classList.toggle('hata', !!hata); }
   function k12(u) { return /^K12/.test(u && u.unvan || ''); }
-  function rastgele() { var a = new Uint8Array(8); crypto.getRandomValues(a); return Array.prototype.map.call(a, function (x) { return (x < 16 ? '0' : '') + x.toString(16); }).join(''); }
+  var kucult = window.Gorsel.kucult, rastgele = window.Gorsel.rastgele;
 
-  function kucult(dosya) {
-    return new Promise(function (tamam, hata) {
-      if (!/^image\//.test(dosya.type)) { hata(new Error('tur')); return; }
-      var img = new Image(), url = URL.createObjectURL(dosya);
-      img.onload = function () {
-        URL.revokeObjectURL(url);
-        var o = Math.min(1, KENAR / Math.max(img.naturalWidth, img.naturalHeight));
-        var cv = document.createElement('canvas');
-        cv.width = Math.round(img.naturalWidth * o); cv.height = Math.round(img.naturalHeight * o);
-        cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
-        (function dene(q) {
-          cv.toBlob(function (b) {
-            if (!b) { hata(new Error('tur')); return; }
-            if (b.size > HEDEF && q > .45) dene(q - .1);
-            else if (b.size > SINIR) hata(new Error('buyuk'));
-            else tamam(b);
-          }, 'image/jpeg', q);
-        })(.85);
-      };
-      img.onerror = function () { URL.revokeObjectURL(url); hata(new Error('tur')); };
-      img.src = url;
-    });
-  }
   function onizle(el, yol) {
     el.innerHTML = '';
     if (!yol) return;

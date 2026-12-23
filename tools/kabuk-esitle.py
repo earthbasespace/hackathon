@@ -43,12 +43,16 @@ SITE_TR, ACIKLAMA_TR = SITE["ad"]["tr"], TR["meta.aciklama"]
 SAYFALAR = {
     "index":                  ("dis", None,            "Ana sayfa", []),
     "hakkinda":               ("dis", None,            "Hakkında", []),
-    "juri":                   ("dis", None,            "Jüri", []),
+    "juri":                   ("dis", None,            "Jüri", ["bilgi.js", "juri.js"]),
     "takimlar":               ("dis", None,            "Takımlar", ["takimlar.js", "siralama.js"]),
+    "siralama":               ("dis", None,            "Sıralama", ["siralama.js"]),
     "oduller":                ("dis", None,            "Ödüller", []),
     "giris":                  ("dis", None,            "Giriş", ["giris.js"]),
     "404":                    ("dis", None,            "Sayfa bulunamadı", []),
-    "panel":                  ("ic",  None,            "Hesabım", ["panel.js", "siralama.js", "profil-duzen.js"]),
+    "panel":                  ("ic",  None,            "Hesabım", ["panel.js", "siralama.js"]),
+    "profil":                 ("ic",  None,            "Profil", ["gorsel.js", "sifre.js", "profil-duzen.js", "juri-profil.js"]),
+    "ic-siralama":            ("ic",  "ic-siralama",   "Sıralama", ["siralama.js"]),
+    "puanlama":               ("ic",  "puanlama",      "Puanlama", ["bilgi.js", "puanlama.js"]),
     "ic":                     ("ic",  None,            "Yönerge", ["rehber.js"]),
     "gorev":                  ("ic",  "gorev",         "Program", ["ortak.js", "gorev.js"]),
     "kaynaklar":              ("ic",  "kaynaklar",     "Kaynaklar", ["ortak.js", "kaynaklar.js"]),
@@ -57,7 +61,7 @@ SAYFALAR = {
     "adimlar":                ("ic",  "adimlar",       "Adımlar", []),
     "takvim":                 ("ic",  "takvim",        "Takvim", ["calendar.js"]),
     "teslim":                 ("ic",  "teslim",        "Teslim", ["teslim.js"]),
-    "degerlendirme":          ("ic",  "degerlendirme", "Değerlendirme", []),
+    "degerlendirme":          ("ic",  "degerlendirme", "Değerlendirme", ["bilgi.js", "degerlendirme.js", "juri.js"]),
     "takim-rolleri":          ("ic",  "takim-rolleri", "Takım rolleri", []),
     "yol-haritasi":           ("ic",  "yol-haritasi",  "Fazlar", ["ortak.js", "yol-haritasi.js", "sss.js"]),
     "referanslar":            ("ic",  "referanslar",   "Referanslar", []),
@@ -69,11 +73,11 @@ SAYFALAR = {
     "puant":                  ("ic",  None,            "Puanlama", ["puant.js"]),
 }
 # Arama motorlarına kapalı sayfalar.
-NOINDEX = {"giris", "panel", "teslim", "takimlar", "ic-takimlar", "404", "puant"}
+NOINDEX = {"giris", "panel", "teslim", "takimlar", "ic-takimlar", "404", "puant", "puanlama", "profil", "siralama", "ic-siralama"}
 # Oturum isteyen sayfalar: head içindeki betik, içerik çizilmeden giriş ekranına yönlendirir.
-GIRISLI = {"panel", "teslim"}
-# Yalnızca jüri: oturum yoksa ipucu vermeden ana sayfaya gider (rol denetimi puant.js ve veritabanı kurallarında).
-JURI_SAYFA = {"puant"}
+GIRISLI = {"panel", "teslim", "profil"}
+# Yalnızca jüri: oturum yoksa ipucu vermeden ana sayfaya gider (rol denetimi puant.js, puanlama.js ve veritabanı kurallarında).
+JURI_SAYFA = {"puant", "puanlama"}
 # nihai-sonuc.html artık Program'a (gorev.html#nihai-sonuc) yönlendiren ayrı, kabuksuz bir sayfadır.
 
 # Herkese açık menü: (hedef, i18n anahtarı, TR etiket)
@@ -82,10 +86,12 @@ MENU_DIS = [
     ("hakkinda", "nav.hakkinda", "Hakkında"),
     ("juri", "nav.juri", "Jüri"),
     ("takimlar", "nav.takimlar", "Takımlar"),
+    ("siralama", "nav.siralama", "Sıralama"),
     ("oduller", "nav.oduller", "Ödüller"),
 ]
 # İç menü: hepsi eşit seviyede (hocanın Canva haritası)
 MENU_IC = [
+    ("ic-siralama", "nav.siralama", "Sıralama"),
     ("gorev", "nav.brief", "Program"),
     ("kaynaklar", "nav.kaynaklar", "Kaynaklar"),
     ("ic-takimlar", "nav.ic-takimlar", "Takımlar"),
@@ -96,8 +102,9 @@ MENU_IC = [
     ("yol-haritasi", "nav.yol-haritasi", "Fazlar"),
     ("referanslar", "nav.referanslar", "Referanslar"),
     ("medya", "nav.medya", "Medya"),
-    ("sss", "nav.sss", "Sık sorulanlar"),
+    ("sss", "nav.sss", "SSS"),
     ("teslim", "nav.teslim", "Teslim"),   # mavi düğme
+    ("puanlama", "nav.puanlama", "Puanlama"),   # mor düğme, yalnızca jüri girişinde
 ]
 # Referanslar'ın alt sayfaları (yalnız o sayfalarda küçük bir şerit)
 REFERANS = [("referanslar", "NASA Space Apps Challenge"), ("referanslar-yazilimlar", "Yazılımlar"),
@@ -144,6 +151,8 @@ def li(hedef, anahtar, etiket, aktif, sinif=""):
     c = ' class="%s"' % sinif if sinif else ""
     if anahtar == "nav.teslim":
         return '        <li><a class="sekme-teslim" href="%s.html"%s data-i18n="%s">%s</a></li>' % (hedef, cur, anahtar, etiket)
+    if anahtar == "nav.puanlama":
+        return '        <li class="yalniz-juri"><a class="sekme-teslim sekme-puanlama" href="%s.html"%s data-i18n="%s">%s</a></li>' % (hedef, cur, anahtar, etiket)
     if anahtar == "nav.giris":   # büyük harfe çevrilince "LOGİN" olmasın: her sözcük kendi dilinde
         return '        <li><a href="%s.html"%s%s data-i18n="%s" data-i18n-html>%s</a></li>' % (hedef, c, cur, anahtar, GIRIS_HTML)
     return '        <li><a href="%s.html"%s%s data-i18n="%s">%s</a></li>' % (hedef, c, cur, anahtar, etiket)
@@ -154,6 +163,7 @@ def hesap_li(sid):
     cur = ' aria-current="page"' if sid == "panel" else ""
     return ['        <li class="oturum-yok"><a href="giris.html" class="nav-giris"%s data-i18n="nav.giris" data-i18n-html>%s</a></li>' % (' aria-current="page"' if sid == "giris" else "", GIRIS_HTML),
             '        <li class="oturum-ici"><a href="panel.html"%s data-hesap data-i18n="nav.panel">Hesabım</a></li>' % cur,
+            '        <li class="oturum-ici"><a href="profil.html"%s data-profil data-i18n="nav.profil">Profil</a></li>' % (' aria-current="page"' if sid == "profil" else ""),
             '        <li class="oturum-ici"><a href="index.html" data-cikis data-i18n="nav.cikis">Çıkış</a></li>']
 
 
@@ -175,9 +185,9 @@ def ust(sid, katman, aktif):
   </header>
 """ % (logo("index"), "\n".join(satir), DIL, menu_dugme("ana-menu"))
     rehber = '        <li><a href="ic.html"%s data-i18n="nav.rehber">Yönerge</a></li>' % (' aria-current="page"' if sid == "ic" else "")
-    sekmeler = [rehber] + [li(h, k, e, h == aktif) for h, k, e in MENU_IC]
-    acilir = ([rehber]
-              + [li(h, k, e, h == aktif) for h, k, e in MENU_IC]
+    ogeler = [li(h, k, e, h == aktif) for h, k, e in MENU_IC]
+    sekmeler = ogeler[:1] + [rehber] + ogeler[1:]   # Sıralama ilk sırada
+    acilir = (sekmeler
               + hesap_li(sid) + [li("index", "nav.dis-site", "Herkese açık site", False)])
     return """  <header class="bas bas--ic">
     <div class="kap bas-ic">
@@ -186,6 +196,7 @@ def ust(sid, katman, aktif):
         <a class="ust-bag" href="index.html" data-i18n="nav.dis-site">Herkese açık site</a>
         <a class="ust-bag oturum-yok" href="giris.html" data-i18n="nav.giris" data-i18n-html>%s</a>
         <a class="ust-bag oturum-ici" href="panel.html"%s data-hesap data-i18n="nav.panel">Hesabım</a>
+        <a class="ust-bag oturum-ici" href="profil.html"%s data-profil data-i18n="nav.profil">Profil</a>
         <a class="ust-bag oturum-ici" href="index.html" data-cikis data-i18n="nav.cikis">Çıkış</a>
       </div>
 %s
@@ -206,7 +217,7 @@ def ust(sid, katman, aktif):
       </div>
     </nav>
   </header>
-""" % (logo("ic"), GIRIS_HTML, ' aria-current="page"' if sid == "panel" else "", DIL, menu_dugme("ic-acilir"), "\n".join(sekmeler), "\n".join(acilir))
+""" % (logo("ic"), GIRIS_HTML, ' aria-current="page"' if sid == "panel" else "", ' aria-current="page"' if sid == "profil" else "", DIL, menu_dugme("ic-acilir"), "\n".join(sekmeler), "\n".join(acilir))
 
 
 def serit(sid, aktif):
@@ -263,7 +274,7 @@ def kapi(sid):
     if sid in JURI_SAYFA:
         git = " else location.replace('index.html');"
     return ("  <script>document.documentElement.className = 'js'; try { if (localStorage.getItem('ayussu-oturum')) "
-            "document.documentElement.className += ' oturum-var';%s } catch (e) { /* yok say */ }</script>\n" % git)
+            "document.documentElement.className += ' oturum-var' + (sessionStorage.getItem('ayussu-juri') ? ' juri-var' : '');%s } catch (e) { /* yok say */ }</script>\n" % git)
 
 
 def taban():
