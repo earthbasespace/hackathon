@@ -17,7 +17,7 @@
   var sonOdak = null;
   var el = {};
   var A = window.Auth;
-  var takimMod = false, db = null, profil = null, kayit = {}, uyeList = [], yerelEski = [], islem = false, fazMesaj = '', elleAcik = false;
+  var takimMod = false, db = null, profil = null, kayit = {}, uyeList = [], yerelEski = [], islem = false, fazMesaj = '', elleAcik = false, kilitli = false;
   var KIM_DEPO = 'ayussu-faz-kim';
 
   var BAYRAK =
@@ -106,9 +106,11 @@
   function kayitAl() {
     return Promise.all([
       db.from('faz_bitis').select('faz,bitis,elle,kim,otomatik').eq('takim_no', profil.takim_no),
-      db.from('uyeler').select('ad,unvan').eq('takim_no', profil.takim_no)
+      db.from('uyeler').select('ad,unvan').eq('takim_no', profil.takim_no),
+      db.rpc('takim_kilit')
     ]).then(function (r) {
       if (r[0].error) throw new Error(r[0].error.message);
+      kilitli = !!(r[2].data && r[2].data[0] && r[2].data[0].kilitli);
       kayit = {};
       r[0].data.forEach(function (x) { kayit[x.faz] = x; });
       if (!r[1].error) uyeList = r[1].data.sort(function (a, b) { return a.ad.localeCompare(b.ad, 'tr'); });
@@ -153,7 +155,7 @@
   function tarihCiz() {
     var k = el.fazTarih;
     if (!k) return;
-    var l = takimMod ? otoFazlar() : [];
+    var l = takimMod && !kilitli ? otoFazlar() : [];
     k.hidden = !l.length;
     var imza = l.map(function (id) { return id + kayit[id].bitis; }).join('|') + tarihMesaj;
     if (!l.length || imza === tarihImza) return;
@@ -218,18 +220,21 @@
         '<div id="faz-elle-alan"' + (elleAcik ? '' : ' hidden') + '><label for="faz-zaman">' + Y.esc(t('faz.zaman', 'Bitirme zamanı')) + '</label>' +
         '<input id="faz-zaman" type="datetime-local" min="2026-12-01T00:00" max="' + simdi + '"></div>';
     }
+    if (kilitli) h = (r ? '<p class="faz-bitis"><strong>' + Y.esc(t('faz.bitti', 'Bitirildi')) + ':</strong> ' + Y.esc(zamanYaz(r.bitis)) + ' · ' + Y.esc(kimEtiket(r.kim)) + '</p>' : '') + (fazMesaj === 'kilit' ? '' : '<p>' + Y.esc(kilitMetin()) + '</p>');
     k.innerHTML = '<div class="form faz-form">' + h + '<p class="form-mesaj' + (/^tamam/.test(fazMesaj) ? ' form-mesaj--tamam' : '') + '" role="status">' + Y.esc(mesajMetin()) + '</p></div>';
   }
+  function kilitMetin() { return t('kilit.teslim', 'Kayıtlar kapandı: 26 Aralık 07.00.'); }
   function mesajMetin() {
     return { '': '', tamam: t('faz.m-tamam', 'Takım kaydına işlendi.'),
       'tamam-oto': t('faz.m-tamam-oto', 'Takım kaydına işlendi. Önceki fazlar da işaretlendi; gerçek bitirme zamanlarını sayfanın üstündeki kutudan girebilirsin.'), kim: t('faz.m-kim', 'Önce adını seç.'), zaman: t('faz.m-zaman', 'Bitirme zamanını gir (1 Aralık ile şimdi arası).'),
-      hata: t('faz.m-hata', 'Kaydedilemedi. Bağlantını denetleyip yeniden dene.'), silindi: t('faz.m-silindi', 'Faz işareti kaldırıldı.') }[fazMesaj] || '';
+      hata: t('faz.m-hata', 'Kaydedilemedi. Bağlantını denetleyip yeniden dene.'), kilit: kilitMetin(), silindi: t('faz.m-silindi', 'Faz işareti kaldırıldı.') }[fazMesaj] || '';
   }
   function takimIslem(soz) {
     islem = true; fazMesaj = ''; modalDugmeGuncelle();
     soz.then(function (r) { if (r && r.error) throw new Error(r.error.message); return kayitAl(); })
       .then(function () { fazMesaj = fazMesaj || (otoFazlar().length ? 'tamam-oto' : 'tamam'); elleAcik = false; }, function (e) {
-        fazMesaj = /gecersiz-zaman/.test(e.message) ? 'zaman' : /ad-listede-yok/.test(e.message) ? 'kim' : 'hata';
+        fazMesaj = /gecersiz-zaman/.test(e.message) ? 'zaman' : /ad-listede-yok/.test(e.message) ? 'kim' : /takim-kilitli/.test(e.message) ? 'kilit' : 'hata';
+        if (fazMesaj === 'kilit') kilitli = true;
         console.warn('[fazlar] ' + e.message);
         return kayitAl().catch(function () {});
       })
@@ -534,7 +539,7 @@
   function modalDugmeGuncelle() {
     var b = !!bitenler[acikFaz.id];
     el.fazDugme.textContent = b ? 'Geri al' : 'Fazı bitirdim';
-    el.fazDugme.disabled = takimMod && islem;
+    el.fazDugme.disabled = takimMod && (islem || kilitli);
     el.fazDugme.classList.toggle('dugme-ana', !b);
     el.fazDugme.classList.toggle('dugme-ikincil', b);
     el.fazDugme.setAttribute('aria-pressed', b ? 'true' : 'false');

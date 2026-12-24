@@ -14,7 +14,7 @@
   var IKON = { simulasyon: 'ekran', yedek: 'oyun', showreel: 'film', pitch: 'kivilcim', sunum: 'sunum', veri: 'veri', kurallar: 'liste', konsept: 'rota', rapor: 'takvim' };
   var grup = location.hash === '#yukle' ? 'yukle' : 'paket';
   var FAZ_EN = ['Setup', 'Understanding and research', 'Planning', 'Assets', 'Core', 'Interface', 'Testing and polish', 'Publishing and presentation'];
-  var db = null, profil = null, fazlar = [], satirlar = [], fazDurum = [], takimAd = {}, mesajlar = {}, taslak = {}, ozet = null, ozetHata = false;
+  var db = null, profil = null, fazlar = [], satirlar = [], fazDurum = [], takimAd = {}, mesajlar = {}, taslak = {}, ozet = null, ozetHata = false, kilitli = false;
 
   function alanAd(a) {
     if (ESKI.indexOf(a) >= 0) return t('teslim.onceki') + ': ' + (a === 'gunluk' ? t('teslim.eski-gunluk') : a === 'diger1' ? t('teslim.diger1') : t('teslim.diger1') + ' 2');
@@ -65,7 +65,7 @@
       var el = document.getElementById('m-' + k), m = mesajlar[k];
       if (!el) return;
       el.className = 'form-mesaj' + (m === 'tamam' ? ' form-mesaj--tamam' : '');
-      el.textContent = m === 'tamam' ? t('teslim.kaydedildi') : m === 'kayit' ? t('teslim.hata-kayit')
+      el.textContent = m === 'tamam' ? t('teslim.kaydedildi') : m === 'kilit' ? t('kilit.teslim') : m === 'kayit' ? t('teslim.hata-kayit')
         : (m === 'https' ? t('teslim.hata-https') : '') + (KISITLI.indexOf(k) >= 0 ? ' ' + t('teslim.hata-alan') + ' ' + ALAN_ADLARI.join(', ') + '.' : '');
     });
   }
@@ -74,8 +74,8 @@
     var s = bul(no, a), ad = alanAd(a), deger = taslak[a] != null ? taslak[a] : s.url, eski = ESKI.indexOf(a) >= 0;
     return '<li class="kart alan-kart' + (s.url ? ' dolu' : '') + '"><form data-alan="' + a + '" novalidate><div class="teslim-ust"><span class="ikon-kutu">' + S.ikon(IKON[a] || 'liste') + '</span><div><label for="u-' + a + '">' + esc(ad) + '</label>' +
       '<p class="teslim-bicim">' + (eski ? esc(t('teslim.onceki-not')) : alanBicim(a).map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('')) + '</p></div>' + (eski ? '' : S.bilgi(alanBilgi(a), ad)) + '</div><div class="alan-satir">' +
-      '<input id="u-' + a + '" type="url" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://" maxlength="2000" value="' + esc(deger) + '" aria-describedby="m-' + a + '">' +
-      '<button id="k-' + a + '" class="dugme dugme-kucuk">' + esc(t('teslim.kaydet')) + '<span class="gizli"> ' + esc(ad) + '</span></button></div>' +
+      '<input id="u-' + a + '" type="url" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://" maxlength="2000" value="' + esc(deger) + '"' + (kilitli ? ' readonly' : '') + ' aria-describedby="m-' + a + '">' +
+      '<button id="k-' + a + '" class="dugme dugme-kucuk"' + (kilitli ? ' disabled' : '') + '>' + esc(t('teslim.kaydet')) + '<span class="gizli"> ' + esc(ad) + '</span></button></div>' +
       '<p class="alan-tarih">' + acBag(s.url, ad) + (s.guncelleme ? ' <span>' + esc(t('teslim.guncelleme')) + ' ' + esc(tarih(s.guncelleme)) + '</span>' : '') + '</p>' +
       mesajHtml(a) + '</form></li>';
   }
@@ -84,6 +84,7 @@
     var no = profil.takim_no, f = fazDurum[0] || {}, eski = eskiDolu(no);
     var liste = GRUP.filter(function (g) { return g.id === grup; })[0].alanlar;
     return '<h2 id="teslim-b" class="gizli">' + esc(t('teslim.baglantilar')) + ' · ' + esc(t('takim.ad')) + ' ' + no + '</h2>' +
+      '<p class="not-kutu">' + S.ikon(kilitli ? 'kilit' : 'takvim') + ' ' + esc(kilitli ? t('kilit.teslim') : t('kilit.once')) + '</p>' +
       '<div class="teslim-sekmeler" role="tablist" aria-labelledby="teslim-b">' + GRUP.map(function (g) {
         var n = g.alanlar.filter(function (a) { return bul(no, a).url; }).length;
         return '<button type="button" role="tab" id="g-' + g.id + '" data-grup="' + g.id + '" aria-controls="teslim-panel" aria-selected="' + (g.id === grup) + '"' + (g.id === grup ? '' : ' tabindex="-1"') + '>' +
@@ -155,7 +156,7 @@
       delete taslak[anahtar];
       mesajlar[anahtar] = 'tamam';
       ozetAl();
-    }).catch(function (e) { mesajlar[anahtar] = 'kayit'; console.warn('[teslim] ' + e.message); }).then(ciz);
+    }).catch(function (e) { if (/takim-kilitli/.test(e.message)) kilitli = true; mesajlar[anahtar] = kilitli ? 'kilit' : 'kayit'; console.warn('[teslim] ' + e.message); }).then(ciz);
   }
 
   hedef.addEventListener('input', function (e) {
@@ -169,6 +170,7 @@
   });
   hedef.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (kilitli) return;
     var a = e.target.getAttribute('data-alan'), u = e.target.querySelector('input').value.trim();
     mesajlar = {};
     if (u && !gecerli(u)) { taslak[a] = u; mesajlar[a] = 'https'; ciz(); return; }
@@ -184,10 +186,11 @@
       db = c;
       return Promise.all([S.veri('data/phases.json'), db.from('teslim_baglanti').select('takim_no,alan,url,guncelleme').then(veri),
         db.from('takim_faz').select('takim_no,faz,guncelleme,kim').then(veri), db.from('takimlar').select('no,ad,tanitim').then(veri), I.hazir,
-        db.from('teslim_ek').select('takim_no,alan,url,guncelleme').then(veri)]);
+        db.from('teslim_ek').select('takim_no,alan,url,guncelleme').then(veri), db.rpc('takim_kilit').then(veri)]);
     }).then(function (r) {
       fazlar = r[0].fazlar; satirlar = r[1].concat(r[5]); fazDurum = r[2];
       r[3].forEach(function (x) { if (!x.tanitim) takimAd[x.no] = x.ad; });   // tanıtım takımı jüri listesinde yok
+      kilitli = p.rol === 'takim' && !!(r[6][0] && r[6][0].kilitli);
       profil = p;
       ciz();
       ozetAl();

@@ -8,8 +8,8 @@
   var kisiler = null, tanim = null, c = null, url = {}, hata = false;
 
   function cev(m) { return m && I.dil === 'en' && tanim.en[m] || m || ''; }
-  // "Dr., Peyzaj Y. Mimar" → adın önünde "Dr.", altında "Peyzaj Y. Mimar"
-  function unvanBol(k) { var m = /^((?:Prof\. Dr\.|Doç\. Dr\.|Dr\.)(?: Öğr\. Üyesi)?)(?:,\s*(.+))?$/.exec(k.unvan || ''); return m ? [m[1], m[2] || ''] : ['', k.unvan || '']; }
+  // "Dr., Peyzaj Mimarı" ya da "Dr. Öğretim Üyesi (Mimar)" → adın önünde "Dr.", altında gerisi
+  function unvanBol(k) { var m = /^((?:Prof\. Dr\.|Doç\. Dr\.|Dr\.)(?: Öğr\. Üyesi)?)(?:[,\s]\s*(.+))?$/.exec(k.unvan || ''); return m ? [m[1], m[2] || ''] : ['', k.unvan || '']; }
   function tamAd(k) { var u = unvanBol(k)[0]; return (u ? u + ' ' : '') + k.ad; }
   function altUnvan(k) { return cev(unvanBol(k)[1]); }
   function basHarf(ad) { return ad.split(/\s+/).slice(0, 2).map(function (x) { return x.charAt(0); }).join(''); }
@@ -25,7 +25,7 @@
     return '<li class="kart juri-kart"><div class="juri-ust"><div class="juri-foto">' + (gorsel(k.foto, '', '') || '<span aria-hidden="true">' + esc(basHarf(k.ad)) + '</span>') + '</div>' +
       '<div><p class="juri-konum">' + esc(cev(k.konum)) + '</p><h3>' + esc(tamAd(k)) + '</h3>' + (altUnvan(k) ? '<p class="juri-unvan">' + esc(altUnvan(k)) + '</p>' : '') + '</div>' + alanlar(k.alanlar) + '</div>' +
       (k.uzmanlik ? '<p class="juri-uzmanlik"><span class="cip">' + esc(cev(k.uzmanlik)) + '</span></p>' : '') +
-      '<div class="juri-is">' + gorsel(k.logo, 'juri-logo', '') + '<p>' + esc(is) + '</p></div>' +
+      '<div class="juri-is">' + gorsel(k.logo, 'juri-logo', '') + gorsel(k.sirket_logo, 'juri-logo', '') + '<p>' + esc(is) + '</p></div>' +
       (k.biyografi || ayr.length ? '<details class="juri-ayrinti"><summary>' + esc(t('juri.ayrinti')) + '</summary><div class="juri-bio" tabindex="0" role="region" aria-label="' + esc(t('juri.ayrinti') + ': ' + k.ad) + '">' + (k.biyografi ? '<p>' + satirlar(k.biyografi) + '</p>' : '') +
         ayr.map(function (x) { return '<h4>' + esc(x[0]) + '</h4><p>' + satirlar(x[1]) + '</p>'; }).join('') + '</div></details>' : '') +
       (bag ? '<p class="juri-baglar">' + bag + '</p>' : '') + '</li>';
@@ -67,7 +67,7 @@
     if (r.error) throw new Error(r.error.message);
     kisiler = r.data; ciz();
     var yollar = [];
-    kisiler.forEach(function (k) { [k.foto, k.logo].forEach(function (y) { if (y) yollar.push(y); }); });
+    kisiler.forEach(function (k) { [k.foto, k.logo, k.sirket_logo].forEach(function (y) { if (y) yollar.push(y); }); });
     if (!yollar.length) return null;
     return c.storage.from('profil-foto').createSignedUrls(yollar, 3600).then(function (s) {
       if (s.error) return;

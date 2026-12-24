@@ -234,7 +234,7 @@
     return fotoOnbellek[yol];
   }
   function basHarf(ad) { return ad.split(/\s+/).filter(Boolean).slice(0, 2).map(function (x) { return x.charAt(0); }).join('').toLocaleUpperCase('tr'); }
-  function kod(unvan) { var m = /^(DR|YL|L|K12)\b/.exec(unvan || ''); return m ? m[1] : 'diger'; }
+  function kod(unvan) { if (unvan === 'Koordinatör') return 'DR'; var m = /^(DR|YL|L|K12)\b/.exec(unvan || ''); return m ? m[1] : 'diger'; }
   function statu(unvan) {   // "YL · Takım Lideri" → dile göre
     if (I.dil !== 'en') return unvan || '';
     var EN = { 'Koordinatör': 'Coordinator', 'Takım Lideri': 'Team Leader', 'Lisans': 'Undergraduate', 'Genç Kâşif': 'Young Explorer',
@@ -247,7 +247,7 @@
   /* SVG hiyerarşi: takım → Koordinatör (DR) → Takım lideri → L / K12 / diğer.
      Girişliye DR ve lider adları düğümün içinde; girişsize yalnızca sayılar (takim_profil_genel). */
   function harita(g, uyeler) {
-    var dr, ld, sayi;
+    var dr, ld, sayi, drEtiket = uyeler && uyeler.some(function (u) { return /^DR\b/.test(u.unvan || ''); }) ? t('takimlar.h-dr') : t('takimlar.h-koordinator');   // koordinatör DR olmayabilir
     if (uyeler) {
       dr = uyeler.filter(function (u) { return kod(u.unvan) === 'DR'; }).map(function (u) { return u.ad; });
       ld = uyeler.filter(function (u) { return kod(u.unvan) !== 'DR' && lider(u); }).map(function (u) { return u.ad; });
@@ -270,7 +270,7 @@
     function bag(x1, y1, x2, y2) { cizgi += '<path d="M' + x1 + ' ' + y1 + ' C' + x1 + ' ' + (y1 + y2) / 2 + ' ' + x2 + ' ' + (y1 + y2) / 2 + ' ' + x2 + ' ' + y2 + '"/>'; }
     var adli = Array.isArray(dr);
     var h1 = dugum(x0, y, 220, ad(pop.no), [], true); y += h1 + 26; bag(x0, y - 26, x0, y);
-    var h2 = dugum(x0, y, 300, t('takimlar.h-dr'), satirlar(dr), false, adli); y += h2 + 26; bag(x0, y - 26, x0, y);
+    var h2 = dugum(x0, y, 300, drEtiket, satirlar(dr), false, adli); y += h2 + 26; bag(x0, y - 26, x0, y);
     var h3 = dugum(x0, y, 300, t('takimlar.h-yl'), satirlar(ld), false, adli); y += h3;
     if (alt.length) {
       var xs = alt.map(function (_, i) { return alt.length === 1 ? x0 : 100 + i * (W - 200) / (alt.length - 1); });
@@ -280,7 +280,7 @@
       alt.forEach(function (a, i) { hm = Math.max(hm, dugum(xs[i], y, 170, a[1], [String(sayi[a[0]])])); });
       y += hm;
     }
-    var etiket = t('takimlar.harita') + ': ' + t('takimlar.h-dr') + ' ' + (adli ? dr.join(', ') || '—' : dr) + '; ' +
+    var etiket = t('takimlar.harita') + ': ' + drEtiket + ' ' + (adli ? dr.join(', ') || '—' : dr) + '; ' +
       t('takimlar.h-yl') + ' ' + (adli ? ld.join(', ') || '—' : ld) + alt.map(function (a) { return '; ' + a[1] + ' ' + sayi[a[0]]; }).join('');
     return '<figure class="takim-harita"><svg viewBox="0 0 ' + W + ' ' + (y + 4) + '" role="img" aria-label="' + S.esc(etiket) + '"><g class="h-cizgi">' + cizgi + '</g>' + govde + '</svg></figure>';
   }

@@ -7,6 +7,7 @@
   if (!form || !A.oturumVar()) return;
   var KOVA = 'profil-foto', ALAN = ['unvan', 'uzmanlik', 'kurum', 'pozisyon', 'egitim', 'biyografi', 'calismalar', 'linkedin', 'kurum_link', 'sirket_link', 'sosyal_link'];
   var LINK = ['linkedin', 'kurum_link', 'sirket_link', 'sosyal_link'];
+  var GORSEL = { foto: 'foto', logo: 'logo', sirket_logo: 'logo' };   // alan → kırpma türü ve dosya adı
   // Yazı uzunluğunda sınır yoktur; yalnızca bağlantıların biçimi denetlenir.
   var c = null, no = null, veri = null, son = null;
   function $(id) { return document.getElementById(id); }
@@ -28,14 +29,14 @@
   function doldur() {
     $('jp-ad').textContent = veri.ad;
     ALAN.forEach(function (a) { $('jp-' + a).value = veri[a] || ''; $('jp-' + a).removeAttribute('aria-invalid'); });
-    ['foto', 'logo'].forEach(function (n) { onizle(n); });
+    Object.keys(GORSEL).forEach(onizle);
   }
   function yukle() {
     return c.from('juri_profil').select('*').eq('no', no).single().then(function (r) { if (r.error) throw new Error(r.error.message); veri = r.data; doldur(); });
   }
   // Görsel hemen kaydedilir (formdaki yazılara dokunmaz): yeni dosya yüklenir, kayıt güncellenir, eskisi kaldırılır. b yoksa silinir.
   function gorselKaydet(ne, b) {
-    var eski = veri[ne], yol = b ? 'juri-' + no + '/' + ne + '-' + G.rastgele() + '.jpg' : null, d = {}, dugmeler = [$('jp-' + ne + '-sec'), $('jp-' + ne + '-sil')];
+    var eski = veri[ne], yol = b ? 'juri-' + no + '/' + GORSEL[ne] + '-' + G.rastgele() + '.jpg' : null, d = {}, dugmeler = [$('jp-' + ne + '-sec'), $('jp-' + ne + '-sil')];
     d[ne] = yol;
     dugmeler.forEach(function (x) { x.disabled = true; });
     gorselMesaj(ne, function () { return t('profil.kaydediliyor'); });
@@ -53,18 +54,18 @@
     }).catch(function (e) { console.warn('[juri-profil] ' + (e.message || e)); gorselMesaj(ne, hataMetni(e), true); })
       .then(function () { dugmeler.forEach(function (x) { x.disabled = false; }); });
   }
-  ['foto', 'logo'].forEach(function (ne) {
+  Object.keys(GORSEL).forEach(function (ne) {
     var giris = $('jp-' + ne), sec = $('jp-' + ne + '-sec');
     sec.addEventListener('click', function () { giris.click(); });
     giris.addEventListener('change', function () {
       var dosya = giris.files[0];
       if (!dosya) return;
       gorselMesaj(ne);
-      G.kirp(dosya, ne).then(function (b) { return b && gorselKaydet(ne, b); }, function (e) { gorselMesaj(ne, hataMetni(e), true); })
+      G.kirp(dosya, GORSEL[ne]).then(function (b) { return b && gorselKaydet(ne, b); }, function (e) { gorselMesaj(ne, hataMetni(e), true); })
         .then(function () { giris.value = ''; sec.focus(); });
     });
     $('jp-' + ne + '-sil').addEventListener('click', function () {
-      if (window.confirm(ne === 'foto' ? t('juri-profil.sil-foto') : t('juri-profil.sil-logo'))) gorselKaydet(ne, null).then(function () { sec.focus(); });
+      if (window.confirm(ne === 'foto' ? t('juri-profil.sil-foto') : ne === 'logo' ? t('juri-profil.sil-logo') : t('juri-profil.sil-sirket-logo'))) gorselKaydet(ne, null).then(function () { sec.focus(); });
     });
   });
   function alanAdi(a) { return form.querySelector('label[for="jp-' + a + '"]').textContent.replace(/\s*\(.*\)$/, ''); }
@@ -119,7 +120,7 @@
     }).then(function () { mesaj(function () { return t('juri-profil.kaydedildi'); }); }, function (er) { console.warn('[juri-profil] ' + (er.message || er)); kayitHatasi(er); })
       .then(function () { dugme.disabled = false; });
   });
-  document.addEventListener('dil-degisti', function () { if (son) $('jp-mesaj').textContent = son(); if (veri) ['foto', 'logo'].forEach(function (n) { gorselMesaj(n); onizle(n); }); });
+  document.addEventListener('dil-degisti', function () { if (son) $('jp-mesaj').textContent = son(); if (veri) Object.keys(GORSEL).forEach(function (n) { gorselMesaj(n); onizle(n); }); });
 
   Promise.all([A.profil(), A.istemci(), I.hazir]).then(function (r) {
     if (!r[0] || !r[0].juriNo) return;

@@ -10,7 +10,7 @@
   var KOVA = 'profil-foto';
   var EKRAN_KOVA = 'takim-ekran', EKRAN_EN_COK = 10, EKRAN_HEDEF = 5;
   var ekranlar = [], oyunUrl = '';
-  var c = null, no = null, uyeler = [], up = {}, tp = null, lise = false;
+  var c = null, no = null, uyeler = [], up = {}, tp = null, lise = false, kilitli = false;
   var $ = function (id) { return document.getElementById(id); };
 
   function mesaj(m, hata, uye) {
@@ -106,6 +106,7 @@
     var m = String(e && e.message || e);
     if (m === 'buyuk' || /size|large|413/i.test(m)) return t('profil.hata-buyuk');
     if (m === 'tur') return t('profil.hata-tur');
+    if (/takim-kilitli/.test(m)) { kilitCiz(true); return t('kilit.teslim'); }
     if (/ekran-sinir/.test(m)) return t('profil.ekran-dolu');
     if (/faz_lideri_tek|duplicate key/i.test(m)) return t('profil.lider-dolu');
     return t('profil.hata');
@@ -312,6 +313,13 @@
         (x.sayi ? ' <small>' + S.esc(x.sayi) + '</small>' : '') + '<span class="gizli">: ' + S.esc(x.ok ? t('profil.c-tamam') : x.istege ? t('profil.c-istege') : t('profil.c-eksik')) + '</span></button></li>';
     }).join('');
   }
+  // 26 Aralık 07.00 sonrası form yalnızca okunur; veritabanı da reddeder.
+  function kilitCiz(kapali) {
+    kilitli = kapali;
+    var p = $('pd-kilit');
+    p.textContent = kapali ? t('kilit.teslim') : t('kilit.once'); p.hidden = false;
+    if (kapali) kutu.querySelectorAll('input, textarea, button, select:not(#pd-kisi)').forEach(function (x) { x.disabled = true; });
+  }
   function duzenleAc(id) {
     kutu.open = true;
     var h = id && $(id);
@@ -320,10 +328,10 @@
   $('pd-ac').addEventListener('click', function () { duzenleAc(); });
   $('pd-cipler').addEventListener('click', function (e) { var b = e.target.closest('[data-hedef]'); if (b) duzenleAc(b.getAttribute('data-hedef')); });
 
-  $('pd-kisi').addEventListener('change', function () { gorselMesaj('ufoto'); uyeDoldur(); });
+  $('pd-kisi').addEventListener('change', function () { gorselMesaj('ufoto'); uyeDoldur(); if (kilitli) kilitCiz(true); });
   $('pd-faz').addEventListener('change', liderDurum);
 
-  document.addEventListener('dil-degisti', function () { if (!c || kutu.hidden) return; oyunCiz(); ekranCiz(); durumCiz(); Object.keys(GORSEL).forEach(function (n) { gorselMesaj(n); onizle(n); }); });
+  document.addEventListener('dil-degisti', function () { if (!c || kutu.hidden) return; oyunCiz(); ekranCiz(); durumCiz(); Object.keys(GORSEL).forEach(function (n) { gorselMesaj(n); onizle(n); }); kilitCiz(kilitli); });
 
   if (!A.oturumVar()) return;
   Promise.all([A.profil(), A.istemci(), I.hazir]).then(function (r) {
@@ -331,6 +339,6 @@
     if (!p || p.rol !== 'takim' || p.misafir) return;
     c = r[1]; no = p.takim_no;
     // Form ancak kayıt geldikten sonra açılır; boş form kaydı silmesin.
-    return yukle().then(function () { kutu.hidden = $('pd-durum').hidden = false; if (location.hash === '#profil-duzen') duzenleAc(); });
+    return Promise.all([yukle(), c.rpc('takim_kilit')]).then(function (k) { kilitCiz(!!(k[1].data && k[1].data[0] && k[1].data[0].kilitli)); kutu.hidden = $('pd-durum').hidden = false; if (location.hash === '#profil-duzen') duzenleAc(); });
   }).catch(function (e) { console.warn('[profil] ' + e.message); });
 })();
