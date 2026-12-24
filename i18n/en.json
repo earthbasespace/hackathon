@@ -958,9 +958,9 @@
   "sunum.proje": "Project presentation",
   "sunum.proje-ne": "Introduces the project.|Format, length and content are up to the team",
   "sunum.dr": "DR presentation",
-  "sunum.dr-ne": "How did the Project Director direct the project?|Approach and methodology",
+  "sunum.dr-ne": "How did the Project Director direct the project?|Approach and methodology|Responsible for the idea, concept, vision, design development and finished product",
   "sunum.yl": "YL presentation",
-  "sunum.yl-ne": "How did the Project Manager produce the project?|Approach and methodology",
+  "sunum.yl-ne": "How did the Project Manager produce the project?|Approach and methodology|Responsible for resource management and running all phases",
   "sunum.faz": "Phase presentation",
   "sunum.faz-ne": "How did the phase leader and members (L, K12) run the phase?|Approach and methodology",
   "sunum.veri": "Data",
@@ -993,5 +993,6 @@
   "hakkinda.olcut-metin": "The scientific basis and consistency of decisions, and how the simulation reflects them",
   "hakkinda.ayrinti": "More information",
   "hakkinda.juri": "Jury",
-  "hakkinda.juri-bag": "Jury profiles"
+  "hakkinda.juri-bag": "Jury profiles",
+  "teslim.istenmiyor": "No longer required"
 }

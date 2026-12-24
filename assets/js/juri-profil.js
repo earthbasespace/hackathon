@@ -16,13 +16,14 @@
   function onizle(ne) {
     var el = $('jp-' + ne + '-on'), yol = veri[ne];
     el.innerHTML = '';
+    S.buyutKoy(el, null);
     el.classList.toggle('dolu', !!yol);
     $('jp-' + ne + '-sil').hidden = !yol;
     $('jp-' + ne + '-sec').textContent = yol ? t('juri-profil.degistir') : t('juri-profil.sec');
     if (!yol) return;
     c.storage.from(KOVA).createSignedUrl(yol, 600).then(function (r) {
       if (r.error || veri[ne] !== yol) return;
-      var img = new Image(); img.alt = ''; img.src = r.data.signedUrl; el.innerHTML = ''; el.appendChild(img);
+      var img = new Image(); img.alt = ''; img.src = r.data.signedUrl; el.innerHTML = ''; el.appendChild(img); S.buyutKoy(el, veri.ad);
     });
   }
   function gorselMesaj(ne, m, hata) { var p = $('jp-' + ne + '-mesaj'); p.textContent = m ? m() : ''; p.className = 'form-mesaj' + (hata ? '' : ' form-mesaj--tamam'); }

@@ -975,9 +975,9 @@
   "sunum.proje": "Proje sunumu",
   "sunum.proje-ne": "Projenin tanıtımı.|Biçimi, süresi ve içeriği takıma bağlı",
   "sunum.dr": "DR sunumu",
-  "sunum.dr-ne": "Proje Direktörü projeye nasıl yönetmenlik yaptı?|Yaklaşım ve metodoloji",
+  "sunum.dr-ne": "Proje Direktörü projeye nasıl yönetmenlik yaptı?|Yaklaşım ve metodoloji|Sorumluluğu: fikir, konsept, vizyon, tasarım geliştirme ve bitmiş ürün",
   "sunum.yl": "YL sunumu",
-  "sunum.yl-ne": "Proje Yöneticisi projeye nasıl prodüktörlük yaptı?|Yaklaşım ve metodoloji",
+  "sunum.yl-ne": "Proje Yöneticisi projeye nasıl prodüktörlük yaptı?|Yaklaşım ve metodoloji|Sorumluluğu: kaynak yönetimi ve tüm fazların yürütülmesi",
   "sunum.faz": "Faz sunumu",
   "sunum.faz-ne": "Faz lideri ve sorumluları (L, K12) fazı nasıl yürüttü?|Yaklaşım ve metodoloji",
   "sunum.veri": "Veri",
@@ -993,5 +993,6 @@
   "sunum.kazanim": "Kazanım",
   "sunum.kazanim-ne": "Kazanım ve öğrenimler.|Vizyon olarak nereden nereye geldin?|Bu AI iş akışını tasarımcı olarak mimari tasarımda, yönetici olarak mimari proje yönetiminde nasıl kullanmayı düşünüyorsun?",
   "sunum.katki": "Katkı",
-  "sunum.katki-ne": "Projenin takım üyelerine katkısı.|Öğrenimler, geri bildirimler ve çıkarılan dersler"
+  "sunum.katki-ne": "Projenin takım üyelerine katkısı.|Öğrenimler, geri bildirimler ve çıkarılan dersler",
+  "teslim.istenmiyor": "Artık istenmiyor"
 }

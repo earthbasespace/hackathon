@@ -40,13 +40,14 @@
   function onizle(ne) {
     var g = GORSEL[ne], el = $('pd-' + ne + '-on'), yol = kayit(g, $('pd-kisi').value)[g.alan], sira = el.sira = (el.sira || 0) + 1;
     el.innerHTML = '';
+    S.buyutKoy(el, null);
     el.classList.toggle('dolu', !!yol);
     $('pd-' + ne + '-sil').hidden = !yol;
     $('pd-' + ne + '-sec').textContent = yol ? t('juri-profil.degistir') : t('juri-profil.sec');
     if (!yol) return;
     c.storage.from(KOVA).createSignedUrl(yol, 600).then(function (r) {
       if (r.error || el.sira !== sira) return;
-      var img = new Image(); img.alt = ''; img.src = r.data.signedUrl; el.innerHTML = ''; el.appendChild(img);
+      var img = new Image(); img.alt = ''; img.src = r.data.signedUrl; el.innerHTML = ''; el.appendChild(img); S.buyutKoy(el, g.uye ? $('pd-kisi').value : ne === 'logo' ? t('profil.takim-logo') : t('profil.takim-foto'));
     });
   }
   function gorselMesaj(ne, m, hata) { var p = $('pd-' + ne + '-mesaj'); p.textContent = m || ''; p.className = 'form-mesaj' + (hata ? '' : ' form-mesaj--tamam'); }

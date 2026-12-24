@@ -1535,7 +1535,7 @@ body:has(.pl-secici:not([hidden])) .geri-dugme { visibility: hidden; }
 /* Fotoğraf ve logo: üstüne gelince büyür, tıklayınca pencerede açılır */
 [data-buyut] { cursor: zoom-in; transition: transform .18s ease-out, box-shadow .18s; } [data-buyut]:hover, [data-buyut]:focus-visible { position: relative; z-index: 6; transform: scale(1.7); box-shadow: 0 6px 24px rgba(0, 0, 0, .7), 0 0 0 2px var(--cyan); }
 .juri-foto[data-buyut], .juri-logo[data-buyut], .takim-foto[data-buyut] { transform-origin: left top; } .takim-foto[data-buyut]:hover, .takim-foto[data-buyut]:focus-visible { transform: scale(1.45); }
-.takim-kart-logo, .takim-kart-foto { transition: transform .18s ease-out; } @media (hover: hover) { .takim-kart-logo:hover { transform: scale(1.5); } .takim-kart-foto:hover { transform: scale(1.06); } }
+.takim-kart-logo, .takim-kart-foto { transition: transform .18s ease-out; } @media (hover: hover) { .takim-kart-logo:hover { transform: scale(1.5); } .takim-kart-foto:hover { position: relative; z-index: 6; transform: scale(1.3); box-shadow: 0 6px 24px rgba(0, 0, 0, .7), 0 0 0 2px var(--cyan); } }
 @media (prefers-reduced-motion: reduce) { [data-buyut], .takim-kart-logo, .takim-kart-foto { transition: none; } }
 .buyuk-gorsel { width: fit-content; max-width: 94vw; max-height: 94dvh; padding: .6rem; border: 1px solid var(--cizgi-guclu); border-radius: 10px; background: #03060a; } .buyuk-gorsel[open] { display: grid; justify-items: center; gap: .5rem; } .buyuk-gorsel img { min-width: min(80vw, 26rem); max-width: 100%; max-height: calc(94dvh - 8rem); object-fit: contain; background: #fff; border-radius: 6px; } .buyuk-gorsel .kapat { justify-self: end; } .buyuk-gorsel p { margin: 0; text-align: center; }
 .simge-bag { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--cizgi-guclu); border-radius: 50%; color: var(--cyan-acik); } .simge-bag:hover, .simge-bag:focus-visible { border-color: var(--cyan); background: rgba(95, 227, 255, .14); } .simge-bag .ikon { width: 1.25rem; height: 1.25rem; }
@@ -1572,3 +1572,10 @@ body:has(.pl-secici:not([hidden])) .geri-dugme { visibility: hidden; }
 .program-kunye--iki { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); } @media (max-width: 800px) { .program-kunye--iki { grid-template-columns: 1fr; } }
 @media (min-width: 1101px) { .nav-liste { align-items: center; } .nav-liste .hizli { margin-top: 0; padding: .55rem .7rem; font-size: .85rem; } }
 .alan-liste + .alan-not { margin-top: .8rem; }
+/* Fotoğraf ve logolar: her yerde üstüne gelince büyür */
+.juri-mini[data-buyut] { transform-origin: left center; } .juri-mini[data-buyut]:hover, .juri-mini[data-buyut]:focus-visible { transform: scale(2.1); }
+.durum-ac .dis-bag { white-space: nowrap; }
+.pl-logo, .kurum-logo { transition: transform .18s ease-out; }
+@media (hover: hover) { .pl-takim:hover .pl-logo { position: relative; z-index: 6; transform: scale(1.7); transform-origin: center top; } .kurum-logo:hover { position: relative; z-index: 6; transform: scale(1.6); transform-origin: left top; } .hk-yuzler a:hover .juri-foto { position: relative; z-index: 6; transform: scale(1.6); } }
+@media (prefers-reduced-motion: reduce) { .pl-logo, .kurum-logo { transition: none; } }
+.juri-mini .ai-logo { width: 1.6rem; height: auto; margin: 0; object-fit: contain; border-radius: 0; }

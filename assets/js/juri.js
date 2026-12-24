@@ -62,7 +62,7 @@
     }).join('');
     if (tablo) {
       var sat = function (ad, kurum, l, k) {
-        return '<tr><th scope="row"><span class="juri-mini">' + (k ? gorsel(k.foto) || '<i aria-hidden="true">' + esc(basHarf(k.ad)) + '</i>' : S.ikon('kivilcim')) + '</span>' + esc(ad) + '</th><td data-etiket="' + esc(t('juri.kurum')) + '">' + esc(kurum) + '</td>' +
+        return '<tr><th scope="row"><span class="juri-mini"' + (k && gorsel(k.foto) ? S.buyutOz(k.ad) : '') + '>' + (k ? gorsel(k.foto) || '<i aria-hidden="true">' + esc(basHarf(k.ad)) + '</i>' : window.Alan.aiLogo()) + '</span>' + esc(ad) + '</th><td data-etiket="' + esc(t('juri.kurum')) + '">' + esc(kurum) + '</td>' +
           '<td data-etiket="' + esc(t('juri.alan')) + '">' + alanlar(l) + '</td></tr>';
       };
       tablo.innerHTML = '<div class="tablo-kap" tabindex="0" role="region" aria-labelledby="dg-juri"><table class="alan-tablo"><thead><tr><th scope="col">' + esc(t('juri.uye')) + '</th><th scope="col">' + esc(t('juri.kurum')) + '</th><th scope="col">' + esc(t('juri.alan')) + '</th></tr></thead><tbody>' +
