@@ -1,11 +1,12 @@
-/* Jüri yönergesi (ic.html, Jüri bölümü): önce PDF, altında oryantasyon videosu. Yalnızca jüri görür ve jüride
-   Jüri bölümü Yarışmacı'nın önüne geçer. Yetki veritabanındadır; dosyalar "juri-yonerge" özel kovasından kısa süreli imzalı bağlantıyla açılır. */
+/* Jüri yönergesi (ic.html, Jüri bölümü): önce yönerge, altında oryantasyon videosu. Yalnızca jüri görür ve jüride
+   Jüri bölümü Yarışmacı'nın önüne geçer. Yetki veritabanındadır; dosyalar "juri-yonerge" özel kovasından kısa süreli imzalı bağlantıyla açılır.
+   Yönerge, öğrenci yönergesiyle aynı görüntüleyicide sayfa görüntüsü olarak açılır (rehber.js); PDF verilmez. Videoda indirme düğmesi ve sağ tık yoktur. */
 (function () {
   'use strict';
   var I = window.I18N, t = I.t, S = window.Site, A = window.Auth, esc = S.esc;
   var kap = document.querySelector('[data-juri-yonerge]');
   if (!kap || !A.oturumVar()) return;
-  var KOVA = 'juri-yonerge', PDF = 'juri-yonergesi.pdf', VIDEO = 'juri-oryantasyon.mp4', url = null, hata = false, gomulu = null;
+  var KOVA = 'juri-yonerge', SAYFA = 7, VIDEO = 'juri-oryantasyon.mp4';
 
   function juriOne() {
     var j = document.getElementById('juri-yonerge'), y = document.getElementById('yarismaci');
@@ -14,30 +15,28 @@
   if (document.documentElement.classList.contains('juri-var')) juriOne();   // önceki sayfadan bilinen jüri: sayfa sonradan kaymasın
 
   function ciz() {
-    if (hata) { kap.innerHTML = '<p class="not-kutu" role="alert">' + esc(t('jy.hata')) + '</p>'; return; }
-    if (!url) return;
-    kap.innerHTML = '<p class="not-kutu">' + esc(t('jy.not')) + ' <a href="degerlendirme.html">' + esc(t('nav.degerlendirme')) + '</a></p>' +
-      '<div class="jy-blok"><div class="jy-bas"><h3>' + S.ikon('liste') + ' ' + esc(t('jy.pdf')) + '</h3><a class="dugme dugme-kucuk" href="' + esc(url[PDF]) + '" target="_blank" rel="noopener noreferrer">' + esc(t('jy.ac')) + '<span class="gizli"> ' + esc(t('genel.yeni-sekme')) + '</span></a></div>' +
-      '<iframe class="jy-pdf" title="' + esc(t('jy.pdf')) + '" hidden></iframe></div>' +
-      '<div class="jy-blok"><div class="jy-bas"><h3>' + S.ikon('film') + ' ' + esc(t('jy.video')) + '</h3></div>' +
-      '<video class="jy-video" controls preload="metadata" playsinline width="1920" height="1080" aria-label="' + esc(t('jy.video')) + '" src="' + esc(url[VIDEO]) + '#t=1"></video></div>';
-    pdfKoy();
+    kap.innerHTML = '<p class="not-kutu"><span data-i18n="jy.not">' + esc(t('jy.not')) + '</span> <a href="degerlendirme.html" data-i18n="nav.degerlendirme">' + esc(t('nav.degerlendirme')) + '</a></p>' +
+      '<div class="jy-blok"><div class="jy-bas"><h3>' + S.ikon('liste') + ' <span data-i18n="jy.pdf">' + esc(t('jy.pdf')) + '</span></h3></div><div data-jy-belge><p></p></div></div>' +
+      '<div class="jy-blok"><div class="jy-bas"><h3>' + S.ikon('film') + ' <span data-i18n="jy.video">' + esc(t('jy.video')) + '</span></h3></div>' +
+      '<video class="jy-video" controls controlslist="nodownload noremoteplayback" disablepictureinpicture disableremoteplayback preload="metadata" playsinline width="1920" height="1080" data-i18n-attr="aria-label:jy.video" aria-label="' + esc(t('jy.video')) + '"></video>' +
+      '<p class="not-kutu" role="alert" data-i18n="jy.hata" hidden>' + esc(t('jy.hata')) + '</p></div>';
+    S.rehber(kap.querySelector('[data-jy-belge]'), { kova: KOVA, sayfa: SAYFA, baglar: [], baslik: function () { return t('jy.pdf'); } });
   }
-  // Geniş ekranda belge sayfanın içinde okunur; telefonda "Aç" düğmesi yeter (telefon tarayıcıları gömülü PDF'in yalnızca ilk sayfasını gösterir).
-  function pdfKoy() {
-    if (!window.matchMedia('(min-width: 700px)').matches || navigator.pdfViewerEnabled === false) return;
-    (gomulu = gomulu || fetch(url[PDF]).then(function (r) { if (!r.ok) throw new Error('pdf ' + r.status); return r.blob(); }).then(function (b) { return URL.createObjectURL(new Blob([b], { type: 'application/pdf' })); }))
-      .then(function (u) { var f = kap.querySelector('.jy-pdf'); if (f) { f.src = u + '#view=FitH'; f.hidden = false; } })
-      .catch(function (e) { gomulu = null; console.warn('[juri-yonerge] ' + e.message); });
+  // Video sayfanın içinde oynar; adres çubuğunda açılabilecek bir dosya bağlantısı verilmez.
+  function videoKoy(c) {
+    var v = kap.querySelector('.jy-video');
+    v.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    return c.storage.from(KOVA).createSignedUrl(VIDEO, 300).then(function (s) {
+      if (s.error) throw s.error;
+      return fetch(s.data.signedUrl);
+    }).then(function (r) { if (!r.ok) throw new Error('video ' + r.status); return r.blob(); }).then(function (b) {
+      v.src = URL.createObjectURL(b) + '#t=1';
+    }).catch(function (e) { console.warn('[juri-yonerge] ' + e.message); v.hidden = true; v.nextElementSibling.hidden = false; });
   }
   Promise.all([A.profil(), A.istemci(), I.hazir]).then(function (r) {
     if (!r[0] || r[0].rol !== 'juri') return null;
     juriOne();
-    return r[1].storage.from(KOVA).createSignedUrls([PDF, VIDEO], 7200).then(function (s) {
-      if (s.error) throw s.error;
-      var m = {}; s.data.forEach(function (x) { if (!x.signedUrl) throw new Error(x.path); m[x.path] = x.signedUrl; });
-      url = m; ciz();
-    });
-  }).catch(function (e) { console.warn('[juri-yonerge] ' + e.message); hata = true; ciz(); });
-  document.addEventListener('dil-degisti', ciz);
+    ciz();
+    return videoKoy(r[1]);
+  }).catch(function (e) { console.warn('[juri-yonerge] ' + e.message); kap.innerHTML = '<p class="not-kutu" role="alert">' + esc(t('jy.hata')) + '</p>'; });
 })();

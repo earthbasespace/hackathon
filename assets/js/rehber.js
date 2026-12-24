@@ -4,10 +4,13 @@
 (function () {
   'use strict';
   var I = window.I18N, t = I.t, S = window.Site, A = window.Auth, G = window.GirisAyar;
-  var kap = document.querySelector('[data-rehber]');
-  if (!kap || !A.oturumVar()) return;
+  if (!A.oturumVar()) return;
   var IMZA_SN = 300, EN_AZ = .4, EN_COK = 5, ADIM = 1.25;
-  var veri = null, no = 1, olcek = 1, sayfalar = {}, sira = 0, hata = false;
+
+  /* Site.rehber(kap, {kova, sayfa, baglar, baslik}): kap içindeki "Yükleniyor" paragrafının yerine görüntüleyici kurar.
+     Sayfalar kovada sayfa-01.webp, sayfa-02.webp… Jüri yönergesi de bunu kullanır (juri-yonerge.js). */
+  S.rehber = function (kap, veri) {
+  var no = 1, olcek = 1, sayfalar = {}, sira = 0, hata = false;
   var alan, kagit, durum;
 
   function q(s) { return kap.querySelector(s); }
@@ -113,7 +116,7 @@
     q('[data-git="1"]').disabled = no === veri.sayfa;
     q('[data-yakin="-1"]').disabled = olcek <= EN_AZ + .001;
     q('[data-yakin="1"]').disabled = olcek === EN_COK;
-    [['.rehber-bas', t('rehber.baslik')], ['[data-git="-1"]', t('rehber.onceki')], ['[data-git="1"]', t('rehber.sonraki')], ['.yakinlik', t('takimlar.yakinlik')],
+    [['.rehber-bas', veri.baslik()], ['[data-git="-1"]', t('rehber.onceki')], ['[data-git="1"]', t('rehber.sonraki')], ['.yakinlik', t('takimlar.yakinlik')],
       ['[data-yakin="-1"]', t('takimlar.uzaklas')], ['[data-yakin="1"]', t('takimlar.yakinlas')], ['[data-tam]', t('rehber.tam-ekran')], ['.rehber-alan', t('rehber.alan')]].forEach(function (c) {
       q(c[0]).setAttribute('aria-label', c[1]);
     });
@@ -124,7 +127,7 @@
   function yukle(n) {
     if (sayfalar[n]) return sayfalar[n];
     sayfalar[n] = A.istemci().then(function (c) {
-      return c.storage.from(G.kovaRehber).createSignedUrl('sayfa-' + (n < 10 ? '0' : '') + n + '.webp', IMZA_SN);
+      return c.storage.from(veri.kova).createSignedUrl('sayfa-' + (n < 10 ? '0' : '') + n + '.webp', IMZA_SN);
     }).then(function (r) {
       if (r.error) throw r.error;
       return new Promise(function (tamam, red) {
@@ -147,7 +150,7 @@
     kagit.hidden = true; durum.hidden = false;
     yukle(n).then(function (im) {
       if (istek !== sira) return;
-      im.alt = t('rehber.baslik') + ' · ' + t('rehber.sayfa') + ' ' + n;
+      im.alt = veri.baslik() + ' · ' + t('rehber.sayfa') + ' ' + n;
       kagit.textContent = '';
       kagit.appendChild(im);
       veri.baglar.filter(function (b) { return b.sayfa === n && S.guvenliUrl(b.url); }).forEach(function (b) {
@@ -167,12 +170,16 @@
     });
   }
 
+  kur();
+  git(1);
+  document.addEventListener('dil-degisti', metinler);
+  };
+
+  var ogrenci = document.querySelector('[data-rehber]');
+  if (!ogrenci) return;
   Promise.all([A.profil(), S.veri('data/rehber.json'), I.hazir]).then(function (r) {
     if (!r[0]) return;
-    veri = r[1];
-    kur();
-    git(1);
-    if (location.hash === '#rehber') kap.scrollIntoView();
-  }).catch(function (e) { kap.querySelector('p').textContent = t('rehber.hata'); console.warn('[rehber] ' + e.message); });
-  document.addEventListener('dil-degisti', metinler);
+    S.rehber(ogrenci, { kova: G.kovaRehber, sayfa: r[1].sayfa, baglar: r[1].baglar, baslik: function () { return t('rehber.baslik'); } });
+    if (location.hash === '#rehber') ogrenci.scrollIntoView();
+  }).catch(function (e) { var p = ogrenci.querySelector('p'); if (p) p.textContent = t('rehber.hata'); console.warn('[rehber] ' + e.message); });
 })();
