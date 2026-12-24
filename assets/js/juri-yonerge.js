@@ -1,11 +1,17 @@
-/* Jüri yönergesi (ic.html, Jüri bölümü): önce PDF, altında oryantasyon videosu. Yalnızca girişli hesaplar görür;
-   dosyalar "juri-yonerge" özel kovasından kısa süreli imzalı bağlantıyla açılır. */
+/* Jüri yönergesi (ic.html, Jüri bölümü): önce PDF, altında oryantasyon videosu. Yalnızca jüri görür ve jüride
+   Jüri bölümü Yarışmacı'nın önüne geçer. Yetki veritabanındadır; dosyalar "juri-yonerge" özel kovasından kısa süreli imzalı bağlantıyla açılır. */
 (function () {
   'use strict';
   var I = window.I18N, t = I.t, S = window.Site, A = window.Auth, esc = S.esc;
   var kap = document.querySelector('[data-juri-yonerge]');
   if (!kap || !A.oturumVar()) return;
   var KOVA = 'juri-yonerge', PDF = 'juri-yonergesi.pdf', VIDEO = 'juri-oryantasyon.mp4', url = null, hata = false, gomulu = null;
+
+  function juriOne() {
+    var j = document.getElementById('juri-yonerge'), y = document.getElementById('yarismaci');
+    if (y.compareDocumentPosition(j) & Node.DOCUMENT_POSITION_FOLLOWING) y.parentNode.insertBefore(j, y);
+  }
+  if (document.documentElement.classList.contains('juri-var')) juriOne();   // önceki sayfadan bilinen jüri: sayfa sonradan kaymasın
 
   function ciz() {
     if (hata) { kap.innerHTML = '<p class="not-kutu" role="alert">' + esc(t('jy.hata')) + '</p>'; return; }
@@ -25,7 +31,8 @@
       .catch(function (e) { gomulu = null; console.warn('[juri-yonerge] ' + e.message); });
   }
   Promise.all([A.profil(), A.istemci(), I.hazir]).then(function (r) {
-    if (!r[0]) return null;
+    if (!r[0] || r[0].rol !== 'juri') return null;
+    juriOne();
     return r[1].storage.from(KOVA).createSignedUrls([PDF, VIDEO], 7200).then(function (s) {
       if (s.error) throw s.error;
       var m = {}; s.data.forEach(function (x) { if (!x.signedUrl) throw new Error(x.path); m[x.path] = x.signedUrl; });
