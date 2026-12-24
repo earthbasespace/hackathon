@@ -53,7 +53,7 @@ SAYFALAR = {
     "profil":                 ("ic",  None,            "Profil", ["gorsel.js", "sifre.js", "profil-duzen.js", "juri-profil.js"]),
     "ic-siralama":            ("ic",  "ic-siralama",   "Sıralama", ["bilgi.js", "alan.js", "siralama.js"]),
     "puanlama":               ("ic",  "puanlama",      "Puanlama", ["bilgi.js", "alan.js", "puanlama.js"]),
-    "ic":                     ("ic",  None,            "Yönerge", ["rehber.js"]),
+    "ic":                     ("ic",  None,            "Yönerge", ["rehber.js", "juri-yonerge.js"]),
     "gorev":                  ("ic",  "gorev",         "Program", ["ortak.js", "gorev.js"]),
     "kaynaklar":              ("ic",  "kaynaklar",     "Kaynaklar", ["ortak.js", "kaynaklar.js"]),
     "vaka-analizleri":        ("ic",  "kaynaklar",     "Vaka analizleri", []),

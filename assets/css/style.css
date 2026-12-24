@@ -1534,3 +1534,7 @@ button.alan-cip { position: relative; padding: 0; border: 0; cursor: help; flex:
 .pl-gerekce { display: none; margin-top: .5rem; max-height: 14rem; overflow-y: auto; line-height: 1.45; } .olc .pl-gerekce, .pl-oneri:hover .pl-gerekce, .pl-oneri:focus .pl-gerekce, .pl-oneri:focus-within .pl-gerekce { display: block; } .pl-secici .pl-gerekce p { font-weight: 400; }
 .pl-gerekce ul { margin: 0; padding: 0; list-style: none; } .pl-gerekce .arti { color: var(--yesil); } .pl-gerekce .eksi { color: #ffa394; } .pl-gerekce .arti::before { content: "+ "; font-weight: 700; } .pl-gerekce .eksi::before { content: "\2212  "; font-weight: 700; }
 body:has(.pl-secici:not([hidden])) .geri-dugme { visibility: hidden; }
+/* Jüri yönergesi: önce PDF, altında video */
+.jy-ust { margin-top: 1.6rem; } .jy-blok { margin-top: 1rem; } .jy-bas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; margin-bottom: .6rem; } .jy-bas h3 { display: flex; align-items: center; gap: .5rem; margin: 0; font-size: 1.05rem; }
+.jy-pdf { display: block; width: 100%; height: min(80vh, 56rem); border: 1px solid var(--cizgi-guclu); border-radius: 8px; background: #fff; } .jy-pdf[hidden] { display: none; }
+.jy-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px solid var(--cizgi-guclu); border-radius: 8px; background: #000; }
