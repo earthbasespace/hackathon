@@ -82,6 +82,10 @@
   }
   /* Büyütme: fare üstüne gelince ya da odaklanınca hafifçe büyür (CSS [data-buyut]), tıklayınca, dokununca ya da Enter ile pencerede açılır. */
   function buyutOz(ad) { return ' role="button" tabindex="0" data-buyut="' + esc(ad) + '" aria-label="' + esc(I.t('genel.buyut') + ': ' + ad) + '"'; }
+  function takimGorsel(k, no) {   // tablolarda küçük logo ve takım fotoğrafı; fotoğraf yalnızca girişliye gelir
+    return (k.logo ? '<span class="sir-logo"' + buyutOz(k.ad || no) + '><img src="' + esc(k.logo) + '" alt=""></span>' : '') +
+      (k.foto ? '<span class="sir-logo sir-foto"' + buyutOz(no + ' · ' + I.t('takim.foto')) + '><img src="' + esc(k.foto) + '" alt=""></span>' : '');
+  }
   function buyutKoy(el, ad) {   // hazır bir öğeye sonradan ekler; ad yoksa kaldırır
     if (!ad) { ['role', 'tabindex', 'data-buyut', 'aria-label'].forEach(function (a) { el.removeAttribute(a); }); return; }
     el.setAttribute('role', 'button'); el.tabIndex = 0; el.setAttribute('data-buyut', ad); el.setAttribute('aria-label', I.t('genel.buyut') + ': ' + ad);
@@ -111,7 +115,7 @@
   function simgeBaglar(l, ad) {   // aynı adres bir kez
     return l.filter(function (u, i) { return u && l.indexOf(u) === i; }).map(function (u) { return simgeBag(u, ad); }).join('');
   }
-  window.Site = { buyutOz: buyutOz, buyutKoy: buyutKoy, simgeBaglar: simgeBaglar, takimKart: takimKart, yuzler: yuzler, esc: esc, ikon: ikon, veri: veri, cip: cip, disBag: disBag, guvenliUrl: guvenliUrl, olayZamani: olayZamani };
+  window.Site = { takimGorsel: takimGorsel, buyutOz: buyutOz, buyutKoy: buyutKoy, simgeBaglar: simgeBaglar, takimKart: takimKart, yuzler: yuzler, esc: esc, ikon: ikon, veri: veri, cip: cip, disBag: disBag, guvenliUrl: guvenliUrl, olayZamani: olayZamani };
 
   /* ---------- Menü ---------- */
   /* Herkese açık sitede #ana-menu, iç sayfalarda #ic-acilir (1100 px ve altı).

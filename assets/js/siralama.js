@@ -70,11 +70,11 @@
     KATEGORI.push(fg[0], fg[1], juriKategori('ai', L.AI, function () { return t('alan.ai-puani'); }, ai));
     KATEGORI.push(juriKategori('hepsi', L.HARF, function () { return t('alan.hepsi'); }, function () { return t('siralama.not-hepsi'); }));
   }
-  // Takım: küçük logo (üstüne gelince büyür, tıklayınca açılır), numara ve takım adı
+  // Takım: küçük logo ve girişliye takım fotoğrafı (üstüne gelince büyür, tıklayınca açılır), numara ve takım adı
   function takimHtml(n, ozet) {
     var k = takimlar[n] || {}, no = t('takim.ad') + ' ' + n;
-    return '<span class="sir-takim">' + (k.logo ? '<span class="sir-logo"' + S.buyutOz(k.ad || no) + '><img src="' + S.esc(k.logo) + '" alt=""></span>' : '<span class="sir-logo sir-logo--yok" aria-hidden="true">' + n + '</span>') +
-      '<span class="sir-ad">' + S.esc(no) + (k.ad ? '<small title="' + S.esc(k.ad) + '">' + S.esc(k.ad) + '</small>' : '') + (ozet ? '<span class="gizli">: ' + S.esc(ozet) + '</span>' : '') + '</span></span>';
+    return '<span class="sir-takim">' + (S.takimGorsel(k, no) || '<span class="sir-logo sir-logo--yok" aria-hidden="true"></span>') +
+      '<span class="sir-ad"><span class="gizli">' + S.esc(t('takim.ad')) + ' </span>' + n + (k.ad ? '<small title="' + S.esc(k.ad) + '">' + S.esc(k.ad) + '</small>' : '') + (ozet ? '<span class="gizli">: ' + S.esc(ozet) + '</span>' : '') + '</span></span>';
   }
   function juriSatir(r, i, k) {
     var p = k.puan(r);
@@ -101,7 +101,7 @@
   function kat() { return KATEGORI.filter(function (k) { return k.id === secili; })[0]; }
 
   function eksen() {
-    var h = '<div class="sir-eksen" aria-hidden="true">';
+    var h = '<div class="sir-eksen" aria-hidden="true"><b class="sir-ay">' + S.esc(t('siralama.aralik')) + '</b>';
     for (var i = 0; i < GUN_SAYI; i++) h += '<span style="left:' + (i / GUN_SAYI * 100) + '%;width:' + (100 / GUN_SAYI) + '%">' + (15 + i) + '</span>';
     return h + '</div>';
   }
@@ -155,7 +155,7 @@
       var k = kat(), sirali = veri.slice().sort(k.sirala), benim = null;
       if (kendi != null) sirali.forEach(function (r, i) { if (r.takim_no === kendi) benim = i + 1; });
       if (benim) h += '<p class="siralama-benim"><span class="no-buyuk">' + benim + '</span> / ' + sirali.length + ' <span>' + S.esc(t('siralama.siran')) + '</span></p>';
-      h += '<div class="sir-tablo"><div class="sir-bas"><span></span><span class="sir-ay">' + S.esc(t('siralama.aralik')) + '</span>' + eksen() + '<span class="sir-ay sir-puan">' + S.esc(t('siralama.puan')) + '</span></div>' +
+      h += '<div class="sir-tablo"><div class="sir-bas"><span></span><span class="sir-ay">' + S.esc(t('takim.ad')) + '</span>' + eksen() + '<span class="sir-ay sir-puan">' + S.esc(t('siralama.puan')) + '</span></div>' +
         '<ol class="siralama-liste">' + sirali.map(function (r, i) { return satir(r, i, k); }).join('') + '</ol></div>';
       h += '<p class="alan-not">' + S.esc(secili === 'faz' ? t('siralama.not-faz') : t('siralama.not-teslim')) + '</p>';
       if (secili === 'teslim') h += '<p class="sir-anahtar">' + TESLIM_ALAN.map(function (a, i) {

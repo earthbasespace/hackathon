@@ -53,10 +53,6 @@
     var h = new URL(u).hostname.toLowerCase();
     return ALAN_ADLARI.some(function (d) { return h === d || h.slice(-d.length - 1) === '.' + d; });
   }
-  function acBag(u, ad) {
-    return gecerli(u) ? '<a class="dis-bag" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(t('teslim.ac')) +
-      '<span class="gizli"> ' + esc(ad) + ' ' + esc(t('genel.yeni-sekme')) + '</span></a>' : '';
-  }
   function bul(no, a) { return satirlar.filter(function (s) { return s.takim_no === no && s.alan === a; })[0] || { url: '', guncelleme: null }; }
   function mesajHtml(k) { return '<p class="form-mesaj" role="status" id="m-' + k + '"></p>'; }
   // Önce boş bölge çizilir, metin sonra yazılır: ekran okuyucu değişikliği duyurur.
@@ -76,7 +72,7 @@
       '<p class="teslim-bicim">' + (eski ? esc(t('teslim.onceki-not')) : alanBicim(a).map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('')) + '</p></div>' + (eski ? '' : S.bilgi(alanBilgi(a), ad)) + '</div><div class="alan-satir">' +
       '<input id="u-' + a + '" type="url" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://" maxlength="2000" value="' + esc(deger) + '"' + (kilitli ? ' readonly' : '') + ' aria-describedby="m-' + a + '">' +
       '<button id="k-' + a + '" class="dugme dugme-kucuk"' + (kilitli ? ' disabled' : '') + '>' + esc(t('teslim.kaydet')) + '<span class="gizli"> ' + esc(ad) + '</span></button></div>' +
-      '<p class="alan-tarih">' + acBag(s.url, ad) + (s.guncelleme ? ' <span>' + esc(t('teslim.guncelleme')) + ' ' + esc(tarih(s.guncelleme)) + '</span>' : '') + '</p>' +
+      '<p class="alan-tarih">' + (s.url ? varIsaret(ad, s.guncelleme, s.url) : yokIsaret()) + (s.guncelleme && s.url ? ' <span>' + esc(t('teslim.guncelleme')) + ' ' + esc(tarih(s.guncelleme)) + '</span>' : '') + '</p>' +
       mesajHtml(a) + '</form></li>';
   }
   function grupAd(g) { return g === 'paket' ? t('teslim.paket') : t('teslim.yukle'); }
@@ -98,40 +94,45 @@
       ' <a href="yol-haritasi.html">' + esc(t('nav.yol-haritasi')) + '</a></p>' + tumHtml();
   }
 
-  // Yeşil onay: dokununca yüklenme tarihi ve saati. Kırmızı daire: henüz yok.
-  function varIsaret(ad, z) {
-    return '<button type="button" class="durum-isaret durum-isaret--var" aria-expanded="false" data-bilgi="' + esc(ad + '|' + t('teslim.yuklendi') + (z ? ': ' + tarih(z) : '')) + '" aria-label="' + esc(ad + ': ' + t('teslim.yuklendi')) + '">✓</button>';
+  // Artı: yüklendi (bağlantı varsa basınca doğrudan açılır, yoksa zamanı gösterir). Eksi: henüz yok.
+  function varIsaret(ad, z, url) {
+    var ne = t('teslim.yuklendi') + (z ? ': ' + tarih(z) : '');
+    if (gecerli(url || '')) return '<a class="durum-isaret durum-isaret--var" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" title="' + esc(ad + ' · ' + ne) + '" aria-label="' + esc(ad + ': ' + t('teslim.ac') + ' ' + t('genel.yeni-sekme')) + '">+</a>';
+    return '<button type="button" class="durum-isaret durum-isaret--var" aria-expanded="false" data-bilgi="' + esc(ad + '|' + ne) + '" aria-label="' + esc(ad + ': ' + t('teslim.yuklendi')) + '">+</button>';
   }
-  function yokIsaret() { return '<span class="durum-isaret durum-isaret--yok" role="img" aria-label="' + esc(t('teslim.yok')) + '" title="' + esc(t('teslim.yok')) + '"></span>'; }
-  function takimBas(n, yedek) {   // mini logo, numara, takım adı
+  // Takım satırındaki "i": hangi hesap, neyi, hangi gün ve saatte yükledi. l: [[alan, zaman]]
+  function ayrinti(n, l) {
+    return l.length ? S.bilgi([t('teslim.hesaptan').replace('{n}', n)].concat(l.map(function (x) { return alanAd(x[0]) + (x[1] ? ': ' + tarih(x[1]) : ''); })).join('|'), t('takim.ad') + ' ' + n) : '';
+  }
+  function yokIsaret() { return '<span class="durum-isaret durum-isaret--yok" role="img" aria-label="' + esc(t('teslim.yok')) + '" title="' + esc(t('teslim.yok')) + '">−</span>'; }
+  function takimBas(n, yedek, l) {   // mini logo, takım fotoğrafı, numara, takım adı, teslim ayrıntısı
     var k = kartlar[n] || {}, no = t('takim.ad') + ' ' + n, ad = k.ad || yedek;
-    return '<span class="takim-bas">' + (k.logo ? '<span class="sir-logo"' + S.buyutOz(ad || no) + '><img src="' + esc(k.logo) + '" alt=""></span>' : '') + '<span>' + esc(no) + (ad ? '<small>' + esc(ad) + '</small>' : '') + '</span></span>';
+    return '<span class="takim-bas">' + S.takimGorsel(k, no) + '<span><span class="takim-soz">' + esc(t('takim.ad')) + ' </span>' + n + (ad ? '<small>' + esc(ad) + '</small>' : '') + '</span>' + ayrinti(n, l) + '</span>';
   }
-  /* Tek sunumun 12 bölümü: sıra sabittir, her bölümün açıklaması "i" ile açılır. AI raporu sunumun ekidir. */
-  var PLAN = [['acilis', ['showreel']], ['kisiler', ['proje', 'dr', 'yl', 'faz']], ['icerik', ['veri', 'kaynak', 'konsept', 'pitch']], ['oyun', ['gameplay']], ['kapanis', ['kazanim', 'katki']]];
-  var P_AD = { acilis: function () { return t('sunum.acilis'); }, kisiler: function () { return t('sunum.kisiler'); }, icerik: function () { return t('sunum.icerik'); }, oyun: function () { return t('sunum.oyun'); }, kapanis: function () { return t('sunum.kapanis'); },
-    showreel: function () { return t('sunum.showreel'); }, proje: function () { return t('sunum.proje'); }, dr: function () { return t('sunum.dr'); }, yl: function () { return t('sunum.yl'); }, faz: function () { return t('sunum.faz'); }, veri: function () { return t('sunum.veri'); },
+  /* Takım sunumu = 12 bölüm, artılarla birbirine bağlı eş boyda kutular; açıklama "i" ile açılır. AI raporu sunumun ekidir. */
+  var PLAN = ['showreel', 'proje', 'dr', 'yl', 'faz', 'veri', 'kaynak', 'konsept', 'pitch', 'gameplay', 'kazanim', 'katki'];
+  var P_AD = { showreel: function () { return t('sunum.showreel'); }, proje: function () { return t('sunum.proje'); }, dr: function () { return t('sunum.dr'); }, yl: function () { return t('sunum.yl'); }, faz: function () { return t('sunum.faz'); }, veri: function () { return t('sunum.veri'); },
     kaynak: function () { return t('sunum.kaynak'); }, konsept: function () { return t('sunum.konsept'); }, pitch: function () { return t('sunum.pitch'); }, gameplay: function () { return t('sunum.gameplay'); }, kazanim: function () { return t('sunum.kazanim'); }, katki: function () { return t('sunum.katki'); } };
   var P_NE = { showreel: function () { return t('sunum.showreel-ne'); }, proje: function () { return t('sunum.proje-ne'); }, dr: function () { return t('sunum.dr-ne'); }, yl: function () { return t('sunum.yl-ne'); }, faz: function () { return t('sunum.faz-ne'); }, veri: function () { return t('sunum.veri-ne'); },
     kaynak: function () { return t('sunum.kaynak-ne'); }, konsept: function () { return t('sunum.konsept-ne'); }, pitch: function () { return t('sunum.pitch-ne'); }, gameplay: function () { return t('sunum.gameplay-ne'); }, kazanim: function () { return t('sunum.kazanim-ne'); }, katki: function () { return t('sunum.katki-ne'); } };
   function planHtml() {
-    var i = 0;
-    return '<section class="sunum-plan" aria-labelledby="plan-b"><h3 id="plan-b">' + S.ikon('sunum') + ' ' + esc(t('sunum.baslik')) + '</h3><p>' + esc(t('sunum.kural')) + '</p><ol class="plan-kumeler">' + PLAN.map(function (k) {
-      return '<li class="plan-kume"><h4>' + esc(P_AD[k[0]]()) + '</h4><ol start="' + (i + 1) + '">' + k[1].map(function (b) { i++; return '<li><b>' + i + '</b><span>' + esc(P_AD[b]()) + '</span>' + S.bilgi(P_NE[b](), P_AD[b]()) + '</li>'; }).join('') + '</ol></li>';
-    }).join('') + '<li class="plan-kume plan-kume--ek"><h4>' + esc(t('sunum.ek')) + '</h4><ol><li><span>' + esc(t('teslim.rapor-kisa')) + '</span>' + S.bilgi(alanBilgi('rapor'), t('teslim.rapor-kisa')) + '</li></ol></li></ol></section>';
+    return '<section class="sunum-plan" aria-labelledby="plan-b"><div class="plan-bas"><h3 id="plan-b">' + S.ikon('sunum') + ' ' + esc(t('sunum.baslik')) + ' <i aria-hidden="true">=</i></h3><p class="teslim-bicim">' +
+      alanBicim('sunum').map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</p>' + S.bilgi(t('sunum.kural'), t('sunum.baslik')) + '</div><ol class="plan-dizi">' + PLAN.map(function (b, i) {
+        return '<li><b>' + (i + 1) + '</b><span>' + esc(P_AD[b]()) + '</span>' + S.bilgi(P_NE[b](), P_AD[b]()) + '</li>';
+      }).join('') + '</ol><p class="plan-ek"><b>' + esc(t('sunum.ek')) + '</b> <span>' + esc(t('teslim.rapor-kisa')) + '</span>' + S.bilgi(alanBilgi('rapor'), t('teslim.rapor-kisa')) + '</p></section>';
   }
   /* Bütün takımlar: yalnızca yüklendi / yok. Veritabanı bağlantı değerini döndürmez (teslim_durum). */
   function tumHtml() {
-    var h = '<div class="bolum-blok"><h2 id="tum-b">' + esc(t('teslim.tum-baslik')) + '</h2><p>' + esc(t('teslim.tum-metin')) + '</p>';
+    var h = '<div class="bolum-blok"><div class="plan-bas"><h2 id="tum-b">' + esc(t('teslim.tum-baslik')) + '</h2>' + S.bilgi(t('teslim.tum-metin'), t('teslim.tum-baslik')) + '</div>';
     if (!ozet) return h + '<p role="status">' + esc(ozetHata ? t('teslim.tum-hata') : t('genel.yukleniyor')) + '</p></div>';
     return h + '<div class="tablo-kap" tabindex="0" role="region" aria-labelledby="tum-b"><table class="juri-tablo tum-tablo"><thead><tr><th scope="col">' + esc(t('takim.ad')) + '</th>' +
       ALANLAR.map(function (a) { return sutunBas(a, false); }).join('') +
       '<th scope="col">' + esc(t('teslim.faz')) + '</th><th scope="col">' + esc(t('teslim.son-guncelleme')) + '</th></tr></thead><tbody>' +
       ozet.map(function (o) {
-        var ben = o.takim_no === profil.takim_no;
-        return '<tr' + (ben ? ' class="kendi"' : '') + '><th scope="row">' + takimBas(o.takim_no, '') + (ben ? '<small>' + esc(t('teslim.senin')) + '</small>' : '') + '</th>' +
+        var ben = o.takim_no === profil.takim_no, z = zamanlar[o.takim_no] || {};
+        return '<tr' + (ben ? ' class="kendi"' : '') + '><th scope="row">' + takimBas(o.takim_no, '', ALANLAR.filter(function (a) { return o.alanlar.indexOf(a) >= 0; }).map(function (a) { return [a, z[a]]; })) + (ben ? '<small>' + esc(t('teslim.senin')) + '</small>' : '') + '</th>' +
           ALANLAR.map(function (a) {
-            return '<td data-etiket="' + esc(alanAd(a)) + '">' + (o.alanlar.indexOf(a) >= 0 ? varIsaret(alanAd(a), (zamanlar[o.takim_no] || {})[a]) : yokIsaret()) + '</td>';
+            return '<td data-etiket="' + esc(alanAd(a)) + '">' + (o.alanlar.indexOf(a) >= 0 ? varIsaret(alanAd(a), z[a], ben ? bul(o.takim_no, a).url : '') : yokIsaret()) + '</td>';
           }).join('') +
           '<td data-etiket="' + esc(t('teslim.faz')) + '">' + (o.faz == null ? yokIsaret() : esc(fazAd(o.faz)) + fazAlt(o.faz_zaman, o.faz_kim, o.faz_elle)) + '</td>' +
           '<td data-etiket="' + esc(t('teslim.son-guncelleme')) + '">' + (o.guncelleme ? esc(tarih(o.guncelleme)) : yokIsaret()) + '</td></tr>';
@@ -152,11 +153,11 @@
     Object.keys(takimAd).map(Number).sort(function (a, b) { return a - b; }).forEach(function (no) {
       var f = fazDurum.filter(function (x) { return x.takim_no === no; })[0] || {}, ad = takimAd[no] || '';
       var genel = new RegExp('^Takım ' + no + '$').test(ad) || !ad;
-      h += '<tr><th scope="row">' + takimBas(no, genel ? '' : ad) + '</th>' +
+      h += '<tr><th scope="row">' + takimBas(no, genel ? '' : ad, SUTUN.map(function (a) { return [a, bul(no, a)]; }).filter(function (x) { return x[1].url; }).map(function (x) { return [x[0], x[1].guncelleme]; })) + '</th>' +
         '<td data-etiket="' + esc(t('teslim.faz')) + '">' + (f.faz == null ? yokIsaret() : esc(fazAd(f.faz)) + fazAlt(f.guncelleme, f.kim)) + '</td>' +
         SUTUN.map(function (a) {
-          var s = bul(no, a), b = acBag(s.url, t('takim.ad') + ' ' + no + ' ' + alanAd(a));
-          return '<td data-etiket="' + esc(alanAd(a)) + '">' + (b ? '<span class="durum-ac">' + varIsaret(alanAd(a), s.guncelleme) + b + '</span>' : ESKI.indexOf(a) >= 0 ? '<span class="soluk-metin" title="' + esc(t('teslim.istenmiyor')) + '"><span aria-hidden="true">–</span><span class="gizli">' + esc(t('teslim.istenmiyor')) + '</span></span>' : yokIsaret()) + '</td>';
+          var s = bul(no, a);
+          return '<td data-etiket="' + esc(alanAd(a)) + '">' + (s.url ? varIsaret(t('takim.ad') + ' ' + no + ' · ' + alanAd(a), s.guncelleme, s.url) : ESKI.indexOf(a) >= 0 ? '<span class="soluk-metin" title="' + esc(t('teslim.istenmiyor')) + '"><span aria-hidden="true">–</span><span class="gizli">' + esc(t('teslim.istenmiyor')) + '</span></span>' : yokIsaret()) + '</td>';
         }).join('') + '</tr>';
     });
     return '<h2 id="teslim-b">' + esc(t('teslim.juri-baslik')) + '</h2><div class="tablo-kap" tabindex="0" role="region" aria-labelledby="teslim-b"><table class="juri-tablo"><thead><tr><th scope="col">' +
