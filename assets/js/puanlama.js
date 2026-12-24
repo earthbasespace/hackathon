@@ -7,7 +7,7 @@
   var I = window.I18N, t = I.t, A = window.Auth, S = window.Site, L = window.Alan, esc = S.esc;
   if (!A.oturumVar()) { location.replace('index.html'); return; }
   var TAKIM = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
-  var c = null, profil = null, tanim = null, puan = {}, bekleyen = {}, gidiyor = false, durum = '', saat = null, deneme = 0, sira = {}, secili = null;
+  var c = null, profil = null, tanim = null, puan = {}, bekleyen = {}, gidiyor = false, durum = '', saat = null, deneme = 0, sira = {}, kartlar = {}, secili = null;
   var tablo = document.getElementById('pl-tablo'), gosterge = document.getElementById('pl-durum'), secici = document.getElementById('pl-secici');
   var dokunma = window.matchMedia('(pointer: coarse)');
 
@@ -26,9 +26,14 @@
       return '<td>' + (r ? '<b>' + L.sayi(L.fg(r)[h.toLowerCase()]) + '</b>' : '–') + '</td>';
     }).join('') + '</tr>';
   }
+  function takimBas(n) {   // logo (yoksa takım fotoğrafı), numara, takım adı; takımın profilini yeni sekmede açar
+    var k = kartlar[n] || {}, g = k.logo || k.foto;
+    return '<a class="pl-takim" href="ic-takimlar.html#takim-' + n + '" target="_blank" rel="noopener"' + (k.ad ? ' title="' + esc(k.ad) + '"' : '') + '><span class="pl-logo">' + (g ? '<img src="' + esc(g) + '" alt="">' : '') + '</span>' +
+      '<small>' + esc(t('takim.ad')) + '</small><b>' + n + '</b><span class="pl-takim-ad">' + esc(k.ad || '') + '</span><span class="gizli"> ' + esc(t('genel.yeni-sekme')) + '</span></a>';
+  }
   function tabloCiz() {
     tablo.innerHTML = '<thead><tr><th scope="col">' + esc(t('puanlama.kriter')) + '</th>' + TAKIM.map(function (n) {
-      return '<th scope="col"><small>' + esc(t('takim.ad')) + '</small><b>' + n + '</b></th>';
+      return '<th scope="col" data-takim-bas="' + n + '">' + takimBas(n) + '</th>';
     }).join('') + '</tr></thead>' + benim().map(function (k) {
       return '<tbody class="kat-' + k.id + '"><tr class="pl-grup"><th scope="rowgroup"><span class="pl-ad">' + L.cip(k.id) + '<span>' + esc(L.ad(k.id)) +
         (profil.aiAdina.indexOf(k.id) >= 0 ? '<small>' + esc(t('puanlama.ai-adina')) + '</small>' : '') + '</span></span></th>' + TAKIM.map(function (n) { return '<td data-toplam="' + n + '|' + k.id + '"></td>'; }).join('') + '</tr>' +
@@ -167,6 +172,10 @@
       secili = anahtar(1, benim()[0].id, 1);
       ciz();
       document.body.classList.add('puant-tamam');
+      S.takimKart().then(function (m) {
+        kartlar = m;
+        tablo.querySelectorAll('[data-takim-bas]').forEach(function (h) { h.innerHTML = takimBas(Number(h.getAttribute('data-takim-bas'))); });
+      });
     });
   }).catch(function (e) {
     console.warn('[puanlama] ' + e.message);

@@ -1,7 +1,7 @@
 /* Profil: takım hesabı kendi takımının profilini, projesini, ekran görüntülerini ve üye künyelerini düzenler
    (takim_profil, takim_ekran, uye_profil; "profil-foto" ve "takim-ekran" kovaları). Üstte tamamlanma çipleri.
    Görseller kırpma penceresinden geçer (gorsel.js) ve hemen kaydedilir; formlardaki Kaydet yalnızca yazılar içindir.
-   K12 üyede ve lise takımında fotoğraf alanı kapalıdır (veritabanı da reddeder: ozel.k12_foto_izinli). */
+   K12 üyenin ve lise takımının fotoğrafı isteğe bağlıdır: eklenmese de profil tamamlanır. */
 (function () {
   'use strict';
   var I = window.I18N, t = I.t, A = window.Auth, S = window.Site, G = window.Gorsel;
@@ -107,7 +107,6 @@
     if (m === 'buyuk' || /size|large|413/i.test(m)) return t('profil.hata-buyuk');
     if (m === 'tur') return t('profil.hata-tur');
     if (/ekran-sinir/.test(m)) return t('profil.ekran-dolu');
-    if (/foto-k12/.test(m)) return t('profil.foto-kapali');
     if (/faz_lideri_tek|duplicate key/i.test(m)) return t('profil.lider-dolu');
     return t('profil.hata');
   }
@@ -118,7 +117,6 @@
     $('pd-lider').checked = !!p.faz_lideri;
     liderDurum();
     $('pd-tanitim').value = p.tanitim || ''; sayac('tanitim');
-    $('pd-ufoto-alan').hidden = k12(u);
     $('pd-ufoto-kapali').hidden = !k12(u);
     onizle('ufoto');
   }
@@ -144,7 +142,6 @@
       $('pd-acik').checked = !!(tp && tp.oyun_acik);
       Object.keys(SINIR).forEach(sayac);
       oyunCiz(); ekranCiz();
-      $('pd-tfoto-alan').hidden = lise;
       $('pd-tfoto-kapali').hidden = !lise;
       onizle('tfoto'); onizle('logo');
       var sec = $('pd-kisi').value;
@@ -291,15 +288,15 @@
       .catch(function (h) { ekMesaj(hataMetni(h), true); });
   });
 
-  /* ---------- Tamamlanma: 9 çip. 18 yaş altı üyenin fotoğrafı ve lise takımının takım fotoğrafı sayılmaz (kapalı). ---------- */
+  /* ---------- Tamamlanma: 9 çip. K12 üyenin fotoğrafı ve lise takımının takım fotoğrafı isteğe bağlıdır, sayılmaz. ---------- */
   function durumCiz() {
     var p = tp || {}, fotolu = uyeler.filter(function (u) { return !k12(u); });
     function say(l, a) { return l.filter(function (u) { return (up[u.ad] || {})[a]; }).length; }
     var uf = say(fotolu, 'foto'), ut = say(uyeler, 'tanitim');
     var l = [
-      { ad: t('profil.c-uye-foto'), hedef: 'pd-kisi', ok: fotolu.length > 0 && uf === fotolu.length, sayi: uf + '/' + fotolu.length, kapali: !fotolu.length },
+      { ad: t('profil.c-uye-foto'), hedef: 'pd-kisi', ok: fotolu.length > 0 && uf === fotolu.length, sayi: (fotolu.length ? uf + '/' + fotolu.length : '') + (fotolu.length && fotolu.length < uyeler.length ? ' · ' : '') + (fotolu.length < uyeler.length ? t('profil.c-k12') : ''), istege: !fotolu.length },
       { ad: t('profil.takim-logo'), hedef: 'pd-logo-sec', ok: !!p.logo },
-      { ad: t('profil.takim-foto'), hedef: 'pd-tfoto-sec', ok: !!p.foto, kapali: lise },
+      { ad: t('profil.takim-foto'), hedef: 'pd-tfoto-sec', ok: !!p.foto, sayi: lise ? t('profil.c-istege') : '', istege: lise },
       { ad: t('profil.ad'), hedef: 'pd-ad', ok: !!p.ad },
       { ad: t('profil.c-bilgi'), hedef: 'pd-aciklama', ok: !!p.mini_aciklama },
       { ad: t('profil.c-uyeler'), hedef: 'pd-kisi', ok: uyeler.length > 0 && ut === uyeler.length, sayi: ut + '/' + uyeler.length },
@@ -307,12 +304,12 @@
       { ad: t('profil.kunye'), hedef: p.proje_ozet || p.kunye ? 'pd-araclar' : 'pd-ozet', ok: !!((p.proje_ozet || p.kunye) && p.araclar) },
       { ad: t('profil.c-ekran'), hedef: 'pd-ekran-ekle', ok: ekranlar.length >= EKRAN_HEDEF, sayi: ekranlar.length < EKRAN_HEDEF ? ekranlar.length + '/' + EKRAN_HEDEF : String(ekranlar.length) }
     ];
-    var say_ = l.filter(function (x) { return !x.kapali; }), tamam = say_.filter(function (x) { return x.ok; }).length;
+    var say_ = l.filter(function (x) { return !x.istege; }), tamam = say_.filter(function (x) { return x.ok; }).length;
     $('pd-oran').textContent = tamam + ' / ' + say_.length;
     $('pd-cubuk').style.width = tamam / say_.length * 100 + '%';
     $('pd-cipler').innerHTML = l.map(function (x) {
-      return '<li><button type="button" class="pd-cip' + (x.kapali ? ' kapali' : x.ok ? ' tamam' : '') + '" data-hedef="' + x.hedef + '"' + (x.kapali ? ' disabled' : '') + '><i aria-hidden="true">' + (x.ok && !x.kapali ? '✓' : '') + '</i>' + S.esc(x.ad) +
-        (x.kapali ? ' <small>' + S.esc(t('profil.c-kapali')) + '</small>' : x.sayi ? ' <small>' + x.sayi + '</small>' : '') + '<span class="gizli">: ' + S.esc(x.ok ? t('profil.c-tamam') : t('profil.c-eksik')) + '</span></button></li>';
+      return '<li><button type="button" class="pd-cip' + (x.ok ? ' tamam' : x.istege ? ' istege' : '') + '" data-hedef="' + x.hedef + '"><i aria-hidden="true">' + (x.ok ? '✓' : '') + '</i>' + S.esc(x.ad) +
+        (x.sayi ? ' <small>' + S.esc(x.sayi) + '</small>' : '') + '<span class="gizli">: ' + S.esc(x.ok ? t('profil.c-tamam') : x.istege ? t('profil.c-istege') : t('profil.c-eksik')) + '</span></button></li>';
     }).join('');
   }
   function duzenleAc(id) {

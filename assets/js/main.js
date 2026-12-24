@@ -36,7 +36,45 @@
     return '<a class="dis-bag" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(metin) +
       '<span class="gizli"> ' + esc(I.t('genel.yeni-sekme', '(yeni sekmede açılır)')) + '</span></a>';
   }
-  window.Site = { esc: esc, ikon: ikon, veri: veri, cip: cip, disBag: disBag, guvenliUrl: guvenliUrl, olayZamani: olayZamani };
+  /* ---------- Yüklenen görseller: jüri fotoğrafı ve takım kartı ----------
+     Özel kovadaki dosyalar imzalı bağlantıyla açılır; hangi satırın kime döneceğine veritabanı karar verir. */
+  function imzala(c, yollar) {
+    yollar = yollar.filter(Boolean);
+    if (!yollar.length) return Promise.resolve({});
+    return c.storage.from('profil-foto').createSignedUrls(yollar, 3600).then(function (r) {
+      var m = {}; (r.data || []).forEach(function (x) { if (x.signedUrl) m[x.path] = x.signedUrl; }); return m;
+    });
+  }
+  function rpc(ad) {
+    return window.Auth.istemci().then(function (c) { return c.rpc(ad).then(function (r) { if (r.error) throw new Error(r.error.message); return { c: c, l: r.data || [] }; }); });
+  }
+  var kartSozu = null, yuzSozu = null;
+  /* {takim_no: {ad, aciklama, proje_adi, logo, foto}}: logo herkese, takım fotoğrafı girişliye. */
+  function takimKart() {
+    if (!kartSozu) kartSozu = rpc('takim_kart_genel').then(function (r) {
+      return imzala(r.c, r.l.reduce(function (a, x) { return a.concat(x.logo, x.foto); }, [])).then(function (u) {
+        var m = {}; r.l.forEach(function (x) { if (/^tak[ıi]m[\s-]*0?\d+$/i.test((x.ad || '').trim())) x.ad = '';   // "Takım 6" zaten numarada yazıyor
+          x.logo = u[x.logo] || ''; x.foto = u[x.foto] || ''; m[x.takim_no] = x; }); return m;
+      });
+    }).catch(function (e) { kartSozu = null; console.warn('[takim-kart] ' + e.message); return {}; });
+    return kartSozu;
+  }
+  /* data-yuz="…Ad Soyad": o kişi jüri profiline fotoğraf yüklediyse burada da görünür; yoksa içindeki simge kalır. */
+  function yuzler() {
+    if (!document.querySelector('[data-yuz]')) return;
+    if (!yuzSozu) yuzSozu = rpc('juri_profil_genel').then(function (r) {
+      return imzala(r.c, r.l.map(function (x) { return x.foto; })).then(function (u) { return r.l.map(function (x) { return { ad: x.ad, url: u[x.foto] }; }); });
+    }).catch(function (e) { yuzSozu = null; console.warn('[yuz] ' + e.message); return []; });
+    yuzSozu.then(function (l) {
+      hepsi('[data-yuz]').forEach(function (el) {
+        var k = l.filter(function (x) { return x.url && el.getAttribute('data-yuz').indexOf(x.ad) >= 0; })[0];
+        if (!k || el.querySelector('img')) return;
+        var im = new Image(); im.alt = ''; im.src = k.url;
+        im.onload = function () { el.innerHTML = ''; el.appendChild(im); el.classList.add('yuz'); };
+      });
+    });
+  }
+  window.Site = { takimKart: takimKart, yuzler: yuzler, esc: esc, ikon: ikon, veri: veri, cip: cip, disBag: disBag, guvenliUrl: guvenliUrl, olayZamani: olayZamani };
 
   /* ---------- Menü ---------- */
   /* Herkese açık sitede #ana-menu, iç sayfalarda #ic-acilir (1100 px ve altı).
@@ -168,11 +206,12 @@
       hedef.innerHTML = liste.map(function (k) {
         return '<li class="kart kart-dikey"><span class="kart-ust">' + (k.logo ? '<img class="kurum-logo' + (k.logo_beyaz ? ' logo-beyaz' : '') + '" src="' + esc(k.logo) + '" alt="" width="88" height="88">' : '<span class="ikon-kutu">' + ikon('kurum') + '</span>') +
           (k.durum === 'belirlenme' ? '<span class="cip cip--yakinda">' + esc(I.t('kurum.belirlenme')) + '</span>' : '') + '</span>' +
-          '<h3>' + esc(I.sec(k.ad)) + '</h3>' + (k.direktor ? '<p class="kurum-direktor"><span>' + esc(I.t('kurum.direktor')) + '</span> ' + esc(k.direktor) + '</p>' : '') + '<p class="soluk-metin">' + esc(I.sec(k.tanitim)) + '</p>' +
+          '<h3>' + esc(I.sec(k.ad)) + '</h3>' + (k.direktor ? '<p class="kurum-direktor"><i data-yuz="' + esc(k.direktor) + '"></i><span>' + esc(I.t('kurum.direktor')) + '</span> ' + esc(k.direktor) + '</p>' : '') + '<p class="soluk-metin">' + esc(I.sec(k.tanitim)) + '</p>' +
           '<p class="alt-bag kurum-baglar">' + disBag(k.url, I.t('genel.resmi-site', 'Resmî site')) +
           (k.baglantilar || []).map(function (b) { return disBag(b.url, b.ad); }).join('') + '</p></li>';
       }).join('');
     });
+    yuzler();
   }
 
   function hepsiniCiz() {
@@ -194,4 +233,5 @@
   document.addEventListener('dil-degisti', hepsiniCiz);
   document.addEventListener('oturum-degisti', adimlariCiz);
   (I.hazir || Promise.resolve()).then(hepsiniCiz);
+  yuzler();
 })();

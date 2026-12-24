@@ -12,7 +12,7 @@
   if (!hedef) return;
   var OZET = 0, IMZA_SN = 300, EN_COK = 6;
   var icSayfa = document.body.getAttribute('data-sayfa') === 'ic-takimlar';
-  var veri = null, hazir = {};
+  var veri = null, hazir = {}, kartlar = {};
   var pop = { el: null, no: null, olcek: 1, donus: null, istek: 0 };
 
   function iki(n) { return (n < 10 ? '0' : '') + n; }
@@ -26,10 +26,18 @@
       var k = kayit[i] || {};
       h += '<li class="kart takim"><h3><button type="button" class="takim-ac" data-takim="' + i + '" aria-haspopup="dialog" aria-label="' + S.esc(ad(i)) + '">' +
         '<span class="takim-kelime">' + S.esc(t('takim.ad')) + '</span> <span class="no-buyuk">' + iki(i) + '</span></button></h3>' +
-        (hazir[i] === false ? S.cip('hazir') : '') + '</li>';
+        (hazir[i] === false ? S.cip('hazir') : '') + kartIc(kartlar[i]) + '</li>';
     }
     hedef.innerHTML = h;
     if (pop.el && pop.el.open) metinler();
+  }
+
+  // Kartın içi: takımın yüklediği logo, ad, proje, kısa bilgi ve (girişliye) takım fotoğrafı.
+  function kartIc(k) {
+    if (!k) return '';
+    return (k.logo ? '<img class="takim-kart-logo" src="' + S.esc(k.logo) + '" alt="">' : '') +
+      (k.ad ? '<p class="takim-kart-ad">' + S.esc(k.ad) + '</p>' : '') + (k.proje_adi ? '<p class="takim-kart-proje">' + S.esc(k.proje_adi) + '</p>' : '') +
+      (k.aciklama ? '<p class="takim-kart-bilgi">' + S.esc(k.aciklama) + '</p>' : '') + (k.foto ? '<img class="takim-kart-foto" src="' + S.esc(k.foto) + '" alt="">' : '');
   }
 
   /* ---------- Pop-up ---------- */
@@ -301,18 +309,19 @@
   function profilCiz() {
     var no = pop.no, sira = pop.istek, kutu = pop.profil;
     kutu.innerHTML = '<p>' + S.esc(t('genel.yukleniyor')) + '</p>';
-    Promise.all([genel().catch(function () { return {}; }), giris(), proje().catch(function (e) { console.warn('[takimlar] ' + e.message); return null; })]).then(function (r) {
+    Promise.all([genel().catch(function () { return {}; }), giris(), proje().catch(function (e) { console.warn('[takimlar] ' + e.message); return null; }), S.takimKart()]).then(function (r) {
       if (sira !== pop.istek || pop.no !== no) return;
       var g = r[0][no], gi = r[1], tp = gi && gi.takim.filter(function (x) { return x.takim_no === no; })[0];
       var uyeler = gi && gi.uyeler.filter(function (u) { return u.takim_no === no; }).sort(function (a, b) {
         var s = ['DR', 'YL', 'L', 'K12', 'diger']; return s.indexOf(kod(a.unvan)) - s.indexOf(kod(b.unvan)) || a.ad.localeCompare(b.ad, 'tr');
       });
+      var logo = (r[3][no] || {}).logo;
       var up = {}; if (gi) gi.uye.forEach(function (x) { if (x.takim_no === no) up[x.ad] = x; });
       var bos = '<p class="soluk-metin">' + S.esc(t('takimlar.henuz')) + '</p>';
       var pr = r[2] && r[2][no] || (g && g.kunye ? { ozet: g.kunye, ekranlar: [] } : null);
       var ust = (g && g.ad ? '<h3 class="takim-adi">' + S.esc(g.ad) + '</h3>' : '') +
         (g && g.mini_aciklama ? '<p class="takim-aciklama">' + S.esc(g.mini_aciklama) + '</p>' : '');
-      var h = '<div class="takim-profil"><div class="takim-profil-bas">' + (gi ? '<div class="takim-foto" data-foto="' + S.esc(tp && tp.foto || '') + '"></div>' : '') +
+      var h = '<div class="takim-profil"><div class="takim-profil-bas">' + (logo ? '<div class="takim-foto takim-foto--logo"><img src="' + S.esc(logo) + '" alt=""></div>' : '') + (tp && tp.foto ? '<div class="takim-foto" data-foto="' + S.esc(tp.foto) + '"></div>' : logo ? '' : '<div class="takim-foto"></div>') +
         '<div>' + (ust || bos) + (gi && gi.benim === no ? '<p><a class="dugme dugme-ana dugme-kucuk" href="profil.html#profil-duzen">' + S.esc(t('profil.baslik')) + '</a></p>' : '') + '</div></div>' + projeHtml(pr) + harita(g, uyeler) + '<h3>' + S.esc(t('takimlar.ekip')) + '</h3>';
       if (!gi) h += '<p class="not-kutu">' + S.esc(t('takimlar.ekip-giris')) + ' <a href="giris.html?donus=' + encodeURIComponent(location.pathname.split('/').pop() + '#takim-' + no) + '">' + S.esc(t('giris.dugme')) + '</a></p>';
       else if (!uyeler.length) h += bos;
@@ -322,7 +331,7 @@
       if (gi) kutu.querySelectorAll('[data-foto]').forEach(function (el) {
         fotoUrl(gi.c, el.getAttribute('data-foto')).then(function (u) {
           if (!u) return;
-          var img = new Image(); img.alt = ''; img.loading = 'lazy'; img.src = u;
+          var img = new Image(); img.alt = ''; img.src = u;   // lazy verilmez: sayfaya eklenmemiş görsel hiç yüklenmez
           img.onload = function () { el.innerHTML = ''; el.appendChild(img); };
         });
       });
@@ -376,6 +385,7 @@
     var no = m && (m[2] ? OZET : Number(m[1]));
     if (m && no <= veri.adet && (m[2] || no >= 1)) ac(no);
   }).catch(function (e) { console.warn(e.message); });
+  S.takimKart().then(function (m) { kartlar = m; ciz(); });
   document.addEventListener('dil-degisti', ciz);
   void hazirSozu;
 })();

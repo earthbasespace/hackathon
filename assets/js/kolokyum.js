@@ -27,7 +27,7 @@
     var a = dk(x.bas), b = dk(x.bit);
     if (x.tur === 'ara') return '<li class="ko-ara"><b>' + esc(I.sec(x.ad)) + '</b>' + ara(a, b) + sure(b - a) + '</li>';
     return '<li class="kart ko-kart">' + ust(x.ikon, a, b, I.sec(x.ad)) + (x.kisiler ? '<ul class="ko-kisiler">' + x.kisiler.map(function (k) {
-      return '<li><b>' + esc(k.ad) + '</b><span>' + esc(I.sec(k.gorev)) + '</span><p>' + esc(I.sec(k.konu)) + '</p></li>';
+      return '<li><i data-yuz="' + esc(k.ad) + '"></i><b>' + esc(k.ad) + '</b><span>' + esc(I.sec(k.gorev)) + '</span><p>' + esc(I.sec(k.konu)) + '</p></li>';
     }).join('') + '</ul>' : '') + '</li>';
   }
   function bilgiKart(ikon, ad, m) { return '<li>' + S.ikon(ikon) + '<span>' + esc(ad) + '</span><b>' + esc(m) + '</b></li>'; }
@@ -38,7 +38,7 @@
       '<section>' + bas(H + 1, t('kolokyum.program')) + '<ul class="ko-bilgi">' + bilgiKart('takvim', I.sec(d.gun), saat(dk(olay.bas)) + '–' + saat(dk(olay.bit))) + bilgiKart('kurum', t('kolokyum.yer'), I.sec(d.yer)) + bilgiKart('kisi', t('kolokyum.ev'), I.sec(d.ev)) + '</ul>' +
       '<p class="ko-anahtar"><span><i class="ko-sunum"></i>' + esc(t('takvim.sunum')) + ' ' + olay.sunum_dk + ' ' + esc(t('kolokyum.dk')) + '</span><span><i class="ko-juri"></i>' + esc(t('takvim.juri')) + ' ' + olay.juri_dk + ' ' + esc(t('kolokyum.dk')) + '</span></p>' +
       '<ol class="ko-akis">' + d.akis.map(adim).join('') + '</ol><p class="not-kutu">' + esc(I.sec(d.program_not)) + '</p></section>';
-    window.Alan.lejant();
+    window.Alan.lejant(); S.yuzler();
   }
   Promise.all([S.veri('data/kolokyum.json'), S.veri('data/events.json'), I.hazir]).then(function (r) {
     d = r[0]; olay = r[1].olaylar.filter(function (o) { return o.id === 'kolokyum'; })[0]; ciz();

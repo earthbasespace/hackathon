@@ -93,22 +93,26 @@ MENU_DIS = [
 ]
 # İç menü: hepsi eşit seviyede (hocanın Canva haritası)
 MENU_IC = [
-    ("ic-siralama", "nav.siralama", "Sıralama"),
     ("gorev", "nav.brief", "Program"),
     ("kaynaklar", "nav.kaynaklar", "Kaynaklar"),
     ("ic-takimlar", "nav.ic-takimlar", "Takımlar"),
     ("adimlar", "nav.adimlar", "Adımlar"),
     ("takvim", "nav.takvim", "Takvim"),
-    ("kolokyum", "nav.kolokyum", "Kolokyum"),   # yalnızca giriş yapınca
-    ("degerlendirme", "nav.degerlendirme", "Değerlendirme"),
     ("takim-rolleri", "nav.takim-rolleri", "Takım rolleri"),
     ("yol-haritasi", "nav.yol-haritasi", "Fazlar"),
     ("referanslar", "nav.referanslar", "Referanslar"),
     ("medya", "nav.medya", "Medya"),
     ("sss", "nav.sss", "SSS"),
     ("promptlar", "nav.promptlar", "Prompt'lar"),   # yalnızca giriş yapınca
-    ("teslim", "nav.teslim", "Teslim"),   # mavi düğme
-    ("puanlama", "nav.puanlama", "Puanlama"),   # mor düğme, yalnızca jüri girişinde
+]
+# İç menünün sağındaki renkli düğmeler: giriş sonrası ana sayfadakilerle aynı sıra ve renk (CSS: .ad-*). Üçüncü değer: li sınıfı.
+HIZLI = [
+    ("teslim", "nav.teslim", "Teslim", "teslim", ""),
+    ("degerlendirme", "nav.degerlendirme", "Değerlendirme", "degerlendirme", ""),
+    ("juri", "nav.juri", "Jüri", "juri", ""),
+    ("puanlama", "nav.puanlama", "Puanlama", "puanlama", "yalniz-juri"),   # yalnızca jüri girişinde
+    ("ic-siralama", "nav.siralama", "Sıralama", "siralama", ""),
+    ("kolokyum", "nav.kolokyum", "Kolokyum", "kolokyum", "oturum-ici"),   # yalnızca giriş yapınca
 ]
 # Referanslar'ın alt sayfaları (yalnız o sayfalarda küçük bir şerit)
 REFERANS = [("referanslar", "NASA Space Apps Challenge"), ("referanslar-yazilimlar", "Yazılımlar"),
@@ -153,15 +157,16 @@ def menu_dugme(hedef):
 def li(hedef, anahtar, etiket, aktif, sinif=""):
     cur = ' aria-current="page"' if aktif else ""
     c = ' class="%s"' % sinif if sinif else ""
-    if anahtar == "nav.teslim":
-        return '        <li><a class="sekme-teslim" href="%s.html"%s data-i18n="%s">%s</a></li>' % (hedef, cur, anahtar, etiket)
-    if anahtar in ("nav.promptlar", "nav.kolokyum"):
+    if anahtar == "nav.promptlar":
         return '        <li class="oturum-ici"><a href="%s.html"%s data-i18n="%s">%s</a></li>' % (hedef, cur, anahtar, etiket)
-    if anahtar == "nav.puanlama":
-        return '        <li class="yalniz-juri"><a class="sekme-teslim sekme-puanlama" href="%s.html"%s data-i18n="%s">%s</a></li>' % (hedef, cur, anahtar, etiket)
     if anahtar == "nav.giris":   # büyük harfe çevrilince "LOGİN" olmasın: her sözcük kendi dilinde
         return '        <li><a href="%s.html"%s%s data-i18n="%s" data-i18n-html>%s</a></li>' % (hedef, c, cur, anahtar, GIRIS_HTML)
     return '        <li><a href="%s.html"%s%s data-i18n="%s">%s</a></li>' % (hedef, c, cur, anahtar, etiket)
+
+
+def hizli_li(aktif):
+    return ['        <li%s><a class="hizli ad-%s" href="%s.html"%s data-i18n="%s">%s</a></li>'
+            % (' class="%s"' % s if s else "", renk, h, ' aria-current="page"' if h == aktif else "", k, e) for h, k, e, renk, s in HIZLI]
 
 
 def hesap_li(sid):
@@ -192,8 +197,9 @@ def ust(sid, katman, aktif):
 """ % (logo("index"), "\n".join(satir), DIL, menu_dugme("ana-menu"))
     rehber = '        <li><a href="ic.html"%s data-i18n="nav.rehber">Yönerge</a></li>' % (' aria-current="page"' if sid == "ic" else "")
     ogeler = [li(h, k, e, h == aktif) for h, k, e in MENU_IC]
-    sekmeler = ogeler[:1] + [rehber] + ogeler[1:]   # Sıralama ilk sırada
-    acilir = (sekmeler
+    sekmeler = [rehber] + ogeler
+    hizli = hizli_li(aktif)
+    acilir = (sekmeler + hizli
               + hesap_li(sid) + [li("index", "nav.dis-site", "Herkese açık site", False)])
     return """  <header class="bas bas--ic">
     <div class="kap bas-ic">
@@ -213,6 +219,9 @@ def ust(sid, katman, aktif):
         <ul class="sekme-liste ic-sekmeler">
 %s
         </ul>
+        <ul class="ic-hizli">
+%s
+        </ul>
       </div>
     </nav>
     <nav class="ic-acilir" id="ic-acilir" aria-label="İç menü" data-i18n-attr="aria-label:nav.ic-menu">
@@ -223,7 +232,7 @@ def ust(sid, katman, aktif):
       </div>
     </nav>
   </header>
-""" % (logo("ic"), GIRIS_HTML, ' aria-current="page"' if sid == "panel" else "", ' aria-current="page"' if sid == "profil" else "", DIL, menu_dugme("ic-acilir"), "\n".join(sekmeler), "\n".join(acilir))
+""" % (logo("ic"), GIRIS_HTML, ' aria-current="page"' if sid == "panel" else "", ' aria-current="page"' if sid == "profil" else "", DIL, menu_dugme("ic-acilir"), "\n".join(sekmeler), "\n".join(hizli), "\n".join(acilir))
 
 
 def serit(sid, aktif):
