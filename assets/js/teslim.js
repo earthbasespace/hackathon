@@ -160,7 +160,7 @@
           return '<td data-etiket="' + esc(alanAd(a)) + '">' + (s.url ? varIsaret(t('takim.ad') + ' ' + no + ' · ' + alanAd(a), s.guncelleme, s.url) : ESKI.indexOf(a) >= 0 ? '<span class="soluk-metin" title="' + esc(t('teslim.istenmiyor')) + '"><span aria-hidden="true">–</span><span class="gizli">' + esc(t('teslim.istenmiyor')) + '</span></span>' : yokIsaret()) + '</td>';
         }).join('') + '</tr>';
     });
-    return '<h2 id="teslim-b">' + esc(t('teslim.juri-baslik')) + '</h2><div class="tablo-kap" tabindex="0" role="region" aria-labelledby="teslim-b"><table class="juri-tablo"><thead><tr><th scope="col">' +
+    return '<h2 id="teslim-b">' + esc(t('teslim.juri-baslik')) + '</h2>' + planHtml() + '<div class="tablo-kap" tabindex="0" role="region" aria-labelledby="teslim-b"><table class="juri-tablo"><thead><tr><th scope="col">' +
       esc(t('takim.ad')) + '</th><th scope="col">' + esc(t('teslim.faz')) + '</th>' + SUTUN.map(function (a) { return sutunBas(a, true); }).join('') +
       '</tr></thead><tbody>' + h + '</tbody></table></div>';
   }
