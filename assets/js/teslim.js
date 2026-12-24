@@ -14,7 +14,7 @@
   var IKON = { simulasyon: 'ekran', yedek: 'oyun', showreel: 'film', pitch: 'kivilcim', sunum: 'sunum', veri: 'veri', kurallar: 'liste', konsept: 'rota', rapor: 'takvim' };
   var grup = location.hash === '#yukle' ? 'yukle' : 'paket';
   var FAZ_EN = ['Setup', 'Understanding and research', 'Planning', 'Assets', 'Core', 'Interface', 'Testing and polish', 'Publishing and presentation'];
-  var db = null, profil = null, fazlar = [], satirlar = [], fazDurum = [], takimAd = {}, mesajlar = {}, taslak = {}, ozet = null, ozetHata = false, kilitli = false;
+  var db = null, profil = null, fazlar = [], satirlar = [], fazDurum = [], takimAd = {}, mesajlar = {}, taslak = {}, ozet = null, ozetHata = false, kilitli = false, kartlar = {}, zamanlar = {};
 
   function alanAd(a) {
     if (ESKI.indexOf(a) >= 0) return t('teslim.onceki') + ': ' + (a === 'gunluk' ? t('teslim.eski-gunluk') : a === 'diger1' ? t('teslim.diger1') : t('teslim.diger1') + ' 2');
@@ -91,29 +91,50 @@
           S.ikon(g.id === 'paket' ? 'odul' : 'teslim') + ' ' + esc(grupAd(g.id)) + ' <small>' + n + ' / ' + g.alanlar.length + '</small></button>';
       }).join('') + '</div>' +
       '<div id="teslim-panel" role="tabpanel" aria-labelledby="g-' + grup + '"><ul class="izgara izgara-2 alan-liste">' + liste.map(function (a) { return kartHtml(no, a); }).join('') + '</ul>' +
-      '<p class="alan-not">' + esc(t('teslim.paylasim')) + '</p>' +
+      '<p class="alan-not">' + esc(t('teslim.paylasim')) + '</p>' + (grup === 'paket' ? planHtml() : '') +
       (grup === 'yukle' ? '<p class="alan-not"><a href="promptlar.html">' + esc(t('teslim.prompt-bag')) + '</a></p>' : '') + '</div>' +
       (eski.length ? '<ul class="izgara izgara-2 alan-liste onceki-alan">' + eski.map(function (a) { return kartHtml(no, a); }).join('') + '</ul>' : '') +
       '<p class="teslim-faz"><b>' + esc(t('teslim.faz-sec')) + ':</b> ' + (f.faz == null ? esc(t('teslim.faz-yok')) : esc(fazAd(f.faz)) + (f.guncelleme ? ' · ' + esc(tarih(f.guncelleme)) : '') + (f.kim ? ' · ' + esc(f.kim) : '')) +
       ' <a href="yol-haritasi.html">' + esc(t('nav.yol-haritasi')) + '</a></p>' + tumHtml();
   }
 
+  // Yeşil onay: dokununca yüklenme tarihi ve saati. Kırmızı daire: henüz yok.
+  function varIsaret(ad, z) {
+    return '<button type="button" class="durum-isaret durum-isaret--var" aria-expanded="false" data-bilgi="' + esc(ad + '|' + t('teslim.yuklendi') + (z ? ': ' + tarih(z) : '')) + '" aria-label="' + esc(ad + ': ' + t('teslim.yuklendi')) + '">✓</button>';
+  }
+  function yokIsaret() { return '<span class="durum-isaret durum-isaret--yok" role="img" aria-label="' + esc(t('teslim.yok')) + '" title="' + esc(t('teslim.yok')) + '"></span>'; }
+  function takimBas(n, yedek) {   // mini logo, numara, takım adı
+    var k = kartlar[n] || {}, no = t('takim.ad') + ' ' + n, ad = k.ad || yedek;
+    return '<span class="takim-bas">' + (k.logo ? '<span class="sir-logo"' + S.buyutOz(ad || no) + '><img src="' + esc(k.logo) + '" alt=""></span>' : '') + '<span>' + esc(no) + (ad ? '<small>' + esc(ad) + '</small>' : '') + '</span></span>';
+  }
+  /* Tek sunumun 12 bölümü: sıra sabittir, her bölümün açıklaması "i" ile açılır. AI raporu sunumun ekidir. */
+  var PLAN = [['acilis', ['showreel']], ['kisiler', ['proje', 'dr', 'yl', 'faz']], ['icerik', ['veri', 'kaynak', 'konsept', 'pitch']], ['oyun', ['gameplay']], ['kapanis', ['kazanim', 'katki']]];
+  var P_AD = { acilis: function () { return t('sunum.acilis'); }, kisiler: function () { return t('sunum.kisiler'); }, icerik: function () { return t('sunum.icerik'); }, oyun: function () { return t('sunum.oyun'); }, kapanis: function () { return t('sunum.kapanis'); },
+    showreel: function () { return t('sunum.showreel'); }, proje: function () { return t('sunum.proje'); }, dr: function () { return t('sunum.dr'); }, yl: function () { return t('sunum.yl'); }, faz: function () { return t('sunum.faz'); }, veri: function () { return t('sunum.veri'); },
+    kaynak: function () { return t('sunum.kaynak'); }, konsept: function () { return t('sunum.konsept'); }, pitch: function () { return t('sunum.pitch'); }, gameplay: function () { return t('sunum.gameplay'); }, kazanim: function () { return t('sunum.kazanim'); }, katki: function () { return t('sunum.katki'); } };
+  var P_NE = { showreel: function () { return t('sunum.showreel-ne'); }, proje: function () { return t('sunum.proje-ne'); }, dr: function () { return t('sunum.dr-ne'); }, yl: function () { return t('sunum.yl-ne'); }, faz: function () { return t('sunum.faz-ne'); }, veri: function () { return t('sunum.veri-ne'); },
+    kaynak: function () { return t('sunum.kaynak-ne'); }, konsept: function () { return t('sunum.konsept-ne'); }, pitch: function () { return t('sunum.pitch-ne'); }, gameplay: function () { return t('sunum.gameplay-ne'); }, kazanim: function () { return t('sunum.kazanim-ne'); }, katki: function () { return t('sunum.katki-ne'); } };
+  function planHtml() {
+    var i = 0;
+    return '<section class="sunum-plan" aria-labelledby="plan-b"><h3 id="plan-b">' + S.ikon('sunum') + ' ' + esc(t('sunum.baslik')) + '</h3><p>' + esc(t('sunum.kural')) + '</p><ol class="plan-kumeler">' + PLAN.map(function (k) {
+      return '<li class="plan-kume"><h4>' + esc(P_AD[k[0]]()) + '</h4><ol start="' + (i + 1) + '">' + k[1].map(function (b) { i++; return '<li><b>' + i + '</b><span>' + esc(P_AD[b]()) + '</span>' + S.bilgi(P_NE[b](), P_AD[b]()) + '</li>'; }).join('') + '</ol></li>';
+    }).join('') + '<li class="plan-kume plan-kume--ek"><h4>' + esc(t('sunum.ek')) + '</h4><ol><li><span>' + esc(t('teslim.rapor-kisa')) + '</span>' + S.bilgi(alanBilgi('rapor'), t('teslim.rapor-kisa')) + '</li></ol></li></ol></section>';
+  }
   /* Bütün takımlar: yalnızca yüklendi / yok. Veritabanı bağlantı değerini döndürmez (teslim_durum). */
   function tumHtml() {
     var h = '<div class="bolum-blok"><h2 id="tum-b">' + esc(t('teslim.tum-baslik')) + '</h2><p>' + esc(t('teslim.tum-metin')) + '</p>';
     if (!ozet) return h + '<p role="status">' + esc(ozetHata ? t('teslim.tum-hata') : t('genel.yukleniyor')) + '</p></div>';
-    var yok = '<span class="durum-yok">' + esc(t('teslim.yok')) + '</span>';
     return h + '<div class="tablo-kap" tabindex="0" role="region" aria-labelledby="tum-b"><table class="juri-tablo tum-tablo"><thead><tr><th scope="col">' + esc(t('takim.ad')) + '</th>' +
       ALANLAR.map(function (a) { return sutunBas(a, false); }).join('') +
       '<th scope="col">' + esc(t('teslim.faz')) + '</th><th scope="col">' + esc(t('teslim.son-guncelleme')) + '</th></tr></thead><tbody>' +
       ozet.map(function (o) {
         var ben = o.takim_no === profil.takim_no;
-        return '<tr' + (ben ? ' class="kendi"' : '') + '><th scope="row">' + esc(t('takim.ad')) + ' ' + o.takim_no + (ben ? '<small>' + esc(t('teslim.senin')) + '</small>' : '') + '</th>' +
+        return '<tr' + (ben ? ' class="kendi"' : '') + '><th scope="row">' + takimBas(o.takim_no, '') + (ben ? '<small>' + esc(t('teslim.senin')) + '</small>' : '') + '</th>' +
           ALANLAR.map(function (a) {
-            return '<td data-etiket="' + esc(alanAd(a)) + '">' + (o.alanlar.indexOf(a) >= 0 ? '<span class="durum-var">✓ ' + esc(t('teslim.yuklendi')) + '</span>' : yok) + '</td>';
+            return '<td data-etiket="' + esc(alanAd(a)) + '">' + (o.alanlar.indexOf(a) >= 0 ? varIsaret(alanAd(a), (zamanlar[o.takim_no] || {})[a]) : yokIsaret()) + '</td>';
           }).join('') +
-          '<td data-etiket="' + esc(t('teslim.faz')) + '">' + (o.faz == null ? yok : esc(fazAd(o.faz)) + fazAlt(o.faz_zaman, o.faz_kim, o.faz_elle)) + '</td>' +
-          '<td data-etiket="' + esc(t('teslim.son-guncelleme')) + '">' + (o.guncelleme ? esc(tarih(o.guncelleme)) : yok) + '</td></tr>';
+          '<td data-etiket="' + esc(t('teslim.faz')) + '">' + (o.faz == null ? yokIsaret() : esc(fazAd(o.faz)) + fazAlt(o.faz_zaman, o.faz_kim, o.faz_elle)) + '</td>' +
+          '<td data-etiket="' + esc(t('teslim.son-guncelleme')) + '">' + (o.guncelleme ? esc(tarih(o.guncelleme)) : yokIsaret()) + '</td></tr>';
       }).join('') + '</tbody></table></div></div>';
   }
   function fazAlt(z, kim, elle) {
@@ -121,19 +142,21 @@
   }
   function ozetAl() {
     if (profil.rol !== 'takim') return;
+    // Alanların yüklenme zamanı sıralama verisinden gelir (herkese açık, bağlantı içermez)
+    db.rpc('siralama').then(veri).then(function (l) { zamanlar = {}; l.forEach(function (r) { var m = zamanlar[r.takim_no] = {}; (r.teslimler || []).forEach(function (b) { m[b.alan] = b.zaman; }); }); if (ozet) ciz(); }, function (e) { console.warn('[teslim] ' + e.message); });
     db.rpc('teslim_durum').then(veri).then(function (l) { ozet = l; ozetHata = false; }, function (e) { ozetHata = true; console.warn('[teslim] ' + e.message); }).then(ciz);
   }
 
   function juriHtml() {
-    var yok = esc(t('teslim.yok')), h = '', SUTUN = ALANLAR.concat(eskiDolu(null));
+    var h = '', SUTUN = ALANLAR.concat(eskiDolu(null));
     Object.keys(takimAd).map(Number).sort(function (a, b) { return a - b; }).forEach(function (no) {
       var f = fazDurum.filter(function (x) { return x.takim_no === no; })[0] || {}, ad = takimAd[no] || '';
       var genel = new RegExp('^Takım ' + no + '$').test(ad) || !ad;
-      h += '<tr><th scope="row">' + esc(t('takim.ad')) + ' ' + no + (genel ? '' : '<small>' + esc(ad) + '</small>') + '</th>' +
-        '<td data-etiket="' + esc(t('teslim.faz')) + '">' + (f.faz == null ? yok : esc(fazAd(f.faz)) + fazAlt(f.guncelleme, f.kim)) + '</td>' +
+      h += '<tr><th scope="row">' + takimBas(no, genel ? '' : ad) + '</th>' +
+        '<td data-etiket="' + esc(t('teslim.faz')) + '">' + (f.faz == null ? yokIsaret() : esc(fazAd(f.faz)) + fazAlt(f.guncelleme, f.kim)) + '</td>' +
         SUTUN.map(function (a) {
           var s = bul(no, a), b = acBag(s.url, t('takim.ad') + ' ' + no + ' ' + alanAd(a));
-          return '<td data-etiket="' + esc(alanAd(a)) + '">' + (b ? b + ' <small>' + esc(tarih(s.guncelleme)) + '</small>' : yok) + '</td>';
+          return '<td data-etiket="' + esc(alanAd(a)) + '">' + (b ? '<span class="durum-ac">' + varIsaret(alanAd(a), s.guncelleme) + b + '</span>' : yokIsaret()) + '</td>';
         }).join('') + '</tr>';
     });
     return '<h2 id="teslim-b">' + esc(t('teslim.juri-baslik')) + '</h2><div class="tablo-kap" tabindex="0" role="region" aria-labelledby="teslim-b"><table class="juri-tablo"><thead><tr><th scope="col">' +
@@ -180,6 +203,7 @@
     kaydet(a, db.from(EK.indexOf(a) >= 0 ? 'teslim_ek' : 'teslim_baglanti').update({ url: u }).eq('takim_no', profil.takim_no).eq('alan', a).select('takim_no,alan,url,guncelleme'));
   });
   function veri(r) { if (r.error) throw new Error(r.error.message); return r.data; }
+  S.takimKart().then(function (m) { kartlar = m; ciz(); });
   A.profil().then(function (p) {
     if (!p) return null;
     return A.istemci().then(function (c) {

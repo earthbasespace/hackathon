@@ -23,7 +23,7 @@
   <link rel="icon" href="assets/img/simge-512.png" type="image/png" sizes="512x512">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" sizes="180x180">
   <link rel="preload" href="assets/fonts/saira-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261224-2120">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261224-2123">
   <script>document.documentElement.className = 'js'; try { if (localStorage.getItem('ayussu-oturum')) document.documentElement.className += ' oturum-var' + (sessionStorage.getItem('ayussu-juri') ? ' juri-var' : ''); } catch (e) { /* yok say */ }</script>
 </head>
 <body data-sayfa="hakkinda" data-katman="dis">
@@ -42,10 +42,10 @@
         <li><a href="hakkinda.html" aria-current="page" data-i18n="nav.hakkinda">Hakkında</a></li>
         <li><a href="juri.html" data-i18n="nav.juri">Jüri</a></li>
         <li><a href="takimlar.html" data-i18n="nav.takimlar">Takımlar</a></li>
-        <li><a href="siralama.html" data-i18n="nav.siralama">Sıralama</a></li>
         <li><a href="oduller.html" data-i18n="nav.oduller">Ödüller</a></li>
+        <li><a href="siralama.html" class="hizli ad-siralama" data-i18n="nav.siralama">Sıralama</a></li>
         <li class="oturum-yok"><a href="giris.html" class="nav-giris" data-i18n="nav.giris" data-i18n-html><span lang="tr">Giriş</span> / <span lang="en">Login</span></a></li>
-        <li class="oturum-ici"><a href="panel.html" data-hesap data-i18n="nav.panel">Hesabım</a></li>
+        <li class="oturum-ici"><a class="nav-hesap" href="panel.html" data-hesap data-i18n="nav.panel">Hesabım</a></li>
         <li class="oturum-ici"><a href="profil.html" data-profil data-i18n="nav.profil">Profil</a></li>
         <li class="oturum-ici"><a href="index.html" data-cikis data-i18n="nav.cikis">Çıkış</a></li>
         </ul>
@@ -63,12 +63,21 @@
       <header class="sayfa-bas">
         <h1 data-i18n="hakkinda.baslik">Organizasyon</h1>
       </header>
+        <ul class="hk-bilgi">
+          <li class="kart"><svg class="ikon" aria-hidden="true" focusable="false"><use href="assets/img/ikonlar.svg#takvim"></use></svg><div><b data-i18n="hakkinda.tarih">15–26 Aralık 2026</b><span data-i18n="hakkinda.tarih-metin">Sınırlı katılımlı pilot uygulama</span></div></li>
+          <li class="kart"><svg class="ikon" aria-hidden="true" focusable="false"><use href="assets/img/ikonlar.svg#ay"></use></svg><div><b data-i18n="hakkinda.amac">Milli Ay Üssü</b><span data-i18n="hakkinda.amac-metin">Uzay mimarisi diliyle tasarım, etkileşimli oyun olarak simülasyon</span></div></li>
+          <li class="kart"><svg class="ikon" aria-hidden="true" focusable="false"><use href="assets/img/ikonlar.svg#kod"></use></svg><div><b data-i18n="hakkinda.arac">Claude Code ve Tripo</b><span data-i18n="hakkinda.arac-metin">NASA verisine dayanan üç boyutlu oyun-simülasyon</span></div></li>
+          <li class="kart"><svg class="ikon" aria-hidden="true" focusable="false"><use href="assets/img/ikonlar.svg#takim"></use></svg><div><b data-i18n="hakkinda.takimlar">DR, YL, L ve K12</b><span data-i18n="hakkinda.takimlar-metin">Farklı eğitim kademelerinden öğrenciler aynı takımda</span></div></li>
+          <li class="kart"><svg class="ikon" aria-hidden="true" focusable="false"><use href="assets/img/ikonlar.svg#gosterge"></use></svg><div><b data-i18n="hakkinda.olcut">Değerlendirme</b><span data-i18n="hakkinda.olcut-metin">Kararların bilimsel dayanağı, tutarlılığı ve simülasyona yansıması</span></div></li>
+        </ul>
+        <details class="ayrintilar hk-ayrinti"><summary data-i18n="hakkinda.ayrinti">Ayrıntılı bilgi</summary>
       <div class="hakkinda-metin">
         <p data-i18n="hakkinda.p1">EarthBase (Kanada), Gazi Üniversitesi Mimarlık Bölümü, TMMOB Mimarlar Odası Ankara Şubesi ve MİMOD Genç iş birliğiyle 15–26 Aralık 2026 tarihlerinde düzenlenen EarthBase Hackathon: Milli Ay Üssü AI APP Tasarımı Yarışması, sınırlı katılımlı bir pilot uygulamadır.</p>
         <p data-i18n="hakkinda.p2">Etkinliğin amacı, Milli Ay Misyonu'na yönelik Milli Ay Üssü Tasarımı Projesi'ni takımlara ödev olarak vermektir. Takımların Ay üssünü uzay mimarisi diliyle tasarlaması ve Milli Ay Misyonu kapsamında etkileşimli oyun formatında, dijital ortamda simüle etmesi amaçlanır. Takımlar, NASA verilerine dayanarak geliştirdikleri Ay üssü tasarımlarını yapay zekâ kodlama ajanlarıyla (Claude Code ve Tripo) üç boyutlu, etkileşimli bir Milli Ay Üssü oyun-simülasyonuna dönüştürür.</p>
         <p data-i18n="hakkinda.p3">Jüri değerlendirme kriterleri, hackathonun amacı ve kapsamı doğrultusunda belirlenmiştir. Değerlendirme sürecinde etkinliğin pilot uygulama niteliği, sınırlı proje geliştirme süresi (15–26 Aralık 2026) ve takımların farklı eğitim kademelerinden gelen öğrencilerden oluşması (doktora, yüksek lisans, lisans, K12) göz önünde bulundurulur.</p>
         <p data-i18n="hakkinda.p4">Değerlendirmede öğrencilerin Ay'ın fiziksel ve çevresel koşullarını doğru yorumlama ve bu koşulları mimari tasarım kararlarına dönüştürme becerileri esas alınır. Ayrıntılı mühendislik hesapları beklenmeksizin tasarım kararlarının bilimsel ve teknik dayanakları, gerekçeleri, birbiriyle tutarlılığı ve dijital simülasyona yansıtılma düzeyi dikkate alınır.</p>
       </div>
+        </details>
       <section class="bolum-blok" aria-labelledby="org-b">
         <h2 id="org-b" data-i18n="hakkinda.organizator">Organizatör</h2>
         <ul class="izgara izgara-2" data-kurumlar="organizator"></ul>
@@ -84,6 +93,11 @@
         <ul class="izgara izgara-2" data-kurumlar="paydas"></ul>
         <noscript><p class="not-kutu" data-i18n="genel.noscript">Bu liste JavaScript açıkken görünür.</p></noscript>
       </section>
+      <section class="bolum-blok" aria-labelledby="hk-juri-b" data-juri-yuzler hidden>
+        <h2 id="hk-juri-b" data-i18n="hakkinda.juri">Jüri</h2>
+        <ul class="hk-yuzler"></ul>
+        <p><a class="dugme" href="juri.html" data-i18n="hakkinda.juri-bag">Jüri profilleri</a></p>
+      </section>
     </div>
 <!-- /icerik -->
   </main>
@@ -94,10 +108,10 @@
       <p data-i18n="alt.metin" data-i18n-html>Bu site <a class="son-kisi" href="https://www.linkedin.com/in/said-bilal-dar%C4%B1yemez/" target="_blank" rel="noopener noreferrer">Said Bilal Darıyemez</a> tarafından hazırlanmıştır. Etkinliğin hakları EarthBase (Kanada) ve Mimar Sait Aynacı'ya aittir; <a class="son-kisi" href="https://www.linkedin.com/in/said-bilal-dar%C4%B1yemez/" target="_blank" rel="noopener noreferrer">Said Bilal Darıyemez</a> konsorsiyum üyesidir. Öğrenci projelerinin hakları sahiplerine aittir; organizatörler projeleri sosyal medya platformlarında sunma hakkını saklı tutar.</p>
     </div>
   </footer>
-  <script src="assets/js/i18n.js?v=20261224-2120"></script>
-  <script src="assets/js/giris-ayar.js?v=20261224-2120"></script>
-  <script src="assets/js/auth.js?v=20261224-2120"></script>
-  <script src="assets/js/main.js?v=20261224-2120"></script>
-  <script src="assets/js/geri-bildirim.js?v=20261224-2120"></script>
+  <script src="assets/js/i18n.js?v=20261224-2123"></script>
+  <script src="assets/js/giris-ayar.js?v=20261224-2123"></script>
+  <script src="assets/js/auth.js?v=20261224-2123"></script>
+  <script src="assets/js/main.js?v=20261224-2123"></script>
+  <script src="assets/js/geri-bildirim.js?v=20261224-2123"></script>
 </body>
 </html>

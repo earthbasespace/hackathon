@@ -61,11 +61,17 @@
   }
   /* data-yuz="…Ad Soyad": o kişi jüri profiline fotoğraf yüklediyse burada da görünür; yoksa içindeki simge kalır. */
   function yuzler() {
-    if (!document.querySelector('[data-yuz]')) return;
+    if (!document.querySelector('[data-yuz],[data-juri-yuzler]')) return;
     if (!yuzSozu) yuzSozu = rpc('juri_profil_genel').then(function (r) {
-      return imzala(r.c, r.l.map(function (x) { return x.foto; })).then(function (u) { return r.l.map(function (x) { return { ad: x.ad, url: u[x.foto] }; }); });
+      return imzala(r.c, r.l.map(function (x) { return x.foto; })).then(function (u) { return r.l.map(function (x) { return { ad: x.ad, no: x.no, konum: x.konum, url: u[x.foto] }; }); });
     }).catch(function (e) { yuzSozu = null; console.warn('[yuz] ' + e.message); return []; });
     yuzSozu.then(function (l) {
+      hepsi('[data-juri-yuzler]').forEach(function (el) {   // Hakkında: her yüz kişinin jüri kartına gider
+        el.hidden = !l.length;
+        el.querySelector('ul').innerHTML = l.map(function (k) {
+          return '<li><a href="juri.html#juri-' + k.no + '"><span class="juri-foto">' + (k.url ? '<img src="' + esc(k.url) + '" alt="" loading="lazy">' : ikon('kisi')) + '</span><b>' + esc(k.ad) + '</b></a></li>';
+        }).join('');
+      });
       hepsi('[data-yuz]').forEach(function (el) {
         var k = l.filter(function (x) { return x.url && el.getAttribute('data-yuz').indexOf(x.ad) >= 0; })[0];
         if (!k || el.querySelector('img')) return;

@@ -88,14 +88,13 @@ MENU_DIS = [
     ("hakkinda", "nav.hakkinda", "Hakkında"),
     ("juri", "nav.juri", "Jüri"),
     ("takimlar", "nav.takimlar", "Takımlar"),
-    ("siralama", "nav.siralama", "Sıralama"),
     ("oduller", "nav.oduller", "Ödüller"),
+    ("siralama", "nav.siralama", "Sıralama"),   # renkli düğme (li)
 ]
 # İç menü: hepsi eşit seviyede (hocanın Canva haritası)
 MENU_IC = [
     ("gorev", "nav.brief", "Program"),
     ("kaynaklar", "nav.kaynaklar", "Kaynaklar"),
-    ("ic-takimlar", "nav.ic-takimlar", "Takımlar"),
     ("adimlar", "nav.adimlar", "Adımlar"),
     ("takvim", "nav.takvim", "Takvim"),
     ("takim-rolleri", "nav.takim-rolleri", "Takım rolleri"),
@@ -110,6 +109,7 @@ HIZLI = [
     ("teslim", "nav.teslim", "Teslim", "teslim", ""),
     ("degerlendirme", "nav.degerlendirme", "Değerlendirme", "degerlendirme", ""),
     ("juri", "nav.juri", "Jüri", "juri", ""),
+    ("ic-takimlar", "nav.ic-takimlar", "Takımlar", "takimlar", ""),
     ("puanlama", "nav.puanlama", "Puanlama", "puanlama", "yalniz-juri"),   # yalnızca jüri girişinde
     ("ic-siralama", "nav.siralama", "Sıralama", "siralama", ""),
     ("kolokyum", "nav.kolokyum", "Kolokyum", "kolokyum", "oturum-ici"),   # yalnızca giriş yapınca
@@ -161,6 +161,8 @@ def li(hedef, anahtar, etiket, aktif, sinif=""):
         return '        <li class="oturum-ici"><a href="%s.html"%s data-i18n="%s">%s</a></li>' % (hedef, cur, anahtar, etiket)
     if anahtar == "nav.giris":   # büyük harfe çevrilince "LOGİN" olmasın: her sözcük kendi dilinde
         return '        <li><a href="%s.html"%s%s data-i18n="%s" data-i18n-html>%s</a></li>' % (hedef, c, cur, anahtar, GIRIS_HTML)
+    if hedef == "siralama":
+        c = ' class="hizli ad-siralama"'
     return '        <li><a href="%s.html"%s%s data-i18n="%s">%s</a></li>' % (hedef, c, cur, anahtar, etiket)
 
 
@@ -173,7 +175,7 @@ def hesap_li(sid):
     """Oturuma göre görünen öğeler (CSS: .oturum-yok / .oturum-ici, html.oturum-var)."""
     cur = ' aria-current="page"' if sid == "panel" else ""
     return ['        <li class="oturum-yok"><a href="giris.html" class="nav-giris"%s data-i18n="nav.giris" data-i18n-html>%s</a></li>' % (' aria-current="page"' if sid == "giris" else "", GIRIS_HTML),
-            '        <li class="oturum-ici"><a href="panel.html"%s data-hesap data-i18n="nav.panel">Hesabım</a></li>' % cur,
+            '        <li class="oturum-ici"><a class="nav-hesap" href="panel.html"%s data-hesap data-i18n="nav.panel">Hesabım</a></li>' % cur,
             '        <li class="oturum-ici"><a href="profil.html"%s data-profil data-i18n="nav.profil">Profil</a></li>' % (' aria-current="page"' if sid == "profil" else ""),
             '        <li class="oturum-ici"><a href="index.html" data-cikis data-i18n="nav.cikis">Çıkış</a></li>']
 
@@ -207,7 +209,7 @@ def ust(sid, katman, aktif):
       <div class="ust-baglar">
         <a class="ust-bag" href="index.html" data-i18n="nav.dis-site">Herkese açık site</a>
         <a class="ust-bag oturum-yok" href="giris.html" data-i18n="nav.giris" data-i18n-html>%s</a>
-        <a class="ust-bag oturum-ici" href="panel.html"%s data-hesap data-i18n="nav.panel">Hesabım</a>
+        <a class="ust-bag nav-hesap oturum-ici" href="panel.html"%s data-hesap data-i18n="nav.panel">Hesabım</a>
         <a class="ust-bag oturum-ici" href="profil.html"%s data-profil data-i18n="nav.profil">Profil</a>
         <a class="ust-bag oturum-ici" href="index.html" data-cikis data-i18n="nav.cikis">Çıkış</a>
       </div>
