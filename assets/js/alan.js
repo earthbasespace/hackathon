@@ -7,7 +7,7 @@
   var FAZ_SAYI = 8, TESLIM = ['simulasyon', 'yedek', 'showreel', 'pitch', 'sunum', 'veri', 'kurallar', 'konsept', 'rapor'];
   var Alan = window.Alan = {
     HARF: ['A', 'B', 'C', 'D', 'E', 'F', 'G'], JURI: ['A', 'B', 'C'], AI: ['D', 'E', 'F', 'G'], TESLIM: TESLIM,
-    AZAMI: { A: 40, B: 30, C: 15, D: 20, E: 50, F: 100 / YUZDE_BOLEN, G: 100 / YUZDE_BOLEN },
+    AZAMI: { A: 50, B: 30, C: 15, D: 20, E: 50, F: 100 / YUZDE_BOLEN, G: 100 / YUZDE_BOLEN },
     azami: function (l) { return l.reduce(function (a, h) { return a + Alan.AZAMI[h]; }, 0); },
     // siralama() satırından: biten en yüksek faz (Faz 0–7) ve dolu teslim alanı sayısı
     fg: function (r) {
@@ -21,6 +21,9 @@
       return { simulasyon: t('teslim.simulasyon'), yedek: t('teslim.yedek'), showreel: t('teslim.showreel'), pitch: t('teslim.pitch'), sunum: t('teslim.sunum'),
         veri: t('teslim.veri'), kurallar: t('teslim.kurallar'), konsept: t('teslim.konsept'), rapor: t('teslim.rapor') }[a] || a;
     },
+    // Puan başlığı: EARTH BASE AI agent puanının solunda EarthBase logosu durur
+    aiLogo: function () { return '<img class="ai-logo" src="assets/img/earthbase-simge.webp" alt="" width="43" height="30">'; },
+    baslik: function (ne) { return (ne === 'ai' ? Alan.aiLogo() : '') + S.esc(ne === 'juri' ? t('alan.juri-puani') : ne === 'ai' ? t('alan.ai-puani') : t('alan.hepsi')); },
     cip: function (h) {
       return '<button type="button" class="alan-cip kat-' + h + '" aria-expanded="false" data-bilgi="' + S.esc(Alan.ipucu(h)) + '" aria-label="' + S.esc(h + ': ' + Alan.ad(h)) + '">' + h + '</button>';
     },

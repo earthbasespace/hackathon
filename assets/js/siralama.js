@@ -2,7 +2,7 @@
    Yalnızca takım numarası, faz/alan ve zamanlar; kişi adı ve bağlantı içeriği yoktur. Girişli takımın satırı vurgulanır.
    İnfografik: üstte 15–26 Aralık ortak tarih ekseni; her takım tek satır; her biten faz (ya da teslim) bittiği anda bir işaret.
    Ayrıntı (tarih, saat) işaretin üzerine gelince ya da dokununca ipucu olarak görünür; ayrı metin sütunu yoktur.
-   Sekmeler: herkese F (faz ilerleme) ve G (teslim). Jüri girişiyle ek sekmeler: jüri puanı (A+B+C), A, B, C, AI puanı (D+E+F+G), D, E, ikisinin toplamı
+   Üstteki şema seçimdir: herkese F (faz ilerleme) ve G (teslim). Jüri girişiyle ek sekmeler: jüri puanı (A+B+C), A, B, C, AI puanı (D+E+F+G), D, E, ikisinin toplamı
    (juri_toplam RPC'si; yalnızca takım toplamları, hangi jürinin ne verdiği dönmez; jüri dışına satır dönmez). 15 saniyede bir yenilenir. */
 (function () {
   'use strict';
@@ -13,7 +13,7 @@
   // Eksen: 15 Aralık 00:00 – 27 Aralık 00:00 (İstanbul); 12 eşit gün sütunu, son sütun 26 Aralık.
   var BAS = Date.parse('2026-12-15T00:00:00+03:00'), GUN = 864e5, GUN_SAYI = 12, BIT = BAS + GUN_SAYI * GUN;
   var SON_TESLIM = Date.parse('2026-12-26T07:00:00+03:00');
-  var veri = null, kendi = null, secili = 'faz', hata = false;
+  var veri = null, kendi = null, secili = 'faz', hata = false, takimlar = {};
 
   function zaman(z) {
     return new Date(z).toLocaleString(I.dil === 'en' ? 'en-GB' : 'tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' });
@@ -63,15 +63,22 @@
   }
   function juriSekmeleri() {
     var ort = function () { return t('siralama.not-ortalama'); }, ai = function () { return t('siralama.not-ai'); };
+    var fg = KATEGORI.splice(0, 2), tek = function (not) { return function (h) { KATEGORI.push(juriKategori(h, [h], function () { return L.ad(h); }, not)); }; };
+    L.JURI.forEach(tek(ort));
     KATEGORI.push(juriKategori('juri', L.JURI, function () { return t('alan.juri-puani'); }, ort));
-    L.JURI.forEach(function (h) { KATEGORI.push(juriKategori(h, [h], function () { return L.ad(h); }, ort)); });
-    KATEGORI.push(juriKategori('ai', L.AI, function () { return t('alan.ai-puani'); }, ai));
-    ['D', 'E'].forEach(function (h) { KATEGORI.push(juriKategori(h, [h], function () { return L.ad(h); }, ai)); });
+    ['D', 'E'].forEach(tek(ai));
+    KATEGORI.push(fg[0], fg[1], juriKategori('ai', L.AI, function () { return t('alan.ai-puani'); }, ai));
     KATEGORI.push(juriKategori('hepsi', L.HARF, function () { return t('alan.hepsi'); }, function () { return t('siralama.not-hepsi'); }));
+  }
+  // Takım: küçük logo (üstüne gelince büyür, tıklayınca açılır), numara ve takım adı
+  function takimHtml(n, ozet) {
+    var k = takimlar[n] || {}, no = t('takim.ad') + ' ' + n;
+    return '<span class="sir-takim">' + (k.logo ? '<span class="sir-logo"' + S.buyutOz(k.ad || no) + '><img src="' + S.esc(k.logo) + '" alt=""></span>' : '<span class="sir-logo sir-logo--yok" aria-hidden="true">' + n + '</span>') +
+      '<span class="sir-ad">' + S.esc(no) + (k.ad ? '<small title="' + S.esc(k.ad) + '">' + S.esc(k.ad) + '</small>' : '') + (ozet ? '<span class="gizli">: ' + S.esc(ozet) + '</span>' : '') + '</span></span>';
   }
   function juriSatir(r, i, k) {
     var p = k.puan(r);
-    return '<li><span class="sir-no">' + (p == null ? '–' : i + 1) + '</span><span class="sir-takim">' + S.esc(t('takim.ad') + ' ' + r.takim_no) + '</span>' +
+    return '<li><span class="sir-no">' + (p == null ? '–' : i + 1) + '</span>' + takimHtml(r.takim_no, '') +
       '<span class="sir-cubuk">' + (p == null ? '<span class="sir-bos">' + S.esc(t('siralama.puan-yok')) + '</span>' : k.harfler.map(function (h) {
         var v = harfPuan(r, h);
         return v == null ? '' : '<i class="kat-' + h + '" style="width:' + (v / k.azami * 100) + '%" title="' + h + ' ' + L.sayi(v) + '"></i>';
@@ -86,6 +93,7 @@
     });
   }
   function odakliCiz() {   // yenileme klavye odağını düşürmesin
+    if (kutu.querySelector('.sir-logo:hover')) return;   // büyütülen logo kaybolmasın; bir sonraki yenilemede çizilir
     var o = document.activeElement, id = o && kutu.contains(o) && o.getAttribute('data-kat');
     ciz();
     if (id) kutu.querySelector('[data-kat="' + id + '"]').focus({ preventScroll: true });
@@ -112,19 +120,30 @@
     var isaretler = is.map(function (m) {
       return '<span class="sir-isaret" tabindex="0" data-x="' + konum(m.z) + '" style="left:' + konum(m.z) + '%" aria-label="' + S.esc(m.ipucu) + '" data-ipucu="' + S.esc(m.ipucu) + '">' + S.esc(m.etiket) + '</span>';
     }).join('');
-    var ad = t('takim.ad') + ' ' + r.takim_no;
     return '<li class="' + (r.takim_no === kendi ? 'kendi' : '') + '"><span class="sir-no">' + (i + 1) + '</span>' +
-      '<span class="sir-takim">' + S.esc(ad) + '<span class="gizli">: ' + S.esc(k.ozet(r)) + '</span></span>' +
+      takimHtml(r.takim_no, k.ozet(r)) +
       '<span class="sir-iz">' + izgara() + (is.length ? '<i class="sir-yol" style="width:' + son + '%"></i>' : '') +
       (k.bos(r) ? '<span class="sir-bos">' + S.esc(k.bosMetin()) + '</span>' : '') + isaretler + '</span><span class="sir-puan"><b>' + L.sayi(L.fg(r)[k.harfler[0].toLowerCase()]) + '</b> / ' + L.AZAMI[k.harfler[0]] + '</span></li>';
   }
 
+  /* Şema: Jüri puanı [A][B][C] + EARTH BASE AI agent puanı [D][E][F][G] = Toplam puan. Harf tek alanı, altındaki parantezli düğme toplamı sıralar.
+     Jüri dışına yalnızca F ve G seçilebilir; ötekiler açıklama balonudur. */
+  function sekme(id, sinif, ic, ad, bilgi) {
+    return '<button type="button" role="tab" id="sir-' + id + '" aria-controls="sir-panel" aria-selected="' + (id === secili) + '"' + (id === secili ? '' : ' tabindex="-1"') + ' data-kat="' + id + '" class="' + sinif + '" aria-label="' + S.esc(ad) + '"' + (bilgi ? ' data-bilgi="' + S.esc(bilgi) + '"' : '') + '>' + ic + '</button>';
+  }
+  function semaKutu(ne, harfler) {
+    var var_ = function (id) { return KATEGORI.some(function (k) { return k.id === id; }); };
+    var topla = harfler.map(L.rozet).join('<i>+</i>'), toplam = ne === 'hepsi';
+    return '<div class="sir-kutu sir-kutu--' + ne + '"><p>' + L.baslik(ne) + ' <b>' + L.azami(harfler) + '</b></p>' +
+      (toplam ? '' : '<div class="sir-harfler">' + harfler.map(function (h) {
+        var id = { F: 'faz', G: 'teslim' }[h] || h;
+        return var_(id) ? sekme(id, 'sir-harf kat-' + h, h, h + ': ' + L.ad(h), L.ipucu(h)) : L.cip(h);
+      }).join('') + '</div>') +
+      (var_(ne) ? sekme(ne, 'sir-grup', '<span aria-hidden="true">(</span>' + topla + '<span aria-hidden="true">)</span>', (ne === 'juri' ? t('alan.juri-puani') : ne === 'ai' ? t('alan.ai-puani') : t('alan.hepsi')) + ': ' + harfler.join(' + ')) : '<span class="sir-grup sir-grup--bos"><span aria-hidden="true">(</span>' + topla + '<span aria-hidden="true">)</span></span>') + '</div>';
+  }
   function ciz() {
     var h = '<h2 id="siralama-b">' + S.esc(t('siralama.baslik')) + '</h2>' +
-      '<div class="sekme-dugmeler" role="tablist" aria-labelledby="siralama-b">' + KATEGORI.map(function (k) {
-        return '<button type="button" role="tab" id="sir-' + k.id + '" aria-controls="sir-panel" aria-selected="' + (k.id === secili) + '"' +
-          (k.id === secili ? '' : ' tabindex="-1"') + ' data-kat="' + k.id + '"' + ' class="sir-sekme' + (k.harfler.length === 1 ? ' kat-' + k.harfler[0] + '" data-bilgi="' + S.esc(L.ipucu(k.harfler[0])) : '') + '">' + '<span class="alan-cipler">' + k.harfler.map(L.rozet).join('') + '</span> ' + S.esc(k.ad()) + '</button>';
-      }).join('') + '</div><div id="sir-panel" role="tabpanel" aria-labelledby="sir-' + secili + '">';
+      '<div class="sir-sema" role="tablist" aria-labelledby="siralama-b">' + semaKutu('juri', L.JURI) + '<i class="sir-arti" aria-hidden="true">+</i>' + semaKutu('ai', L.AI) + '<i class="sir-arti" aria-hidden="true">=</i>' + semaKutu('hepsi', L.HARF) + '</div><div id="sir-panel" role="tabpanel" aria-labelledby="sir-' + secili + '">';
     var kj = kat();
     if (kj.juri) {
       h += juriVeri ? '<ol class="siralama-liste sir-juri-liste">' + juriVeri.slice().sort(kj.sirala).map(function (r, i) { return juriSatir(r, i, kj); }).join('') + '</ol>' : '<p>' + S.esc(t('genel.yukleniyor')) + '</p>';
@@ -178,6 +197,7 @@
 
   I.hazir.then(function () {
     ciz();
+    S.takimKart().then(function (m) { takimlar = m; odakliCiz(); });
     var p = A.oturumVar() ? A.profil().catch(function () { return null; }) : Promise.resolve(null);
     return Promise.all([p, A.istemci()]).then(function (r) {
       if (r[0] && r[0].rol === 'takim') kendi = r[0].takim_no;

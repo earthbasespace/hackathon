@@ -13,8 +13,24 @@
    "id": "ai",
    "ikon": "kivilcim",
    "ad": {
-    "tr": "EarthBase AI (Sanal AI ajanı)",
-    "en": "EarthBase AI (Virtual AI agent)"
+    "tr": "EARTH BASE AI (AI ajanı)",
+    "en": "EARTH BASE AI (AI agent)"
+   }
+  },
+  {
+   "id": "proje",
+   "ikon": "plan",
+   "ad": {
+    "tr": "Proje yönetimi",
+    "en": "Project management"
+   }
+  },
+  {
+   "id": "dijital",
+   "ikon": "kod",
+   "ad": {
+    "tr": "Yapay zekâ ve dijital",
+    "en": "AI and digital"
    }
   },
   {
@@ -29,16 +45,8 @@
    "id": "muhendislik",
    "ikon": "gosterge",
    "ad": {
-    "tr": "Mühendislik, enerji ve proje yönetimi",
-    "en": "Engineering, energy and project management"
-   }
-  },
-  {
-   "id": "dijital",
-   "ikon": "kod",
-   "ad": {
-    "tr": "Yapay zekâ ve dijital",
-    "en": "AI and digital"
+    "tr": "Mühendislik ve enerji",
+    "en": "Engineering and energy"
    }
   }
  ],
@@ -72,6 +80,7 @@
   "Yönetim Kurulu Başkanı / 63. Komite Üyesi": "Chair of the Board / Member of Committee 63",
   "Akademisyen": "Academic",
   "Proje ve STEM koordinatörü": "Project and STEM coordinator",
-  "Peyzaj Mimarı": "Landscape Architect"
+  "Peyzaj Mimarı": "Landscape Architect",
+  "AI Builder ve web geliştirici, teknik altyapı ve eğitim içeriği": "AI Builder and web developer, technical infrastructure and learning content"
  }
 }

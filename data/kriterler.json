@@ -132,17 +132,17 @@
      },
      "husus": {
       "tr": [
-       "Demonun ve proje sayfasının anlatımı"
+       "Demo, proje sayfası, 15 dakikalık sunum ve jüri sorularına verilen cevaplar"
       ],
       "en": [
-       "How the demo and the project page tell the story"
+       "The demo, the project page, the 15-minute presentation and the answers to the jury"
       ]
      }
     },
     {
      "ad": {
-      "tr": "Dengeli kaynak yönetimi",
-      "en": "Balanced resource management"
+      "tr": "Ödünleşim",
+      "en": "Trade-offs"
      },
      "soru": {
       "tr": "Oyun; güç, yaşam destek, radyasyon kalkanı ve gıda üretimi arasındaki ödünleşimleri somutlaştırıyor mu?",
@@ -159,8 +159,8 @@
     },
     {
      "ad": {
-      "tr": "Etkileşimli app/uygulama formatı",
-      "en": "Interactive app format"
+      "tr": "Etkileşim",
+      "en": "Interaction"
      },
      "soru": {
       "tr": "Öğrenci bir Ay veya Mars üssünü yönetebiliyor mu?",
@@ -177,8 +177,8 @@
     },
     {
      "ad": {
-      "tr": "Kitleye uygunluk",
-      "en": "Fit for the audience"
+      "tr": "Kitle",
+      "en": "Audience"
      },
      "soru": {
       "tr": "İçerik hem anlaşılır hem de ilgi çekici mi?",
@@ -190,6 +190,42 @@
       ],
       "en": [
        "Suits the Beginner / Intermediate / Advanced level; neither oversimplified nor too complex"
+      ]
+     }
+    },
+    {
+     "ad": {
+      "tr": "Özgünlük",
+      "en": "Originality"
+     },
+     "soru": {
+      "tr": "Çözüm benzerlerinden ne kadar farklı ve ne kadar takıma özgü?",
+      "en": "How different is the solution from similar ones, and how much is it the team's own?"
+     },
+     "husus": {
+      "tr": [
+       "Var olan oyun ve uygulamalardan ayrışan yönler"
+      ],
+      "en": [
+       "What sets it apart from existing games and apps"
+      ]
+     }
+    },
+    {
+     "ad": {
+      "tr": "Gerçek dünyada geliştirilebilirlik",
+      "en": "Real-World Development"
+     },
+     "soru": {
+      "tr": "Gerekli kaynaklar ve ortam sağlandığında çıktı gerçekten geliştirilip yaygın biçimde kullanılabilir mi?",
+      "en": "Given the necessary resources and setting, could the output really be developed and widely used?"
+     },
+     "husus": {
+      "tr": [
+       "Gerçek kullanıma geçebilme ve yaygınlaşma potansiyeli"
+      ],
+      "en": [
+       "Potential to reach real, wide use"
       ]
      }
     }
@@ -472,8 +508,8 @@
   {
    "id": "D",
    "ad": {
-    "tr": "Proje performansı kriterleri",
-    "en": "Project performance criteria"
+    "tr": "Misyon performansı kriterleri",
+    "en": "Mission performance criteria"
    },
    "belirleyen": {
     "tr": "EARTH BASE Canada",
@@ -483,30 +519,32 @@
    "kriterler": [
     {
      "ad": {
-      "tr": "Uçtan uca görev tasarımı",
-      "en": "End-to-end mission design"
+      "tr": "Görev tasarımı",
+      "en": "Mission design"
      },
      "soru": {
-      "tr": "Oyuncu eksiksiz bir uzay görevini tasarlayıp yönetebiliyor ve simüle edebiliyor mu?",
-      "en": "Can the player design, run and simulate a complete space mission?"
+      "tr": "Oyuncu, yer seçiminden günlük işletmeye kadar üssü kurup yönetebiliyor mu? Eksiksiz bir uzay görevini tasarlayıp yönetebiliyor ve simüle edebiliyor mu?",
+      "en": "Can the player build and run the base, from site selection to daily operations? Can they design, run and simulate a complete space mission?"
      },
      "husus": {
       "tr": [
+       "Üs yönetimi",
        "Görev hedefleri, araç, bilimsel enstrümanlar, fırlatma aracı ve yörünge kısıtlarının bir arada ele alınması"
       ],
       "en": [
+       "Base management",
        "Mission goals, spacecraft, science instruments, launcher and orbit constraints handled together"
       ]
      }
     },
     {
      "ad": {
-      "tr": "Kısıtlı kaynak yönetimi",
-      "en": "Constrained resource management"
+      "tr": "Kaynak yönetimi",
+      "en": "Resource management"
      },
      "soru": {
-      "tr": "Bütçe, güç, kütle ve haberleşme sınırları gerçekten oyunu belirliyor mu?",
-      "en": "Do budget, power, mass and communication limits really shape the game?"
+      "tr": "Enerji, oksijen, su, gıda ve iş gücü sınırları oyuncunun kararlarını gerçekten zorluyor mu? Bütçe, güç, kütle ve haberleşme sınırları gerçekten oyunu belirliyor mu?",
+      "en": "Do limits on energy, oxygen, water, food and labour really force the player's decisions? Do budget, power, mass and communication limits really shape the game?"
      },
      "husus": {
       "tr": [
@@ -519,12 +557,12 @@
     },
     {
      "ad": {
-      "tr": "Bilimsel hedeften mühendisliğe bağ",
-      "en": "From science goals to engineering"
+      "tr": "Veriden tasarıma bağ",
+      "en": "From data to design"
      },
      "soru": {
-      "tr": "Bilimsel hedeflerin, aracın mühendislik özelliklerini nasıl belirlediği görülüyor mu?",
-      "en": "Does it show how science goals drive the engineering?"
+      "tr": "NASA verisi (konum, gece süresi, radyasyon) üssün tasarımını nasıl belirliyor? Bilimsel hedeflerin, aracın mühendislik özelliklerini nasıl belirlediği görülüyor mu?",
+      "en": "How does NASA data (location, length of night, radiation) drive the design of the base? Does it show how science goals drive the engineering?"
      },
      "husus": {
       "tr": [
@@ -537,12 +575,12 @@
     },
     {
      "ad": {
-      "tr": "Karar sonuçlarının değerlendirilmesi",
-      "en": "Evaluating the results of decisions"
+      "tr": "Kararların sonuçları",
+      "en": "Results of decisions"
      },
      "soru": {
-      "tr": "Her seçimin görev başarısını nasıl şekillendirdiği görülebiliyor mu?",
-      "en": "Can you see how each choice shapes mission success?"
+      "tr": "Her seçimin üssün hayatta kalmasına etkisi oyuncuya görünüyor mu? Her seçimin görev başarısını nasıl şekillendirdiği görülebiliyor mu?",
+      "en": "Can the player see how each choice affects the survival of the base? Can you see how each choice shapes mission success?"
      },
      "husus": {
       "tr": [

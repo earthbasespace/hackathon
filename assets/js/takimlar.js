@@ -236,8 +236,7 @@
   function basHarf(ad) { return ad.split(/\s+/).filter(Boolean).slice(0, 2).map(function (x) { return x.charAt(0); }).join('').toLocaleUpperCase('tr'); }
   function kod(unvan) { if (unvan === 'Koordinatör') return 'DR'; var m = /^(DR|YL|L|K12)\b/.exec(unvan || ''); return m ? m[1] : 'diger'; }
   function statu(unvan) {   // "YL · Takım Lideri" → dile göre
-    if (I.dil !== 'en') return unvan || '';
-    var EN = { 'Koordinatör': 'Coordinator', 'Takım Lideri': 'Team Leader', 'Lisans': 'Undergraduate', 'Genç Kâşif': 'Young Explorer',
+    var EN = I.dil !== 'en' ? { 'Koordinatör': t('takimlar.h-dr'), 'Takım Lideri': t('takimlar.h-yl') } : { 'Koordinatör': t('takimlar.h-dr'), 'Takım Lideri': t('takimlar.h-yl'), 'Lisans': 'Undergraduate', 'Genç Kâşif': 'Young Explorer',
       'Takım Üyesi': 'Team Member', 'YL mezunu': 'MSc graduate', 'Organizatör': 'Organizer' };
     return (unvan || '').split(' · ').map(function (p) { return EN[p] || p; }).join(' · ');
   }
@@ -247,7 +246,7 @@
   /* SVG hiyerarşi: takım → Koordinatör (DR) → Takım lideri → L / K12 / diğer.
      Girişliye DR ve lider adları düğümün içinde; girişsize yalnızca sayılar (takim_profil_genel). */
   function harita(g, uyeler) {
-    var dr, ld, sayi, drEtiket = uyeler && uyeler.some(function (u) { return /^DR\b/.test(u.unvan || ''); }) ? t('takimlar.h-dr') : t('takimlar.h-koordinator');   // koordinatör DR olmayabilir
+    var dr, ld, sayi, drEtiket = t('takimlar.h-dr');
     if (uyeler) {
       dr = uyeler.filter(function (u) { return kod(u.unvan) === 'DR'; }).map(function (u) { return u.ad; });
       ld = uyeler.filter(function (u) { return kod(u.unvan) !== 'DR' && lider(u); }).map(function (u) { return u.ad; });
@@ -285,10 +284,13 @@
     return '<figure class="takim-harita"><svg viewBox="0 0 ' + W + ' ' + (y + 4) + '" role="img" aria-label="' + S.esc(etiket) + '"><g class="h-cizgi">' + cizgi + '</g>' + govde + '</svg></figure>';
   }
 
-  // Proje ekibi: Faz 0–7 blokları alt alta, her blokta önce faz lideri; fazı olmayanlar en sonda.
+  // Proje ekibi: en üstte proje direktörü ve proje yöneticisi, altında Faz 0–7 blokları (her blokta önce faz lideri); fazı seçilmemiş öğrenciler en sonda.
+  function yonetici(u) { return kod(u.unvan) === 'DR' || lider(u); }
   function ekip(uyeler, up) {
-    var gr = {};
-    uyeler.forEach(function (u) { var f = (up[u.ad] || {}).faz; f = /^[0-7]$/.test(f || '') ? f : '-'; (gr[f] = gr[f] || []).push(u); });
+    var gr = {}, yon = uyeler.filter(yonetici).sort(function (a, b) { return (kod(a.unvan) === 'DR' ? 0 : 1) - (kod(b.unvan) === 'DR' ? 0 : 1); });
+    return (yon.length ? '<section class="faz-blok faz-blok--yonetim"><h4><span class="faz-no">' + S.esc(t('takimlar.yonetim')) + '</span></h4><ul class="uye-kunyeler">' + yon.map(function (u) { return uyeKart(u, up[u.ad] || {}); }).join('') + '</ul></section>' : '') + fazlar();
+    function fazlar() {
+    uyeler.forEach(function (u) { if (yonetici(u) && !(up[u.ad] || {}).faz) return; var f = (up[u.ad] || {}).faz; f = /^[0-7]$/.test(f || '') ? f : '-'; (gr[f] = gr[f] || []).push(u); });
     var sira = ['0', '1', '2', '3', '4', '5', '6', '7'].concat(gr['-'] ? ['-'] : []);
     return sira.map(function (f) {
       var l = (gr[f] || []).slice().sort(function (a, b) { return ((up[b.ad] || {}).faz_lideri ? 1 : 0) - ((up[a.ad] || {}).faz_lideri ? 1 : 0); });
@@ -298,12 +300,18 @@
         (l.length ? '<ul class="uye-kunyeler">' + l.map(function (u) { return uyeKart(u, up[u.ad] || {}); }).join('') + '</ul>'
           : '<p class="soluk-metin kucuk">' + S.esc(t('takimlar.faz-bos')) + '</p>') + '</section>';
     }).join('');
+    }
   }
+  // Ayrıntı: fare kartın üstüne gelince kendiliğinden, dokunmatikte ve klavyede "Ayrıntı" düğmesiyle açılır.
   function uyeKart(u, p) {
-    return '<li class="kart uye-kunye' + (p.faz_lideri ? ' lider' : '') + '"><div class="uye-foto" data-foto="' + S.esc(p.foto || '') + '"><span aria-hidden="true">' + S.esc(basHarf(u.ad)) + '</span></div>' +
+    var ayr = [[t('takimlar.tanitim'), p.tanitim], [t('takimlar.egitim'), p.egitim], [t('takimlar.neden-faz'), p.neden_faz], [t('takimlar.ogrenim'), p.ogrenim]].filter(function (x) { return x[1]; });
+    var bag = S.simgeBaglar([p.instagram, p.linkedin, p.web], u.ad);
+    return '<li class="kart uye-kunye' + (p.faz_lideri ? ' lider' : '') + (ayr.length ? ' ayrintili' : '') + '"><div class="uye-foto" data-ad="' + S.esc(u.ad) + '" data-foto="' + S.esc(p.foto || '') + '"><span aria-hidden="true">' + S.esc(basHarf(u.ad)) + '</span></div>' +
       '<div><p class="uye-ad">' + S.esc(u.ad) + (p.faz_lideri ? ' <span class="cip cip--tamam">' + S.esc(t('takimlar.faz-lideri')) + '</span>' : '') + '</p>' +
       '<p class="uye-statu">' + S.esc(statu(u.unvan)) + '</p>' +
-      (p.tanitim ? '<p class="uye-tanitim">' + S.esc(p.tanitim) + '</p>' : '') + '</div></li>';
+      (p.tanitim ? '<p class="uye-tanitim">' + S.esc(p.tanitim) + '</p>' : '') + (bag ? '<p class="uye-baglar">' + bag + '</p>' : '') +
+      (ayr.length ? '<button type="button" class="uye-ac" aria-expanded="false">' + S.esc(t('takimlar.ayrinti')) + '<span class="gizli">: ' + S.esc(u.ad) + '</span></button>' : '') + '</div>' +
+      (ayr.length ? '<div class="uye-ayrinti">' + ayr.map(function (x) { return '<h5>' + S.esc(x[0]) + '</h5><p>' + S.esc(x[1]) + '</p>'; }).join('') + '</div>' : '') + '</li>';
   }
 
   function profilCiz() {
@@ -321,7 +329,7 @@
       var pr = r[2] && r[2][no] || (g && g.kunye ? { ozet: g.kunye, ekranlar: [] } : null);
       var ust = (g && g.ad ? '<h3 class="takim-adi">' + S.esc(g.ad) + '</h3>' : '') +
         (g && g.mini_aciklama ? '<p class="takim-aciklama">' + S.esc(g.mini_aciklama) + '</p>' : '');
-      var h = '<div class="takim-profil"><div class="takim-profil-bas">' + (logo ? '<div class="takim-foto takim-foto--logo"><img src="' + S.esc(logo) + '" alt=""></div>' : '') + (tp && tp.foto ? '<div class="takim-foto" data-foto="' + S.esc(tp.foto) + '"></div>' : logo ? '' : '<div class="takim-foto"></div>') +
+      var h = '<div class="takim-profil"><div class="takim-profil-bas">' + (logo ? '<div class="takim-foto takim-foto--logo"' + S.buyutOz(ad(no) + ': ' + t('profil.takim-logo')) + '><img src="' + S.esc(logo) + '" alt=""></div>' : '') + (tp && tp.foto ? '<div class="takim-foto" data-ad="' + S.esc(ad(no) + ': ' + t('profil.takim-foto')) + '" data-foto="' + S.esc(tp.foto) + '"></div>' : logo ? '' : '<div class="takim-foto"></div>') +
         '<div>' + (ust || bos) + (gi && gi.benim === no ? '<p><a class="dugme dugme-ana dugme-kucuk" href="profil.html#profil-duzen">' + S.esc(t('profil.baslik')) + '</a></p>' : '') + '</div></div>' + projeHtml(pr) + harita(g, uyeler) + '<h3>' + S.esc(t('takimlar.ekip')) + '</h3>';
       if (!gi) h += '<p class="not-kutu">' + S.esc(t('takimlar.ekip-giris')) + ' <a href="giris.html?donus=' + encodeURIComponent(location.pathname.split('/').pop() + '#takim-' + no) + '">' + S.esc(t('giris.dugme')) + '</a></p>';
       else if (!uyeler.length) h += bos;
@@ -332,7 +340,10 @@
         fotoUrl(gi.c, el.getAttribute('data-foto')).then(function (u) {
           if (!u) return;
           var img = new Image(); img.alt = ''; img.src = u;   // lazy verilmez: sayfaya eklenmemiş görsel hiç yüklenmez
-          img.onload = function () { el.innerHTML = ''; el.appendChild(img); };
+          img.onload = function () {
+            var b = el.getAttribute('data-ad'); el.innerHTML = ''; el.appendChild(img);
+            el.setAttribute('role', 'button'); el.tabIndex = 0; el.setAttribute('data-buyut', b); el.setAttribute('aria-label', t('genel.buyut') + ': ' + b);
+          };
         });
       });
     });
@@ -369,6 +380,8 @@
   }
 
   document.addEventListener('click', function (e) {
+    var ac_ = e.target.closest && e.target.closest('.uye-ac');
+    if (ac_) { ac_.setAttribute('aria-expanded', String(ac_.closest('.uye-kunye').classList.toggle('acik'))); return; }
     var b = e.target.closest && e.target.closest('[data-takim],[data-ozet]');
     if (b && veri) ac(b.hasAttribute('data-ozet') ? OZET : Number(b.getAttribute('data-takim')), b);
   });

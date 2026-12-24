@@ -74,7 +74,34 @@
       });
     });
   }
-  window.Site = { takimKart: takimKart, yuzler: yuzler, esc: esc, ikon: ikon, veri: veri, cip: cip, disBag: disBag, guvenliUrl: guvenliUrl, olayZamani: olayZamani };
+  /* Büyütme: fare üstüne gelince ya da odaklanınca hafifçe büyür (CSS [data-buyut]), tıklayınca, dokununca ya da Enter ile pencerede açılır. */
+  function buyutOz(ad) { return ' role="button" tabindex="0" data-buyut="' + esc(ad) + '" aria-label="' + esc(I.t('genel.buyut') + ': ' + ad) + '"'; }
+  function buyutAc(el) {
+    var im = el.querySelector('img');
+    if (!im) return;
+    var d = document.createElement('dialog');
+    d.className = 'modal buyuk-gorsel';
+    d.setAttribute('aria-label', el.getAttribute('data-buyut'));
+    d.innerHTML = '<button type="button" class="kapat" aria-label="' + esc(I.t('genel.kapat')) + '">×</button><img alt="' + esc(el.getAttribute('data-buyut')) + '" src="' + esc(im.src) + '"><p>' + esc(el.getAttribute('data-buyut')) + '</p>';
+    d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('.kapat')) d.close(); });
+    d.addEventListener('close', function () { d.remove(); if (document.contains(el)) el.focus({ preventScroll: true }); });
+    document.body.appendChild(d); d.showModal();
+  }
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-buyut]'); if (b) buyutAc(b); });
+  document.addEventListener('keydown', function (e) {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.hasAttribute && e.target.hasAttribute('data-buyut')) { e.preventDefault(); buyutAc(e.target); }
+  });
+  /* Yazı yerine simgeyle bağlantı: simge adrese göre seçilir. */
+  function simgeBag(url, ad) {
+    var u = guvenliUrl(url), h = (/^https:\/\/(?:www\.)?([^/?#]+)/i.exec(u) || ['', ''])[1].toLowerCase();
+    if (!u) return '';
+    var s = /(^|\.)instagram\.com$/.test(h) ? ['instagram', 'Instagram'] : /(^|\.)linkedin\.com$/.test(h) ? ['linkedin', 'LinkedIn'] : h === 'linktr.ee' ? ['linktree', 'Linktree'] : ['web', h];
+    return '<a class="simge-bag" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer" title="' + esc(s[1]) + '">' + ikon(s[0]) + '<span class="gizli">' + esc((ad ? ad + ': ' : '') + s[1] + ' ' + I.t('genel.yeni-sekme', '(yeni sekmede açılır)')) + '</span></a>';
+  }
+  function simgeBaglar(l, ad) {   // aynı adres bir kez
+    return l.filter(function (u, i) { return u && l.indexOf(u) === i; }).map(function (u) { return simgeBag(u, ad); }).join('');
+  }
+  window.Site = { buyutOz: buyutOz, simgeBaglar: simgeBaglar, takimKart: takimKart, yuzler: yuzler, esc: esc, ikon: ikon, veri: veri, cip: cip, disBag: disBag, guvenliUrl: guvenliUrl, olayZamani: olayZamani };
 
   /* ---------- Menü ---------- */
   /* Herkese açık sitede #ana-menu, iç sayfalarda #ic-acilir (1100 px ve altı).

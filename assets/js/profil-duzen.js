@@ -17,30 +17,17 @@
     kutu.querySelectorAll('[type=submit]').forEach(function (b) { b.disabled = m === t('profil.kaydediliyor'); });
     var p = $(uye ? 'pd-uye-mesaj' : 'pd-mesaj'); p.textContent = m; p.classList.toggle('hata', !!hata);
   }
-  /* Yazı sınırları veritabanıyla aynıdır (takim_profil, uye_profil CHECK). Uzun metin sessizce kesilmez: sayaç ve alan adıyla uyarı. */
-  var SINIR = { ad: 60, aciklama: 300, proje: 100, ozet: 280, araclar: 200, tanitim: 600 };
-  function boy(v) { return Array.from(v).length; }
-  function sayac(a) {
-    var n = boy($('pd-' + a).value.trim()), s = $('pd-' + a + '-sayac');
-    s.textContent = n > SINIR[a] * .7 ? n + ' / ' + SINIR[a] : '';
-    s.classList.toggle('asti', n > SINIR[a]);
-    if (n <= SINIR[a]) $('pd-' + a).removeAttribute('aria-invalid');
-  }
-  Object.keys(SINIR).forEach(function (a) {
-    var el = $('pd-' + a), s = document.createElement('p');
-    s.className = 'jp-sayac'; s.id = 'pd-' + a + '-sayac'; el.setAttribute('aria-describedby', s.id);
-    el.insertAdjacentElement('afterend', s);
-    el.addEventListener('input', function () { sayac(a); });
-  });
-  function uzunVar(alanlar, uye) {
-    var l = alanlar.filter(function (a) { return boy($('pd-' + a).value.trim()) > SINIR[a]; });
-    if (!l.length) return false;
-    l.forEach(function (a) { $('pd-' + a).setAttribute('aria-invalid', 'true'); });
-    mesaj(t('juri-profil.hata-alan') + ' ' + l.map(function (a) {
-      return kutu.querySelector('label[for="pd-' + a + '"]').textContent + ': ' + t('juri-profil.hata-uzun').replace('{n}', SINIR[a]).replace('{x}', boy($('pd-' + a).value.trim()));
-    }).join(' '), true, uye);
-    $('pd-' + l[0]).focus();
-    return true;
+  /* Yazı uzunluğunda sınır yoktur (takım adı 60, proje adı 300 karakter; giriş kutusunun maxlength değeri). Üye bağlantılarının biçimi denetlenir. */
+  var UYE_YAZI = ['tanitim', 'egitim', 'neden_faz', 'ogrenim'], UYE_LINK = ['instagram', 'linkedin', 'web'];
+  function link(a) {   // "@ad" ya da "www..." yazılsa da tam adrese çevirir; geçersizse null
+    var v = $('pd-' + a).value.trim();
+    if (!v) return '';
+    if (a === 'instagram' && /^@?[\w.]+$/.test(v) && !/\.com$/i.test(v)) v = 'https://www.instagram.com/' + v.replace('@', '') + '/';
+    v = v.replace(/^http:/i, 'https:');
+    if (!/^https:/i.test(v)) v = 'https://' + v;
+    v = v.replace(/^https:\/\/[^/?#]*/i, function (x) { return x.toLowerCase(); });
+    var k = { instagram: /^https:\/\/([a-z]+\.)?instagram\.com\/[^\s<>"]+$/, linkedin: /^https:\/\/([a-z]+\.)?linkedin\.com\/[^\s<>"]+$/, web: /^https:\/\/[^\s<>"]+\.[^\s<>"]+$/ }[a];
+    return k.test(v) && v.length <= 500 ? v : null;
   }
   function k12(u) { return /^K12/.test(u && u.unvan || ''); }
   /* Görsel alanları: takım fotoğrafı, takım logosu, seçili üyenin fotoğrafı. */
@@ -117,7 +104,7 @@
     $('pd-faz').value = p.faz || '';
     $('pd-lider').checked = !!p.faz_lideri;
     liderDurum();
-    $('pd-tanitim').value = p.tanitim || ''; sayac('tanitim');
+    UYE_YAZI.concat(UYE_LINK).forEach(function (a) { $('pd-' + a).value = p[a] || ''; $('pd-' + a).removeAttribute('aria-invalid'); });
     $('pd-ufoto-kapali').hidden = !k12(u);
     onizle('ufoto');
   }
@@ -141,7 +128,6 @@
       $('pd-ozet').value = tp && (tp.proje_ozet || tp.kunye) || '';   // eski künye metni özet kutusunda hazır gelir; kunye sütunu değişmez
       $('pd-araclar').value = tp && tp.araclar || '';
       $('pd-acik').checked = !!(tp && tp.oyun_acik);
-      Object.keys(SINIR).forEach(sayac);
       oyunCiz(); ekranCiz();
       $('pd-tfoto-kapali').hidden = !lise;
       onizle('tfoto'); onizle('logo');
@@ -163,7 +149,6 @@
 
   $('pd-takim').addEventListener('submit', function (e) {
     e.preventDefault();
-    if (uzunVar(['ad', 'aciklama', 'proje', 'ozet', 'araclar'])) return;
     mesaj(t('profil.kaydediliyor'));
     var d = { takim_no: no, ad: bos($('pd-ad').value), mini_aciklama: bos($('pd-aciklama').value), proje_adi: bos($('pd-proje').value), proje_ozet: bos($('pd-ozet').value), araclar: bos($('pd-araclar').value), oyun_acik: $('pd-acik').checked };
     c.from('takim_profil').upsert(d).then(function (r) {
@@ -181,9 +166,16 @@
     // Her fazda en çok 1 lider (veritabanı da benzersiz dizinle reddeder).
     var baska = lider && Object.keys(up).filter(function (k) { return k !== ad && up[k].faz === faz && up[k].faz_lideri; })[0];
     if (baska) { mesaj(t('profil.lider-dolu') + ': ' + baska, true, true); return; }
-    if (uzunVar(['tanitim'], true)) return;
+    var baglar = {}, kotu = UYE_LINK.filter(function (a) { baglar[a] = link(a); $('pd-' + a).removeAttribute('aria-invalid'); return baglar[a] === null; });
+    if (kotu.length) {
+      kotu.forEach(function (a) { $('pd-' + a).setAttribute('aria-invalid', 'true'); });
+      mesaj(t('profil.hata-link') + ' ' + kotu.map(function (a) { return kutu.querySelector('label[for="pd-' + a + '"]').textContent; }).join(', '), true, true);
+      $('pd-' + kotu[0]).focus(); return;
+    }
     mesaj(t('profil.kaydediliyor'), false, true);
-    var d = { takim_no: no, ad: ad, faz: faz, faz_lideri: lider, tanitim: bos($('pd-tanitim').value) };
+    var d = { takim_no: no, ad: ad, faz: faz, faz_lideri: lider };
+    UYE_YAZI.forEach(function (a) { d[a] = bos($('pd-' + a).value); });
+    UYE_LINK.forEach(function (a) { d[a] = baglar[a] || null; $('pd-' + a).value = baglar[a]; });
     c.from('uye_profil').upsert(d).then(function (r) {
       if (r.error) throw r.error;
       up[ad] = Object.assign(up[ad] || {}, d); durumCiz();   // öbür formdaki kaydedilmemiş yazılar yerinde kalır
@@ -289,11 +281,15 @@
       .catch(function (h) { ekMesaj(hataMetni(h), true); });
   });
 
-  /* ---------- Tamamlanma: 9 çip. K12 üyenin fotoğrafı ve lise takımının takım fotoğrafı isteğe bağlıdır, sayılmaz. ---------- */
+  /* ---------- Tamamlanma: 10 çip. K12 üyenin fotoğrafı ve lise takımının takım fotoğrafı isteğe bağlıdır, sayılmaz. ---------- */
   function durumCiz() {
     var p = tp || {}, fotolu = uyeler.filter(function (u) { return !k12(u); });
     function say(l, a) { return l.filter(function (u) { return (up[u.ad] || {})[a]; }).length; }
     var uf = say(fotolu, 'foto'), ut = say(uyeler, 'tanitim');
+    // Direktör ve yönetici bütün fazlardan sorumludur; faz seçimi öğrencilerden beklenir.
+    var ogr = uyeler.filter(function (u) { return !/^DR\b|Koordinatör|Takım Lideri|Organizatör/.test(u.unvan || ''); }), fazsiz = ogr.filter(function (u) { return !(up[u.ad] || {}).faz; });
+    $('pd-fazsiz').hidden = !fazsiz.length;
+    $('pd-fazsiz').textContent = t('profil.fazsiz').replace('{n}', fazsiz.length) + ' ' + fazsiz.map(function (u) { return u.ad; }).join(', ');
     var l = [
       { ad: t('profil.c-uye-foto'), hedef: 'pd-kisi', ok: fotolu.length > 0 && uf === fotolu.length, sayi: (fotolu.length ? uf + '/' + fotolu.length : '') + (fotolu.length && fotolu.length < uyeler.length ? ' · ' : '') + (fotolu.length < uyeler.length ? t('profil.c-k12') : ''), istege: !fotolu.length },
       { ad: t('profil.takim-logo'), hedef: 'pd-logo-sec', ok: !!p.logo },
@@ -301,6 +297,7 @@
       { ad: t('profil.ad'), hedef: 'pd-ad', ok: !!p.ad },
       { ad: t('profil.c-bilgi'), hedef: 'pd-aciklama', ok: !!p.mini_aciklama },
       { ad: t('profil.c-uyeler'), hedef: 'pd-kisi', ok: uyeler.length > 0 && ut === uyeler.length, sayi: ut + '/' + uyeler.length },
+      { ad: t('profil.c-faz'), hedef: 'pd-kisi', ok: !fazsiz.length, sayi: ogr.length - fazsiz.length + '/' + ogr.length },
       { ad: t('profil.proje-adi'), hedef: 'pd-proje', ok: !!p.proje_adi },
       { ad: t('profil.kunye'), hedef: p.proje_ozet || p.kunye ? 'pd-araclar' : 'pd-ozet', ok: !!((p.proje_ozet || p.kunye) && p.araclar) },
       { ad: t('profil.c-ekran'), hedef: 'pd-ekran-ekle', ok: ekranlar.length >= EKRAN_HEDEF, sayi: ekranlar.length < EKRAN_HEDEF ? ekranlar.length + '/' + EKRAN_HEDEF : String(ekranlar.length) }
