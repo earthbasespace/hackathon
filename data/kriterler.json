@@ -1,5 +1,5 @@
 {
- "not": "Kaynak: Jüri Değerlendirme Föyü. Kriter sayıları veritabanındaki juri_kriter_araligi kuralıyla aynı olmalı. Jüri puanı A+B+C; AI puanı D+E+F+G (F ve G assets/js/alan.js'de hesaplanır).",
+ "not": "Kaynak: Jüri Değerlendirme Föyü; D: Barış Bayhan'ın önerisi. Kriter sayıları veritabanındaki juri_kriter_araligi kuralıyla aynı olmalı. Jüri puanı A+B+C+D; AI puanı E+F+G+H (G ve H assets/js/alan.js'de hesaplanır). uzun: kısa adın altında görünen tam ad.",
  "olcek": [
   {
    "puan": 1,
@@ -508,6 +508,173 @@
   {
    "id": "D",
    "ad": {
+    "tr": "Üretken yapay zekâ kullanımı ve entegrasyon yetkinliği",
+    "en": "Use and integration of generative AI"
+   },
+   "belirleyen": {
+    "tr": "EARTH BASE Canada",
+    "en": "EARTH BASE Canada"
+   },
+   "kriterler": [
+    {
+     "ad": {
+      "tr": "Strateji",
+      "en": "Strategy"
+     },
+     "uzun": {
+      "tr": "Yapay Zekâ Kullanım Stratejisi",
+      "en": "AI use strategy"
+     },
+     "soru": {
+      "tr": "Ekip, Claude Code ve Tripo'yu proje hedefleri doğrultusunda birbirini tamamlayacak şekilde kullanıyor mu?",
+      "en": "Does the team use Claude Code and Tripo so that they complement each other and serve the project goals?"
+     },
+     "husus": {
+      "tr": [
+       "Araçların proje gereksinimlerine göre planlı ve etkin kullanılması"
+      ],
+      "en": [
+       "Planned, effective use of the tools to meet the project requirements"
+      ]
+     }
+    },
+    {
+     "ad": {
+      "tr": "Prompt",
+      "en": "Prompting"
+     },
+     "uzun": {
+      "tr": "Prompt Mühendisliği ve Bağlam Yönetimi",
+      "en": "Prompt engineering and context management"
+     },
+     "soru": {
+      "tr": "Ekip, tasarım hedeflerini, teknik kısıtları ve bilimsel verileri komutlarında açıkça tanımlıyor mu?",
+      "en": "Do the prompts clearly state the design goals, technical limits and scientific data?"
+     },
+     "husus": {
+      "tr": [
+       "Bilginin yapay zekâya doğru aktarılması ve üretim sürecinin etkin yönlendirilmesi"
+      ],
+      "en": [
+       "Giving the AI the right information and steering production well"
+      ]
+     }
+    },
+    {
+     "ad": {
+      "tr": "İnsan katkısı",
+      "en": "Human input"
+     },
+     "uzun": {
+      "tr": "Yaratıcılık, Özgünlük ve İnsan Katkısı",
+      "en": "Creativity, originality and human input"
+     },
+     "soru": {
+      "tr": "Ekip, yapay zekânın önerilerini kendi fikirleri ve mimari kararlarıyla geliştiriyor mu?",
+      "en": "Does the team develop the AI's suggestions with its own ideas and architectural decisions?"
+     },
+     "husus": {
+      "tr": [
+       "Özgün fikirler, mimari yaklaşım ve yaratıcı müdahaleler"
+      ],
+      "en": [
+       "Original ideas, architectural approach and creative intervention"
+      ]
+     }
+    },
+    {
+     "ad": {
+      "tr": "Doğrulama",
+      "en": "Verification"
+     },
+     "uzun": {
+      "tr": "Yapay Zekâ Çıktılarının Doğrulanması",
+      "en": "Verifying AI output"
+     },
+     "soru": {
+      "tr": "Ekip, bilimsel verileri NASA kaynaklarıyla karşılaştırıp simülasyonun işleyişini test ediyor mu?",
+      "en": "Does the team check scientific data against NASA sources and test how the simulation works?"
+     },
+     "husus": {
+      "tr": [
+       "Kodların, üç boyutlu modellerin ve simülasyon davranışlarının doğrulanması"
+      ],
+      "en": [
+       "Checking code, 3D models and simulation behaviour"
+      ]
+     }
+    },
+    {
+     "ad": {
+      "tr": "İyileştirme",
+      "en": "Iteration"
+     },
+     "uzun": {
+      "tr": "İteratif Geliştirme ve Problem Çözme",
+      "en": "Iterative development and problem solving"
+     },
+     "soru": {
+      "tr": "Ekip, hataların nedenlerini belirleyip çözüm yollarını deniyor ve sonuçları karşılaştırıyor mu?",
+      "en": "Does the team find the causes of errors, try solutions and compare the results?"
+     },
+     "husus": {
+      "tr": [
+       "Hataların analizi, giderilmesi ve çıktıların sistemli iyileştirilmesi"
+      ],
+      "en": [
+       "Analysing and fixing errors, and improving output step by step"
+      ]
+     }
+    },
+    {
+     "ad": {
+      "tr": "3B modelleme",
+      "en": "3D modelling"
+     },
+     "uzun": {
+      "tr": "Üç Boyutlu Modelleme ve Görsel Tutarlılık",
+      "en": "3D modelling and visual consistency"
+     },
+     "soru": {
+      "tr": "Ekip, Tripo modellerini ölçek, geometri ve doku açısından Ay üssüyle uyumlu hâle getiriyor mu?",
+      "en": "Do the Tripo models match the Moon base in scale, geometry and texture?"
+     },
+     "husus": {
+      "tr": [
+       "Modellerin simülasyon ortamıyla görsel bütünlüğü"
+      ],
+      "en": [
+       "Visual unity of the models with the simulation"
+      ]
+     }
+    },
+    {
+     "ad": {
+      "tr": "Deneyim",
+      "en": "Experience"
+     },
+     "uzun": {
+      "tr": "Yapay Zekâ Destekli Simülasyon ve Kullanıcı Deneyimi",
+      "en": "AI-supported simulation and user experience"
+     },
+     "soru": {
+      "tr": "Claude Code ile geliştirilen oyun mekanikleri, kullanıcı kararlarının sonuçlarını açıkça gösteriyor mu?",
+      "en": "Do the game mechanics built with Claude Code clearly show the results of the user's decisions?"
+     },
+     "husus": {
+      "tr": [
+       "Mekaniklerin, etkileşimlerin ve senaryo akışının işlevselliği ve deneyime katkısı"
+      ],
+      "en": [
+       "How well mechanics, interactions and the scenario work and what they add to the experience"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "E",
+   "ad": {
     "tr": "Misyon performansı kriterleri",
     "en": "Mission performance criteria"
    },
@@ -594,7 +761,7 @@
    ]
   },
   {
-   "id": "E",
+   "id": "F",
    "ad": {
     "tr": "Faz performansı kriterleri",
     "en": "Phase performance criteria"

@@ -14,17 +14,21 @@
   function ara(a, b) { return '<span class="ko-saat">' + saat(a) + '–' + saat(b) + '</span>'; }
   function sure(n) { return '<span class="ko-sure">' + n + ' ' + esc(t('kolokyum.dk')) + '</span>'; }
   function ust(ikon, a, b, ad) { return '<div class="ko-ust">' + (ikon ? S.ikon(ikon) : '') + bas(H + 2, ad) + ara(a, b) + sure(b - a) + '</div>'; }
+  // Oturumun üst satırı: çubuklarla aynı oranda, her rengin adı ve dakikası
+  function olcu() {
+    return '<p class="ko-olcu">' + BOLUM.map(function (b) { return '<span style="flex:' + olay[b + '_dk'] + '"><i class="ko-' + b + '"></i>' + esc(bolumAd(b)) + ' <b>' + olay[b + '_dk'] + ' ' + esc(t('kolokyum.dk')) + '</b></span>'; }).join('') + '</p>';
+  }
   function oturum(x) {
     var o = olay.oturumlar[x.no], ilk = dk(o.bas), z = ilk;
-    var l = o.takimlar.map(function (no, i) {   // oturumun son takımından sonra kısa ara yoktur
+    var l = o.takimlar.map(function (no, i) {   // son takımın arası program saatine eklenmez: yalnızca "Ara" yazar
       var a = z, son = i === o.takimlar.length - 1, cubuk = BOLUM.map(function (b) {
-        if (b === 'ara' && son) return '<i class="ko-bos" style="flex:' + olay.ara_dk + '"></i>';
+        if (b === 'ara' && son) return '<i class="ko-ara" style="flex:' + olay.ara_dk + '" title="' + esc(bolumAd(b)) + '"><span>' + esc(bolumAd(b)) + '</span></i>';
         var x = z, n = olay[b + '_dk']; z += n;
-        return '<i class="ko-' + b + '" style="flex:' + n + '" title="' + esc(bolumAd(b)) + ' ' + saat(x) + '–' + saat(z) + '"><span class="gizli">' + esc(bolumAd(b)) + ' </span>' + (b === 'ara' ? '<span class="gizli">' : '<span>') + saat(x) + '–' + saat(z) + '</span></i>';
+        return '<i class="ko-' + b + '" style="flex:' + n + '" title="' + esc(bolumAd(b)) + ' ' + saat(x) + '–' + saat(z) + '">' + (b === 'ara' ? '<span>' + esc(bolumAd(b)) + '</span><span class="gizli"> ' : '<span class="gizli">' + esc(bolumAd(b)) + ' </span><span>') + saat(x) + '–' + saat(z) + '</span></i>';
       }).join('');
       return '<li><b class="ko-takim">' + esc(t('takim.ad')) + ' ' + no + '</b>' + ara(a, z) + '<span class="ko-cubuk">' + cubuk + '</span></li>';
     }).join('');
-    return '<li class="kart ko-kart ko-oturum">' + ust('sunum', ilk, z, I.sec(x.ad)) + '<ol class="ko-takimlar">' + l + '</ol></li>';
+    return '<li class="kart ko-kart ko-oturum">' + ust('sunum', ilk, z, I.sec(x.ad)) + olcu() + '<ol class="ko-takimlar">' + l + '</ol></li>';
   }
   function adim(x) {
     if (x.tur === 'oturum') return oturum(x);

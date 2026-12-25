@@ -1,22 +1,22 @@
-/* Puan alanları A–G: ad, balon, renk, en çok puan ve F/G hesabı. Değerlendirme, Jüri, Puanlama, Sıralama ve Kolokyum ortak kullanır.
+/* Puan alanları A–H: ad, balon, renk, en çok puan ve G/H hesabı. Değerlendirme, Jüri, Puanlama, Sıralama ve Kolokyum ortak kullanır.
    Lejant: <div data-lejant></div>. Rozet: Alan.cip('A') (üzerine gelince ya da dokununca bilgi.js balonu açılır). */
 (function () {
   'use strict';
   var I = window.I18N, t = I.t, S = window.Site;
-  var YUZDE_BOLEN = 20;   // F ve G puanı = yüzde / 20 → 0–5. Ölçek değişecekse yalnızca bu sayı değişir.
+  var YUZDE_BOLEN = 20;   // G ve H puanı = yüzde / 20 → 0–5. Ölçek değişecekse yalnızca bu sayı değişir.
   var FAZ_SAYI = 8, TESLIM = ['simulasyon', 'yedek', 'showreel', 'pitch', 'sunum', 'veri', 'kurallar', 'konsept', 'rapor'];
   var Alan = window.Alan = {
-    HARF: ['A', 'B', 'C', 'D', 'E', 'F', 'G'], JURI: ['A', 'B', 'C'], AI: ['D', 'E', 'F', 'G'], TESLIM: TESLIM,
-    AZAMI: { A: 50, B: 30, C: 15, D: 20, E: 50, F: 100 / YUZDE_BOLEN, G: 100 / YUZDE_BOLEN },
+    HARF: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'], JURI: ['A', 'B', 'C', 'D'], AI: ['E', 'F', 'G', 'H'], TESLIM: TESLIM,
+    AZAMI: { A: 50, B: 30, C: 15, D: 35, E: 20, F: 50, G: 100 / YUZDE_BOLEN, H: 100 / YUZDE_BOLEN },
     azami: function (l) { return l.reduce(function (a, h) { return a + Alan.AZAMI[h]; }, 0); },
     // siralama() satırından: biten en yüksek faz (Faz 0–7) ve dolu teslim alanı sayısı
-    fg: function (r) {
-      var fy = r.faz == null ? 0 : (r.faz + 1) / FAZ_SAYI * 100, gy = r.teslim_sayisi / TESLIM.length * 100;
-      return { fy: fy, gy: gy, f: fy / YUZDE_BOLEN, g: gy / YUZDE_BOLEN };
+    gh: function (r) {
+      var gy = r.faz == null ? 0 : (r.faz + 1) / FAZ_SAYI * 100, hy = r.teslim_sayisi / TESLIM.length * 100;
+      return { g: gy / YUZDE_BOLEN, h: hy / YUZDE_BOLEN };
     },
     sayi: function (x) { return (Math.round(x * 10) / 10).toFixed(1).replace('.', I.dil === 'en' ? '.' : ','); },
-    ad: function (h) { return { A: t('alan.a'), B: t('alan.b'), C: t('alan.c'), D: t('alan.d'), E: t('alan.e'), F: t('alan.f'), G: t('alan.g') }[h]; },
-    ipucu: function (h) { return Alan.ad(h) + '|' + { A: t('alan.a-ne'), B: t('alan.b-ne'), C: t('alan.c-ne'), D: t('alan.d-ne'), E: t('alan.e-ne'), F: t('alan.f-ne'), G: t('alan.g-ne') }[h]; },
+    ad: function (h) { return { A: t('alan.a'), B: t('alan.b'), C: t('alan.c'), D: t('alan.d'), E: t('alan.e'), F: t('alan.f'), G: t('alan.g'), H: t('alan.h') }[h]; },
+    ipucu: function (h) { return Alan.ad(h) + '|' + { A: t('alan.a-ne'), B: t('alan.b-ne'), C: t('alan.c-ne'), D: t('alan.d-ne'), E: t('alan.e-ne'), F: t('alan.f-ne'), G: t('alan.g-ne'), H: t('alan.h-ne') }[h]; },
     teslimAd: function (a) {
       return { simulasyon: t('teslim.simulasyon'), yedek: t('teslim.yedek'), showreel: t('teslim.showreel'), pitch: t('teslim.pitch'), sunum: t('teslim.sunum'),
         veri: t('teslim.veri'), kurallar: t('teslim.kurallar'), konsept: t('teslim.konsept'), rapor: t('teslim.rapor') }[a] || a;

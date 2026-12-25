@@ -2,7 +2,7 @@
    Yalnızca takım numarası, faz/alan ve zamanlar; kişi adı ve bağlantı içeriği yoktur. Girişli takımın satırı vurgulanır.
    İnfografik: üstte 15–26 Aralık ortak tarih ekseni; her takım tek satır; her biten faz (ya da teslim) bittiği anda bir işaret.
    Ayrıntı (tarih, saat) işaretin üzerine gelince ya da dokununca ipucu olarak görünür; ayrı metin sütunu yoktur.
-   Üstteki şema seçimdir: herkese F (faz ilerleme) ve G (teslim). Jüri girişiyle ek sekmeler: jüri puanı (A+B+C), A, B, C, AI puanı (D+E+F+G), D, E, ikisinin toplamı
+   Üstteki şema seçimdir: herkese G (faz ilerleme) ve H (teslim). Jüri girişiyle ek sekmeler: jüri puanı (A+B+C+D), A, B, C, D, AI puanı (E+F+G+H), E, F, ikisinin toplamı
    (juri_toplam RPC'si; yalnızca takım toplamları, hangi jürinin ne verdiği dönmez; jüri dışına satır dönmez). 15 saniyede bir yenilenir. */
 (function () {
   'use strict';
@@ -37,21 +37,21 @@
   }
 
   var KATEGORI = [
-    { id: 'faz', harfler: ['F'], ad: function () { return L.ad('F'); }, isaret: fazIsaret,
+    { id: 'faz', harfler: ['G'], ad: function () { return L.ad('G'); }, isaret: fazIsaret,
       sirala: function (a, b) { return ((b.faz == null ? -1 : b.faz) - (a.faz == null ? -1 : a.faz)) || zamanSira(a.faz_zaman, b.faz_zaman) || a.takim_no - b.takim_no; },
       bos: function (r) { return r.faz == null; }, bosMetin: function () { return t('siralama.baslamadi'); },
       ozet: function (r) { return r.faz == null ? t('siralama.baslamadi') : t('siralama.faz-kisa') + ' ' + r.faz; } },
-    { id: 'teslim', harfler: ['G'], ad: function () { return L.ad('G'); }, isaret: teslimIsaret,
+    { id: 'teslim', harfler: ['H'], ad: function () { return L.ad('H'); }, isaret: teslimIsaret,
       sirala: function (a, b) { return (b.teslim_sayisi - a.teslim_sayisi) || zamanSira(a.son_teslim, b.son_teslim) || a.takim_no - b.takim_no; },
       bos: function (r) { return !r.teslim_sayisi; }, bosMetin: function () { return t('siralama.teslim-yok'); },
       ozet: function (r) { return r.teslim_sayisi + ' / ' + TESLIM_ALAN.length; } }
   ];
-  /* Jüri sekmeleri: çubuk = kriter ortalamalarının toplamı (kriter başına en çok 5); F ve G yüzdeden hesaplanır (alan.js). */
+  /* Jüri sekmeleri: çubuk = kriter ortalamalarının toplamı (kriter başına en çok 5); G ve H yüzdeden hesaplanır (alan.js). */
   var juriVeri = null;
   function harfPuan(r, h) {
-    if (h !== 'F' && h !== 'G') { var v = r[h.toLowerCase()]; return v == null ? null : Number(v); }
+    if (h !== 'G' && h !== 'H') { var v = r[h.toLowerCase()]; return v == null ? null : Number(v); }
     var s = veri && veri.filter(function (x) { return x.takim_no === r.takim_no; })[0];
-    return s ? L.fg(s)[h.toLowerCase()] : null;
+    return s ? L.gh(s)[h.toLowerCase()] : null;
   }
   function juriKategori(id, harfler, ad, not) {
     function puan(r) {
@@ -63,11 +63,11 @@
   }
   function juriSekmeleri() {
     var ort = function () { return t('siralama.not-ortalama'); }, ai = function () { return t('siralama.not-ai'); };
-    var fg = KATEGORI.splice(0, 2), tek = function (not) { return function (h) { KATEGORI.push(juriKategori(h, [h], function () { return L.ad(h); }, not)); }; };
+    var gh = KATEGORI.splice(0, 2), tek = function (not) { return function (h) { KATEGORI.push(juriKategori(h, [h], function () { return L.ad(h); }, not)); }; };
     L.JURI.forEach(tek(ort));
     KATEGORI.push(juriKategori('juri', L.JURI, function () { return t('alan.juri-puani'); }, ort));
-    ['D', 'E'].forEach(tek(ai));
-    KATEGORI.push(fg[0], fg[1], juriKategori('ai', L.AI, function () { return t('alan.ai-puani'); }, ai));
+    ['E', 'F'].forEach(tek(ai));
+    KATEGORI.push(gh[0], gh[1], juriKategori('ai', L.AI, function () { return t('alan.ai-puani'); }, ai));
     KATEGORI.push(juriKategori('hepsi', L.HARF, function () { return t('alan.hepsi'); }, function () { return t('siralama.not-hepsi'); }));
   }
   // Takım: küçük logo ve girişliye takım fotoğrafı (üstüne gelince büyür, tıklayınca açılır), numara ve takım adı
@@ -123,11 +123,11 @@
     return '<li class="' + (r.takim_no === kendi ? 'kendi' : '') + '"><span class="sir-no">' + (i + 1) + '</span>' +
       takimHtml(r.takim_no, k.ozet(r)) +
       '<span class="sir-iz">' + izgara() + (is.length ? '<i class="sir-yol" style="width:' + son + '%"></i>' : '') +
-      (k.bos(r) ? '<span class="sir-bos">' + S.esc(k.bosMetin()) + '</span>' : '') + isaretler + '</span><span class="sir-puan"><b>' + L.sayi(L.fg(r)[k.harfler[0].toLowerCase()]) + '</b> / ' + L.AZAMI[k.harfler[0]] + '</span></li>';
+      (k.bos(r) ? '<span class="sir-bos">' + S.esc(k.bosMetin()) + '</span>' : '') + isaretler + '</span><span class="sir-puan"><b>' + L.sayi(L.gh(r)[k.harfler[0].toLowerCase()]) + '</b> / ' + L.AZAMI[k.harfler[0]] + '</span></li>';
   }
 
-  /* Şema: Jüri puanı [A][B][C] + EARTH BASE AI agent puanı [D][E][F][G] = Toplam puan. Harf tek alanı, altındaki parantezli düğme toplamı sıralar.
-     Jüri dışına yalnızca F ve G seçilebilir; ötekiler açıklama balonudur. */
+  /* Şema: Jüri puanı [A][B][C][D] + EARTH BASE AI agent puanı [E][F][G][H] = Toplam puan. Harf tek alanı, altındaki parantezli düğme toplamı sıralar.
+     Jüri dışına yalnızca G ve H seçilebilir; ötekiler açıklama balonudur. */
   function sekme(id, sinif, ic, ad, bilgi) {
     return '<button type="button" role="tab" id="sir-' + id + '" aria-controls="sir-panel" aria-selected="' + (id === secili) + '"' + (id === secili ? '' : ' tabindex="-1"') + ' data-kat="' + id + '" class="' + sinif + '" aria-label="' + S.esc(ad) + '"' + (bilgi ? ' data-bilgi="' + S.esc(bilgi) + '"' : '') + '>' + ic + '</button>';
   }
@@ -136,7 +136,7 @@
     var topla = harfler.map(L.rozet).join('<i>+</i>'), toplam = ne === 'hepsi';
     return '<div class="sir-kutu sir-kutu--' + ne + '"><p>' + L.baslik(ne) + ' <b>' + L.azami(harfler) + '</b></p>' +
       (toplam ? '' : '<div class="sir-harfler">' + harfler.map(function (h) {
-        var id = { F: 'faz', G: 'teslim' }[h] || h;
+        var id = { G: 'faz', H: 'teslim' }[h] || h;
         return var_(id) ? sekme(id, 'sir-harf kat-' + h, h, h + ': ' + L.ad(h), L.ipucu(h)) : L.cip(h);
       }).join('') + '</div>') +
       (var_(ne) ? sekme(ne, 'sir-grup', '<span aria-hidden="true">(</span>' + topla + '<span aria-hidden="true">)</span>', (ne === 'juri' ? t('alan.juri-puani') : ne === 'ai' ? t('alan.ai-puani') : t('alan.hepsi')) + ': ' + harfler.join(' + ')) : '<span class="sir-grup sir-grup--bos"><span aria-hidden="true">(</span>' + topla + '<span aria-hidden="true">)</span></span>') + '</div>';

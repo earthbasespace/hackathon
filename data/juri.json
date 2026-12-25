@@ -26,6 +26,14 @@
    }
   },
   {
+   "id": "muhendislik",
+   "ikon": "gosterge",
+   "ad": {
+    "tr": "Mühendislik ve enerji",
+    "en": "Engineering and energy"
+   }
+  },
+  {
    "id": "dijital",
    "ikon": "kod",
    "ad": {
@@ -39,14 +47,6 @@
    "ad": {
     "tr": "Mimarlık ve peyzaj",
     "en": "Architecture and landscape"
-   }
-  },
-  {
-   "id": "muhendislik",
-   "ikon": "gosterge",
-   "ad": {
-    "tr": "Mühendislik ve enerji",
-    "en": "Engineering and energy"
    }
   }
  ],
