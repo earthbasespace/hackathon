@@ -20,15 +20,20 @@
  "yer": { "tr": "TMMOB Mimarlar Odası, 5. Kat Toplantı Salonu, Kızılay/Ankara", "en": "Chamber of Architects (TMMOB), 5th Floor Meeting Room, Kızılay/Ankara" },
  "ev": { "tr": "TMMOB Mimarlar Odası Ankara Şubesi", "en": "Chamber of Architects (TMMOB) Ankara Branch" },
  "akis": [
+  { "tur": "adim", "ikon": "takim", "bas": "09:30", "bit": "10:00", "ad": { "tr": "Karşılama", "en": "Welcome" } },
   { "tur": "adim", "ikon": "kisi", "bas": "10:00", "bit": "10:25", "ad": { "tr": "Açılış Konuşmaları", "en": "Opening Speeches" }, "kisiler": [
    { "ad": "Prof. Dr. Arzuhan Burcu Aydın", "gorev": { "tr": "Etkinlik Ev Sahibi Direktörü, Jüri Başkanı", "en": "Event Host Director, Jury Chair" }, "konu": { "tr": "Gazi Üniversitesi ve Ankara Mimarlar Odası adına açılış konuşması", "en": "Opening speech on behalf of Gazi University and the Ankara Chamber of Architects" } },
    { "ad": "Mimar Sait Aynacı", "gorev": { "tr": "Etkinlik Organizasyon Direktörü, Jüri Başkan Yardımcısı", "en": "Event Organisation Director, Deputy Jury Chair" }, "konu": { "tr": "EARTH BASE Canada adına açılış sunumu", "en": "Opening presentation on behalf of EARTH BASE Canada" } } ] },
   { "tur": "oturum", "no": 0, "ad": { "tr": "I. Oturum", "en": "Session I" } },
-  { "tur": "ara", "bas": "12:55", "bit": "13:30", "ad": { "tr": "Öğle arası", "en": "Lunch break" } },
+  { "tur": "ara", "bas": "13:00", "bit": "13:40", "ad": { "tr": "Öğle arası", "en": "Lunch break" } },
   { "tur": "oturum", "no": 1, "ad": { "tr": "II. Oturum", "en": "Session II" } },
-  { "tur": "ara", "bas": "15:35", "bit": "16:00", "ad": { "tr": "Kahve arası", "en": "Coffee break" } },
-  { "tur": "adim", "ikon": "gosterge", "bas": "16:00", "bit": "17:00", "ad": { "tr": "Jüri Nihai Değerlendirme Toplantısı", "en": "Final Jury Meeting" } },
-  { "tur": "adim", "ikon": "odul", "bas": "17:00", "bit": "18:30", "ad": { "tr": "Sonuçların Açıklanması, Ödül Töreni ve Kapanış", "en": "Results, Award Ceremony and Closing" } }
+  { "tur": "ara", "bas": "16:15", "bit": "16:35", "ad": { "tr": "Kahve arası", "en": "Coffee break" } },
+  { "tur": "oturum", "no": 2, "ad": { "tr": "III. Oturum", "en": "Session III" } }
  ],
- "program_not": { "tr": "Her takıma proje sunumu için 10 dakika, jüri değerlendirmesi ve soru-cevap için 15 dakika olmak üzere toplam 25 dakika ayrılmıştır. Programın zamanında tamamlanabilmesi için takımların kendilerine ayrılan süreye uymaları beklenmektedir.", "en": "Each team has 25 minutes in total: 10 minutes for the project presentation and 15 minutes for jury assessment and questions. Teams are expected to keep to their time so that the program can finish on schedule." }
+ "program_not": [
+  { "tr": "Sunum sıralaması, takım koordinatörlerinin soyadlarına göre alfabetik olarak belirlenmiştir. Aynı koordinatöre bağlı takımlar, liderlerinin soyadlarına göre sıralanmıştır. Birden fazla koordinatör veya lider bulunduğunda alfabetik olarak ilk soyadı, eşitlik durumunda ise takım numarası esas alınmıştır.",
+    "en": "The presentation order follows the surnames of the team coordinators, in alphabetical order. Teams with the same coordinator are ordered by the surnames of their leaders. Where there is more than one coordinator or leader, the alphabetically first surname is used; ties are settled by team number." },
+  { "tr": "Nihai jüri değerlendirme toplantısı, daha sonra belirlenecek bir tarihte yüz yüze veya çevrim içi olarak gerçekleştirilecektir. Yarışma sonuçları ve ödül törenine ilişkin bilgiler katılımcılarımızla ayrıca paylaşılacaktır.",
+    "en": "The final jury meeting will be held in person or online on a date to be set later. Information about the results and the award ceremony will be shared with participants separately." }
+ ]
 }

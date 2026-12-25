@@ -73,30 +73,14 @@
         "en": "Chamber of Architects (TMMOB), Ankara Branch, 5th Floor Meeting Room, Kızılay"
       },
       "logo": "assets/img/kurum-mo-siyah.webp",
-      "sunum_dk": 10,
-      "juri_dk": 15,
+      "sunum_dk": 15,
+      "soru_dk": 10,
+      "juri_dk": 10,
+      "ara_dk": 5,
       "oturumlar": [
-        {
-          "bas": "10:25",
-          "takimlar": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            6
-          ]
-        },
-        {
-          "bas": "13:30",
-          "takimlar": [
-            7,
-            8,
-            9,
-            10,
-            11
-          ]
-        }
+        { "bas": "10:25", "takimlar": [5, 1, 8, 9] },
+        { "bas": "13:40", "takimlar": [2, 7, 10, 4] },
+        { "bas": "16:35", "takimlar": [11, 6, 3] }
       ]
     }
   ]

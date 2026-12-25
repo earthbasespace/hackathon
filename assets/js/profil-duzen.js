@@ -18,7 +18,7 @@
     var p = $(uye ? 'pd-uye-mesaj' : 'pd-mesaj'); p.textContent = m; p.classList.toggle('hata', !!hata);
   }
   /* Yazı uzunluğunda sınır yoktur (takım adı 60, proje adı 300 karakter; giriş kutusunun maxlength değeri). Üye bağlantılarının biçimi denetlenir. */
-  var UYE_YAZI = ['tanitim', 'egitim', 'neden_faz', 'ogrenim'], UYE_LINK = ['instagram', 'linkedin', 'web'];
+  var UYE_YAZI = ['tanitim', 'egitim', 'neden_faz', 'ogrenim'], UYE_LINK = ['web', 'linkedin', 'instagram'];
   function link(a) {   // "@ad" ya da "www..." yazılsa da tam adrese çevirir; geçersizse null
     var v = $('pd-' + a).value.trim();
     if (!v) return '';

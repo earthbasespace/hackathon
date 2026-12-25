@@ -302,16 +302,16 @@
     }).join('');
     }
   }
-  // Ayrıntı: fare kartın üstüne gelince kendiliğinden, dokunmatikte ve klavyede "Ayrıntı" düğmesiyle açılır.
+  // Üye kartı jüri kartıyla aynı yapıdadır (juri.js): düğmeye basınca seçilen bölüm kartın içinde açılır.
+  var kartNo = 0;
   function uyeKart(u, p) {
-    var ayr = [[t('takimlar.tanitim'), p.tanitim], [t('takimlar.egitim'), p.egitim], [t('takimlar.neden-faz'), p.neden_faz], [t('takimlar.ogrenim'), p.ogrenim]].filter(function (x) { return x[1]; });
-    var bag = S.simgeBaglar([p.instagram, p.linkedin, p.web], u.ad);
-    return '<li class="kart uye-kunye' + (p.faz_lideri ? ' lider' : '') + (ayr.length ? ' ayrintili' : '') + '"><div class="uye-foto" data-ad="' + S.esc(u.ad) + '" data-foto="' + S.esc(p.foto || '') + '"><span aria-hidden="true">' + S.esc(basHarf(u.ad)) + '</span></div>' +
-      '<div><p class="uye-ad">' + S.esc(u.ad) + (p.faz_lideri ? ' <span class="cip cip--tamam">' + S.esc(t('takimlar.faz-lideri')) + '</span>' : '') + '</p>' +
-      '<p class="uye-statu">' + S.esc(statu(u.unvan)) + '</p>' +
-      (p.tanitim ? '<p class="uye-tanitim">' + S.esc(p.tanitim) + '</p>' : '') + (bag ? '<p class="uye-baglar">' + bag + '</p>' : '') +
-      (ayr.length ? '<button type="button" class="uye-ac" aria-expanded="false">' + S.esc(t('takimlar.ayrinti')) + '<span class="gizli">: ' + S.esc(u.ad) + '</span></button>' : '') + '</div>' +
-      (ayr.length ? '<div class="uye-ayrinti">' + ayr.map(function (x) { return '<h5>' + S.esc(x[0]) + '</h5><p>' + S.esc(x[1]) + '</p>'; }).join('') + '</div>' : '') + '</li>';
+    var id = 'uk-' + (++kartNo), bag = S.simgeBaglar([p.web, p.linkedin, p.instagram], u.ad);
+    var l = [[t('takimlar.tanitim'), p.tanitim], [t('takimlar.egitim'), p.egitim], [t('takimlar.neden-faz'), p.neden_faz], [t('takimlar.ogrenim'), p.ogrenim]].filter(function (x) { return x[1]; });
+    return '<li class="kart juri-kart uye-kart' + (p.faz_lideri ? ' lider' : '') + '"><div class="juri-ust"><div class="juri-foto" data-ad="' + S.esc(u.ad) + '" data-foto="' + S.esc(p.foto || '') + '"><span aria-hidden="true">' + S.esc(basHarf(u.ad)) + '</span></div>' +
+      '<div><p class="juri-konum">' + S.esc(statu(u.unvan)) + '</p><h5>' + S.esc(u.ad) + '</h5>' + (p.faz_lideri ? '<span class="cip cip--tamam">' + S.esc(t('takimlar.faz-lideri')) + '</span>' : '') + '</div></div>' +
+      (l.length ? '<div class="juri-dugmeler">' + l.map(function (x, i) { return '<button type="button" data-ub aria-expanded="false" aria-controls="' + id + '-' + i + '" aria-label="' + S.esc(x[0] + ': ' + u.ad) + '">' + S.esc(x[0]) + '</button>'; }).join('') + '</div>' +
+        l.map(function (x, i) { return '<div class="juri-metin" id="' + id + '-' + i + '" hidden><p>' + S.esc(x[1]).replace(/\n+/g, '<br>') + '</p></div>'; }).join('') : '') +
+      (bag ? '<p class="juri-baglar">' + bag + '</p>' : '') + '</li>';
   }
 
   function profilCiz() {
@@ -380,8 +380,15 @@
   }
 
   document.addEventListener('click', function (e) {
-    var ac_ = e.target.closest && e.target.closest('.uye-ac');
-    if (ac_) { ac_.setAttribute('aria-expanded', String(ac_.closest('.uye-kunye').classList.toggle('acik'))); return; }
+    var ub = e.target.closest && e.target.closest('[data-ub]');
+    if (ub) {
+      var acilsin = ub.getAttribute('aria-expanded') !== 'true';
+      ub.parentNode.querySelectorAll('[data-ub]').forEach(function (x) {
+        var a = x === ub && acilsin;
+        x.setAttribute('aria-expanded', String(a)); document.getElementById(x.getAttribute('aria-controls')).hidden = !a;
+      });
+      return;
+    }
     var b = e.target.closest && e.target.closest('[data-takim],[data-ozet]');
     if (b && veri) ac(b.hasAttribute('data-ozet') ? OZET : Number(b.getAttribute('data-takim')), b);
   });

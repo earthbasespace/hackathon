@@ -6,7 +6,7 @@
   var I = window.I18N, t = I.t, S = window.Site, A = window.Auth, esc = S.esc;
   var kap = document.querySelector('[data-juri-yonerge]');
   if (!kap || !A.oturumVar()) return;
-  var KOVA = 'juri-yonerge', SAYFA = 7, VIDEO = 'juri-oryantasyon.mp4';
+  var KOVA = 'juri-yonerge', SAYFA = 6, VIDEO = 'juri-oryantasyon.mp4';
 
   function juriOne() {
     var j = document.getElementById('juri-yonerge'), y = document.getElementById('yarismaci');
