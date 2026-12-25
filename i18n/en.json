@@ -997,5 +997,8 @@
   "puanlama.not-gizli": "Only you see this. Saved automatically.",
   "puanlama.not-var": "has a note",
   "puanlama.kapat": "Close",
-  "teslim.ek-dosya": "Extra file"
+  "teslim.ek-dosya": "Extra file",
+  "puanlama.not-goster": "Let other jurors see this",
+  "puanlama.not-acik": "Other jurors see this with your name. Teams do not.",
+  "puanlama.not-diger": "Notes from other jurors"
 }

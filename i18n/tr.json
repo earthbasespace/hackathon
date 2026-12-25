@@ -997,5 +997,8 @@
   "puanlama.not-gizli": "Yalnızca sen görürsün. Kendiliğinden kaydedilir.",
   "puanlama.not-var": "not var",
   "puanlama.kapat": "Kapat",
-  "teslim.ek-dosya": "Ek dosya"
+  "teslim.ek-dosya": "Ek dosya",
+  "puanlama.not-goster": "Diğer jüriler görsün",
+  "puanlama.not-acik": "Diğer jüriler de adınla birlikte görür. Takımlar görmez.",
+  "puanlama.not-diger": "Diğer jürilerin notları"
 }

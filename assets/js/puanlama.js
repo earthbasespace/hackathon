@@ -3,13 +3,14 @@
    Hücreye dokununca 1–5 düğmeleri açılır; bilgisayarda sayı yazılıp Enter'a da basılabilir. Kayıt kendiliğindendir; bağlantı koparsa
    puan sırada bekler ve yeniden denenir. Takım kilidi (juri_takim_kilit) yalnızca o jürinin kendi puanlarını kilitler; veritabanı da reddeder.
    AI önerisi (juri_ai_oneri) tabloda görünmez, yalnızca puan kutusu açılınca yazar ve hiçbir toplama girmez. G ve H yazılmaz: siralama() verisinden hesaplanır (alan.js).
-   Notlar (juri_not): her kritere puan kutusunda, takıma ilk satırda; yalnızca yazan jüri okur, takım kilitliyken de yazılabilir. */
+   Notlar (juri_not): her kritere puan kutusunda, takıma ilk satırda; takım kilitliyken de yazılabilir. Yalnızca yazan okur;
+   "Diğer jüriler görsün" açılırsa öteki jüriler de adıyla görür (juri_acik_notlar). */
 (function () {
   'use strict';
   var I = window.I18N, t = I.t, A = window.Auth, S = window.Site, L = window.Alan, esc = S.esc;
   if (!A.oturumVar()) { location.replace('index.html'); return; }
   var TAKIM = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
-  var c = null, profil = null, tanim = null, puan = {}, bekleyen = {}, gidiyor = false, durum = '', saat = null, deneme = 0, sira = {}, kartlar = {}, secili = null, kilit = {}, oneri = {}, notlar = {}, bekNot = {}, notGidiyor = false, notSaat = 0, notDeneme = 0;
+  var c = null, profil = null, tanim = null, puan = {}, bekleyen = {}, gidiyor = false, durum = '', saat = null, deneme = 0, sira = {}, kartlar = {}, secili = null, kilit = {}, oneri = {}, notlar = {}, bekNot = {}, acik = {}, diger = {}, digerSaat = 0, notGidiyor = false, notSaat = 0, notDeneme = 0;
   var tablo = document.getElementById('pl-tablo'), gosterge = document.getElementById('pl-durum'), secici = document.getElementById('pl-secici');
   var dokunma = window.matchMedia('(pointer: coarse)');
 
@@ -19,13 +20,13 @@
 
   function hucreHtml(n, k, x, i) {
     var a = anahtar(n, k.id, i + 1), v = puan[a] || '';
-    return '<td' + (notlar[a] ? ' class="notlu"' : '') + '><input type="text" class="pl-hucre' + (v ? ' dolu' : '') + '" data-a="' + a + '" value="' + v + '" inputmode="numeric" maxlength="1" autocomplete="off" tabindex="' + (a === secili ? 0 : -1) + '"' +
+    return '<td class="' + (notlar[a] ? 'notlu' : '') + (diger[a] ? ' digerli' : '') + '"><input type="text" class="pl-hucre' + (v ? ' dolu' : '') + '" data-a="' + a + '" value="' + v + '" inputmode="numeric" maxlength="1" autocomplete="off" tabindex="' + (a === secili ? 0 : -1) + '"' +
       (dokunma.matches || kilit[n] ? ' readonly' : '') + (kilit[n] ? ' aria-disabled="true"' : '') + ' aria-label="' + esc(t('takim.ad') + ' ' + n + ', ' + k.id + (i + 1) + ' ' + I.sec(x.ad)) + '"></td>';
   }
   function notSatir() {   // takımın genel notu
     return '<tbody><tr class="pl-notlar"><th scope="row"><span class="pl-ad">' + S.ikon('kalem') + '<span>' + esc(t('puanlama.not-genel')) + '</span></span></th>' + TAKIM.map(function (n) {
       var a = anahtar(n, 'genel', 0);
-      return '<td><button type="button" class="pl-not-dugme' + (notlar[a] ? ' dolu' : '') + '" data-not="' + a + '" aria-label="' + esc(notAd(n, a)) + '">' + S.ikon('kalem') + '</button></td>';
+      return '<td class="' + (diger[a] ? 'digerli' : '') + '"><button type="button" class="pl-not-dugme' + (notlar[a] ? ' dolu' : '') + '" data-not="' + a + '" aria-label="' + esc(notAd(n, a)) + '">' + S.ikon('kalem') + '</button></td>';
     }).join('') + '</tr></tbody>';
   }
   function notAd(n, a) { return t('takim.ad') + ' ' + n + ': ' + t('puanlama.not-genel') + (notlar[a] ? ' (' + t('puanlama.not-var') + ')' : ''); }
@@ -107,7 +108,7 @@
     clearTimeout(notSaat);
     if (notGidiyor || !k.length) return;
     bekNot = {}; notGidiyor = true; durum = 'gidiyor'; durumCiz();
-    c.from('juri_not').upsert(k.map(function (a) { var p = a.split('|'); return { takim_no: Number(p[0]), kategori: p[1], kriter: Number(p[2]), metin: notlar[a].trim() }; }), { onConflict: 'juri_id,takim_no,kategori,kriter' })
+    c.from('juri_not').upsert(k.map(function (a) { var p = a.split('|'); return { takim_no: Number(p[0]), kategori: p[1], kriter: Number(p[2]), metin: (notlar[a] || '').trim(), acik: !!acik[a] }; }), { onConflict: 'juri_id,takim_no,kategori,kriter' })
       .then(function (r) { if (r.error) throw new Error(r.error.message); }).then(function () {
         notGidiyor = false; notDeneme = 0;
         if (Object.keys(bekNot).length) { notGonder(); return; }
@@ -119,6 +120,23 @@
         notSaat = setTimeout(notGonder, Math.min(30000, 2000 * Math.pow(2, notDeneme++)));
       });
   }
+  /* Diğer jürilerin açtığı notlar; kutu açılınca en çok 20 saniyede bir tazelenir */
+  function digerHtml(a) {
+    return diger[a] ? '<p>' + esc(t('puanlama.not-diger')) + '</p><ul tabindex="0" aria-label="' + esc(t('puanlama.not-diger')) + '">' + diger[a].map(function (x) { return '<li><b>' + esc(x.ad) + '</b>' + esc(x.metin) + '</li>'; }).join('') + '</ul>' : '';
+  }
+  function digerAl() {
+    if (Date.now() - digerSaat < 20000) return Promise.resolve();
+    digerSaat = Date.now();
+    return c.rpc('juri_acik_notlar').then(function (r) {
+      if (r.error) { console.warn('[puanlama] ' + r.error.message); return; }
+      diger = {};
+      r.data.forEach(function (x) { var a = anahtar(x.takim_no, x.kategori, x.kriter); (diger[a] = diger[a] || []).push(x); });
+      tablo.querySelectorAll('[data-a], [data-not]').forEach(function (h) { h.parentNode.classList.toggle('digerli', !!diger[h.getAttribute('data-a') || h.getAttribute('data-not')]); });
+      var k = !secici.hidden && secici.querySelector('.pl-diger');
+      if (k) { k.innerHTML = digerHtml(secici.getAttribute('data-a')); izle(); }
+    });
+  }
+  function acikYazi(a) { return acik[a] ? t('puanlama.not-acik') : t('puanlama.not-gizli'); }
   function kilitAl(r) { if (r.error) throw new Error(r.error.message); kilit = {}; r.data.forEach(function (x) { kilit[x.takim_no] = x.kilitli; }); }
   function puanAl(r) { if (r.error) throw new Error(r.error.message); puan = {}; r.data.forEach(function (p) { puan[anahtar(p.takim_no, p.kategori, p.kriter)] = p.puan; }); }
   function oku() { return Promise.all([c.from('juri_kriter_puan').select('takim_no,kategori,kriter,puan'), c.from('juri_takim_kilit').select('takim_no,kilitli')]).then(function (r) { puanAl(r[0]); kilitAl(r[1]); }); }
@@ -174,10 +192,11 @@
     secici.innerHTML = '<div class="pl-secici-ust"><p>' + esc(genel ? t('takim.ad') + ' ' + p[0] : h.getAttribute('aria-label')) + '</p><button type="button" class="pl-kapat" aria-label="' + esc(t('puanlama.kapat')) + '">×</button></div>' + (genel || kapali ? '' : '<div class="pl-secenek">' + tanim.olcek.map(function (o) {
       return '<button type="button" data-puan="' + o.puan + '" aria-pressed="' + (o.puan === v) + '"><b>' + o.puan + '</b><span>' + esc(I.sec(o.ad)) + '</span></button>';
     }).join('') + '</div>' + (v ? '<button type="button" class="pl-geri" data-puan="0">' + esc(t('puanlama.geri-al')) + '</button>' : '') + oneriHtml(a)) +
-      '<label class="pl-not"><span>' + S.ikon('kalem') + ' ' + esc(genel ? t('puanlama.not-genel') : t('puanlama.not')) + '</span><textarea rows="' + (genel ? 6 : 3) + '" maxlength="4000" placeholder="' + esc(t('puanlama.not-yaz')) + '">' + esc(notlar[a] || '') + '</textarea><small>' + esc(t('puanlama.not-gizli')) + '</small></label>';
+      '<label class="pl-not"><span>' + S.ikon('kalem') + ' ' + esc(genel ? t('puanlama.not-genel') : t('puanlama.not')) + '</span><textarea rows="' + (genel ? 6 : 3) + '" maxlength="4000" placeholder="' + esc(t('puanlama.not-yaz')) + '">' + esc(notlar[a] || '') + '</textarea></label><button type="button" class="pl-acik" role="switch" aria-checked="' + !!acik[a] + '" aria-describedby="pl-acik-ne"><i aria-hidden="true"></i>' + esc(t('puanlama.not-goster')) + '</button><small class="pl-acik-ne" id="pl-acik-ne" aria-live="polite">' + esc(acikYazi(a)) + '</small><div class="pl-diger">' + digerHtml(a) + '</div>';
     secici.hidden = false;
     yerles(h);
     if (genel) secici.querySelector('textarea').focus();
+    digerAl();
   }
   function yerles(h) {   // telefonda ekranın altında (CSS), bilgisayarda hücrenin altında
     if (window.innerWidth < 700) { secici.style.left = secici.style.top = ''; return; }
@@ -226,6 +245,12 @@
   secici.addEventListener('click', function (e) {
     var b = e.target.closest('[data-puan]'), a = secici.getAttribute('data-a');
     if (e.target.closest('.pl-kapat')) { kapat(); don(a); return; }
+    var g = e.target.closest('.pl-acik');
+    if (g) {
+      acik[a] = !acik[a]; bekNot[a] = true;
+      g.setAttribute('aria-checked', String(acik[a])); secici.querySelector('.pl-acik-ne').textContent = acikYazi(a);
+      notGonder(); return;
+    }
     if (!b || !a) return;
     ver(a, Number(b.getAttribute('data-puan')) || null);
     kapat(); odakla(hucre(a));
@@ -244,14 +269,14 @@
     if (!profil.juriNo) { location.replace('puant.html'); return null; }
     return Promise.all([A.istemci(), S.veri('data/kriterler.json')]).then(function (x) {
       c = x[0]; tanim = x[1];
-      return Promise.all([oku(), c.rpc('siralama'), c.from('juri_ai_oneri').select('takim_no,kategori,kriter,puan,gerekce,arti,eksi'), c.from('juri_not').select('takim_no,kategori,kriter,metin')]);
+      return Promise.all([oku(), c.rpc('siralama'), c.from('juri_ai_oneri').select('takim_no,kategori,kriter,puan,gerekce,arti,eksi'), c.from('juri_not').select('takim_no,kategori,kriter,metin,acik')]);
     }).then(function (y) {
       if (y[1].error) console.warn('[puanlama] ' + y[1].error.message); else y[1].data.forEach(function (s) { sira[s.takim_no] = s; });
       if (y[2].error) console.warn('[puanlama] ' + y[2].error.message); else y[2].data.forEach(function (o) { oneri[anahtar(o.takim_no, o.kategori, o.kriter)] = o; });
       if (y[3].error) throw new Error(y[3].error.message);   // okunamayan notun üstüne yazılmasın
-      y[3].data.forEach(function (x) { notlar[anahtar(x.takim_no, x.kategori, x.kriter)] = x.metin; });
+      y[3].data.forEach(function (x) { var a = anahtar(x.takim_no, x.kategori, x.kriter); notlar[a] = x.metin; acik[a] = x.acik; });
       secili = anahtar(1, benim()[0].id, 1);
-      ciz();
+      ciz(); digerAl();
       document.body.classList.add('puant-tamam');
       S.takimKart().then(function (m) {
         kartlar = m;
