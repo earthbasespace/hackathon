@@ -13,11 +13,13 @@
           "ad": "NASA Open APIs",
           "ne_ise_yarar": {
             "tr": "NASA veri setlerine ücretsiz anahtarla tek girişten erişim.",
-            "en": "Free key-based access to many NASA datasets from one portal."
+            "en": "Free key-based access to many NASA datasets from one portal.",
+            "fr": "Accès gratuit, avec une clé, à de nombreux jeux de données de la NASA depuis un seul portail."
           },
           "oyunda": {
             "tr": "Verinin kopyasını otomatik çekmek.",
-            "en": "Fetching data snapshots automatically."
+            "en": "Fetching data snapshots automatically.",
+            "fr": "Récupérer automatiquement des copies de données."
           },
           "url": "https://api.nasa.gov/"
         },
@@ -25,11 +27,13 @@
           "ad": "DONKI (Space Weather Database)",
           "ne_ise_yarar": {
             "tr": "Güneş patlaması ve koronal kütle atımı kayıtları.",
-            "en": "Records of solar flares and coronal mass ejections."
+            "en": "Records of solar flares and coronal mass ejections.",
+            "fr": "Relevés des éruptions solaires et des éjections de masse coronale."
           },
           "oyunda": {
             "tr": "Güneş patlaması olayı ve ön uyarı, gerçek kayda dayalı.",
-            "en": "Solar flare events and warnings grounded in real records."
+            "en": "Solar flare events and warnings grounded in real records.",
+            "fr": "Éruptions solaires et alertes fondées sur des relevés réels."
           },
           "url": "https://ccmc.gsfc.nasa.gov/tools/DONKI/"
         },
@@ -37,11 +41,13 @@
           "ad": "NASA OSDR",
           "ne_ise_yarar": {
             "tr": "Uzay biyolojisi ve astronot sağlığı araştırma arşivi.",
-            "en": "Archive of space biology and astronaut health research."
+            "en": "Archive of space biology and astronaut health research.",
+            "fr": "Archives de recherche en biologie spatiale et en santé des astronautes."
           },
           "oyunda": {
             "tr": "Uyku, kemik ve kas etkileri: moral ve sağlık kuralı.",
-            "en": "Sleep, bone and muscle effects: morale and health rules."
+            "en": "Sleep, bone and muscle effects: morale and health rules.",
+            "fr": "Effets sur le sommeil, les os et les muscles : règles de moral et de santé."
           },
           "url": "https://osdr.nasa.gov/bio/repo/"
         },
@@ -53,11 +59,13 @@
           "ad": "RadLab (OSDR)",
           "ne_ise_yarar": {
             "tr": "ISS'teki dozimetrelerin ölçtüğü radyasyon dozu.",
-            "en": "Radiation dose measured by dosimeters on the ISS."
+            "en": "Radiation dose measured by dosimeters on the ISS.",
+            "fr": "Dose de radiation mesurée par des dosimètres à bord de l’ISS."
           },
           "oyunda": {
             "tr": "Radyasyon sığınağı ve kalkan kuralı.",
-            "en": "Radiation shelter and shielding rules."
+            "en": "Radiation shelter and shielding rules.",
+            "fr": "Règles d’abri et de protection contre les radiations."
           },
           "url": "https://visualization.osdr.nasa.gov/radlab/gui/data-api/"
         },
@@ -65,71 +73,85 @@
           "ad": "Mars Trek",
           "ne_ise_yarar": {
             "tr": "Mars yüzey görüntüsü, yükselti ve arazi verisi.",
-            "en": "Mars surface imagery, elevation and terrain data."
+            "en": "Mars surface imagery, elevation and terrain data.",
+            "fr": "Images de la surface de Mars, données d’altitude et de terrain."
           },
           "oyunda": {
             "tr": "Gezegen Mars seçilirse bölge ve arazi.",
-            "en": "Regions and terrain if Mars is chosen."
+            "en": "Regions and terrain if Mars is chosen.",
+            "fr": "Régions et terrain si Mars est choisie."
           },
           "url": "https://trek.nasa.gov/mars/"
         },
         {
           "ad": {
             "tr": "CSA: STEM ve gençlik kaynakları",
-            "en": "CSA: Space resources for STEM and youth"
+            "en": "CSA: Space resources for STEM and youth",
+            "fr": "ASC : ressources spatiales pour les STIM et les jeunes"
           },
           "ne_ise_yarar": {
             "tr": "Ücretsiz, iki dilli uzay ve STEM etkinlikleri.",
-            "en": "Free bilingual space and STEM activities."
+            "en": "Free bilingual space and STEM activities.",
+            "fr": "Activités gratuites et bilingues sur l’espace et les STIM."
           },
           "oyunda": {
             "tr": "Bilgi notları için esin.",
-            "en": "Inspiration for info notes."
+            "en": "Inspiration for info notes.",
+            "fr": "Inspiration pour les notes d’information."
           },
           "url": "https://www.asc-csa.gc.ca/eng/youth-educators/resources-stem-and-youth-organizations.asp"
         },
         {
           "ad": {
             "tr": "CSA: Ay'da ve uzak bölgelerde gıda üretimi",
-            "en": "CSA: Food production on the Moon and in remote areas"
+            "en": "CSA: Food production on the Moon and in remote areas",
+            "fr": "ASC : production alimentaire sur la Lune et en région éloignée"
           },
           "ne_ise_yarar": {
             "tr": "Uzayda gıda üretimi ve beslenme üzerine öğretim paketi.",
-            "en": "Teaching toolkit on food production and nutrition in space."
+            "en": "Teaching toolkit on food production and nutrition in space.",
+            "fr": "Trousse pédagogique sur la production alimentaire et la nutrition dans l’espace."
           },
           "oyunda": {
             "tr": "Sera ve gıda döngüsü.",
-            "en": "Greenhouse and food loop."
+            "en": "Greenhouse and food loop.",
+            "fr": "Serre et boucle alimentaire."
           },
           "url": "https://www.asc-csa.gc.ca/eng/youth-educators/toolkits/food-production/"
         },
         {
           "ad": {
             "tr": "Kendi kaynağını ekle",
-            "en": "Add your own source"
+            "en": "Add your own source",
+            "fr": "Ajoutez votre propre source"
           },
           "ne_ise_yarar": {
             "tr": "Listede olmayan, doğrulanabilir bir kaynak da kullanılabilir.",
-            "en": "You can also use a verifiable source that is not on this list."
+            "en": "You can also use a verifiable source that is not on this list.",
+            "fr": "Vous pouvez aussi utiliser une source vérifiable qui ne figure pas dans cette liste."
           },
           "adimlar": [
             {
               "tr": "Kaynağı aç, adres çubuğundaki bağlantıyı kopyala.",
-              "en": "Open the source and copy the link from the address bar."
+              "en": "Open the source and copy the link from the address bar.",
+              "fr": "Ouvrez la source et copiez le lien de la barre d’adresse."
             },
             {
               "tr": "Bağlantıyı Claude sohbetine ya da Claude Code'a yapıştır.",
-              "en": "Paste the link into the Claude chat or Claude Code."
+              "en": "Paste the link into the Claude chat or Claude Code.",
+              "fr": "Collez le lien dans le clavardage de Claude ou dans Claude Code."
             },
             {
               "tr": "Claude Code veriyi kopya olarak alır, kaynağını yazar; doğrulanamayan sayı \"Oyun\" olur.",
-              "en": "Claude Code stores a copy of the data with its source; an unverifiable number is labelled \"Game\"."
+              "en": "Claude Code stores a copy of the data with its source; an unverifiable number is labelled \"Game\".",
+              "fr": "Claude Code conserve une copie des données avec leur source; un chiffre invérifiable porte la mention « Jeu »."
             }
           ],
           "url": "",
           "url_notu": {
             "tr": "Kendi bağlantın",
-            "en": "Your own link"
+            "en": "Your own link",
+            "fr": "Votre propre lien"
           }
         }
       ],
@@ -341,11 +363,13 @@
           "ad": "Design and Develop Science Missions (PDF)",
           "ne_ise_yarar": {
             "tr": "Bir görevin ihtiyaçtan tasarıma ve doğrulamaya ilerleyişi; fırlatma, uzay, yer ve kullanıcı bölümleri.",
-            "en": "How a mission moves from need to design and verification; launch, space, ground and user segments."
+            "en": "How a mission moves from need to design and verification; launch, space, ground and user segments.",
+            "fr": "Comment une mission passe du besoin à la conception et à la vérification; segments lancement, espace, sol et utilisateur."
           },
           "oyunda": {
             "tr": "Sunumda yöntem ve ihtiyaç programı.",
-            "en": "Method and needs programme in the presentation."
+            "en": "Method and needs programme in the presentation.",
+            "fr": "Méthode et programme des besoins dans la présentation."
           },
           "url": "https://www.nasa.gov/wp-content/uploads/2025/04/250323-design-and-develop-science-mission.pdf"
         },
@@ -353,11 +377,13 @@
           "ad": "GMAT (General Mission Analysis Tool)",
           "ne_ise_yarar": {
             "tr": "Uzay aracı yörüngesi tasarım ve analiz yazılımı.",
-            "en": "Software to design and analyse spacecraft trajectories."
+            "en": "Software to design and analyse spacecraft trajectories.",
+            "fr": "Logiciel de conception et d’analyse de trajectoires spatiales."
           },
           "oyunda": {
             "tr": "Doğrudan kullanılmaz; ikmal zamanlamasına esin.",
-            "en": "Not used directly; inspiration for resupply timing."
+            "en": "Not used directly; inspiration for resupply timing.",
+            "fr": "Pas utilisé directement; inspiration pour le calendrier de ravitaillement."
           },
           "url": "https://software.nasa.gov/software/GSC-19468-1"
         },
@@ -365,11 +391,13 @@
           "ad": "Concept Maturity Levels (JPL)",
           "ne_ise_yarar": {
             "tr": "Bir görev fikrinin olgunluğunu aşama aşama ölçen çerçeve.",
-            "en": "Framework that measures a mission concept's maturity in stages."
+            "en": "Framework that measures a mission concept's maturity in stages.",
+            "fr": "Cadre qui mesure par étapes la maturité d’un concept de mission."
           },
           "oyunda": {
             "tr": "Fazların ve karar kartlarının mantığı.",
-            "en": "The logic of phases and decision cards."
+            "en": "The logic of phases and decision cards.",
+            "fr": "La logique des phases et des cartes de décision."
           },
           "url": "https://dataverse.jpl.nasa.gov/dataset.xhtml?persistentId=hdl:2014/44299"
         },
@@ -377,11 +405,13 @@
           "ad": "Mission Design Lab (NASA GSFC)",
           "ne_ise_yarar": {
             "tr": "Görev fikirlerini seçenek karşılaştırmasıyla değerlendiren tasarım ortamı.",
-            "en": "Design environment that assesses mission ideas through trade studies."
+            "en": "Design environment that assesses mission ideas through trade studies.",
+            "fr": "Environnement de conception qui évalue des idées de mission par des études comparatives."
           },
           "oyunda": {
             "tr": "Kartlardaki A / B / C karşılaştırması.",
-            "en": "The A / B / C comparison on cards."
+            "en": "The A / B / C comparison on cards.",
+            "fr": "La comparaison A / B / C sur les cartes."
           },
           "url": "https://etd.gsfc.nasa.gov/capabilities/integrated-design-center/mission-design-lab/"
         },
@@ -389,26 +419,31 @@
           "ad": "NASA Mission Viz",
           "ne_ise_yarar": {
             "tr": "Görev ve yörüngeleri 3D gösteren web aracı.",
-            "en": "Web tool that shows missions and trajectories in 3D."
+            "en": "Web tool that shows missions and trajectories in 3D.",
+            "fr": "Outil Web qui montre les missions et les trajectoires en 3D."
           },
           "oyunda": {
             "tr": "Açılış sahnesi için esin.",
-            "en": "Inspiration for the opening scene."
+            "en": "Inspiration for the opening scene.",
+            "fr": "Inspiration pour la scène d’ouverture."
           },
           "url": "https://nasa.github.io/mission-viz/"
         },
         {
           "ad": {
             "tr": "Teleskop tasarlama oyunu (NASA Webb)",
-            "en": "A Learning Game About Telescopes (NASA Webb)"
+            "en": "A Learning Game About Telescopes (NASA Webb)",
+            "fr": "Un jeu éducatif sur les télescopes (NASA Webb)"
           },
           "ne_ise_yarar": {
             "tr": "Bilimsel hedefe göre teleskop tasarlatan öğretici oyun.",
-            "en": "Educational game where science goals drive telescope design."
+            "en": "Educational game where science goals drive telescope design.",
+            "fr": "Jeu éducatif où les objectifs scientifiques guident la conception du télescope."
           },
           "oyunda": {
             "tr": "Seçimin sonucu gösteren kart düzeni.",
-            "en": "Cards that show the outcome of a choice."
+            "en": "Cards that show the outcome of a choice.",
+            "fr": "Des cartes qui montrent la conséquence d’un choix."
           },
           "url": "https://science.nasa.gov/mission/webb/game-build-it-yourself/"
         },
@@ -416,26 +451,31 @@
           "ad": "CubeSat 101 (PDF)",
           "ne_ise_yarar": {
             "tr": "İlk kez küp uydu geliştirenler için faz faz rehber.",
-            "en": "Phase-by-phase guide for first-time CubeSat developers."
+            "en": "Phase-by-phase guide for first-time CubeSat developers.",
+            "fr": "Guide phase par phase pour un premier projet de CubeSat."
           },
           "oyunda": {
             "tr": "Faz ve teslim düzenine örnek.",
-            "en": "Example of phase and delivery structure."
+            "en": "Example of phase and delivery structure.",
+            "fr": "Exemple de structure en phases et en livrables."
           },
           "url": "https://www3.nasa.gov/sites/default/files/atoms/files/nasa_csli_cubesat_101_508.pdf"
         },
         {
           "ad": {
             "tr": "CSA: Dijital oyunlar ve etkinlikler",
-            "en": "CSA: Digital games and activities"
+            "en": "CSA: Digital games and activities",
+            "fr": "ASC : jeux et activités numériques"
           },
           "ne_ise_yarar": {
             "tr": "Kanada Uzay Ajansı'nın uzay temalı dijital oyunları.",
-            "en": "Space-themed digital games from the Canadian Space Agency."
+            "en": "Space-themed digital games from the Canadian Space Agency.",
+            "fr": "Jeux numériques sur le thème de l’espace de l’Agence spatiale canadienne."
           },
           "oyunda": {
             "tr": "Oyun dili için esin.",
-            "en": "Inspiration for game language."
+            "en": "Inspiration for game language.",
+            "fr": "Inspiration pour le langage du jeu."
           },
           "url": "https://www.asc-csa.gc.ca/eng/youth-educators/digital-games-and-activities.asp"
         }
@@ -446,7 +486,8 @@
       "id": "esin",
       "baslik": {
         "tr": "Örnek oyunlar",
-        "en": "Sample games"
+        "en": "Sample games",
+        "fr": "Exemples de jeux"
       },
       "kartlar": [
         {
@@ -454,58 +495,69 @@
           "ad": "Possible One: Lunar Industries",
           "ne_ise_yarar": {
             "tr": "Gerçek teknolojilere dayanan bir Ay kolonisi yönetim oyunu: madencilik, Dünya'ya sevkiyat, barınma, gıda ve mürettebat psikolojisi.",
-            "en": "A lunar colony management game based on real technology: mining, shipping to Earth, housing, food and crew psychology."
+            "en": "A lunar colony management game based on real technology: mining, shipping to Earth, housing, food and crew psychology.",
+            "fr": "Un jeu de gestion de colonie lunaire fondé sur des technologies réelles : extraction, expédition vers la Terre, logement, nourriture et psychologie de l’équipage."
           },
           "oyunda": {
             "tr": "Mürettebat psikolojisi, radyasyon tehdidi, kurul baskısı. Modül, koridor, enerji ve ısı bağlantı mantığı bize en yakın.",
-            "en": "Crew psychology, radiation threat, board pressure. Its module, corridor, power and heat logic is the closest to ours."
+            "en": "Crew psychology, radiation threat, board pressure. Its module, corridor, power and heat logic is the closest to ours.",
+            "fr": "Psychologie de l’équipage, menace des radiations, pression du conseil. Sa logique de modules, de corridors, d’énergie et de chaleur est la plus proche de la nôtre."
           },
           "ozet": {
             "tr": "Upstairs Games · Erken Erişim: 22 Mayıs 2026 · 24,99 USD · Tam sürüm hedefi: 2027 ilk çeyrek · Steam yorumları: karışık",
-            "en": "Upstairs Games · Early Access: 22 May 2026 · USD 24.99 · Full release target: Q1 2027 · Steam reviews: mixed"
+            "en": "Upstairs Games · Early Access: 22 May 2026 · USD 24.99 · Full release target: Q1 2027 · Steam reviews: mixed",
+            "fr": "Upstairs Games · Accès anticipé : 22 mai 2026 · 24,99 $ US · Sortie complète visée : T1 2027 · Évaluations Steam : partagées"
           },
           "kaynak": {
             "tr": "Kaynak: Sait hoca'nın paylaştığı özet.",
-            "en": "Source: a summary shared by our instructor Sait."
+            "en": "Source: a summary shared by our instructor Sait.",
+            "fr": "Source : résumé transmis par notre instructeur Sait."
           },
           "popup": "data/possible-one.json",
           "gorsel": "https://img.youtube.com/vi/-pNFXAIcpyQ/hqdefault.jpg",
           "gorsel_alt": {
             "tr": "ObsidianAnt'in Possible One videosunun küçük resmi",
-            "en": "Thumbnail of ObsidianAnt's Possible One video"
+            "en": "Thumbnail of ObsidianAnt's Possible One video",
+            "fr": "Vignette de la vidéo d’ObsidianAnt sur Possible One"
           },
           "url": "https://store.steampowered.com/app/2276770/Possible_One_Lunar_Industries/",
           "url_metni": {
             "tr": "Steam sayfası",
-            "en": "Steam page"
+            "en": "Steam page",
+            "fr": "Page Steam"
           }
         },
         {
           "ad": "Surviving Mars: Relaunched",
           "ne_ise_yarar": {
             "tr": "En bilinen Mars koloni kurma oyununun yenilenmiş sürümü. Enerji, yaşam desteği, dronlar ve Dünya'dan gelen tedarik zinciri ayrıntılı işlenmiş.",
-            "en": "A remaster of the best-known Mars colony builder. Power, life support, drones and the supply chain from Earth are modelled in detail."
+            "en": "A remaster of the best-known Mars colony builder. Power, life support, drones and the supply chain from Earth are modelled in detail.",
+            "fr": "Une version remastérisée du jeu de colonie martienne le plus connu. L’énergie, le maintien de la vie, les drones et la chaîne d’approvisionnement depuis la Terre y sont modélisés en détail."
           },
           "oyunda": {
             "tr": "İniş alanına bağlı ikmal. Kubbe ölçeği ve terraforming alınmadı.",
-            "en": "Resupply tied to the landing pad. Dome scale and terraforming were left out."
+            "en": "Resupply tied to the landing pad. Dome scale and terraforming were left out.",
+            "fr": "Ravitaillement lié à l’aire d’alunissage. L’échelle des dômes et la terraformation ont été laissées de côté."
           },
           "gorsel": "https://img.youtube.com/vi/JsaYHmGVjdQ/hqdefault.jpg",
           "gorsel_alt": {
             "tr": "Raptor'un Surviving Mars: Relaunched videosunun küçük resmi",
-            "en": "Thumbnail of Raptor's Surviving Mars: Relaunched video"
+            "en": "Thumbnail of Raptor's Surviving Mars: Relaunched video",
+            "fr": "Vignette de la vidéo de Raptor sur Surviving Mars: Relaunched"
           },
           "url": "https://store.steampowered.com/app/3215050/Surviving_Mars_Relaunched/",
           "url_metni": {
             "tr": "Steam sayfası",
-            "en": "Steam page"
+            "en": "Steam page",
+            "fr": "Page Steam"
           },
           "ek_baglantilar": [
             {
               "url": "https://www.youtube.com/watch?v=JsaYHmGVjdQ",
               "metin": {
                 "tr": "Video (Raptor, 53 dk)",
-                "en": "Video (Raptor, 53 min)"
+                "en": "Video (Raptor, 53 min)",
+                "fr": "Vidéo (Raptor, 53 min)"
               }
             }
           ]
@@ -514,64 +566,76 @@
           "ad": "Per Aspera",
           "ne_ise_yarar": {
             "tr": "Oyuncuların en bilimsel Mars kolonizasyonu oyunu dediği yapım. Lojistik ve ekonomi yönetimi yoğun.",
-            "en": "Players call it the most scientific take on Mars colonization. Logistics and economy management are heavy."
+            "en": "Players call it the most scientific take on Mars colonization. Logistics and economy management are heavy.",
+            "fr": "Les joueurs y voient la vision la plus scientifique de la colonisation de Mars. La logistique et la gestion économique y sont poussées."
           },
           "oyunda": {
             "tr": "Periyodik ikmal ve lojistik baskısı.",
-            "en": "Periodic resupply and logistics pressure."
+            "en": "Periodic resupply and logistics pressure.",
+            "fr": "Ravitaillement périodique et pression logistique."
           },
           "url": "https://store.steampowered.com/app/803050/",
           "url_metni": {
             "tr": "Steam sayfası",
-            "en": "Steam page"
+            "en": "Steam page",
+            "fr": "Page Steam"
           }
         },
         {
           "ad": "The Crust",
           "ne_ise_yarar": {
             "tr": "Ay'da regolit çıkarma, yüzeyin üstünde ve altında konveyör ve drone fabrikaları, kolonist yönetimi ve Dünya gruplarıyla ticaret.",
-            "en": "Regolith mining on the Moon, conveyor and drone factories above and below ground, colonist management and trade with Earth factions."
+            "en": "Regolith mining on the Moon, conveyor and drone factories above and below ground, colonist management and trade with Earth factions.",
+            "fr": "Extraction de régolithe sur la Lune, usines à convoyeurs et à drones en surface et sous terre, gestion des colons et commerce avec les factions terrestres."
           },
           "oyunda": {
             "tr": "Regolit ve buz çıkaran maden sahası; ekskavatörle inşaat kapasitesi.",
-            "en": "Mining site for regolith and ice; excavator adds building capacity."
+            "en": "Mining site for regolith and ice; excavator adds building capacity.",
+            "fr": "Site d’extraction de régolithe et de glace; l’excavatrice augmente la capacité de construction."
           },
           "url": "https://store.steampowered.com/app/1465470/The_Crust/",
           "url_metni": {
             "tr": "Steam sayfası",
-            "en": "Steam page"
+            "en": "Steam page",
+            "fr": "Page Steam"
           }
         },
         {
           "ad": "Planetbase",
           "ne_ise_yarar": {
             "tr": "Oksijen, su ve gıda döngüsü üzerine kurulu küçük bir koloni simülasyonu. Meteor, kum fırtınası ve güneş patlaması tehditleri var.",
-            "en": "A small colony sim built around oxygen, water and food, with meteors, sandstorms and solar flares as threats."
+            "en": "A small colony sim built around oxygen, water and food, with meteors, sandstorms and solar flares as threats.",
+            "fr": "Une petite simulation de colonie autour de l’oxygène, de l’eau et de la nourriture, avec météores, tempêtes de sable et éruptions solaires comme menaces."
           },
           "oyunda": {
             "tr": "Kaynak döngüsü; koridor ve hava kilidiyle bağlanma kuralı. Yapı olarak bize en yakını.",
-            "en": "Resource loop; connection rule via corridors and airlocks. The closest to our structure."
+            "en": "Resource loop; connection rule via corridors and airlocks. The closest to our structure.",
+            "fr": "Boucle de ressources; règle de raccordement par corridors et sas. Le plus proche de notre structure."
           },
           "url": "https://store.steampowered.com/app/403190/",
           "url_metni": {
             "tr": "Steam sayfası",
-            "en": "Steam page"
+            "en": "Steam page",
+            "fr": "Page Steam"
           }
         },
         {
           "ad": "Oxygen Not Included",
           "ne_ise_yarar": {
             "tr": "En derin yaşam destek simülasyonu; bir asteroidin içinde geçer.",
-            "en": "The deepest life-support simulation; it is set inside an asteroid."
+            "en": "The deepest life-support simulation; it is set inside an asteroid.",
+            "fr": "La simulation de maintien de la vie la plus poussée; elle se déroule à l’intérieur d’un astéroïde."
           },
           "oyunda": {
             "tr": "Oksijen, su, gıda göstergeleri. Derin modelleme alınmadı.",
-            "en": "Oxygen, water and food gauges. Deep modeling was left out."
+            "en": "Oxygen, water and food gauges. Deep modeling was left out.",
+            "fr": "Indicateurs d’oxygène, d’eau et de nourriture. La modélisation poussée a été laissée de côté."
           },
           "url": "https://store.steampowered.com/app/457140/",
           "url_metni": {
             "tr": "Steam sayfası",
-            "en": "Steam page"
+            "en": "Steam page",
+            "fr": "Page Steam"
           }
         },
         {
@@ -586,18 +650,21 @@
       "kisa": true,
       "aciklama": {
         "tr": "Ne öğrettikleri ve bizim oyuna ne aldığımız Vaka analizleri sayfasında.",
-        "en": "What they teach and what we took from them is on the Case studies page."
+        "en": "What they teach and what we took from them is on the Case studies page.",
+        "fr": "Ce qu’ils enseignent et ce que nous en avons retenu se trouve sur la page des études de jeux."
       }
     },
     {
       "id": "ornek-oyunlar",
       "baslik": {
         "tr": "Örnek projeler",
-        "en": "Sample projects"
+        "en": "Sample projects",
+        "fr": "Exemples de projets"
       },
       "aciklama": {
         "tr": "Daha önce yapılmış örnek projeler; ilham ve karşılaştırma için.",
-        "en": "Sample projects made earlier; for inspiration and comparison."
+        "en": "Sample projects made earlier; for inspiration and comparison.",
+        "fr": "Des projets réalisés auparavant; pour l’inspiration et la comparaison."
       },
       "kartlar": [
         {
@@ -620,21 +687,25 @@
           "ad": "Galactic Ace",
           "ne_ise_yarar": {
             "tr": "6. sınıf öğrencilerimizin yaptığı bir oyun. Yarışmada 6. oldu.",
-            "en": "A game made by our 6th-grade students. It placed 6th in the competition."
+            "en": "A game made by our 6th-grade students. It placed 6th in the competition.",
+            "fr": "Un jeu réalisé par nos élèves de 6e année. Il s’est classé 6e au concours."
           },
           "yapan": {
             "tr": "6. sınıf öğrencileri",
-            "en": "6th-grade students"
+            "en": "6th-grade students",
+            "fr": "Élèves de 6e année"
           },
           "not": {
             "tr": "Unity ile yapıldığı için ilk açılış yavaş olabilir (yaklaşık 30 sn). Göstermeden önce bir kez açıp yüklenmesini bekle.",
-            "en": "It was made with Unity, so the first load can be slow (about 30 seconds). Open it once and let it load before you show it."
+            "en": "It was made with Unity, so the first load can be slow (about 30 seconds). Open it once and let it load before you show it.",
+            "fr": "Il a été fait avec Unity; le premier chargement peut donc être lent (environ 30 secondes). Ouvrez-le une fois et laissez-le charger avant de le montrer."
           },
           "oyun_tr": true,
           "url": "https://cemyurtlak.github.io/galactic-ace/",
           "url_metni": {
             "tr": "Oyunu aç",
-            "en": "Open the game"
+            "en": "Open the game",
+            "fr": "Ouvrir le jeu"
           },
           "gorsel": "assets/img/ornek-galactic-ace.jpg"
         },
@@ -642,41 +713,48 @@
           "ad": "Tarla Nöbeti",
           "ne_ise_yarar": {
             "tr": "NASA verileriyle hangi bölgeye ne zaman ne ekileceğini oyunla anlatan bir yazılım.",
-            "en": "Software that uses NASA data to show, as a game, what to plant where and when."
+            "en": "Software that uses NASA data to show, as a game, what to plant where and when.",
+            "fr": "Un logiciel qui utilise les données de la NASA pour montrer, sous forme de jeu, quoi planter, où et quand."
           },
           "not": {
             "tr": "İnternet gerekir (NASA POWER, NASA GIBS, Open-Meteo, three.js CDN).",
-            "en": "Needs an internet connection (NASA POWER, NASA GIBS, Open-Meteo, three.js CDN)."
+            "en": "Needs an internet connection (NASA POWER, NASA GIBS, Open-Meteo, three.js CDN).",
+            "fr": "Nécessite une connexion Internet (NASA POWER, NASA GIBS, Open-Meteo, CDN de three.js)."
           },
           "url": "oyunlar/tarla-nobeti/index.html",
           "yeni_sekme": true,
           "url_metni": {
             "tr": "Oyunu aç",
-            "en": "Open the game"
+            "en": "Open the game",
+            "fr": "Ouvrir le jeu"
           },
           "gorsel": "assets/img/ornek-tarla-nobeti.jpg"
         },
         {
           "ad": {
             "tr": "Ay Üssü Komutanı",
-            "en": "Moon Base Commander"
+            "en": "Moon Base Commander",
+            "fr": "Moon Base Commander"
           },
           "ne_ise_yarar": {
             "tr": "Umut'un yaptığı bir Ay üssü oyunu. Videoda oyunun nasıl yapıldığı anlatılıyor (3 dk).",
-            "en": "A Moon base game made by Umut. The video shows how the game was made (3 min)."
+            "en": "A Moon base game made by Umut. The video shows how the game was made (3 min).",
+            "fr": "Un jeu de base lunaire réalisé par Umut. La vidéo montre comment le jeu a été fait (3 min)."
           },
           "yapan": "Umut",
           "url": "https://cemyurtlak.github.io/moon-base-commander/",
           "url_metni": {
             "tr": "Oyunu aç",
-            "en": "Open the game"
+            "en": "Open the game",
+            "fr": "Ouvrir le jeu"
           },
           "video": {
             "src": "assets/video/ay-ussu-komutani.mp4",
             "poster": "assets/img/ornek-ay-ussu-komutani-poster.jpg",
             "etiket": {
               "tr": "Ay Üssü Komutanı: oyunun nasıl yapıldığını anlatan video (3 dk)",
-              "en": "Moon Base Commander: video on how the game was made (3 min)"
+              "en": "Moon Base Commander: video on how the game was made (3 min)",
+              "fr": "Moon Base Commander : vidéo sur la réalisation du jeu (3 min)"
             }
           },
           "gorsel": "assets/img/ornek-moon-base-commander.jpg"
@@ -688,7 +766,8 @@
       "id": "araclar",
       "baslik": {
         "tr": "Örnek kullanılabilecek araçlar",
-        "en": "Tools you can use (examples)"
+        "en": "Tools you can use (examples)",
+        "fr": "Outils que vous pouvez utiliser (exemples)"
       },
       "kartlar": [
         {
@@ -783,7 +862,8 @@
       "bolum": "diger",
       "baslik": {
         "tr": "Diğer",
-        "en": "Other"
+        "en": "Other",
+        "fr": "Autre"
       },
       "kartlar": [
         {
@@ -798,6 +878,7 @@
   ],
   "nasa_baslik": {
     "tr": "Bu yarışma kapsamında kullanılacak NASA verileri",
-    "en": "NASA data for this competition"
+    "en": "NASA data for this competition",
+    "fr": "Données de la NASA pour ce concours"
   }
 }

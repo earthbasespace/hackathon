@@ -20,7 +20,7 @@
   }
 
   function tarih(z) {
-    return new Date(z).toLocaleString(I.dil === 'en' ? 'en-GB' : 'tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' });
+    return new Date(z).toLocaleString(I.yerel(), { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' });
   }
   var K = window.SoruKonu || { liste: ['diger'], ad: function () { return I.t('soru.konu-diger'); } };
   function oge(c) {

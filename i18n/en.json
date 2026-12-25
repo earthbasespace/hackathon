@@ -726,7 +726,7 @@
   "sifre.not-juri": "This account is yours only. The ID does not change.",
   "giris.onay-not-juri": "Tick both boxes to log in.",
   "puanlama.ai-adina": "For EARTH BASE AI",
-  "puanlama.yardim": "Tap a cell and choose 1–5: it is saved at once. On a keyboard, type the number and press Enter. You can write a note for that criterion in the same box; the general note for the team is in the first row. Only you see your notes. The lock under a team locks only your own scores for that team, so they are not changed by mistake. G and H are calculated automatically.",
+  "puanlama.yardim": "Tap a cell and choose 1–5: it is saved at once. On a keyboard, type the number and press Enter. You can write two notes in the same box: only you see the private note; other jurors also see the shared note, with your name. The \"Team note\" rows are for the whole team or for that category. The lock under a team locks only your own scores for that team, so they are not changed by mistake. G and H are calculated automatically.",
   "puanlama.kaydediliyor": "Saving...",
   "puanlama.kaydedildi": "Saved",
   "puanlama.bekliyor": "No connection, retrying",
@@ -1003,5 +1003,5 @@
   "puanlama.genel": "Shared note",
   "puanlama.genel-kapali": "Off: only you see this for now.",
   "puanlama.not-butun": "For the whole team",
-  "baslik.ic-juri": "Jüri · EarthBase Hackathon: National Lunar Base AI APP Design Challenge"
+  "baslik.ic-juri": "Jury · EarthBase Hackathon: National Lunar Base AI APP Design Challenge"
 }

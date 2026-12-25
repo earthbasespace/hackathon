@@ -16,7 +16,7 @@
   var veri = null, kendi = null, secili = 'faz', hata = false, takimlar = {};
 
   function zaman(z) {
-    return new Date(z).toLocaleString(I.dil === 'en' ? 'en-GB' : 'tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' });
+    return new Date(z).toLocaleString(I.yerel(), { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' });
   }
   function konum(ms) { return Math.max(0, Math.min(100, (ms - BAS) / (BIT - BAS) * 100)); }
   function zamanSira(a, b) { return (a ? Date.parse(a) : Infinity) - (b ? Date.parse(b) : Infinity); }

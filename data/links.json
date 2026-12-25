@@ -6,11 +6,13 @@
       "grup": "organizator",
       "ad": {
         "tr": "EARTH BASE Canada",
-        "en": "EARTH BASE Canada"
+        "en": "EARTH BASE Canada",
+        "fr": "EARTH BASE Canada"
       },
       "tanitim": {
         "tr": "2026'da kurulan bir girişim. Zorlu koşullardaki bölgeler için hızla kurulabilen, modüler ve kendi kendine yeten habitat kapsülleri tasarlıyor.",
-        "en": "A startup founded in 2026. It designs modular, self-contained habitat capsules that can be deployed quickly in extreme environments."
+        "en": "A startup founded in 2026. It designs modular, self-contained habitat capsules that can be deployed quickly in extreme environments.",
+        "fr": "Une jeune pousse fondée en 2026. Elle conçoit des capsules d’habitation modulaires et autonomes, rapides à déployer dans des milieux extrêmes."
       },
       "url": "https://earthbaserobotics.com/",
       "baglantilar": [
@@ -34,11 +36,13 @@
       "grup": "ev-sahibi",
       "ad": {
         "tr": "Gazi Üniversitesi Mimarlık Fakültesi",
-        "en": "Gazi University Faculty of Architecture"
+        "en": "Gazi University Faculty of Architecture",
+        "fr": "Faculté d’architecture de l’Université Gazi"
       },
       "tanitim": {
         "tr": "Mimarlık, Şehir ve Bölge Planlama ve Endüstriyel Tasarım bölümlerinden oluşan fakülte.",
-        "en": "Faculty with departments of Architecture, City and Regional Planning, and Industrial Design."
+        "en": "Faculty with departments of Architecture, City and Regional Planning, and Industrial Design.",
+        "fr": "Faculté regroupant les départements d’architecture, d’urbanisme et d’aménagement régional, et de design industriel."
       },
       "url": "https://mim.gazi.edu.tr/",
       "logo": "assets/img/kurum-gazi.webp",
@@ -49,11 +53,13 @@
       "grup": "paydas",
       "ad": {
         "tr": "TMMOB Mimarlar Odası Ankara Şubesi",
-        "en": "Chamber of Architects of Türkiye (TMMOB), Ankara Branch"
+        "en": "Chamber of Architects of Türkiye (TMMOB), Ankara Branch",
+        "fr": "Chambre des architectes de Türkiye (TMMOB), section d’Ankara"
       },
       "tanitim": {
         "tr": "Mimarların meslek örgütü olan Mimarlar Odası'nın Ankara şubesi.",
-        "en": "The Ankara branch of the professional body of architects in Türkiye."
+        "en": "The Ankara branch of the professional body of architects in Türkiye.",
+        "fr": "La section d’Ankara de l’organisation professionnelle des architectes de Türkiye."
       },
       "url": "https://www.mimarlarodasiankara.org/",
       "logo": "assets/img/kurum-mo.webp",
@@ -64,11 +70,13 @@
       "grup": "paydas",
       "ad": {
         "tr": "MİMOD Genç",
-        "en": "MİMOD Genç"
+        "en": "MİMOD Genç",
+        "fr": "MİMOD Genç"
       },
       "tanitim": {
         "tr": "Mimarlar Odası Ankara Şubesi'nin genç topluluğu.",
-        "en": "The youth community of the Chamber of Architects, Ankara Branch."
+        "en": "The youth community of the Chamber of Architects, Ankara Branch.",
+        "fr": "La communauté jeunesse de la section d’Ankara de la Chambre des architectes."
       },
       "baglantilar": [
         {

@@ -6,11 +6,13 @@
    "ikon": "takvim",
    "ad": {
     "tr": "Gün sonu AI raporu komutu",
-    "en": "End-of-day AI report prompt"
+    "en": "End-of-day AI report prompt",
+    "fr": "Prompt du rapport IA de fin de journée"
    },
    "ozet": {
     "tr": "Tek Google Doc: plan, ilerleme tablosu, faz bölümleri.",
-    "en": "One Google Doc: plan, progress table, phase sections."
+    "en": "One Google Doc: plan, progress table, phase sections.",
+    "fr": "Un seul document Google Docs : plan, tableau d’avancement, sections par phase."
    },
    "adimlar": {
     "tr": [
@@ -22,6 +24,11 @@
      "Copy and paste into Claude",
      "Fill in team no, document link and today's notes",
      "Save the link under Submission > Upload"
+    ],
+    "fr": [
+     "Copiez et collez dans Claude",
+     "Indiquez le no d’équipe, le lien du document et les notes du jour",
+     "Enregistrez le lien sous Remise > Téléverser"
     ]
    },
    "metin": {
@@ -98,6 +105,43 @@
      "",
      "WHEN DONE",
      "Give me the document link, that line and at most 3 pieces of missing information. I will save the link in the \"End-of-day AI report\" field on the Submission page."
+    ],
+    "fr": [
+     "Tu tiens le rapport IA de fin de journée de notre équipe. Tu liras et mettras à jour un seul document Google Docs.",
+     "",
+     "ÉTAPE 0 : ACCÈS",
+     "Vérifie d’abord si tu as accès à une connexion Google Drive/Docs; sinon, explique-moi étape par étape comment la configurer, et si c’est impossible, produis le même rapport dans un fichier .md.",
+     "",
+     "RENSEIGNEMENTS",
+     "- Équipe : [NO D’ÉQUIPE]",
+     "- Document du rapport : [LIEN GOOGLE DOCS] (si c’est vide, crée un nouveau document nommé « Équipe [NO D’ÉQUIPE] Rapport IA » et donne-moi son lien)",
+     "- Ce que nous avons fait aujourd’hui : [NOTES COURTES : quelle phase, ce qui est fait, ce qui manque, quels outils d’IA ont été utilisés]",
+     "",
+     "RÈGLES",
+     "- NE supprime, ne raccourcis et n’écrase JAMAIS ce qui est déjà dans le document. Ajoute les nouveaux renseignements dans la section concernée, avec la date du jour.",
+     "- Lis tout le document avant de le mettre à jour.",
+     "- Utilise seulement ce que je te donne ou ce que dit le document. Écris « Information à venir » quand tu ne sais pas; ne devine pas.",
+     "- N’écris pas le nom des personnes; utilise au besoin les rôles (DR, YL, L, K12).",
+     "",
+     "STRUCTURE DU DOCUMENT",
+     "1. Plan directeur : phases 0 à 7",
+     "- Phase 0 : Installation",
+     "- Phase 1 : Compréhension et recherche",
+     "- Phase 2 : Planification",
+     "- Phase 3 : Modèles",
+     "- Phase 4 : Noyau",
+     "- Phase 5 : Interface",
+     "- Phase 6 : Tests et peaufinage",
+     "- Phase 7 : Publication et présentation",
+     "2. Tableau d’avancement. Colonnes : No/nom de la phase | Objectif prévu | État actuel | Avancement %",
+     "   Une ligne par phase. Seuls « État actuel » et « Avancement % » sont mis à jour dans le tableau; note l’ancienne valeur et sa date dans la section de cette phase.",
+     "   Avancement global = la moyenne des huit pourcentages de phase.",
+     "3. Sections par phase. Pour chaque phase : but, travail fait, outils d’IA utilisés et exemples de prompts, décisions et raisons, problèmes et solutions, preuves (liens, captures d’écran), prochaine étape.",
+     "4. Journal des mises à jour. À chaque mise à jour, ajoute cette ligne à la fin, avec la date :",
+     "   « Phase X traitée, avancement global mis à jour à Y % »",
+     "",
+     "À LA FIN",
+     "Donne-moi le lien du document, cette ligne et au plus 3 renseignements manquants. J’enregistrerai le lien dans le champ « Rapport IA de fin de journée » de la page Remise."
     ]
    }
   },
@@ -106,11 +150,13 @@
    "ikon": "film",
    "ad": {
     "tr": "Video oluşturma komutu",
-    "en": "Video creation prompt"
+    "en": "Video creation prompt",
+    "fr": "Prompt de création vidéo"
    },
    "ozet": {
     "tr": "Ham videodan Gameplay ya da Showreel.",
-    "en": "From raw footage to Gameplay or Showreel."
+    "en": "From raw footage to Gameplay or Showreel.",
+    "fr": "Des séquences brutes au Gameplay ou au Showreel."
    },
    "adimlar": {
     "tr": [
@@ -122,6 +168,11 @@
      "Put the raw videos in one folder",
      "Copy into Claude Code and fill in the brackets",
      "Approve the edit plan"
+    ],
+    "fr": [
+     "Mettez les vidéos brutes dans un dossier",
+     "Copiez dans Claude Code et remplissez les crochets",
+     "Approuvez le plan de montage"
     ]
    },
    "metin": {
@@ -194,6 +245,41 @@
      "2. Write a short edit plan (second by second) and wait for my approval.",
      "3. Produce the video; check the length, the audio and that the QR code opens.",
      "4. Finish with a summary: output file path, length, edits made, anything missing."
+    ],
+    "fr": [
+     "Transforme mes séquences brutes en une vidéo finie.",
+     "",
+     "DOSSIER DU PROJET : [CHEMIN DU DOSSIER]",
+     "VIDÉOS BRUTES (dans l’ordre d’utilisation) :",
+     "1. [NOM DU FICHIER] : [ce qu’on y voit]",
+     "2. [NOM DU FICHIER] : [ce qu’on y voit]",
+     "3. [NOM DU FICHIER] : [ce qu’on y voit]",
+     "",
+     "OBJECTIF",
+     "- But : [p. ex. Gameplay / Showreel]",
+     "- Public : [p. ex. le jury]",
+     "- Durée : [p. ex. 60 s / 30 s]",
+     "- Format : [p. ex. 1920x1080, mp4]",
+     "",
+     "MONTAGE",
+     "- Titres : nom du projet au début, un titre court pour chaque section",
+     "- Zoom : zooms fluides sur les boutons et les indicateurs importants",
+     "- Étiquettes numérotées : marque les étapes à l’écran 1, 2, 3",
+     "- Nettoyage du son : réduis le bruit de fond, égalise la voix",
+     "- Musique : une pièce libre de droits qui ne couvre pas la voix; indique sa source",
+     "- Écran de fin : liens du projet et code QR : [LIENS]",
+     "",
+     "CONTRAINTES",
+     "- Ne touche pas aux vidéos brutes : ne rien supprimer, déplacer, renommer ni écraser.",
+     "- Enregistre tous les résultats dans [CHEMIN DU DOSSIER]/output.",
+     "- Demande-moi avant d’installer un outil.",
+     "- En cas de doute, demande au lieu de deviner.",
+     "",
+     "ORDRE DE TRAVAIL",
+     "1. Examine le dossier et les vidéos (durée, résolution, son).",
+     "2. Écris un court plan de montage (seconde par seconde) et attends mon approbation.",
+     "3. Produis la vidéo; vérifie la durée, le son et que le code QR s’ouvre.",
+     "4. Termine par un résumé : chemin du fichier produit, durée, montage effectué, ce qui manque."
     ]
    }
   }

@@ -9,15 +9,18 @@
   "notlar": [
     {
       "tr": "Dakikalar yaklaşıktır: videonun otomatik transkriptinden anahtar kelimeyle eşleştirildi.",
-      "en": "Times are approximate: matched by keyword in the video's automatic transcript."
+      "en": "Times are approximate: matched by keyword in the video's automatic transcript.",
+      "fr": "Les minutages sont approximatifs : ils ont été repérés par mot-clé dans la transcription automatique de la vidéo."
     },
     {
       "tr": "Video: ObsidianAnt, 38 dk, 24 Şubat 2026. Upstairs Games sponsorlu ön sürüm demosu; Early Access sürümünden farklı olabilir.",
-      "en": "Video: ObsidianAnt, 38 min, 24 February 2026. A pre-release demo sponsored by Upstairs Games; it may differ from the Early Access version."
+      "en": "Video: ObsidianAnt, 38 min, 24 February 2026. A pre-release demo sponsored by Upstairs Games; it may differ from the Early Access version.",
+      "fr": "Vidéo : ObsidianAnt, 38 min, 24 février 2026. Une démo d’avant-sortie commanditée par Upstairs Games; elle peut différer de la version en accès anticipé."
     },
     {
       "tr": "Kaynak: Sait hoca'nın paylaştığı özet.",
-      "en": "Source: a summary shared by our instructor Sait."
+      "en": "Source: a summary shared by our instructor Sait.",
+      "fr": "Source : résumé transmis par notre instructeur Sait."
     }
   ],
   "kategoriler": [
@@ -25,39 +28,46 @@
       "id": "sistem",
       "baslik": {
         "tr": "Sistem / Nasıl çalışır",
-        "en": "System / How it works"
+        "en": "System / How it works",
+        "fr": "Système / Fonctionnement"
       },
       "satirlar": [
         {
           "oge": {
             "tr": "Ekip",
-            "en": "Crew"
+            "en": "Crew",
+            "fr": "Équipage"
           },
           "aciklama": {
             "tr": "Meslekler: tamirci, mühendis, bilim insanı. Doğru meslek atanmalı. Demoda kadro sınırı sekiz, yataklar sınırlı.",
-            "en": "Trades: mechanic, engineer, scientist. The right trade must be assigned. Demo roster cap is eight; beds are limited."
+            "en": "Trades: mechanic, engineer, scientist. The right trade must be assigned. Demo roster cap is eight; beds are limited.",
+            "fr": "Métiers : mécanique, ingénierie, science. Il faut affecter le bon métier. La démo limite l’équipage à huit personnes; les lits sont comptés."
           },
           "saniye": 1680
         },
         {
           "oge": {
             "tr": "Isı",
-            "en": "Thermal"
+            "en": "Thermal",
+            "fr": "Chaleur"
           },
           "aciklama": {
             "tr": "Atmosfer yok, ısı birikir. %46 aşırı ısınmada keşif istasyonu ve su rafinerisi, soğutma kurulup görevlendirilene kadar kapanır.",
-            "en": "No atmosphere, so heat builds. At 46% overheating, the scout bay and water refinery shut down until cooling is built and staffed."
+            "en": "No atmosphere, so heat builds. At 46% overheating, the scout bay and water refinery shut down until cooling is built and staffed.",
+            "fr": "Sans atmosphère, la chaleur s’accumule. À 46 % de surchauffe, le hangar d’éclaireurs et la raffinerie d’eau s’arrêtent jusqu’à ce qu’un système de refroidissement soit construit et doté de personnel."
           },
           "saniye": 1528
         },
         {
           "oge": {
             "tr": "Hayatta kalma",
-            "en": "Survival"
+            "en": "Survival",
+            "fr": "Survie"
           },
           "aciklama": {
             "tr": "Radyasyon ve düşük yerçekimi etkileri, stres, kazalar, revir ziyaretleri.",
-            "en": "Radiation and low-gravity effects, stress, accidents, infirmary visits."
+            "en": "Radiation and low-gravity effects, stress, accidents, infirmary visits.",
+            "fr": "Effets des radiations et de la faible gravité, stress, accidents, visites à l’infirmerie."
           },
           "saniye": 2227,
           "steam": true
@@ -65,22 +75,26 @@
         {
           "oge": {
             "tr": "İkmal",
-            "en": "Supply"
+            "en": "Supply",
+            "fr": "Approvisionnement"
           },
           "aciklama": {
             "tr": "Dünya'dan gelen teslimatların kargo ağırlık sınırı var; yiyecek ağır, depo hızla dolar. Elektronik, makine, metal ve işlenmiş cevher yerinde üretilebilir.",
-            "en": "Earth deliveries have a cargo weight limit; food is heavy, storage fills fast. Electronics, machinery, metals and processed ore can be made on site."
+            "en": "Earth deliveries have a cargo weight limit; food is heavy, storage fills fast. Electronics, machinery, metals and processed ore can be made on site.",
+            "fr": "Les livraisons de la Terre ont une limite de poids; la nourriture est lourde et le stockage se remplit vite. L’électronique, la machinerie, les métaux et le minerai traité peuvent être produits sur place."
           },
           "saniye": 404
         },
         {
           "oge": {
             "tr": "Fonlama",
-            "en": "Funding"
+            "en": "Funding",
+            "fr": "Financement"
           },
           "aciklama": {
             "tr": "Yönetim kurulu fonu keser; madencilik geliri çok düşükse koloniyi kapatabilir.",
-            "en": "The board cuts funding and can shut the colony down if mining income is too low."
+            "en": "The board cuts funding and can shut the colony down if mining income is too low.",
+            "fr": "Le conseil réduit le financement et peut fermer la colonie si les revenus miniers sont trop faibles."
           },
           "saniye": 2243,
           "steam": true
@@ -91,39 +105,46 @@
       "id": "tur",
       "baslik": {
         "tr": "Tür / Örnekler",
-        "en": "Type / Examples"
+        "en": "Type / Examples",
+        "fr": "Type / Exemples"
       },
       "satirlar": [
         {
           "oge": {
             "tr": "İlk hedefler",
-            "en": "Early objectives"
+            "en": "Early objectives",
+            "fr": "Premiers objectifs"
           },
           "aciklama": {
             "tr": "Su düğümünü incele, keşif istasyonu, habitat ve araç park alanı kur, su üretimini başlat, maden sahası yerleştir, sanayi seviye ikiye ulaş.",
-            "en": "Survey a water node, build a scout bay, habitat and vehicle parking, establish water production, place a mining site, reach industry level two."
+            "en": "Survey a water node, build a scout bay, habitat and vehicle parking, establish water production, place a mining site, reach industry level two.",
+            "fr": "Prospecter un point d’eau, construire un hangar d’éclaireurs, un habitat et un stationnement, établir la production d’eau, installer un site d’extraction, atteindre le niveau industriel deux."
           },
           "saniye": 558
         },
         {
           "oge": {
             "tr": "Anomaliler",
-            "en": "Anomalies"
+            "en": "Anomalies",
+            "fr": "Anomalies"
           },
           "aciklama": {
             "tr": "Ay girdabı gibi seçimler: itibar ve keşif puanı ile özel veri hakları arasında takas.",
-            "en": "Choices such as a lunar swirl: trade reputation and discovery points against exclusive data rights."
+            "en": "Choices such as a lunar swirl: trade reputation and discovery points against exclusive data rights.",
+            "fr": "Des choix comme un tourbillon lunaire : échanger réputation et points de découverte contre des droits exclusifs sur les données."
           },
           "saniye": 1170
         },
         {
           "oge": {
             "tr": "Grup sözleşmeleri",
-            "en": "Faction contracts"
+            "en": "Faction contracts",
+            "fr": "Contrats de faction"
           },
           "aciklama": {
             "tr": "Pan-Pacific Cooperative'in Verdian Üssü taban plakaları için metal ister; Port Meridian su ister.",
-            "en": "Pan-Pacific Cooperative's Verdian Outpost needs metals for base plates; Port Meridian needs water."
+            "en": "Pan-Pacific Cooperative's Verdian Outpost needs metals for base plates; Port Meridian needs water.",
+            "fr": "Le Verdian Outpost de la Pan-Pacific Cooperative a besoin de métaux pour des plaques de base; Port Meridian a besoin d’eau."
           },
           "saniye": 1857
         }
@@ -133,72 +154,85 @@
       "id": "kategori",
       "baslik": {
         "tr": "Kategori / Yapılar",
-        "en": "Category / Structures"
+        "en": "Category / Structures",
+        "fr": "Catégorie / Structures"
       },
       "satirlar": [
         {
           "oge": {
             "tr": "Enerji",
-            "en": "Power"
+            "en": "Power",
+            "fr": "Énergie"
           },
           "aciklama": {
             "tr": "Mikro reaktör, elektrik rölesi, batarya.",
-            "en": "Micro reactor, electrical relay, battery."
+            "en": "Micro reactor, electrical relay, battery.",
+            "fr": "Microréacteur, relais électrique, batterie."
           },
           "saniye": 283
         },
         {
           "oge": {
             "tr": "Aydınlatma ve menzil",
-            "en": "Lighting and range"
+            "en": "Lighting and range",
+            "fr": "Éclairage et portée"
           },
           "aciklama": {
             "tr": "Taşınabilir menzil genişletici; enerji gerektirir.",
-            "en": "Portable range extender; needs power."
+            "en": "Portable range extender; needs power.",
+            "fr": "Prolongateur de portée mobile; a besoin d’énergie."
           },
           "saniye": 232
         },
         {
           "oge": {
             "tr": "Barınma",
-            "en": "Habitation"
+            "en": "Habitation",
+            "fr": "Habitation"
           },
           "aciklama": {
             "tr": "Yatak bölmeli habitat, koridorlar, yemekhane, sera, revir.",
-            "en": "Habitat with sleeping pods, corridors, cafeteria, greenhouse, infirmary."
+            "en": "Habitat with sleeping pods, corridors, cafeteria, greenhouse, infirmary.",
+            "fr": "Habitat avec capsules de sommeil, corridors, cafétéria, serre, infirmerie."
           },
           "saniye": 1771
         },
         {
           "oge": {
             "tr": "Lojistik",
-            "en": "Logistics"
+            "en": "Logistics",
+            "fr": "Logistique"
           },
           "aciklama": {
             "tr": "İniş pisti, yollar, görünüşe göre indüksiyonla şarj eden araç parkı, keşif istasyonu, küçük kargo ve sıvı deposu.",
-            "en": "Landing pad, roads, vehicle parking with apparent induction charging, scout bay, small cargo and liquid storage."
+            "en": "Landing pad, roads, vehicle parking with apparent induction charging, scout bay, small cargo and liquid storage.",
+            "fr": "Aire d’alunissage, routes, stationnement avec recharge apparemment par induction, hangar d’éclaireurs, petit stockage de fret et de liquides."
           },
           "saniye": 342
         },
         {
           "oge": {
             "tr": "Sanayi",
-            "en": "Industry"
+            "en": "Industry",
+            "fr": "Industrie"
           },
           "aciklama": {
             "tr": "Su rafinerisi, maden sahası, merkez hub, radyatörlü soğutma sistemi.",
-            "en": "Water refinery, mining site, central hub, cooling system with radiators."
+            "en": "Water refinery, mining site, central hub, cooling system with radiators.",
+            "fr": "Raffinerie d’eau, site d’extraction, centre principal, système de refroidissement avec radiateurs."
           },
           "saniye": 1332
         },
         {
           "oge": {
             "tr": "Araçlar ve makineler",
-            "en": "Vehicles and machines"
+            "en": "Vehicles and machines",
+            "fr": "Véhicules et machines"
           },
           "aciklama": {
             "tr": "Buggy ve keşif araçları, dozer, forklift, mobil 3D yazıcı, tarayıcı, ekskavatör, kamyon.",
-            "en": "Buggy and scout rovers, dozer, forklift, mobile 3D printer, scanner, excavator, truck."
+            "en": "Buggy and scout rovers, dozer, forklift, mobile 3D printer, scanner, excavator, truck.",
+            "fr": "Buggy et rovers éclaireurs, bouteur, chariot élévateur, imprimante 3D mobile, scanneur, excavatrice, camion."
           },
           "saniye": 1267
         }
@@ -208,39 +242,46 @@
       "id": "oge",
       "baslik": {
         "tr": "Öğe / Ayrıntı",
-        "en": "Element / Detail"
+        "en": "Element / Detail",
+        "fr": "Élément / Détail"
       },
       "satirlar": [
         {
           "oge": {
             "tr": "Konum",
-            "en": "Location"
+            "en": "Location",
+            "fr": "Emplacement"
           },
           "aciklama": {
             "tr": "Shackleton Krateri, kalıcı karanlık, büyük olasılıkla su buzu.",
-            "en": "Shackleton Crater, permanently dark, likely water ice."
+            "en": "Shackleton Crater, permanently dark, likely water ice.",
+            "fr": "Cratère Shackleton, dans l’ombre permanente, glace d’eau probable."
           },
           "saniye": 72
         },
         {
           "oge": {
             "tr": "Bölgeler",
-            "en": "Regions"
+            "en": "Regions",
+            "fr": "Régions"
           },
           "aciklama": {
             "tr": "Beş bölge, keşifle açılır; genişleme veya yeni üs mümkün.",
-            "en": "Five regions, explored by scouting; expansion or new bases possible."
+            "en": "Five regions, explored by scouting; expansion or new bases possible.",
+            "fr": "Cinq régions, explorées par des éclaireurs; agrandissement ou nouvelles bases possibles."
           },
           "saniye": 136
         },
         {
           "oge": {
             "tr": "Arazi",
-            "en": "Terrain"
+            "en": "Terrain",
+            "fr": "Terrain"
           },
           "aciklama": {
             "tr": "Regolit temizlenmeli; dozer küçük kayaları halleder, büyük bloklar başka yöntem ister.",
-            "en": "Regolith must be cleared; the dozer handles small rocks, large blocks need other means."
+            "en": "Regolith must be cleared; the dozer handles small rocks, large blocks need other means.",
+            "fr": "Le régolithe doit être déblayé; le bouteur s’occupe des petites roches, les gros blocs demandent d’autres moyens."
           },
           "saniye": 168
         }

@@ -6,7 +6,8 @@
    "ikon": "odul",
    "ad": {
     "tr": "Jüri başkanlığı",
-    "en": "Jury chairs"
+    "en": "Jury chairs",
+    "fr": "Présidence du jury"
    }
   },
   {
@@ -14,7 +15,8 @@
    "ikon": "kivilcim",
    "ad": {
     "tr": "EARTH BASE AI (AI ajanı)",
-    "en": "EARTH BASE AI (AI agent)"
+    "en": "EARTH BASE AI (AI agent)",
+    "fr": "EARTH BASE AI (agent d’IA)"
    }
   },
   {
@@ -22,7 +24,8 @@
    "ikon": "plan",
    "ad": {
     "tr": "Proje yönetimi",
-    "en": "Project management"
+    "en": "Project management",
+    "fr": "Gestion de projet"
    }
   },
   {
@@ -30,7 +33,8 @@
    "ikon": "gosterge",
    "ad": {
     "tr": "Mühendislik ve enerji",
-    "en": "Engineering and energy"
+    "en": "Engineering and energy",
+    "fr": "Ingénierie et énergie"
    }
   },
   {
@@ -38,7 +42,8 @@
    "ikon": "kod",
    "ad": {
     "tr": "Yapay zekâ ve dijital",
-    "en": "AI and digital"
+    "en": "AI and digital",
+    "fr": "IA et numérique"
    }
   },
   {
@@ -46,7 +51,8 @@
    "ikon": "mimari",
    "ad": {
     "tr": "Mimarlık ve peyzaj",
-    "en": "Architecture and landscape"
+    "en": "Architecture and landscape",
+    "fr": "Architecture et paysage"
    }
   }
  ],
@@ -82,5 +88,38 @@
   "Proje ve STEM koordinatörü": "Project and STEM coordinator",
   "Peyzaj Mimarı": "Landscape Architect",
   "AI Builder ve web geliştirici, teknik altyapı ve eğitim içeriği": "AI Builder and web developer, technical infrastructure and learning content"
+ },
+ "fr": {
+  "Jüri Başkanı ve moderatör": "Présidence du jury et modération",
+  "Jüri Başkan Yardımcısı": "Vice-présidence du jury",
+  "Jüri Üyesi": "Membre du jury",
+  "Mimar": "Architecte",
+  "Y. Mimar": "Architecte, M. Arch.",
+  "Mühendis (MBA)": "Ingénierie (MBA)",
+  "Mimarlık": "Architecture",
+  "Uzay Mimarlığı": "Architecture spatiale",
+  "Dijital uzmanlık": "Expertise numérique",
+  "Yapay zekâ uygulama geliştirme": "Développement d’applications d’IA",
+  "Savunma sanayi proje yönetimi": "Gestion de projets en industrie de la défense",
+  "Peyzaj, gayrimenkul": "Paysage, immobilier",
+  "Karbon yakıtlar ve enerji uzmanı": "Expertise en combustibles carbonés et en énergie",
+  "Mimarlık ve inşaat mühendisliği": "Architecture et génie civil",
+  "Yapay zekâ uzmanlığı": "Expertise en IA",
+  "Mimarlar Odası Ankara Şubesi": "Chambre des architectes, section d’Ankara",
+  "Ankara Medipol Üniversitesi": "Université Medipol d’Ankara",
+  "Anka Mimarlık": "Anka Architecture",
+  "Spika Mimarlık": "Spika Architecture",
+  "Empati Atölyesi": "Empati Atölyesi",
+  "Özel Muratpaşa Yükseliş Koleji": "Collège Muratpaşa Yükseliş",
+  "Kurucu ortak, Baş Uzay Mimarı": "Cofondation, architecture spatiale en chef",
+  "Kurucu": "Fondation",
+  "Kurucu ortak": "Cofondation",
+  "AI Builder, teknik altyapı ve eğitim içeriği": "AI Builder, infrastructure technique et contenu d’apprentissage",
+  "Proje yöneticisi": "Gestion de projet",
+  "Yönetim Kurulu Başkanı / 63. Komite Üyesi": "Présidence du conseil / membre du Comité 63",
+  "Akademisyen": "Corps universitaire",
+  "Proje ve STEM koordinatörü": "Coordination de projets et des STIM",
+  "Peyzaj Mimarı": "Architecte paysagiste",
+  "AI Builder ve web geliştirici, teknik altyapı ve eğitim içeriği": "AI Builder et développement Web, infrastructure technique et contenu d’apprentissage"
  }
 }

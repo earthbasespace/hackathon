@@ -3,31 +3,37 @@
   "kvkk": {
     "baslik": {
       "tr": "KVKK aydınlatma metni",
-      "en": "Privacy notice (KVKK)"
+      "en": "Privacy notice (KVKK)",
+      "fr": "Avis de confidentialité (KVKK)"
     },
     "metin": {
       "tr": "Belirlenecek.",
-      "en": "To be announced."
+      "en": "To be announced.",
+      "fr": "À venir."
     }
   },
   "ucret": {
     "baslik": {
       "tr": "Kayıt ücreti (katkı payı)",
-      "en": "Registration fee (contribution)"
+      "en": "Registration fee (contribution)",
+      "fr": "Frais d’inscription (contribution)"
     },
     "metin": {
       "tr": "Belirlenecek.",
-      "en": "To be announced."
+      "en": "To be announced.",
+      "fr": "À venir."
     }
   },
   "kurallar": {
     "baslik": {
       "tr": "Yarışma kuralları",
-      "en": "Challenge rules"
+      "en": "Challenge rules",
+      "fr": "Règlement du défi"
     },
     "metin": {
       "tr": "Belirlenecek.",
-      "en": "To be announced."
+      "en": "To be announced.",
+      "fr": "À venir."
     }
   }
 }

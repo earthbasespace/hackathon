@@ -7,7 +7,7 @@
   if (!kap && !tablo) return;
   var kisiler = null, tanim = null, c = null, url = {}, hata = false, acik = {};
 
-  function cev(m) { return m && I.dil === 'en' && tanim.en[m] || m || ''; }
+  function cev(m) { return m && (tanim[I.dil] || {})[m] || m || ''; }
   // "Dr., Peyzaj Mimarı" ya da "Dr. Öğretim Üyesi (Mimar)" → adın önünde "Dr.", altında gerisi
   function unvanBol(k) { var m = /^((?:Prof\. Dr\.|Doç\. Dr\.|Dr\.)(?: Öğr\. Üyesi)?)(?:[,\s]\s*(.+))?$/.exec(k.unvan || ''); return m ? [m[1], m[2] || ''] : ['', k.unvan || '']; }
   function tamAd(k) { var u = unvanBol(k)[0]; return (u ? u + ' ' : '') + k.ad; }

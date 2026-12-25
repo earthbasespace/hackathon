@@ -1,12 +1,12 @@
-/* TR/EN dil desteği. Çerçeve yok.
-   - Sözlükler: i18n/tr.json, i18n/en.json (düz anahtar → metin).
+/* TR/EN/FR dil desteği. Çerçeve yok.
+   - Sözlükler: i18n/tr.json, i18n/en.json, i18n/fr.json (düz anahtar → metin; eksikleri tools/i18n-esitle.py bulur).
    - HTML: data-i18n="anahtar" (metin), data-i18n-html (anahtarın değeri HTML olarak basılır; yalnızca kendi sözlüğümüz),
            data-i18n-attr="alt:anahtar;aria-label:anahtar2" (öznitelikler).
    - Seçim localStorage'da ("dil"); <html lang> güncellenir; varsayılan TR.
    - Eksik anahtar konsola uyarı yazar. */
 (function () {
   'use strict';
-  var DESTEK = ['tr', 'en'];
+  var DESTEK = ['tr', 'en', 'fr'];
   var ANAHTAR = 'dil';
   var onbellek = {};
 
@@ -26,12 +26,15 @@
     return yedek != null ? yedek : k;
   };
 
-  // {tr: '...', en: '...'} ya da düz metin → seçili dildeki metin.
+  // {tr: '...', en: '...', fr: '...'} ya da düz metin → seçili dildeki metin. Fransızcası yoksa İngilizce, o da yoksa Türkçe.
   I.sec = function (o) {
     if (o == null) return '';
     if (typeof o !== 'object') return String(o);
-    return o[I.dil] != null && o[I.dil] !== '' ? o[I.dil] : (o.tr || '');
+    return [I.dil, I.dil === 'fr' ? 'en' : 'tr', 'tr'].map(function (d) { return o[d]; }).filter(function (x) { return x != null && x !== ''; })[0] || '';
   };
+  // Tarih ve saat biçimi, yüzde yazımı
+  I.yerel = function (dil) { return { en: 'en-GB', fr: 'fr-FR' }[dil || I.dil] || 'tr-TR'; };
+  I.yuzde = function (n) { return I.dil === 'tr' ? '%' + n : n + (I.dil === 'fr' ? '\u00a0%' : '%'); };
 
   I.uygula = function (kok) {
     kok = kok || document;
@@ -68,9 +71,6 @@
       depoYaz(dil);
       document.documentElement.setAttribute('lang', dil);
       I.uygula();
-      Array.prototype.forEach.call(document.querySelectorAll('[data-dil]'), function (b) {
-        b.setAttribute('aria-pressed', b.getAttribute('data-dil') === dil ? 'true' : 'false');
-      });
       document.dispatchEvent(new CustomEvent('dil-degisti', { detail: { dil: dil } }));
       return dil;
     }).catch(function (e) { console.warn('[i18n] ' + e.message); });

@@ -109,7 +109,7 @@
     var img = pop.img, alan = pop.alan;
     pop.olcek = Math.max(1, Math.min(EN_COK, o));
     if (Math.abs(pop.olcek - 1) < .02) pop.olcek = 1;
-    pop.el.querySelector('#ts-oran').textContent = (I.dil === 'en' ? '' : '%') + Math.round(pop.olcek * 100) + (I.dil === 'en' ? '%' : '');
+    pop.el.querySelector('#ts-oran').textContent = I.yuzde(Math.round(pop.olcek * 100));
     pop.el.querySelector('[data-yakin="-1"]').disabled = pop.olcek === 1;
     pop.el.querySelector('[data-yakin="1"]').disabled = pop.olcek === EN_COK;
     if (img.hidden || !img.naturalWidth) return;
@@ -236,9 +236,10 @@
   function basHarf(ad) { return ad.split(/\s+/).filter(Boolean).slice(0, 2).map(function (x) { return x.charAt(0); }).join('').toLocaleUpperCase('tr'); }
   function kod(unvan) { if (unvan === 'Koordinatör') return 'DR'; var m = /^(DR|YL|L|K12)\b/.exec(unvan || ''); return m ? m[1] : 'diger'; }
   function statu(unvan) {   // "YL · Takım Lideri" → dile göre
-    var EN = I.dil !== 'en' ? { 'Koordinatör': t('takimlar.h-dr'), 'Takım Lideri': t('takimlar.h-yl') } : { 'Koordinatör': t('takimlar.h-dr'), 'Takım Lideri': t('takimlar.h-yl'), 'Lisans': 'Undergraduate', 'Genç Kâşif': 'Young Explorer',
-      'Takım Üyesi': 'Team Member', 'YL mezunu': 'MSc graduate', 'Organizatör': 'Organizer' };
-    return (unvan || '').split(' · ').map(function (p) { return EN[p] || p; }).join(' · ');
+    var ad = { en: { 'Lisans': 'Undergraduate', 'Genç Kâşif': 'Young Explorer', 'Takım Üyesi': 'Team Member', 'YL mezunu': 'MSc graduate', 'Organizatör': 'Organizer' },
+      fr: { 'Lisans': 'Premier cycle', 'Genç Kâşif': 'Jeune Explorateur', 'Takım Üyesi': 'Membre de l’équipe', 'YL mezunu': 'Diplômé de maîtrise', 'Organizatör': 'Organisation' } }[I.dil] || {};
+    ad['Koordinatör'] = t('takimlar.h-dr'); ad['Takım Lideri'] = t('takimlar.h-yl');
+    return (unvan || '').split(' · ').map(function (p) { return ad[p] || p; }).join(' · ');
   }
 
   function lider(u) { return /Takım Lideri/.test(u.unvan || ''); }

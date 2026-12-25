@@ -4,11 +4,13 @@
     "marka": "EarthBase",
     "ad": {
       "tr": "EarthBase Hackathon: Milli Ay Üssü AI APP Tasarımı Yarışması",
-      "en": "EarthBase Hackathon: National Lunar Base AI APP Design Challenge"
+      "en": "EarthBase Hackathon: National Lunar Base AI APP Design Challenge",
+      "fr": "EarthBase Hackathon : Défi de conception AI APP de la Base lunaire nationale"
     },
     "aciklama": {
       "tr": "Lisans ve lisansüstü öğrenciler, NASA verisine dayanan, tarayıcıda çalışan 3D bir Ay üssü simülasyonu tasarlar.",
-      "en": "Undergraduate and graduate students design a browser-based 3D lunar base simulation built on NASA data."
+      "en": "Undergraduate and graduate students design a browser-based 3D lunar base simulation built on NASA data.",
+      "fr": "Des étudiants de premier cycle et des cycles supérieurs conçoivent une simulation 3D de base lunaire dans le navigateur, fondée sur les données de la NASA."
     },
     "site_url": "https://earthbasespace.github.io/hackathon/",
     "altbilgi": "Lisans ve lisansüstü öğrenciler için bir hafta süren uzay habitatı simülasyonu çalışmasının rehberi.",

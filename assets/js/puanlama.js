@@ -73,7 +73,7 @@
   function durumCiz() {
     gosterge.className = 'pl-durum pl-durum--' + (durum || 'hazir');
     gosterge.textContent = durum === 'gidiyor' ? t('puanlama.kaydediliyor') : durum === 'hata' ? t('puanlama.bekliyor')
-      : durum === 'tamam' ? t('puanlama.kaydedildi') + ' ' + saat.toLocaleTimeString(I.dil === 'en' ? 'en-GB' : 'tr-TR', { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'Europe/Istanbul' })
+      : durum === 'tamam' ? t('puanlama.kaydedildi') + ' ' + saat.toLocaleTimeString(I.yerel(), { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'Europe/Istanbul' })
       : t('puanlama.otomatik');
   }
   function ciz() { if (!tanim || !profil) return; kapat(); tabloCiz(); toplamCiz(); durumCiz(); }

@@ -16,6 +16,7 @@
   var IKON = { simulasyon: 'ekran', yedek: 'oyun', showreel: 'film', pitch: 'kivilcim', sunum: 'sunum', veri: 'veri', kurallar: 'liste', konsept: 'rota', rapor: 'takvim', proje: 'sunum', dr: 'sunum', yl: 'sunum', fazsunum: 'sunum', kazanim: 'kivilcim', katki: 'kivilcim' };
   var grup = location.hash === '#yukle' ? 'yukle' : 'paket';
   var FAZ_EN = ['Setup', 'Understanding and research', 'Planning', 'Assets', 'Core', 'Interface', 'Testing and polish', 'Publishing and presentation'];
+  var FAZ_FR = ['Installation', 'Compréhension et recherche', 'Planification', 'Modèles', 'Noyau', 'Interface', 'Tests et peaufinage', 'Publication et présentation'];
   var db = null, profil = null, fazlar = [], satirlar = [], fazDurum = [], takimAd = {}, mesajlar = {}, taslak = {}, ozet = null, ozetHata = false, kilitli = false, kartlar = {}, zamanlar = {};
 
   function alanAd(a) {
@@ -48,9 +49,9 @@
       veri: t('teslim.veri-bilgi'), kurallar: t('teslim.kurallar-bilgi'), konsept: t('teslim.konsept-bilgi'), rapor: t('teslim.rapor-bilgi') }[a] || (no12(a) ? P_NE[PLAN[no12(a) - 1]]() : '');
   }
   function eskiDolu(no) { return ESKI.filter(function (a) { return satirlar.some(function (s) { return s.alan === a && s.url && (no == null || s.takim_no === no); }); }); }
-  function fazAd(i) { return t('teslim.faz') + ' ' + i + ' · ' + I.sec({ tr: fazlar[i] && fazlar[i].ad, en: FAZ_EN[i] }); }
+  function fazAd(i) { return t('teslim.faz') + ' ' + i + ' · ' + I.sec({ tr: fazlar[i] && fazlar[i].ad, en: FAZ_EN[i], fr: FAZ_FR[i] }); }
   function tarih(z) {
-    return z ? new Date(z).toLocaleString(I.dil === 'en' ? 'en-GB' : 'tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' }) : '';
+    return z ? new Date(z).toLocaleString(I.yerel(), { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' }) : '';
   }
   function gecerli(u) {
     if (!/^https:\/\/[^\s<>"]+$/.test(u) || u.length > 2000) return false;

@@ -22,9 +22,9 @@
   }
   /* Takvim olayının görünen günü ve saati (data/events.json). Takvim ve Brief sayfaları kullanır. */
   function olayZamani(o, dil) {
-    var g = new Date(o.tarih + 'T12:00:00Z').toLocaleDateString(dil === 'en' ? 'en-US' : 'tr-TR', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+    var g = new Date(o.tarih + 'T12:00:00Z').toLocaleDateString(dil === 'en' ? 'en-US' : I.yerel(dil), { day: 'numeric', month: 'long', timeZone: 'UTC' });
     var s = o.bas + (o.bit ? '–' + o.bit : '');
-    return { gun: g, saat: dil === 'en' ? s : s.replace(/:/g, '.') };
+    return { gun: g, saat: dil === 'tr' ? s.replace(/:/g, '.') : s };
   }
   function cip(durum) {
     var etiket = { tamam: I.t('cip.tamam', 'Tamam'), sirada: I.t('cip.sirada', 'Sırada'), yakinda: I.t('cip.yakinda', 'Yakında'), hazir: I.t('cip.hazir', 'Hazırlanıyor') }[durum] || durum;
@@ -181,15 +181,33 @@
     liste.scrollLeft = Math.max(0, Math.min(hedef, liste.scrollWidth - liste.clientWidth));
   });
 
-  /* ---------- Dil düğmeleri ---------- */
-  hepsi('[data-dil]').forEach(function (b) {
-    b.setAttribute('aria-pressed', b.getAttribute('data-dil') === I.dil ? 'true' : 'false');
-    b.addEventListener('click', function () { I.degistir(b.getAttribute('data-dil')); });
-  });
+  /* ---------- Dil seçimi: Türkiye bayrağı Türkçe; Kanada bayrağı üzerine gelince ya da dokununca English ve Français açar ---------- */
+  (function () {
+    var kutu = document.querySelector('.dil-ca');
+    if (!kutu) return;
+    var dugme = kutu.querySelector('[data-dil-ac]'), fareyle = false;
+    function ac(a) { kutu.classList.toggle('acik', a); dugme.setAttribute('aria-expanded', String(a)); if (!a) fareyle = false; }
+    function isaretle() {
+      hepsi('[data-dil]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-dil') === I.dil)); });
+      dugme.classList.toggle('secili', I.dil !== 'tr');
+      dugme.querySelector('span').textContent = I.dil === 'tr' ? 'EN/FR' : I.dil.toUpperCase();
+    }
+    kutu.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { ac(true); fareyle = true; } });
+    kutu.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') ac(false); });
+    kutu.addEventListener('focusout', function (e) { if (!fareyle && !kutu.contains(e.relatedTarget)) ac(false); });
+    kutu.addEventListener('keydown', function (e) { if (e.key === 'Escape' && kutu.classList.contains('acik')) { ac(false); dugme.focus(); } });
+    document.addEventListener('pointerdown', function (e) { if (!kutu.contains(e.target)) ac(false); });
+    dugme.addEventListener('click', function () { ac(fareyle || !kutu.classList.contains('acik')); });
+    hepsi('[data-dil]').forEach(function (b) {
+      b.addEventListener('click', function () { if (kutu.contains(b)) dugme.focus(); ac(false); I.degistir(b.getAttribute('data-dil')); });
+    });
+    document.addEventListener('dil-degisti', isaretle);
+    isaretle();
+  })();
 
   /* Yalnızca Türkçe içerik notu */
   function sadeceTr() {
-    hepsi('[data-sadece-tr]').forEach(function (el) { el.hidden = I.dil !== 'en'; });
+    hepsi('[data-sadece-tr]').forEach(function (el) { el.hidden = I.dil === 'tr'; });
   }
 
   /* ---------- Arka plan kayması (çok hafif) ---------- */

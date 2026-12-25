@@ -10,7 +10,7 @@
   function bolumAd(b) { return { sunum: t('takvim.sunum'), soru: t('takvim.soru'), juri: t('takvim.juri'), ara: t('takvim.ara') }[b]; }
   function bas(n, m, ek) { return '<h' + n + (ek || '') + '>' + esc(m) + '</h' + n + '>'; }
   function dk(s) { var p = s.split(':'); return p[0] * 60 + +p[1]; }
-  function saat(x) { return ('0' + Math.floor(x / 60)).slice(-2) + (I.dil === 'en' ? ':' : '.') + ('0' + x % 60).slice(-2); }
+  function saat(x) { return ('0' + Math.floor(x / 60)).slice(-2) + (I.dil === 'tr' ? '.' : ':') + ('0' + x % 60).slice(-2); }
   function ara(a, b) { return '<span class="ko-saat">' + saat(a) + '–' + saat(b) + '</span>'; }
   function sure(n) { return '<span class="ko-sure">' + n + ' ' + esc(t('kolokyum.dk')) + '</span>'; }
   function ust(ikon, a, b, ad) { return '<div class="ko-ust">' + (ikon ? S.ikon(ikon) : '') + bas(H + 2, ad) + ara(a, b) + sure(b - a) + '</div>'; }

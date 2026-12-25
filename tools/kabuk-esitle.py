@@ -27,7 +27,7 @@ def isimler(dil):
     """Yarışma adından üretilen sözlük anahtarları. Tek kaynak: data/site.json → site.ad, site.aciklama.
     "EarthBase Hackathon: Milli ..." → ilk parça üst çubukta büyük yazılır; afişte markanın yerinde logo durur."""
     ad = SITE["ad"][dil]
-    ilk, _, alt = ad.partition(": ")
+    ilk, alt = re.split(r"\s?: ", ad, maxsplit=1)   # Fransızcada iki noktadan önce boşluk var
     return {
         "site.logo": ilk, "site.logo-alt": alt, "site.kisa-ad": ad,
         "meta.aciklama": "%s. %s" % (ad, SITE["aciklama"][dil]),
@@ -140,9 +140,15 @@ SIMGE = """  <link rel="icon" href="assets/img/favicon.ico" sizes="16x16 32x32 4
   <link rel="icon" href="assets/img/simge-512.png" type="image/png" sizes="512x512">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" sizes="180x180">
 """
-DIL = """      <div class="dil" role="group" aria-label="Dil / Language">
-        <button type="button" class="dil-dugme" data-dil="tr" lang="tr" aria-pressed="true">TR</button>
-        <button type="button" class="dil-dugme" data-dil="en" lang="en" aria-pressed="false">EN</button>
+DIL = """      <div class="dil" role="group" aria-label="Dil / Language / Langue">
+        <button type="button" class="dil-dugme" data-dil="tr" lang="tr" aria-pressed="true" aria-label="TR, Türkçe"><img src="assets/img/bayrak-tr.svg" alt="" width="24" height="16"><span>TR</span></button>
+        <div class="dil-ca">
+          <button type="button" class="dil-dugme" data-dil-ac aria-expanded="false" aria-controls="dil-liste" aria-label="EN/FR, English / Français"><img src="assets/img/bayrak-ca.svg" alt="" width="32" height="16"><span>EN/FR</span></button>
+          <div class="dil-liste" id="dil-liste">
+            <button type="button" data-dil="en" lang="en" aria-pressed="false">English</button>
+            <button type="button" data-dil="fr" lang="fr" aria-pressed="false">Français</button>
+          </div>
+        </div>
       </div>"""
 
 
@@ -376,8 +382,8 @@ def site_haritasi():
 
 
 def sozlukler():
-    """Yarışma adının geçtiği sözlük anahtarları ("baslik.<sayfa>" dahil). İngilizce sayfa adı en.json'da, " · " öncesindedir."""
-    for dil in ("tr", "en"):
+    """Yarışma adının geçtiği sözlük anahtarları ("baslik.<sayfa>" dahil). İngilizce ve Fransızca sayfa adı kendi sözlüğünde, " · " öncesindedir."""
+    for dil in ("tr", "en", "fr"):
         yol = os.path.join(KOK, "i18n", dil + ".json")
         d = json.load(open(yol, encoding="utf-8"))
         d.update(isimler(dil))

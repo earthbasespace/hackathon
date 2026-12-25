@@ -51,7 +51,7 @@
         (Y.disMi(k.gorsel) ? ' referrerpolicy="no-referrer"' : '') + '>'
       : '');
     var yapan = k.yapan ? '<p class="kunye">' + Y.esc(t('kaynak.yapan', 'Yapan:')) + ' ' + Y.esc(sec(k.yapan)) + '</p>' : '';
-    var oyunTr = k.oyun_tr && I && I.dil === 'en' ? '<p class="kunye">' + Y.esc(t('kaynak.oyun-tr', '')) + '</p>' : '';
+    var oyunTr = k.oyun_tr && I && I.dil !== 'tr' ? '<p class="kunye">' + Y.esc(t('kaynak.oyun-tr', '')) + '</p>' : '';
     var popup = k.popup && siteIci(k.popup)
       ? '<p class="popup-ac"><button type="button" class="dugme dugme-kucuk" aria-haspopup="dialog" data-popup="' + Y.esc(k.popup) + '">' +
         Y.esc(t('kaynak.tablo-ac', 'Tabloyu aç')) + '</button></p>'

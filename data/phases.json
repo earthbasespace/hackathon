@@ -212,7 +212,8 @@
         "saniye": 135,
         "aciklama": {
           "tr": "Bu fazı eski kitle bitirdiysen yeni kartlar için videoyu şu dakikadan izle.",
-          "en": "If you finished this phase with the old kit, watch the video from this minute for the new cards."
+          "en": "If you finished this phase with the old kit, watch the video from this minute for the new cards.",
+          "fr": "Si vous avez terminé cette phase avec l’ancienne trousse, regardez la vidéo à partir de cette minute pour voir les nouvelles cartes."
         }
       }
     },
@@ -447,7 +448,8 @@
         "saniye": 710,
         "aciklama": {
           "tr": "Bu fazı eski kitle bitirdiysen yeni kartlar için videoyu şu dakikadan izle.",
-          "en": "If you finished this phase with the old kit, watch the video from this minute for the new cards."
+          "en": "If you finished this phase with the old kit, watch the video from this minute for the new cards.",
+          "fr": "Si vous avez terminé cette phase avec l’ancienne trousse, regardez la vidéo à partir de cette minute pour voir les nouvelles cartes."
         }
       }
     },
@@ -821,7 +823,8 @@
         "saniye": 1243,
         "aciklama": {
           "tr": "Şu dakikadan sonra devam et: bu fazın yeni kartları orada anlatılıyor.",
-          "en": "Continue from this minute: the new cards for this phase are explained there."
+          "en": "Continue from this minute: the new cards for this phase are explained there.",
+          "fr": "Continuez à partir de cette minute : les nouvelles cartes de cette phase y sont expliquées."
         }
       }
     },
@@ -963,7 +966,8 @@
         "saniye": 1443,
         "aciklama": {
           "tr": "Şu dakikadan sonra devam et: bu fazın yeni kartları orada anlatılıyor.",
-          "en": "Continue from this minute: the new cards for this phase are explained there."
+          "en": "Continue from this minute: the new cards for this phase are explained there.",
+          "fr": "Continuez à partir de cette minute : les nouvelles cartes de cette phase y sont expliquées."
         }
       }
     },

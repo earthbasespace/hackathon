@@ -111,7 +111,7 @@
   function metinler() {
     if (!alan) return;
     q('.rehber-no').innerHTML = '<span class="rehber-sozcuk">' + S.esc(t('rehber.sayfa')) + ' </span>' + no + ' / ' + veri.sayfa;
-    q('.rehber-oran').textContent = (I.dil === 'en' ? '' : '%') + Math.round(olcek * 100) + (I.dil === 'en' ? '%' : '');
+    q('.rehber-oran').textContent = I.yuzde(Math.round(olcek * 100));
     q('[data-git="-1"]').disabled = no === 1;
     q('[data-git="1"]').disabled = no === veri.sayfa;
     q('[data-yakin="-1"]').disabled = olcek <= EN_AZ + .001;

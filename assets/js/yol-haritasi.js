@@ -624,7 +624,7 @@
     var g = acikFaz && acikFaz.guncelleme_notu, url = (veriKok.guncelleme_videosu || {}).url;
     if (!g || !youtubeId(url)) { el.gnNot.hidden = true; el.gnNot.innerHTML = ''; return; }
     var dil = dilAl(), sn = typeof g.saniye === 'number' && g.saniye >= 0 ? Math.floor(g.saniye) : null;
-    var acik = g.aciklama ? (g.aciklama[dil] || g.aciklama.tr || '') : '';
+    var acik = g.aciklama ? I.sec(g.aciklama) : '';
     var bas = t('yol.gn.video', 'Güncelleme videosu');
     el.gnNot.lang = dil;
     el.gnNot.innerHTML = '<strong>' + Y.esc(t('yol.gn.baslik', 'Güncelleme notu')) + '</strong> ' + (sn === null

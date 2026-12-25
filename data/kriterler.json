@@ -5,35 +5,40 @@
    "puan": 1,
    "ad": {
     "tr": "Çok yetersiz",
-    "en": "Very poor"
+    "en": "Very poor",
+    "fr": "Très insuffisant"
    }
   },
   {
    "puan": 2,
    "ad": {
     "tr": "Yetersiz",
-    "en": "Poor"
+    "en": "Poor",
+    "fr": "Insuffisant"
    }
   },
   {
    "puan": 3,
    "ad": {
     "tr": "Yeterli",
-    "en": "Adequate"
+    "en": "Adequate",
+    "fr": "Suffisant"
    }
   },
   {
    "puan": 4,
    "ad": {
     "tr": "İyi",
-    "en": "Good"
+    "en": "Good",
+    "fr": "Bien"
    }
   },
   {
    "puan": 5,
    "ad": {
     "tr": "Çok iyi",
-    "en": "Very good"
+    "en": "Very good",
+    "fr": "Très bien"
    }
   }
  ],
@@ -42,21 +47,25 @@
    "id": "A",
    "ad": {
     "tr": "Genel challenge kriterleri",
-    "en": "General challenge criteria"
+    "en": "General challenge criteria",
+    "fr": "Critères généraux du défi"
    },
    "belirleyen": {
     "tr": "EARTH BASE Canada",
-    "en": "EARTH BASE Canada"
+    "en": "EARTH BASE Canada",
+    "fr": "EARTH BASE Canada"
    },
    "kriterler": [
     {
      "ad": {
       "tr": "Etki",
-      "en": "Impact"
+      "en": "Impact",
+      "fr": "Impact"
      },
      "soru": {
       "tr": "Çözüm önemli bir problemi ele alıyor mu?",
-      "en": "Does the solution address an important problem?"
+      "en": "Does the solution address an important problem?",
+      "fr": "La solution s’attaque-t-elle à un problème important?"
      },
      "husus": {
       "tr": [
@@ -64,17 +73,22 @@
       ],
       "en": [
        "The problem it solves and who benefits (people, science or society)"
+      ],
+      "fr": [
+       "Le problème résolu et les personnes qui en profitent (population, science ou société)"
       ]
      }
     },
     {
      "ad": {
       "tr": "Yaratıcılık",
-      "en": "Creativity"
+      "en": "Creativity",
+      "fr": "Créativité"
      },
      "soru": {
       "tr": "Fikir ne kadar özgün ve yenilikçi?",
-      "en": "How original and innovative is the idea?"
+      "en": "How original and innovative is the idea?",
+      "fr": "À quel point l’idée est-elle originale et novatrice?"
      },
      "husus": {
       "tr": [
@@ -82,17 +96,22 @@
       ],
       "en": [
        "Originality, or a meaningful improvement on what exists"
+      ],
+      "fr": [
+       "Originalité, ou amélioration réelle de ce qui existe"
       ]
      }
     },
     {
      "ad": {
       "tr": "Geçerlilik",
-      "en": "Validity"
+      "en": "Validity",
+      "fr": "Validité"
      },
      "soru": {
       "tr": "Çözüm çalışıyor mu, veriyi etkin kullanıyor mu?",
-      "en": "Does the solution work, and does it use the data well?"
+      "en": "Does the solution work, and does it use the data well?",
+      "fr": "La solution fonctionne-t-elle et utilise-t-elle bien les données?"
      },
      "husus": {
       "tr": [
@@ -100,17 +119,22 @@
       ],
       "en": [
        "Scientific or technical soundness, feasibility and usability"
+      ],
+      "fr": [
+       "Rigueur scientifique ou technique, faisabilité et facilité d’utilisation"
       ]
      }
     },
     {
      "ad": {
       "tr": "İlgililik",
-      "en": "Relevance"
+      "en": "Relevance",
+      "fr": "Pertinence"
      },
      "soru": {
       "tr": "Seçilen resmî challenge'a ne kadar yanıt veriyor?",
-      "en": "How well does it answer the chosen official challenge?"
+      "en": "How well does it answer the chosen official challenge?",
+      "fr": "À quel point répond-elle au défi officiel choisi?"
      },
      "husus": {
       "tr": [
@@ -118,17 +142,22 @@
       ],
       "en": [
        "It answers the challenge; NASA data is central, not decoration"
+      ],
+      "fr": [
+       "Elle répond au défi; les données de la NASA sont au cœur du projet, pas un décor"
       ]
      }
     },
     {
      "ad": {
       "tr": "Sunum",
-      "en": "Presentation"
+      "en": "Presentation",
+      "fr": "Présentation"
      },
      "soru": {
       "tr": "Fikir sayfada ve demoda ne kadar net aktarılıyor?",
-      "en": "How clearly do the page and the demo convey the idea?"
+      "en": "How clearly do the page and the demo convey the idea?",
+      "fr": "La page et la démo transmettent-elles clairement l’idée?"
      },
      "husus": {
       "tr": [
@@ -136,17 +165,22 @@
       ],
       "en": [
        "The demo, the project page, the 15-minute presentation and the answers to the jury"
+      ],
+      "fr": [
+       "La démo, la page du projet, la présentation de 15 minutes et les réponses au jury"
       ]
      }
     },
     {
      "ad": {
       "tr": "Ödünleşim",
-      "en": "Trade-offs"
+      "en": "Trade-offs",
+      "fr": "Arbitrages"
      },
      "soru": {
       "tr": "Oyun; güç, yaşam destek, radyasyon kalkanı ve gıda üretimi arasındaki ödünleşimleri somutlaştırıyor mu?",
-      "en": "Does the game make the trade-offs between power, life support, radiation shielding and food production tangible?"
+      "en": "Does the game make the trade-offs between power, life support, radiation shielding and food production tangible?",
+      "fr": "Le jeu rend-il concrets les arbitrages entre l’énergie, le maintien de la vie, la protection contre les radiations et la production alimentaire?"
      },
      "husus": {
       "tr": [
@@ -154,17 +188,22 @@
       ],
       "en": [
        "The trade-offs are felt inside the game"
+      ],
+      "fr": [
+       "Les arbitrages se font sentir dans le jeu"
       ]
      }
     },
     {
      "ad": {
       "tr": "Etkileşim",
-      "en": "Interaction"
+      "en": "Interaction",
+      "fr": "Interaction"
      },
      "soru": {
       "tr": "Öğrenci bir Ay veya Mars üssünü yönetebiliyor mu?",
-      "en": "Can a student run a Moon or Mars base?"
+      "en": "Can a student run a Moon or Mars base?",
+      "fr": "Un élève peut-il diriger une base sur la Lune ou sur Mars?"
      },
      "husus": {
       "tr": [
@@ -172,17 +211,22 @@
       ],
       "en": [
        "The interactive game or simulation works"
+      ],
+      "fr": [
+       "Le jeu ou la simulation interactive fonctionne"
       ]
      }
     },
     {
      "ad": {
       "tr": "Kitle",
-      "en": "Audience"
+      "en": "Audience",
+      "fr": "Public"
      },
      "soru": {
       "tr": "İçerik hem anlaşılır hem de ilgi çekici mi?",
-      "en": "Is the content both clear and engaging?"
+      "en": "Is the content both clear and engaging?",
+      "fr": "Le contenu est-il à la fois clair et captivant?"
      },
      "husus": {
       "tr": [
@@ -190,17 +234,22 @@
       ],
       "en": [
        "Suits the Beginner / Intermediate / Advanced level; neither oversimplified nor too complex"
+      ],
+      "fr": [
+       "Convient au niveau Débutant / Intermédiaire / Avancé; ni trop simplifié ni trop complexe"
       ]
      }
     },
     {
      "ad": {
       "tr": "Özgünlük",
-      "en": "Originality"
+      "en": "Originality",
+      "fr": "Originalité"
      },
      "soru": {
       "tr": "Çözüm benzerlerinden ne kadar farklı ve ne kadar takıma özgü?",
-      "en": "How different is the solution from similar ones, and how much is it the team's own?"
+      "en": "How different is the solution from similar ones, and how much is it the team's own?",
+      "fr": "À quel point la solution se distingue-t-elle des autres et est-elle propre à l’équipe?"
      },
      "husus": {
       "tr": [
@@ -208,17 +257,22 @@
       ],
       "en": [
        "What sets it apart from existing games and apps"
+      ],
+      "fr": [
+       "Ce qui la distingue des jeux et des applications existants"
       ]
      }
     },
     {
      "ad": {
       "tr": "Gerçek dünyada geliştirilebilirlik",
-      "en": "Real-World Development"
+      "en": "Real-World Development",
+      "fr": "Développement réel"
      },
      "soru": {
       "tr": "Gerekli kaynaklar ve ortam sağlandığında çıktı gerçekten geliştirilip yaygın biçimde kullanılabilir mi?",
-      "en": "Given the necessary resources and setting, could the output really be developed and widely used?"
+      "en": "Given the necessary resources and setting, could the output really be developed and widely used?",
+      "fr": "Avec les ressources et le cadre nécessaires, le résultat pourrait-il vraiment être développé et largement utilisé?"
      },
      "husus": {
       "tr": [
@@ -226,6 +280,9 @@
       ],
       "en": [
        "Potential to reach real, wide use"
+      ],
+      "fr": [
+       "Potentiel d’une utilisation réelle et répandue"
       ]
      }
     }
@@ -235,25 +292,30 @@
    "id": "B",
    "ad": {
     "tr": "Mimari tasarım kriterleri",
-    "en": "Architectural design criteria"
+    "en": "Architectural design criteria",
+    "fr": "Critères de conception architecturale"
    },
    "belirleyen": {
     "tr": "Gazi Üniversitesi Mimarlık Fakültesi",
-    "en": "Gazi University Faculty of Architecture"
+    "en": "Gazi University Faculty of Architecture",
+    "fr": "Faculté d’architecture de l’Université Gazi"
    },
    "not": {
     "tr": "Hususlar ayrı ayrı puanlanmaz, bütüncül değerlendirmeye rehberlik eder. Başlangıçta bildirilmeyen teknik gerekliliklerin karşılanmaması tek başına puan kaybettirmez.",
-    "en": "The points to consider are guidance for an overall judgement and are not scored one by one. Missing a technical requirement that was not announced at the start does not by itself cost points."
+    "en": "The points to consider are guidance for an overall judgement and are not scored one by one. Missing a technical requirement that was not announced at the start does not by itself cost points.",
+    "fr": "Les points à considérer guident un jugement d’ensemble et ne sont pas notés un à un. L’absence d’une exigence technique qui n’avait pas été annoncée au départ ne fait pas perdre de points à elle seule."
    },
    "kriterler": [
     {
      "ad": {
       "tr": "Mimari konsept, tasarım niteliği ve çevresel koşullara uyum",
-      "en": "Architectural concept, design quality and response to the environment"
+      "en": "Architectural concept, design quality and response to the environment",
+      "fr": "Concept architectural, qualité de la conception et réponse à l’environnement"
      },
      "soru": {
       "tr": "Mimari tasarım, Ay'ın kendine özgü fiziksel ve çevresel koşullarına yanıt veren, özgün ve bütüncül bir yaklaşım ortaya koyuyor mu?",
-      "en": "Does the design offer an original, coherent approach that responds to the Moon's physical and environmental conditions?"
+      "en": "Does the design offer an original, coherent approach that responds to the Moon's physical and environmental conditions?",
+      "fr": "Le projet propose-t-il une approche originale et cohérente qui répond aux conditions physiques et environnementales de la Lune?"
      },
      "husus": {
       "tr": [
@@ -267,17 +329,25 @@
        "Site selection, topography and layout decisions",
        "Response to solar radiation, low gravity and atmospheric conditions",
        "Landscape, open and enclosed space organisation"
+      ],
+      "fr": [
+       "Concept, forme, esthétique et unité de la conception",
+       "Choix du site, topographie et décisions d’aménagement",
+       "Réponse au rayonnement solaire, à la faible gravité et aux conditions atmosphériques",
+       "Paysage, organisation des espaces ouverts et fermés"
       ]
      }
     },
     {
      "ad": {
       "tr": "Mekânsal kurgu, işlevsellik ve yaşanabilirlik",
-      "en": "Spatial design, function and habitability"
+      "en": "Spatial design, function and habitability",
+      "fr": "Conception spatiale, fonction et habitabilité"
      },
      "soru": {
       "tr": "Ay üssünün mekânsal organizasyonu, kullanıcıların işlevsel, fiziksel, psikolojik ve sosyal gereksinimlerine yanıt veriyor mu?",
-      "en": "Does the spatial organisation meet the users' functional, physical, psychological and social needs?"
+      "en": "Does the spatial organisation meet the users' functional, physical, psychological and social needs?",
+      "fr": "L’organisation spatiale répond-elle aux besoins fonctionnels, physiques, psychologiques et sociaux des usagers?"
      },
      "husus": {
       "tr": [
@@ -291,17 +361,25 @@
        "Relations between spaces, circulation and ergonomics",
        "Visual, acoustic and thermal comfort",
        "Psychological and social needs, privacy and safety"
+      ],
+      "fr": [
+       "Programme et organisation fonctionnelle",
+       "Relations entre les espaces, circulation et ergonomie",
+       "Confort visuel, acoustique et thermique",
+       "Besoins psychologiques et sociaux, intimité et sécurité"
       ]
      }
     },
     {
      "ad": {
       "tr": "Yapı malzemeleri, yapı sistemleri ve yapım teknolojileri",
-      "en": "Materials, building systems and construction technologies"
+      "en": "Materials, building systems and construction technologies",
+      "fr": "Matériaux, systèmes constructifs et technologies de construction"
      },
      "soru": {
       "tr": "Önerilen yapı malzemeleri, yapı sistemleri ve yapım yöntemleri Ay koşullarına uygun, güvenli ve uygulanabilir mi?",
-      "en": "Are the proposed materials, systems and construction methods suited to the Moon, safe and feasible?"
+      "en": "Are the proposed materials, systems and construction methods suited to the Moon, safe and feasible?",
+      "fr": "Les matériaux, les systèmes et les méthodes de construction proposés sont-ils adaptés à la Lune, sûrs et réalisables?"
      },
      "husus": {
       "tr": [
@@ -315,17 +393,25 @@
        "Pressure difference, airtightness and safe entry and exit",
        "Protection from radiation, micrometeorites, temperature swings and lunar dust",
        "Material production, transport, assembly and innovative construction"
+      ],
+      "fr": [
+       "Choix des matériaux, structure et enveloppe",
+       "Différence de pression, étanchéité à l’air et entrées et sorties sûres",
+       "Protection contre les radiations, les micrométéorites, les écarts de température et la poussière lunaire",
+       "Production des matériaux, transport, assemblage et construction innovante"
       ]
      }
     },
     {
      "ad": {
       "tr": "Sürdürülebilirlik, enerji ve kaynak yönetimi",
-      "en": "Sustainability, energy and resource management"
+      "en": "Sustainability, energy and resource management",
+      "fr": "Durabilité, gestion de l’énergie et des ressources"
      },
      "soru": {
       "tr": "Tasarım, sınırlı kaynaklarla uzun süreli yaşamı destekleyen ve Dünya'ya bağımlılığı azaltan çözümler sunuyor mu?",
-      "en": "Does the design support long stays with limited resources and reduce dependence on Earth?"
+      "en": "Does the design support long stays with limited resources and reduce dependence on Earth?",
+      "fr": "Le projet permet-il de longs séjours avec des ressources limitées et réduit-il la dépendance envers la Terre?"
      },
      "husus": {
       "tr": [
@@ -339,17 +425,25 @@
        "Water, air and food management",
        "Waste management, circular use of resources and in-situ resource utilisation (ISRU)",
        "Life support integrated with the architecture"
+      ],
+      "fr": [
+       "Production, stockage et utilisation efficace de l’énergie",
+       "Gestion de l’eau, de l’air et de la nourriture",
+       "Gestion des déchets, utilisation circulaire des ressources et utilisation des ressources in situ (ISRU)",
+       "Maintien de la vie intégré à l’architecture"
       ]
      }
     },
     {
      "ad": {
       "tr": "Modülerlik, uyarlanabilirlik ve gelişim potansiyeli",
-      "en": "Modularity, adaptability and growth potential"
+      "en": "Modularity, adaptability and growth potential",
+      "fr": "Modularité, adaptabilité et potentiel de croissance"
      },
      "soru": {
       "tr": "Ay üssü, zaman içinde değişen kullanıcı gereksinimlerine ve görev senaryolarına uyum sağlayabiliyor mu?",
-      "en": "Can the base adapt to changing user needs and mission scenarios?"
+      "en": "Can the base adapt to changing user needs and mission scenarios?",
+      "fr": "La base peut-elle s’adapter à l’évolution des besoins et des scénarios de mission?"
      },
      "husus": {
       "tr": [
@@ -363,17 +457,25 @@
        "Phased construction, growth and expansion",
        "Disassembly, replacement and maintenance",
        "Resilience to system failures and continuity of use"
+      ],
+      "fr": [
+       "Conception modulaire, raccordements et flexibilité spatiale",
+       "Construction par étapes, croissance et agrandissement",
+       "Démontage, remplacement et entretien",
+       "Résilience aux pannes de systèmes et continuité d’utilisation"
       ]
      }
     },
     {
      "ad": {
       "tr": "Tasarım sürecinin aktarımı ve mimari sunum",
-      "en": "Communicating the design process and architectural presentation"
+      "en": "Communicating the design process and architectural presentation",
+      "fr": "Communication du processus de conception et présentation architecturale"
      },
      "soru": {
       "tr": "Tasarım problemi, bilimsel veriler, mimari tasarım kararları ve ortaya konulan çözümler arasındaki ilişki açık ve tutarlı biçimde aktarılıyor mu?",
-      "en": "Is the link between the design problem, scientific data, design decisions and solutions clear and consistent?"
+      "en": "Is the link between the design problem, scientific data, design decisions and solutions clear and consistent?",
+      "fr": "Le lien entre le problème de conception, les données scientifiques, les décisions et les solutions est-il clair et cohérent?"
      },
      "husus": {
       "tr": [
@@ -387,6 +489,12 @@
        "Reasons for architectural and technical decisions",
        "How well the architectural visuals communicate",
        "Design decisions reflected in the digital simulation"
+      ],
+      "fr": [
+       "Le lien entre le problème, les données, la décision de conception et le résultat",
+       "Justification des décisions architecturales et techniques",
+       "Clarté des visuels d’architecture",
+       "Décisions de conception reflétées dans la simulation numérique"
       ]
      }
     }
@@ -396,21 +504,25 @@
    "id": "C",
    "ad": {
     "tr": "Uzay misyonu tasarım kriterleri",
-    "en": "Space mission design criteria"
+    "en": "Space mission design criteria",
+    "fr": "Critères de conception de la mission spatiale"
    },
    "belirleyen": {
     "tr": "EARTH BASE Canada",
-    "en": "EARTH BASE Canada"
+    "en": "EARTH BASE Canada",
+    "fr": "EARTH BASE Canada"
    },
    "kriterler": [
     {
      "ad": {
       "tr": "Proje yönetimi ve proje yaşam döngüsü (PMI: PMP + PMI-ACP)",
-      "en": "Project management and project life cycle (PMI: PMP + PMI-ACP)"
+      "en": "Project management and project life cycle (PMI: PMP + PMI-ACP)",
+      "fr": "Gestion de projet et cycle de vie du projet (PMI : PMP + PMI-ACP)"
      },
      "soru": {
       "tr": "Takım, AI APP uygulamasını ve tasarımını, gerekçelendirilmiş bir yaşam döngüsü ve gelişim yaklaşımıyla, PMI süreç gruplarına ve çevik ilkelere uygun biçimde planlayıp yürütmüş ve kapatmış mı?",
-      "en": "Did the team plan, run and close the AI APP and its design with a justified life cycle and development approach, in line with PMI process groups and agile principles?"
+      "en": "Did the team plan, run and close the AI APP and its design with a justified life cycle and development approach, in line with PMI process groups and agile principles?",
+      "fr": "L’équipe a-t-elle planifié, mené et clos l’AI APP et sa conception avec un cycle de vie et une approche de développement justifiés, conformes aux groupes de processus du PMI et aux principes agiles?"
      },
      "husus": {
       "tr": [
@@ -440,17 +552,33 @@
        "Product: backlog, priorities and MVP scope decisions",
        "Delivery: short cycles, testing and feedback, measured progress",
        "Closing: final submission, backup demo, lessons learned and the next iteration plan"
+      ],
+      "fr": [
+       "Choix du cycle de vie : prédictif, itératif-incrémental, agile ou hybride, avec une justification écrite",
+       "Approche de développement et logique des phases : les phases ont des critères d’entrée et de sortie",
+       "Démarrage : but, portée, parties prenantes et rôles définis; les rôles de DR et de YL sont clairs",
+       "Planification : portée, découpage du travail, échéancier et plan des ressources; répartis de la phase 0 à la phase 7",
+       "Exécution : un incrément fonctionnel à la fin de presque chaque phase",
+       "Suivi et maîtrise : avancement, portée, risques et qualité suivis; changements consignés au journal des décisions",
+       "L’utilisation des domaines de performance du PMBOK est visible",
+       "Esprit agile : accent sur la valeur, adaptation aux commentaires, amélioration continue",
+       "Leadership : leadership au service de l’équipe, partage du travail, gestion des conflits et de l’incertitude",
+       "Produit : carnet de produit, priorités et décisions sur la portée du MVP",
+       "Livraison : cycles courts, tests et commentaires, progrès mesurés",
+       "Clôture : remise finale, démo de secours, leçons retenues et plan de la prochaine itération"
       ]
      }
     },
     {
      "ad": {
       "tr": "CML (Konsept Olgunluk Seviyesi)",
-      "en": "CML (Concept Maturity Level)"
+      "en": "CML (Concept Maturity Level)",
+      "fr": "CML (niveau de maturité du concept)"
      },
      "soru": {
       "tr": "Ay üssü konsepti, hackathon süresi ve öğrenci seviyesi göz önünde bulundurulduğunda, CML 1–4 (Pre-Phase A) aşamalarındaki ilgili çıktıları eksiksiz ve birbiriyle tutarlı biçimde ortaya koyuyor mu?",
-      "en": "Given the hackathon's length and the students' level, does the concept deliver the CML 1–4 (Pre-Phase A) outputs completely and consistently?"
+      "en": "Given the hackathon's length and the students' level, does the concept deliver the CML 1–4 (Pre-Phase A) outputs completely and consistently?",
+      "fr": "Compte tenu de la durée du hackathon et du niveau des étudiants, le concept présente-t-il de façon complète et cohérente les livrables CML 1 à 4 (Pre-Phase A)?"
      },
      "husus": {
       "tr": [
@@ -468,17 +596,27 @@
        "CML 4 (Point Design): the chosen design defined at main subsystem level with margins and reserves; requirements, equipment list, science traceability",
        "Iterating between CML 2 and 4, and stating the team's own level honestly, counts in its favour",
        "CML 5 and above is outside the hackathon and not expected"
+      ],
+      "fr": [
+       "CML 1 (Cocktail Napkin) : question ou but scientifique, ce qui est original, échéancier approximatif et catégorie de coût visée",
+       "CML 2 (Initial Feasibility) : sous-objectifs, principaux paramètres de performance et calculs de base",
+       "CML 3 (Trade Space) : options de site, d’aménagement des modules, d’énergie et de maintien de la vie comparées selon l’apport scientifique, le coût et le risque",
+       "CML 4 (Point Design) : la solution retenue définie au niveau des principaux sous-systèmes, avec marges et réserves; exigences, liste d’équipement, traçabilité scientifique",
+       "Itérer entre CML 2 et 4 et indiquer honnêtement son propre niveau compte en faveur de l’équipe",
+       "CML 5 et plus dépasse le cadre du hackathon et n’est pas attendu"
       ]
      }
     },
     {
      "ad": {
       "tr": "MVP (Minimum Viable Product)",
-      "en": "MVP (Minimum Viable Product)"
+      "en": "MVP (Minimum Viable Product)",
+      "fr": "MVP (produit minimum viable)"
      },
      "soru": {
       "tr": "Ay üssü AI uygulaması, hedef kullanıcıya değer sunabildiğini gösteren, hızlıca kurulmuş en yalın çalışan ürün (MVP) mü ve kısa, net bir anlatımla sunuluyor mu?",
-      "en": "Is the Moon base AI app the leanest working product that shows value to its user, presented briefly and clearly?"
+      "en": "Is the Moon base AI app the leanest working product that shows value to its user, presented briefly and clearly?",
+      "fr": "L’AI APP de base lunaire est-elle le produit fonctionnel le plus simple qui montre sa valeur à l’utilisateur, présenté de façon brève et claire?"
      },
      "husus": {
       "tr": [
@@ -500,6 +638,16 @@
        "Story: one-line description, problem, solution, demo, evidence, insight, team and needs",
        "Clear and short: about 5–7 slides; one idea per slide",
        "Honest about gaps: known gaps and the next iteration stated; backup demo ready"
+      ],
+      "fr": [
+       "Simplicité : assez simple pour vérifier si le produit apporte de la valeur à un premier utilisateur; une solution complète n’est pas attendue",
+       "Discipline de portée : la liste de tâches est limitée dans le temps; les fonctions non essentielles sont retirées",
+       "Produit fonctionnel : la boucle principale fonctionne du début à la fin; le lien s’ouvre sur un autre appareil",
+       "Tests utilisateurs : de vrais utilisateurs ont essayé le produit",
+       "Commentaires et itération : la solution a changé grâce aux commentaires",
+       "Récit : description en une ligne, problème, solution, démo, preuves, constat, équipe et besoins",
+       "Clair et court : environ 5 à 7 diapos; une idée par diapo",
+       "Honnêteté sur les lacunes : lacunes connues et prochaine itération indiquées; démo de secours prête"
       ]
      }
     }
@@ -509,25 +657,30 @@
    "id": "D",
    "ad": {
     "tr": "Üretken yapay zekâ kullanımı ve entegrasyon yetkinliği",
-    "en": "Use and integration of generative AI"
+    "en": "Use and integration of generative AI",
+    "fr": "Utilisation et intégration de l’IA générative"
    },
    "belirleyen": {
     "tr": "EARTH BASE Canada",
-    "en": "EARTH BASE Canada"
+    "en": "EARTH BASE Canada",
+    "fr": "EARTH BASE Canada"
    },
    "kriterler": [
     {
      "ad": {
       "tr": "Strateji",
-      "en": "Strategy"
+      "en": "Strategy",
+      "fr": "Stratégie"
      },
      "uzun": {
       "tr": "Yapay Zekâ Kullanım Stratejisi",
-      "en": "AI use strategy"
+      "en": "AI use strategy",
+      "fr": "Stratégie d’utilisation de l’IA"
      },
      "soru": {
       "tr": "Ekip, Claude Code ve Tripo'yu proje hedefleri doğrultusunda birbirini tamamlayacak şekilde kullanıyor mu?",
-      "en": "Does the team use Claude Code and Tripo so that they complement each other and serve the project goals?"
+      "en": "Does the team use Claude Code and Tripo so that they complement each other and serve the project goals?",
+      "fr": "L’équipe utilise-t-elle Claude Code et Tripo de façon complémentaire et au service des objectifs du projet?"
      },
      "husus": {
       "tr": [
@@ -535,21 +688,27 @@
       ],
       "en": [
        "Planned, effective use of the tools to meet the project requirements"
+      ],
+      "fr": [
+       "Utilisation planifiée et efficace des outils pour répondre aux exigences du projet"
       ]
      }
     },
     {
      "ad": {
       "tr": "Prompt",
-      "en": "Prompting"
+      "en": "Prompting",
+      "fr": "Prompts"
      },
      "uzun": {
       "tr": "Prompt Mühendisliği ve Bağlam Yönetimi",
-      "en": "Prompt engineering and context management"
+      "en": "Prompt engineering and context management",
+      "fr": "Ingénierie de prompts et gestion du contexte"
      },
      "soru": {
       "tr": "Ekip, tasarım hedeflerini, teknik kısıtları ve bilimsel verileri komutlarında açıkça tanımlıyor mu?",
-      "en": "Do the prompts clearly state the design goals, technical limits and scientific data?"
+      "en": "Do the prompts clearly state the design goals, technical limits and scientific data?",
+      "fr": "Les prompts énoncent-ils clairement les objectifs de conception, les limites techniques et les données scientifiques?"
      },
      "husus": {
       "tr": [
@@ -557,21 +716,27 @@
       ],
       "en": [
        "Giving the AI the right information and steering production well"
+      ],
+      "fr": [
+       "Donner à l’IA la bonne information et bien orienter la production"
       ]
      }
     },
     {
      "ad": {
       "tr": "İnsan katkısı",
-      "en": "Human input"
+      "en": "Human input",
+      "fr": "Apport humain"
      },
      "uzun": {
       "tr": "Yaratıcılık, Özgünlük ve İnsan Katkısı",
-      "en": "Creativity, originality and human input"
+      "en": "Creativity, originality and human input",
+      "fr": "Créativité, originalité et apport humain"
      },
      "soru": {
       "tr": "Ekip, yapay zekânın önerilerini kendi fikirleri ve mimari kararlarıyla geliştiriyor mu?",
-      "en": "Does the team develop the AI's suggestions with its own ideas and architectural decisions?"
+      "en": "Does the team develop the AI's suggestions with its own ideas and architectural decisions?",
+      "fr": "L’équipe enrichit-elle les suggestions de l’IA de ses propres idées et décisions d’architecture?"
      },
      "husus": {
       "tr": [
@@ -579,21 +744,27 @@
       ],
       "en": [
        "Original ideas, architectural approach and creative intervention"
+      ],
+      "fr": [
+       "Idées originales, approche architecturale et intervention créative"
       ]
      }
     },
     {
      "ad": {
       "tr": "Doğrulama",
-      "en": "Verification"
+      "en": "Verification",
+      "fr": "Vérification"
      },
      "uzun": {
       "tr": "Yapay Zekâ Çıktılarının Doğrulanması",
-      "en": "Verifying AI output"
+      "en": "Verifying AI output",
+      "fr": "Vérification des résultats de l’IA"
      },
      "soru": {
       "tr": "Ekip, bilimsel verileri NASA kaynaklarıyla karşılaştırıp simülasyonun işleyişini test ediyor mu?",
-      "en": "Does the team check scientific data against NASA sources and test how the simulation works?"
+      "en": "Does the team check scientific data against NASA sources and test how the simulation works?",
+      "fr": "L’équipe vérifie-t-elle les données scientifiques auprès des sources de la NASA et teste-t-elle le fonctionnement de la simulation?"
      },
      "husus": {
       "tr": [
@@ -601,21 +772,27 @@
       ],
       "en": [
        "Checking code, 3D models and simulation behaviour"
+      ],
+      "fr": [
+       "Vérification du code, des modèles 3D et du comportement de la simulation"
       ]
      }
     },
     {
      "ad": {
       "tr": "İyileştirme",
-      "en": "Iteration"
+      "en": "Iteration",
+      "fr": "Itération"
      },
      "uzun": {
       "tr": "İteratif Geliştirme ve Problem Çözme",
-      "en": "Iterative development and problem solving"
+      "en": "Iterative development and problem solving",
+      "fr": "Développement itératif et résolution de problèmes"
      },
      "soru": {
       "tr": "Ekip, hataların nedenlerini belirleyip çözüm yollarını deniyor ve sonuçları karşılaştırıyor mu?",
-      "en": "Does the team find the causes of errors, try solutions and compare the results?"
+      "en": "Does the team find the causes of errors, try solutions and compare the results?",
+      "fr": "L’équipe trouve-t-elle la cause des erreurs, essaie-t-elle des solutions et compare-t-elle les résultats?"
      },
      "husus": {
       "tr": [
@@ -623,21 +800,27 @@
       ],
       "en": [
        "Analysing and fixing errors, and improving output step by step"
+      ],
+      "fr": [
+       "Analyser et corriger les erreurs, et améliorer les résultats étape par étape"
       ]
      }
     },
     {
      "ad": {
       "tr": "3B modelleme",
-      "en": "3D modelling"
+      "en": "3D modelling",
+      "fr": "Modélisation 3D"
      },
      "uzun": {
       "tr": "Üç Boyutlu Modelleme ve Görsel Tutarlılık",
-      "en": "3D modelling and visual consistency"
+      "en": "3D modelling and visual consistency",
+      "fr": "Modélisation 3D et cohérence visuelle"
      },
      "soru": {
       "tr": "Ekip, Tripo modellerini ölçek, geometri ve doku açısından Ay üssüyle uyumlu hâle getiriyor mu?",
-      "en": "Do the Tripo models match the Moon base in scale, geometry and texture?"
+      "en": "Do the Tripo models match the Moon base in scale, geometry and texture?",
+      "fr": "Les modèles Tripo conviennent-ils à la base lunaire par leur échelle, leur géométrie et leur texture?"
      },
      "husus": {
       "tr": [
@@ -645,21 +828,27 @@
       ],
       "en": [
        "Visual unity of the models with the simulation"
+      ],
+      "fr": [
+       "Unité visuelle des modèles avec la simulation"
       ]
      }
     },
     {
      "ad": {
       "tr": "Deneyim",
-      "en": "Experience"
+      "en": "Experience",
+      "fr": "Expérience"
      },
      "uzun": {
       "tr": "Yapay Zekâ Destekli Simülasyon ve Kullanıcı Deneyimi",
-      "en": "AI-supported simulation and user experience"
+      "en": "AI-supported simulation and user experience",
+      "fr": "Simulation et expérience utilisateur soutenues par l’IA"
      },
      "soru": {
       "tr": "Claude Code ile geliştirilen oyun mekanikleri, kullanıcı kararlarının sonuçlarını açıkça gösteriyor mu?",
-      "en": "Do the game mechanics built with Claude Code clearly show the results of the user's decisions?"
+      "en": "Do the game mechanics built with Claude Code clearly show the results of the user's decisions?",
+      "fr": "Les mécaniques de jeu créées avec Claude Code montrent-elles clairement les résultats des décisions de l’utilisateur?"
      },
      "husus": {
       "tr": [
@@ -667,6 +856,9 @@
       ],
       "en": [
        "How well mechanics, interactions and the scenario work and what they add to the experience"
+      ],
+      "fr": [
+       "Bon fonctionnement des mécaniques, des interactions et du scénario, et leur apport à l’expérience"
       ]
      }
     }
@@ -676,22 +868,26 @@
    "id": "E",
    "ad": {
     "tr": "Misyon performansı kriterleri",
-    "en": "Mission performance criteria"
+    "en": "Mission performance criteria",
+    "fr": "Critères de performance de la mission"
    },
    "belirleyen": {
     "tr": "EARTH BASE Canada",
-    "en": "EARTH BASE Canada"
+    "en": "EARTH BASE Canada",
+    "fr": "EARTH BASE Canada"
    },
    "ai": true,
    "kriterler": [
     {
      "ad": {
       "tr": "Görev tasarımı",
-      "en": "Mission design"
+      "en": "Mission design",
+      "fr": "Conception de la mission"
      },
      "soru": {
       "tr": "Oyuncu, yer seçiminden günlük işletmeye kadar üssü kurup yönetebiliyor mu? Eksiksiz bir uzay görevini tasarlayıp yönetebiliyor ve simüle edebiliyor mu?",
-      "en": "Can the player build and run the base, from site selection to daily operations? Can they design, run and simulate a complete space mission?"
+      "en": "Can the player build and run the base, from site selection to daily operations? Can they design, run and simulate a complete space mission?",
+      "fr": "Le joueur peut-il bâtir et exploiter la base, du choix du site aux activités quotidiennes? Peut-il concevoir, mener et simuler une mission spatiale complète?"
      },
      "husus": {
       "tr": [
@@ -701,17 +897,23 @@
       "en": [
        "Base management",
        "Mission goals, spacecraft, science instruments, launcher and orbit constraints handled together"
+      ],
+      "fr": [
+       "Gestion de la base",
+       "Objectifs de la mission, engin spatial, instruments scientifiques, lanceur et contraintes d’orbite traités ensemble"
       ]
      }
     },
     {
      "ad": {
       "tr": "Kaynak yönetimi",
-      "en": "Resource management"
+      "en": "Resource management",
+      "fr": "Gestion des ressources"
      },
      "soru": {
       "tr": "Enerji, oksijen, su, gıda ve iş gücü sınırları oyuncunun kararlarını gerçekten zorluyor mu? Bütçe, güç, kütle ve haberleşme sınırları gerçekten oyunu belirliyor mu?",
-      "en": "Do limits on energy, oxygen, water, food and labour really force the player's decisions? Do budget, power, mass and communication limits really shape the game?"
+      "en": "Do limits on energy, oxygen, water, food and labour really force the player's decisions? Do budget, power, mass and communication limits really shape the game?",
+      "fr": "Les limites d’énergie, d’oxygène, d’eau, de nourriture et de main-d’œuvre pèsent-elles vraiment sur les décisions du joueur? Les limites de budget, de puissance, de masse et de communication façonnent-elles vraiment le jeu?"
      },
      "husus": {
       "tr": [
@@ -719,17 +921,22 @@
       ],
       "en": [
        "The constraints force real player decisions"
+      ],
+      "fr": [
+       "Les contraintes imposent de vraies décisions au joueur"
       ]
      }
     },
     {
      "ad": {
       "tr": "Veriden tasarıma bağ",
-      "en": "From data to design"
+      "en": "From data to design",
+      "fr": "Des données à la conception"
      },
      "soru": {
       "tr": "NASA verisi (konum, gece süresi, radyasyon) üssün tasarımını nasıl belirliyor? Bilimsel hedeflerin, aracın mühendislik özelliklerini nasıl belirlediği görülüyor mu?",
-      "en": "How does NASA data (location, length of night, radiation) drive the design of the base? Does it show how science goals drive the engineering?"
+      "en": "How does NASA data (location, length of night, radiation) drive the design of the base? Does it show how science goals drive the engineering?",
+      "fr": "Comment les données de la NASA (emplacement, durée de la nuit, radiations) guident-elles la conception de la base? Voit-on comment les objectifs scientifiques guident l’ingénierie?"
      },
      "husus": {
       "tr": [
@@ -737,17 +944,22 @@
       ],
       "en": [
        "The causal chain from goal to design is visible"
+      ],
+      "fr": [
+       "La chaîne de cause à effet, du but à la conception, est visible"
       ]
      }
     },
     {
      "ad": {
       "tr": "Kararların sonuçları",
-      "en": "Results of decisions"
+      "en": "Results of decisions",
+      "fr": "Résultats des décisions"
      },
      "soru": {
       "tr": "Her seçimin üssün hayatta kalmasına etkisi oyuncuya görünüyor mu? Her seçimin görev başarısını nasıl şekillendirdiği görülebiliyor mu?",
-      "en": "Can the player see how each choice affects the survival of the base? Can you see how each choice shapes mission success?"
+      "en": "Can the player see how each choice affects the survival of the base? Can you see how each choice shapes mission success?",
+      "fr": "Le joueur voit-il l’effet de chaque choix sur la survie de la base? Voit-on comment chaque choix influe sur la réussite de la mission?"
      },
      "husus": {
       "tr": [
@@ -755,6 +967,9 @@
       ],
       "en": [
        "Decision–result feedback and room to experiment"
+      ],
+      "fr": [
+       "Rétroaction décision-résultat et place à l’expérimentation"
       ]
      }
     }
@@ -764,22 +979,26 @@
    "id": "F",
    "ad": {
     "tr": "Faz performansı kriterleri",
-    "en": "Phase performance criteria"
+    "en": "Phase performance criteria",
+    "fr": "Critères de performance par phase"
    },
    "belirleyen": {
     "tr": "EARTH BASE Canada",
-    "en": "EARTH BASE Canada"
+    "en": "EARTH BASE Canada",
+    "fr": "EARTH BASE Canada"
    },
    "ai": true,
    "kriterler": [
     {
      "ad": {
       "tr": "DR",
-      "en": "DR"
+      "en": "DR",
+      "fr": "DR"
      },
      "soru": {
       "tr": "Projeye doğru yönetmenlik yaptı mı?",
-      "en": "Did they direct the project well?"
+      "en": "Did they direct the project well?",
+      "fr": "A-t-on bien dirigé le projet?"
      },
      "husus": {
       "tr": [
@@ -787,17 +1006,22 @@
       ],
       "en": [
        "As Project Director, responsible for the idea, concept, vision, design development and finished product."
+      ],
+      "fr": [
+       "À la direction de projet, responsable de l’idée, du concept, de la vision, du développement de la conception et du produit fini."
       ]
      }
     },
     {
      "ad": {
       "tr": "YL",
-      "en": "YL"
+      "en": "YL",
+      "fr": "YL"
      },
      "soru": {
       "tr": "Projeye doğru prodüktörlük yaptı mı?",
-      "en": "Did they produce the project well?"
+      "en": "Did they produce the project well?",
+      "fr": "A-t-on bien produit le projet?"
      },
      "husus": {
       "tr": [
@@ -805,17 +1029,22 @@
       ],
       "en": [
        "As Project Manager, operationally responsible for resources and for running all phases."
+      ],
+      "fr": [
+       "À la gestion de projet, responsable sur le plan opérationnel des ressources et du déroulement de toutes les phases."
       ]
      }
     },
     {
      "ad": {
       "tr": "Faz 0 · Kurulum",
-      "en": "Phase 0 · Setup"
+      "en": "Phase 0 · Setup",
+      "fr": "Phase 0 · Installation"
      },
      "soru": {
       "tr": "Faz 0 sorumluları (L, K12) bu fazı nasıl yürüttü?",
-      "en": "How did the Phase 0 members (L, K12) carry out this phase?"
+      "en": "How did the Phase 0 members (L, K12) carry out this phase?",
+      "fr": "Comment les membres de la phase 0 (L, K12) ont-ils mené cette phase?"
      },
      "husus": {
       "tr": [
@@ -825,17 +1054,23 @@
       "en": [
        "Which tools were installed and which accounts opened?",
        "What went wrong during setup and how did you fix it?"
+      ],
+      "fr": [
+       "Quels outils ont été installés et quels comptes ouverts?",
+       "Qu’est-ce qui a mal tourné pendant l’installation et comment l’avez-vous réglé?"
       ]
      }
     },
     {
      "ad": {
       "tr": "Faz 1 · Araştırma",
-      "en": "Phase 1 · Research"
+      "en": "Phase 1 · Research",
+      "fr": "Phase 1 · Recherche"
      },
      "soru": {
       "tr": "Faz 1 sorumluları (L, K12) bu fazı nasıl yürüttü?",
-      "en": "How did the Phase 1 members (L, K12) carry out this phase?"
+      "en": "How did the Phase 1 members (L, K12) carry out this phase?",
+      "fr": "Comment les membres de la phase 1 (L, K12) ont-ils mené cette phase?"
      },
      "husus": {
       "tr": [
@@ -849,17 +1084,25 @@
        "Which region did you choose, and why?",
        "Which 3 sources did you choose, and what did each become in the game?",
        "What is the game's story? Can you show the research summary and decision log?"
+      ],
+      "fr": [
+       "Pouvez-vous expliquer la mission dans vos propres mots?",
+       "Quelle région avez-vous choisie, et pourquoi?",
+       "Quelles sont les 3 sources choisies, et qu’est devenue chacune dans le jeu?",
+       "Quelle est l’histoire du jeu? Pouvez-vous montrer le résumé de recherche et le journal des décisions?"
       ]
      }
     },
     {
      "ad": {
       "tr": "Faz 2 · Planlama",
-      "en": "Phase 2 · Planning"
+      "en": "Phase 2 · Planning",
+      "fr": "Phase 2 · Planification"
      },
      "soru": {
       "tr": "Faz 2 sorumluları (L, K12) bu fazı nasıl yürüttü?",
-      "en": "How did the Phase 2 members (L, K12) carry out this phase?"
+      "en": "How did the Phase 2 members (L, K12) carry out this phase?",
+      "fr": "Comment les membres de la phase 2 (L, K12) ont-ils mené cette phase?"
      },
      "husus": {
       "tr": [
@@ -875,17 +1118,26 @@
        "Which rules come from real data and which are your own game rules?",
        "How do structures connect, and what do adjacency and distance change?",
        "Which events did you choose? How were the decision cards chosen?"
+      ],
+      "fr": [
+       "Quel niveau, combien de jours et combien de membres d’équipage avez-vous choisis, et pourquoi?",
+       "Comment le pourcentage de réussite est-il calculé? Comment perd-on la partie?",
+       "Quelles règles viennent de données réelles et lesquelles sont vos propres règles de jeu?",
+       "Comment les structures se raccordent-elles, et que changent le voisinage et la distance?",
+       "Quels événements avez-vous choisis? Comment les cartes de décision ont-elles été choisies?"
       ]
      }
     },
     {
      "ad": {
       "tr": "Faz 3 · Varlıklar",
-      "en": "Phase 3 · Assets"
+      "en": "Phase 3 · Assets",
+      "fr": "Phase 3 · Modèles"
      },
      "soru": {
       "tr": "Faz 3 sorumluları (L, K12) bu fazı nasıl yürüttü?",
-      "en": "How did the Phase 3 members (L, K12) carry out this phase?"
+      "en": "How did the Phase 3 members (L, K12) carry out this phase?",
+      "fr": "Comment les membres de la phase 3 (L, K12) ont-ils mené cette phase?"
      },
      "husus": {
       "tr": [
@@ -901,17 +1153,26 @@
        "Which AI apps did you use?",
        "Which models failed the first time? How many credits did you spend in total?",
        "Which level of detail and style did you choose?"
+      ],
+      "fr": [
+       "Combien de modèles de structures et d’astronautes avez-vous faits? La liste est-elle complète?",
+       "Pouvez-vous présenter une structure, de l’image au modèle (prompt, image 2D, modèle 3D)?",
+       "Quelles applications d’IA avez-vous utilisées?",
+       "Quels modèles ont échoué la première fois? Combien de crédits avez-vous dépensés au total?",
+       "Quel niveau de détail et quel style avez-vous choisis?"
       ]
      }
     },
     {
      "ad": {
       "tr": "Faz 4 · Çekirdek",
-      "en": "Phase 4 · Core"
+      "en": "Phase 4 · Core",
+      "fr": "Phase 4 · Noyau"
      },
      "soru": {
       "tr": "Faz 4 sorumluları (L, K12) bu fazı nasıl yürüttü?",
-      "en": "How did the Phase 4 members (L, K12) carry out this phase?"
+      "en": "How did the Phase 4 members (L, K12) carry out this phase?",
+      "fr": "Comment les membres de la phase 4 (L, K12) ont-ils mené cette phase?"
      },
      "husus": {
       "tr": [
@@ -927,17 +1188,26 @@
        "In the balance test, do all required structures fit in the chosen time?",
        "What happens to an unconnected structure?",
        "Which events exist and how is the player told? What gaps are known?"
+      ],
+      "fr": [
+       "Comment se déroule une journée de jeu? Comment les ressources sont-elles calculées?",
+       "Quelles règles de la phase 2 se retrouvent dans le code, et lesquelles non?",
+       "Dans le test d’équilibre, toutes les structures obligatoires tiennent-elles dans le temps choisi?",
+       "Qu’arrive-t-il à une structure non raccordée?",
+       "Quels événements existent et comment le joueur en est-il averti? Quelles lacunes sont connues?"
       ]
      }
     },
     {
      "ad": {
       "tr": "Faz 5 · Arayüz",
-      "en": "Phase 5 · Interface"
+      "en": "Phase 5 · Interface",
+      "fr": "Phase 5 · Interface"
      },
      "soru": {
       "tr": "Faz 5 sorumluları (L, K12) bu fazı nasıl yürüttü?",
-      "en": "How did the Phase 5 members (L, K12) carry out this phase?"
+      "en": "How did the Phase 5 members (L, K12) carry out this phase?",
+      "fr": "Comment les membres de la phase 5 (L, K12) ont-ils mené cette phase?"
      },
      "husus": {
       "tr": [
@@ -951,17 +1221,25 @@
        "How do you show alerts to the player (colour, icon, banner)?",
        "Could someone new read the screen without help? Who tried?",
        "What did you remove to simplify the screen?"
+      ],
+      "fr": [
+       "Quels indicateurs avez-vous choisis, et pourquoi?",
+       "Comment montrez-vous les alertes au joueur (couleur, icône, bannière)?",
+       "Une personne qui découvre le jeu pourrait-elle lire l’écran sans aide? Qui a essayé?",
+       "Qu’avez-vous retiré pour simplifier l’écran?"
       ]
      }
     },
     {
      "ad": {
       "tr": "Faz 6 · Test ve Cila",
-      "en": "Phase 6 · Testing and polish"
+      "en": "Phase 6 · Testing and polish",
+      "fr": "Phase 6 · Tests et peaufinage"
      },
      "soru": {
       "tr": "Faz 6 sorumluları (L, K12) bu fazı nasıl yürüttü?",
-      "en": "How did the Phase 6 members (L, K12) carry out this phase?"
+      "en": "How did the Phase 6 members (L, K12) carry out this phase?",
+      "fr": "Comment les membres de la phase 6 (L, K12) ont-ils mené cette phase?"
      },
      "husus": {
       "tr": [
@@ -975,17 +1253,25 @@
        "How do you show alerts to the player (colour, icon, banner)?",
        "Could someone new read the screen without help? Who tried?",
        "What did you remove to simplify the screen?"
+      ],
+      "fr": [
+       "Quels indicateurs avez-vous choisis, et pourquoi?",
+       "Comment montrez-vous les alertes au joueur (couleur, icône, bannière)?",
+       "Une personne qui découvre le jeu pourrait-elle lire l’écran sans aide? Qui a essayé?",
+       "Qu’avez-vous retiré pour simplifier l’écran?"
       ]
      }
     },
     {
      "ad": {
       "tr": "Faz 7 · Yayın ve Sunum",
-      "en": "Phase 7 · Publishing and presentation"
+      "en": "Phase 7 · Publishing and presentation",
+      "fr": "Phase 7 · Publication et présentation"
      },
      "soru": {
       "tr": "Faz 7 sorumluları (L, K12) bu fazı nasıl yürüttü?",
-      "en": "How did the Phase 7 members (L, K12) carry out this phase?"
+      "en": "How did the Phase 7 members (L, K12) carry out this phase?",
+      "fr": "Comment les membres de la phase 7 (L, K12) ont-ils mené cette phase?"
      },
      "husus": {
       "tr": [
@@ -1001,6 +1287,13 @@
        "How do you present the game?",
        "Can you show the backup demo and the 60-second screen recording?",
        "Which 3 decisions in the decision log matter most?"
+      ],
+      "fr": [
+       "Quel est votre lien en ligne, et s’ouvre-t-il sur un autre appareil?",
+       "Quelles données avez-vous utilisées, et pourquoi? Pouvez-vous montrer la page de données?",
+       "Comment présentez-vous le jeu?",
+       "Pouvez-vous montrer la démo de secours et l’enregistrement d’écran de 60 secondes?",
+       "Quelles sont les 3 décisions les plus importantes du journal des décisions?"
       ]
      }
     }

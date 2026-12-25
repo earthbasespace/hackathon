@@ -19,7 +19,7 @@
   function ad() { return (yaziyla() ? adYaz.value : adSec.value).trim(); }
 
   function zamanYaz(z) {
-    return new Date(z).toLocaleString(I.dil === 'en' ? 'en-GB' : 'tr-TR',
+    return new Date(z).toLocaleString(I.yerel(),
       { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' });
   }
 

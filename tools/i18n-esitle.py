@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""TR/EN sözlüklerini denetler ve TR sözlüğünü sayfalardan günceller.
+"""TR/EN/FR sözlüklerini denetler ve TR sözlüğünü sayfalardan günceller.
 
 - Sayfalardaki data-i18n / data-i18n-attr anahtarlarının Türkçe metni HTML'den okunur ve i18n/tr.json'a yazılır
   (HTML'de olmayan, yalnızca JS'de kullanılan anahtarlar tr.json'da korunur).
@@ -68,6 +68,7 @@ def oku(yol):
 
 tr = oku("i18n/tr.json")
 en = oku("i18n/en.json")
+fr = oku("i18n/fr.json")
 yeni_tr = OrderedDict()
 for k, v in html_anahtar.items():
     yeni_tr[k] = v
@@ -82,17 +83,33 @@ with open("i18n/tr.json", "w", encoding="utf-8") as f:
 
 hata = False
 gerekli = set(html_anahtar) | js_anahtar
-for ad, sozluk in (("tr", yeni_tr), ("en", en)):
+for ad, sozluk in (("tr", yeni_tr), ("en", en), ("fr", fr)):
     eksik = sorted(k for k in gerekli if k not in sozluk)
     if eksik:
         hata = True
         print("[%s] eksik %d anahtar:" % (ad, len(eksik)))
         for k in eksik:
             print("   ", k)
-fazla = sorted(k for k in en if k not in yeni_tr)
-if fazla:
-    print("[en] tr.json'da olmayan %d anahtar: %s" % (len(fazla), ", ".join(fazla)))
+for ad, sozluk in (("en", en), ("fr", fr)):
+    fazla = sorted(k for k in sozluk if k not in yeni_tr)
+    if fazla:
+        print("[%s] tr.json'da olmayan %d anahtar: %s" % (ad, len(fazla), ", ".join(fazla)))
+# İçerik verisi: İngilizcesi olan her metnin Fransızcası da olmalı
+def veri(o, yol):
+    global hata
+    if isinstance(o, dict):
+        if isinstance(o.get("en"), (str, list, dict)) and "fr" not in o:
+            hata = True
+            print("[fr] %s: Fransızcası yok: %s" % (yol, str(o["en"])[:80]))
+        o = list(o.values())
+    if isinstance(o, list):
+        for x in o:
+            veri(x, yol)
+
+
+for yol in sorted(glob.glob("data/*.json")):
+    veri(oku(yol), yol)
 for yol, k, a, b in celiski:
     print("[uyarı] %s: '%s' farklı metinlerle kullanılmış: '%s' / '%s'" % (yol, k, a, b))
-print("TR: %d anahtar · EN: %d anahtar" % (len(yeni_tr), len(en)))
+print("TR: %d anahtar · EN: %d anahtar · FR: %d anahtar" % (len(yeni_tr), len(en), len(fr)))
 sys.exit(1 if hata else 0)
