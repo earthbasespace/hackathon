@@ -26,18 +26,15 @@
   }
   function no12(a) { return BOLUM.indexOf(a) + 1; }
   function etiket(a) { return (no12(a) ? no12(a) + ' · ' : '') + alanAd(a); }
-  // Tabloda "Teslim paketi" çerçevesinin sol ve sağ kenarı
+  // Tablo başlığında takım sunumu ile 1–12'yi saran sarı çerçevenin parçaları
   function cerceve(a) { var i = CERCEVE.indexOf(a); return i < 0 ? '' : ' paket' + (i === 0 ? ' paket-ilk' : i === CERCEVE.length - 1 ? ' paket-son' : ''); }
-  // İki satırlı başlık: üstte çerçevenin adı, altında sütunları. l: çerçevenin sağındaki alanlar
-  function tabloBas(once, l, sonra) {
-    return '<thead><tr>' + once + '<th scope="colgroup" colspan="' + CERCEVE.length + '" class="paket-ad">' + esc(t('teslim.paket')) + '</th>' + l.map(sutunBas).join('') + sonra + '</tr><tr>' + CERCEVE.map(sutunBas).join('') + '</tr></thead>';
-  }
-  function duzTh(m) { return '<th scope="col" rowspan="2">' + esc(m) + '</th>'; }
+  function tabloBas(once, l, sonra) { return '<thead><tr>' + once + l.map(sutunBas).join('') + sonra + '</tr></thead>'; }
+  function duzTh(m) { return '<th scope="col">' + esc(m) + '</th>'; }
   // Tablo başlığı: kısa ad ve bilgi düğmesi tek satırda.
   // 12 bölüm yalnızca numarayla görünür; adı üstteki şemada ve numaranın üstüne gelince çıkar. Takım sunumu sarı, AI APP mavidir.
   function sutunBas(a) {
     var eski = ESKI.indexOf(a) >= 0, n = no12(a), ad = a === 'rapor' ? t('teslim.rapor-kisa') : a === 'sunum' ? t('sunum.baslik') : alanAd(a);
-    return '<th scope="col" class="orta' + (eski ? ' sutun-eski' : cerceve(a)) + '"' + (CERCEVE.indexOf(a) < 0 ? ' rowspan="2"' : '') + '>' + (eski ? '<span class="sutun-bas"><span>' + esc(ad) + '</span></span>' :
+    return '<th scope="col" class="orta' + (eski ? ' sutun-eski' : cerceve(a)) + '"' + '>' + (eski ? '<span class="sutun-bas"><span>' + esc(ad) + '</span></span>' :
       '<button type="button" class="sutun-dugme' + (n ? ' sutun-no' : a === 'simulasyon' ? ' sutun-app' : a === 'sunum' ? ' sutun-sunum' : '') + '" aria-expanded="false" data-bilgi="' + esc((n ? P_AD[PLAN[n - 1]]() + '|' + P_NE[PLAN[n - 1]]() : ad + '|' + alanBilgi(a))) + '" aria-label="' + esc(etiket(a)) + '">' + (n || esc(ad)) + '</button>') + '</th>';
   }
   // Biçim: alan adının altındaki çipler ("|" ile ayrılır).
@@ -138,12 +135,12 @@
   function tumHtml() {
     var h = '<div class="bolum-blok"><div class="plan-bas"><h2 id="tum-b">' + esc(t('teslim.tum-baslik')) + '</h2>' + S.bilgi(t('teslim.tum-metin'), t('teslim.tum-baslik')) + '</div>' + planHtml();
     if (!ozet) return h + '<p role="status">' + esc(ozetHata ? t('teslim.tum-hata') : t('genel.yukleniyor')) + '</p></div>';
-    return h + '<div class="tablo-kap" tabindex="0" role="region" aria-labelledby="tum-b"><table class="juri-tablo tum-tablo">' + tabloBas(duzTh(t('takim.ad')), ALANLAR.slice(CERCEVE.length), duzTh(t('teslim.faz')) + duzTh(t('teslim.son-guncelleme'))) + '<tbody>' +
+    return h + '<div class="tablo-kap" tabindex="0" role="region" aria-labelledby="tum-b"><table class="juri-tablo tum-tablo">' + tabloBas(duzTh(t('takim.ad')), ALANLAR, duzTh(t('teslim.faz')) + duzTh(t('teslim.son-guncelleme'))) + '<tbody>' +
       ozet.map(function (o) {
         var ben = o.takim_no === profil.takim_no, z = zamanlar[o.takim_no] || {};
         return '<tr' + (ben ? ' class="kendi"' : '') + '><th scope="row">' + takimBas(o.takim_no, '', ALANLAR.filter(function (a) { return o.alanlar.indexOf(a) >= 0; }).map(function (a) { return [a, z[a] || (ben ? bul(o.takim_no, a).guncelleme : '')]; })) + (ben ? '<small>' + esc(t('teslim.senin')) + '</small>' : '') + '</th>' +
           ALANLAR.map(function (a) {
-            return '<td class="orta' + cerceve(a) + '" data-etiket="' + esc(etiket(a)) + '">' + (o.alanlar.indexOf(a) >= 0 ? varIsaret(etiket(a), z[a] || (ben ? bul(o.takim_no, a).guncelleme : ''), ben ? bul(o.takim_no, a).url : '') : yokIsaret()) + '</td>';
+            return '<td class="orta" data-etiket="' + esc(etiket(a)) + '">' + (o.alanlar.indexOf(a) >= 0 ? varIsaret(etiket(a), z[a] || (ben ? bul(o.takim_no, a).guncelleme : ''), ben ? bul(o.takim_no, a).url : '') : yokIsaret()) + '</td>';
           }).join('') +
           '<td data-etiket="' + esc(t('teslim.faz')) + '">' + fazNo(o.faz, o.faz_zaman, o.faz_kim, o.faz_elle) + '</td>' +
           '<td data-etiket="' + esc(t('teslim.son-guncelleme')) + '">' + (o.guncelleme ? esc(tarih(o.guncelleme)) : yokIsaret()) + '</td></tr>';
@@ -169,10 +166,10 @@
         '<td data-etiket="' + esc(t('teslim.faz')) + '">' + fazNo(f.faz, f.guncelleme, f.kim) + '</td>' +
         SUTUN.map(function (a) {
           var s = bul(no, a);
-          return '<td class="orta' + cerceve(a) + '" data-etiket="' + esc(etiket(a)) + '">' + (s.url ? varIsaret(t('takim.ad') + ' ' + no + ' · ' + etiket(a), s.guncelleme, s.url) : ESKI.indexOf(a) >= 0 ? '<span class="soluk-metin" title="' + esc(t('teslim.istenmiyor')) + '"><span aria-hidden="true">–</span><span class="gizli">' + esc(t('teslim.istenmiyor')) + '</span></span>' : yokIsaret()) + '</td>';
+          return '<td class="orta" data-etiket="' + esc(etiket(a)) + '">' + (s.url ? varIsaret(t('takim.ad') + ' ' + no + ' · ' + etiket(a), s.guncelleme, s.url) : ESKI.indexOf(a) >= 0 ? '<span class="soluk-metin" title="' + esc(t('teslim.istenmiyor')) + '"><span aria-hidden="true">–</span><span class="gizli">' + esc(t('teslim.istenmiyor')) + '</span></span>' : yokIsaret()) + '</td>';
         }).join('') + '</tr>';
     });
-    return '<h2 id="teslim-b">' + esc(t('teslim.juri-baslik')) + '</h2>' + planHtml() + '<div class="tablo-kap tablo-teslim" tabindex="0" role="region" aria-labelledby="teslim-b"><table class="juri-tablo">' + tabloBas(duzTh(t('takim.ad')) + duzTh(t('teslim.faz')), SUTUN.slice(CERCEVE.length), '') + '<tbody>' + h + '</tbody></table></div>';
+    return '<h2 id="teslim-b">' + esc(t('teslim.juri-baslik')) + '</h2>' + planHtml() + '<div class="tablo-kap tablo-teslim" tabindex="0" role="region" aria-labelledby="teslim-b"><table class="juri-tablo">' + tabloBas(duzTh(t('takim.ad')) + duzTh(t('teslim.faz')), SUTUN, '') + '<tbody>' + h + '</tbody></table></div>';
   }
 
   function ciz() {
