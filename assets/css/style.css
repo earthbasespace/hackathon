@@ -1532,7 +1532,7 @@ body:has(.pl-secici:not([hidden])) .geri-dugme { visibility: hidden; }
 /* Üye kartı: kısa bilgi iki satır, tamamı ve öteki alanlar üstüne gelince açılır */
 .faz-blok--yonetim { border-left-color: #ffc66e; } .faz-blok--yonetim .faz-no { color: #ffc66e; } .profil-duzen textarea.kisa { min-height: 3.2rem; } .pd-fazsiz { border-left-color: #ffc66e; }
 /* Puan formülü ve EARTH BASE AI logosu */
-.ai-logo { width: auto; height: 1.15em; vertical-align: -.2em; margin-right: .4rem; } .cip .ai-logo { height: 1rem; margin: 0; } .juri-foto--ai .ai-logo { width: 2.7rem; height: auto; margin: 0; object-fit: contain; }
+.ai-logo { width: auto; height: 1.15em; vertical-align: -.2em; margin-right: .4rem; } .cip .ai-logo { height: 1rem; margin: 0; } .juri-foto--ai .ai-logo { width: 2.4rem; height: auto; margin: 0; object-fit: contain; }
 .dg-top h3 { margin: .6rem 0 .4rem; } .dg-top p { flex-wrap: wrap; } .kriter-cip .rol { all: unset; font-weight: 700; } .kat-kart .kriter-cipler + .oran-bar { margin-top: .8rem; }
 /* Sıralama şeması */
 .sir-sema { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: .4rem 0 1.2rem; } .sir-arti { font-style: normal; font-size: 1.5rem; font-weight: 700; color: var(--ikincil); }
@@ -1588,7 +1588,7 @@ body:has(.pl-secici:not([hidden])) .geri-dugme { visibility: hidden; }
 .ko-cubuk i.ko-ara { display: grid; overflow: hidden; }
 /* Jüri: tek kişilik gruplar yan yana */
 @media (min-width: 720px) { [data-juri] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .9rem; align-items: start; } [data-juri] > * { grid-column: 1 / -1; min-width: 0; } [data-juri] > .juri-grup-proje, [data-juri] > .juri-grup-muhendislik { grid-column: auto; } }
-@media (min-width: 1100px) { [data-juri] { grid-template-columns: repeat(3, minmax(0, 1fr)); } [data-juri] > .juri-grup-ai { grid-column: auto; } [data-juri] .juri-izgara { grid-template-columns: repeat(3, minmax(0, 1fr)); } [data-juri] > :is(.juri-grup-ai, .juri-grup-proje, .juri-grup-muhendislik) .juri-izgara { grid-template-columns: 1fr; } }
+@media (min-width: 1100px) { [data-juri] { grid-template-columns: repeat(3, minmax(0, 1fr)); } [data-juri] .juri-izgara { grid-template-columns: repeat(3, minmax(0, 1fr)); } [data-juri] > :is(.juri-grup-proje, .juri-grup-muhendislik) .juri-izgara { grid-template-columns: 1fr; } }
 /* Puanlama: jüri notları */
 .pl-tablo td.notlu { position: relative; } .pl-tablo td.notlu::after { content: ""; position: absolute; top: .35rem; right: .35rem; border: .32rem solid transparent; border-top-color: var(--sari); border-right-color: var(--sari); border-radius: 0 4px 0 0; pointer-events: none; }
 .pl-notlar .ikon { flex: none; width: 1.1rem; height: 1.1rem; color: inherit; } .pl-notlar th .ikon { color: var(--sari); } .pl-not-dugme { display: grid; place-items: center; width: 100%; min-width: 3rem; height: 2.5rem; padding: 0; border: 1px dashed var(--cizgi-guclu); border-radius: 8px; background: #060b12; color: var(--ikincil); cursor: pointer; } .pl-not-dugme:hover { border-color: var(--sari); color: var(--sari); } .pl-not-dugme.dolu { border: 1px solid var(--sari); background: rgba(255, 216, 77, .18); color: var(--sari); }

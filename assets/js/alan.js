@@ -23,8 +23,8 @@
     },
     // Kriterin "i" balonu: varsa tam adı, sorusu ve hususları
     kriterBilgi: function (x) { return S.bilgi((x.uzun ? [I.sec(x.uzun)] : []).concat(I.sec(x.soru), I.sec(x.husus)).join('|'), I.sec(x.ad)); },
-    // Puan başlığı: EARTH BASE AI agent puanının solunda EarthBase logosu durur
-    aiLogo: function () { return '<img class="ai-logo" src="assets/img/earthbase-simge.webp" alt="" width="43" height="30">'; },
+    // Puan başlığı: EARTH BASE AI agent puanının solunda EARTH BASE'in kare logosu durur (hackathon simgesi değil)
+    aiLogo: function () { return '<img class="ai-logo" src="assets/img/kurum-earthbase.webp" alt="" width="30" height="30">'; },
     baslik: function (ne) { return (ne === 'ai' ? Alan.aiLogo() : '') + S.esc(ne === 'juri' ? t('alan.juri-puani') : ne === 'ai' ? t('alan.ai-puani') : t('alan.hepsi')); },
     cip: function (h) {
       return '<button type="button" class="alan-cip kat-' + h + '" aria-expanded="false" data-bilgi="' + S.esc(Alan.ipucu(h)) + '" aria-label="' + S.esc(h + ': ' + Alan.ad(h)) + '">' + h + '</button>';
