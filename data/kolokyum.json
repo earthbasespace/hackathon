@@ -23,7 +23,10 @@
   { "tur": "adim", "ikon": "takim", "bas": "09:30", "bit": "10:00", "ad": { "tr": "Karşılama", "en": "Welcome" } },
   { "tur": "adim", "ikon": "kisi", "bas": "10:00", "bit": "10:25", "ad": { "tr": "Açılış Konuşmaları", "en": "Opening Speeches" }, "kisiler": [
    { "ad": "Prof. Dr. Arzuhan Burcu Aydın", "gorev": { "tr": "Etkinlik Ev Sahibi Direktörü, Jüri Başkanı", "en": "Event Host Director, Jury Chair" }, "konu": { "tr": "Gazi Üniversitesi ve Ankara Mimarlar Odası adına açılış konuşması", "en": "Opening speech on behalf of Gazi University and the Ankara Chamber of Architects" } },
-   { "ad": "Mimar Sait Aynacı", "gorev": { "tr": "Etkinlik Organizasyon Direktörü, Jüri Başkan Yardımcısı", "en": "Event Organisation Director, Deputy Jury Chair" }, "konu": { "tr": "EARTH BASE Canada adına açılış sunumu", "en": "Opening presentation on behalf of EARTH BASE Canada" } } ] },
+   { "ad": "Mimar Sait Aynacı", "gorev": { "tr": "Etkinlik Organizasyon Direktörü, Jüri Başkan Yardımcısı", "en": "Event Organisation Director, Deputy Jury Chair" }, "konu": { "tr": "EARTH BASE Canada adına açılış sunumu", "en": "Opening presentation on behalf of EARTH BASE Canada" } },
+    {"ad": "İsmail Coşkun", "foto": "assets/img/konusmaci-coskun.webp", "gorev": {"tr": "TMMOB Mimarlar Odası Ankara Şubesi Başkanı", "en": "President, Chamber of Architects (TMMOB) Ankara Branch"}, "konu": {"tr": "Mimarlar Odası Ankara Şubesi adına açılış konuşması", "en": "Opening speech on behalf of the Chamber of Architects Ankara Branch"}},
+    {"ad": "Prof. Dr. Ülkü Duman", "foto": "assets/img/konusmaci-duman.webp", "gorev": {"tr": "Gazi Üniversitesi Mimarlık Fakültesi Dekanı", "en": "Dean, Gazi University Faculty of Architecture"}, "konu": {"tr": "Gazi Üniversitesi Mimarlık Fakültesi adına açılış konuşması", "en": "Opening speech on behalf of the Gazi University Faculty of Architecture"}},
+    {"ad": "Duygu Savur", "uye": 3, "gorev": {"tr": "MİMOD Genç", "en": "MİMOD Genç"}, "konu": {"tr": "MİMOD Genç adına açılış konuşması", "en": "Opening speech on behalf of MİMOD Genç"}} ] },
   { "tur": "oturum", "no": 0, "ad": { "tr": "I. Oturum", "en": "Session I" } },
   { "tur": "ara", "bas": "13:00", "bit": "13:40", "ad": { "tr": "Öğle arası", "en": "Lunch break" } },
   { "tur": "oturum", "no": 1, "ad": { "tr": "II. Oturum", "en": "Session II" } },

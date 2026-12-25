@@ -1408,13 +1408,8 @@ html.juri-var .yalniz-juri { display: revert !important; }
 .kirp-boyut .dugme { flex: none; min-width: 2.75rem; padding-inline: 0; justify-content: center; }
 .kirp-dugmeler { display: flex; justify-content: flex-end; gap: .6rem; margin-top: .8rem; }
 .modal.kirp[open] { display: block; }
-/* Giriş sonrası ana sayfa: renkli ana düğmeler, altında herkese açık ana sayfanın afişi */
-.ana-dugmeler { list-style: none; margin: 1rem 0 0; padding: 0; display: flex; gap: .6rem; }
-.ana-dugmeler li { flex: 1 1 0; min-width: 0; } html.juri-var .ana-dugmeler .yalniz-juri { display: block !important; }
-.ana-dugme { display: grid; place-items: center; min-height: 3.4rem; padding: .4rem .5rem; border-radius: 8px; background: var(--ad); color: #03060a; font: 700 .95rem/1.2 var(--baslik); font-stretch: 112%; text-align: center; text-decoration: none; }
-.ana-dugme:hover { filter: brightness(1.12); color: #03060a; } .ana-dugme:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+/* İç menüdeki renkli düğmelerin renkleri */
 .ad-teslim { --ad: #5fa8ff; } .ad-degerlendirme { --ad: #5fe3ff; } .ad-juri { --ad: #ffc66e; } .ad-puanlama { --ad: #b9a3ff; } .ad-siralama { --ad: #6fe0b0; } .ad-kolokyum { --ad: #ff9ec4; } .ad-takimlar { --ad: #ff9d6e; }
-@media (max-width: 700px) { .ana-dugmeler { display: grid; grid-template-columns: repeat(6, 1fr); gap: .45rem; } .ana-dugmeler li { grid-column: span 2; } html:not(.juri-var) .ana-dugmeler li:nth-last-child(-n+2) { grid-column: span 3; } .ana-dugme { font-size: .8rem; min-height: 3rem; font-stretch: 100%; } }
 [data-sayfa="panel"] .giris-sahne { --ust-yuk: 13rem; }
 .jp-sayac { margin: 0; font-size: .8rem; color: var(--ikincil); font-variant-numeric: tabular-nums; } .jp-sayac:empty { display: none; } .jp-sayac.asti { color: #ffa394; font-weight: 700; }
 .form [aria-invalid="true"] { border-color: var(--uyari); }
@@ -1584,8 +1579,6 @@ body:has(.pl-secici:not([hidden])) .geri-dugme { visibility: hidden; }
 .jy-video[hidden] { display: none; }
 .ko-soru { background: #8fb7ff; } i.ko-ara { background: var(--yesil); border: 0; padding: 0; } .ko-anahtar i.ko-ara { display: inline-block; } .ko-cubuk i { min-width: 0; font-variant-numeric: tabular-nums; white-space: nowrap; } .ko-cubuk i.ko-ara { display: block; }
 @media (max-width: 480px) { .ko-cubuk i { font-size: .7rem; letter-spacing: -.02em; } }
-/* Kısa adı ve tam adı olan kriterler (D) */
-.kriter-cipler--uzun { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(15.5rem, 100%), 1fr)); } .kriter-cipler--uzun .kriter-cip > span { flex: 1; } .kriter-cip strong { display: block; } .kriter-cip small { display: block; color: var(--ikincil); font-size: .8rem; }
 @media (min-width: 1100px) { .lejant { justify-content: space-between; gap: .3rem .5rem; } .lejant li { gap: .28rem; font-size: .73rem; } .lejant { gap: .3rem .4rem; } }
 .juri-tablo tbody td { vertical-align: middle; } .juri-tablo tbody th, .pl-tablo tbody th, .pl-tablo tbody td { vertical-align: middle; }
 @media (min-width: 560px) { .juri-tablo.tum-tablo { min-width: 68rem; } .juri-tablo.tum-tablo th, .juri-tablo.tum-tablo td { padding-left: .5rem; padding-right: .4rem; } .juri-tablo.tum-tablo td { font-size: .85rem; } }
@@ -1609,3 +1602,6 @@ body:has(.pl-secici:not([hidden])) .geri-dugme { visibility: hidden; }
 .pl-tablo td.digerli { position: relative; } .pl-tablo td.digerli::before { content: "" !important; position: absolute; z-index: 1; top: .35rem; left: .35rem; border: .32rem solid transparent; border-top-color: var(--cyan); border-left-color: var(--cyan); border-radius: 4px 0 0; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .pl-acik i, .pl-acik i::after { transition: none; } }
 @media (max-height: 640px) { .pl-secici { max-height: calc(100svh - 1rem); overflow-y: auto; } }
+/* Özel ve genel not; kategorilerin üstündeki takım notu satırları */
+.pl-not > span { flex-wrap: wrap; } .pl-not--genel .ikon { color: var(--cyan); } .pl-not--genel textarea:focus-visible { outline-color: var(--cyan); } .pl-not .pl-acik-ne { display: inline; }
+.pl-notlar small { font-size: .72rem; } .pl-tablo tbody[class*="kat-"] .pl-notlar th, .pl-tablo tbody[class*="kat-"] .pl-notlar td { border-top: 2px solid var(--kat); }

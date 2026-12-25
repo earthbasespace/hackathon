@@ -80,6 +80,23 @@
       });
     });
   }
+  /* data-uye-yuz="takım no" data-ad="Ad": üyenin kendi yüklediği fotoğraf; veritabanı yalnızca girişliye verir. */
+  function uyeYuz() {
+    if (!window.Auth.oturumVar()) return;
+    hepsi('[data-uye-yuz]').forEach(function (el) {
+      var ad = el.getAttribute('data-ad');
+      window.Auth.istemci().then(function (c) {
+        return c.from('uye_profil').select('foto').eq('takim_no', Number(el.getAttribute('data-uye-yuz'))).eq('ad', ad).then(function (r) {
+          var f = r.data && r.data[0] && r.data[0].foto;
+          return f && imzala(c, [f]).then(function (u) {
+            if (!u[f]) return;
+            var im = new Image(); im.alt = ''; im.src = u[f];
+            im.onload = function () { el.innerHTML = ''; el.appendChild(im); el.classList.add('yuz'); buyutKoy(el, ad); };
+          });
+        });
+      }).catch(function (e) { console.warn('[uye-yuz] ' + e.message); });
+    });
+  }
   /* Büyütme: fare üstüne gelince ya da odaklanınca hafifçe büyür (CSS [data-buyut]), tıklayınca, dokununca ya da Enter ile pencerede açılır. */
   function buyutOz(ad) { return ' role="button" tabindex="0" data-buyut="' + esc(ad) + '" aria-label="' + esc(I.t('genel.buyut') + ': ' + ad) + '"'; }
   function takimGorsel(k, no) {   // tablolarda küçük logo ve takım fotoğrafı; fotoğraf yalnızca girişliye gelir
@@ -115,7 +132,7 @@
   function simgeBaglar(l, ad) {   // aynı adres bir kez
     return l.filter(function (u, i) { return u && l.indexOf(u) === i; }).map(function (u) { return simgeBag(u, ad); }).join('');
   }
-  window.Site = { takimGorsel: takimGorsel, buyutOz: buyutOz, buyutKoy: buyutKoy, simgeBaglar: simgeBaglar, takimKart: takimKart, yuzler: yuzler, esc: esc, ikon: ikon, veri: veri, cip: cip, disBag: disBag, guvenliUrl: guvenliUrl, olayZamani: olayZamani };
+  window.Site = { takimGorsel: takimGorsel, buyutOz: buyutOz, buyutKoy: buyutKoy, simgeBaglar: simgeBaglar, takimKart: takimKart, yuzler: yuzler, uyeYuz: uyeYuz, esc: esc, ikon: ikon, veri: veri, cip: cip, disBag: disBag, guvenliUrl: guvenliUrl, olayZamani: olayZamani };
 
   /* ---------- Menü ---------- */
   /* Herkese açık sitede #ana-menu, iç sayfalarda #ic-acilir (1100 px ve altı).

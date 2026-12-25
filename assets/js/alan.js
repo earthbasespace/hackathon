@@ -21,6 +21,8 @@
       return { simulasyon: t('teslim.simulasyon'), yedek: t('teslim.yedek'), showreel: t('teslim.showreel'), pitch: t('teslim.pitch'), sunum: t('teslim.sunum'),
         veri: t('teslim.veri'), kurallar: t('teslim.kurallar'), konsept: t('teslim.konsept'), rapor: t('teslim.rapor') }[a] || a;
     },
+    // Kriterin "i" balonu: varsa tam adı, sorusu ve hususları
+    kriterBilgi: function (x) { return S.bilgi((x.uzun ? [I.sec(x.uzun)] : []).concat(I.sec(x.soru), I.sec(x.husus)).join('|'), I.sec(x.ad)); },
     // Puan başlığı: EARTH BASE AI agent puanının solunda EarthBase logosu durur
     aiLogo: function () { return '<img class="ai-logo" src="assets/img/earthbase-simge.webp" alt="" width="43" height="30">'; },
     baslik: function (ne) { return (ne === 'ai' ? Alan.aiLogo() : '') + S.esc(ne === 'juri' ? t('alan.juri-puani') : ne === 'ai' ? t('alan.ai-puani') : t('alan.hepsi')); },

@@ -6,9 +6,9 @@
   var kap = document.querySelector('[data-kriterler]');
   if (!kap) return;
   var d = null;
-  function bilgi(x) { return S.bilgi([I.sec(x.soru)].concat(I.sec(x.husus)).join('|'), I.sec(x.ad)); }
+  var bilgi = window.Alan.kriterBilgi;
   // Çipin başında kriterin numarası (A1, D7); kısa adı olan kriterin tam adı altında yazar
-  function cipler(l, h) { return '<ol class="kriter-cipler' + (l[0].uzun ? ' kriter-cipler--uzun' : '') + '">' + l.map(function (x, i) { return '<li class="kriter-cip"><b>' + h + (i + 1) + '</b><span>' + (x.uzun ? '<strong>' + esc(I.sec(x.ad)) + '</strong><small>' + esc(I.sec(x.uzun)) + '</small>' : esc(I.sec(x.ad))) + '</span>' + bilgi(x) + '</li>'; }).join('') + '</ol>'; }
+  function cipler(l, h) { return '<ol class="kriter-cipler">' + l.map(function (x, i) { return '<li class="kriter-cip"><b>' + h + (i + 1) + '</b><span>' + esc(I.sec(x.ad)) + '</span>' + bilgi(x) + '</li>'; }).join('') + '</ol>'; }
   function fazSerit(l, bilgili) {
     return '<ol class="gun-serit faz-serit">' + l.map(function (x) {
       var p = I.sec(x.ad).split(' · ');

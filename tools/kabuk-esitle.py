@@ -51,6 +51,7 @@ SAYFALAR = {
     "404":                    ("dis", None,            "Sayfa bulunamadı", []),
     "panel":                  ("ic",  None,            "Hesabım", ["panel.js"]),
     "profil":                 ("ic",  None,            "Profil", ["gorsel.js", "sifre.js", "profil-duzen.js", "juri-profil.js"]),
+    "ic-juri":                ("ic",  "ic-juri",       "Jüri", ["bilgi.js", "alan.js", "juri.js"]),
     "ic-siralama":            ("ic",  "ic-siralama",   "Sıralama", ["bilgi.js", "alan.js", "siralama.js"]),
     "puanlama":               ("ic",  "puanlama",      "Puanlama", ["bilgi.js", "alan.js", "puanlama.js"]),
     "ic":                     ("ic",  None,            "Yönerge", ["rehber.js", "juri-yonerge.js"]),
@@ -75,7 +76,7 @@ SAYFALAR = {
     "puant":                  ("ic",  None,            "Puanlama", ["puant.js"]),
 }
 # Arama motorlarına kapalı sayfalar.
-NOINDEX = {"giris", "panel", "teslim", "takimlar", "ic-takimlar", "404", "puant", "puanlama", "profil", "promptlar", "siralama", "ic-siralama", "kolokyum"}
+NOINDEX = {"giris", "panel", "teslim", "takimlar", "ic-takimlar", "404", "puant", "puanlama", "profil", "promptlar", "siralama", "ic-siralama", "ic-juri", "kolokyum"}
 # Oturum isteyen sayfalar: head içindeki betik, içerik çizilmeden giriş ekranına yönlendirir.
 GIRISLI = {"panel", "teslim", "profil", "promptlar", "kolokyum"}
 # Yalnızca jüri: oturum yoksa ipucu vermeden ana sayfaya gider (rol denetimi puant.js, puanlama.js ve veritabanı kurallarında).
@@ -108,7 +109,7 @@ MENU_IC = [
 HIZLI = [
     ("teslim", "nav.teslim", "Teslim", "teslim", ""),
     ("degerlendirme", "nav.degerlendirme", "Değerlendirme", "degerlendirme", ""),
-    ("juri", "nav.juri", "Jüri", "juri", ""),
+    ("ic-juri", "nav.juri", "Jüri", "juri", ""),   # içeride kalır; herkese açık site juri.html
     ("ic-takimlar", "nav.ic-takimlar", "Takımlar", "takimlar", ""),
     ("puanlama", "nav.puanlama", "Puanlama", "puanlama", "yalniz-juri"),   # yalnızca jüri girişinde
     ("ic-siralama", "nav.siralama", "Sıralama", "siralama", ""),
