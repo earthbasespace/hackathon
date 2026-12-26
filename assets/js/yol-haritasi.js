@@ -223,7 +223,7 @@
     if (kilitli) h = (r ? '<p class="faz-bitis"><strong>' + Y.esc(t('faz.bitti', 'Bitirildi')) + ':</strong> ' + Y.esc(zamanYaz(r.bitis)) + ' · ' + Y.esc(kimEtiket(r.kim)) + '</p>' : '') + (fazMesaj === 'kilit' ? '' : '<p>' + Y.esc(kilitMetin()) + '</p>');
     k.innerHTML = '<div class="form faz-form">' + h + '<p class="form-mesaj' + (/^tamam/.test(fazMesaj) ? ' form-mesaj--tamam' : '') + '" role="status">' + Y.esc(mesajMetin()) + '</p></div>';
   }
-  function kilitMetin() { return t('kilit.teslim', 'Kayıtlar kapandı: 26 Aralık 07.00.'); }
+  function kilitMetin() { return t('kilit.teslim', 'Kayıtlar kapandı: 26 Aralık 09.00.'); }
   function mesajMetin() {
     return { '': '', tamam: t('faz.m-tamam', 'Takım kaydına işlendi.'),
       'tamam-oto': t('faz.m-tamam-oto', 'Takım kaydına işlendi. Önceki fazlar da işaretlendi; gerçek bitirme zamanlarını sayfanın üstündeki kutudan girebilirsin.'), kim: t('faz.m-kim', 'Önce adını seç.'), zaman: t('faz.m-zaman', 'Bitirme zamanını gir (1 Aralık ile şimdi arası).'),

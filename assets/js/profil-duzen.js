@@ -311,7 +311,7 @@
         (x.sayi ? ' <small>' + S.esc(x.sayi) + '</small>' : '') + '<span class="gizli">: ' + S.esc(x.ok ? t('profil.c-tamam') : x.istege ? t('profil.c-istege') : t('profil.c-eksik')) + '</span></button></li>';
     }).join('');
   }
-  // 26 Aralık 07.00 sonrası form yalnızca okunur; veritabanı da reddeder.
+  // 26 Aralık 09.00 sonrası form yalnızca okunur; veritabanı da reddeder.
   function kilitCiz(kapali) {
     kilitli = kapali;
     var p = $('pd-kilit');

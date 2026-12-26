@@ -12,7 +12,7 @@
   var L = window.Alan, TESLIM_ALAN = L.TESLIM;
   // Eksen: 15 Aralık 00:00 – 27 Aralık 00:00 (İstanbul); 12 eşit gün sütunu, son sütun 26 Aralık.
   var BAS = Date.parse('2026-12-15T00:00:00+03:00'), GUN = 864e5, GUN_SAYI = 12, BIT = BAS + GUN_SAYI * GUN;
-  var SON_TESLIM = Date.parse('2026-12-26T07:00:00+03:00');
+  var SON_TESLIM = Date.parse('2026-12-26T09:00:00+03:00');
   var veri = null, kendi = null, secili = 'faz', hata = false, takimlar = {};
 
   function zaman(z) {

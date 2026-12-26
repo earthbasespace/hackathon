@@ -42,14 +42,14 @@
       (bag ? '<p class="juri-baglar">' + bag + '</p>' : '') + '</li>';
   }
   function aiKart() {
-    return '<li class="kart juri-kart juri-ai"><div class="juri-ust"><div class="juri-foto juri-foto--ai">' + window.Alan.aiLogo() + '</div><div><p class="juri-konum">' + esc(t('juri.ai-konum')) + '</p><h3>EARTH BASE AI</h3></div>' + alanlar(['E', 'F']) + '</div>' +
+    return '<li class="kart juri-kart juri-ai"><div class="juri-ust"><div class="juri-foto juri-foto--ai">' + window.Alan.aiLogo() + '</div><div><p class="juri-konum">' + esc(t('juri.ai-konum')) + '</p><h3>EARTH BASE AI</h3></div>' + alanlar(window.Alan.AI) + '</div>' +
       '<div class="juri-is"><p>EARTH BASE Canada</p></div></li>';
   }
   // Hangi alanı kaç jüri puanlar
   function sayilar() {
     return '<ul class="juri-sayilar">' + window.Alan.JURI.map(function (h) {
       return '<li class="kat-' + h + '">' + window.Alan.cip(h) + '<b>' + kisiler.filter(function (k) { return k.alanlar.indexOf(h) >= 0; }).length + '</b><span>' + esc(t('juri.kisi')) + '</span></li>';
-    }).join('') + '<li class="kat-E">' + alanlar(['E', 'F']) + '<b>AI</b><span>EARTH BASE AI</span></li></ul>';
+    }).join('') + '<li class="kat-E">' + alanlar(window.Alan.AI) + '<b>AI</b><span>EARTH BASE AI</span></li></ul>';
   }
   function ciz() {
     if (hata) { if (kap) kap.innerHTML = '<p class="not-kutu" role="alert">' + esc(t('juri.hata')) + '</p>'; if (tablo) tablo.innerHTML = '<p class="not-kutu">' + esc(t('juri.hata')) + '</p>'; return; }
@@ -68,7 +68,7 @@
       tablo.innerHTML = '<div class="tablo-kap" tabindex="0" role="region" aria-labelledby="dg-juri"><table class="alan-tablo"><thead><tr><th scope="col">' + esc(t('juri.uye')) + '</th><th scope="col">' + esc(t('juri.kurum')) + '</th><th scope="col">' + esc(t('juri.alan')) + '</th></tr></thead><tbody>' +
         tanim.gruplar.map(function (g) {
           if (g.id !== 'ai' && !kisiler.some(function (k) { return k.grup === g.id; })) return '';
-          return '<tr class="alan-grup juri-grup-' + g.id + '"><th colspan="3" scope="colgroup">' + S.ikon(g.ikon) + ' ' + esc(I.sec(g.ad)) + '</th></tr>' + (g.id === 'ai' ? sat('EARTH BASE AI', 'EARTH BASE Canada', ['E', 'F'])
+          return '<tr class="alan-grup juri-grup-' + g.id + '"><th colspan="3" scope="colgroup">' + S.ikon(g.ikon) + ' ' + esc(I.sec(g.ad)) + '</th></tr>' + (g.id === 'ai' ? sat('EARTH BASE AI', 'EARTH BASE Canada', window.Alan.AI)
             : kisiler.filter(function (k) { return k.grup === g.id; }).map(function (k) { return sat(tamAd(k), cev(k.kurum), k.alanlar, k); }).join(''));
         }).join('') + '</tbody></table></div>';
     }
