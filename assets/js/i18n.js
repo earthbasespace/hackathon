@@ -65,7 +65,8 @@
 
   I.degistir = function (dil) {
     if (DESTEK.indexOf(dil) < 0) dil = 'tr';
-    return yukle(dil).then(function (s) {
+    return Promise.all([yukle(dil), I.ek ? I.ek(dil) : []]).then(function (r) {   // I.ek: kapalı sayfanın sözlüğü (kilit.js)
+      var s = Object.assign.apply(null, [{}, r[0]].concat(r[1]));
       I.dil = dil;
       I.sozluk = s;
       depoYaz(dil);

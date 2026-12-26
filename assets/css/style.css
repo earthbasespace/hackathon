@@ -827,6 +827,7 @@ html.oturum-var .dugme.oturum-ici { display: inline-flex !important; }
 .giris-sayfa .sayfa-bas { max-width: none; margin-bottom: 1.25rem; text-align: center; }
 .giris-kart { width: 100%; max-width: 26rem; margin-inline: auto; background: rgba(7, 13, 21, .88); }
 .giris-sekmeler { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--cizgi); margin-bottom: .75rem; }
+.giris-sekmeler[hidden] { display: none; }
 .giris-sekmeler button { min-height: 46px; padding: .4rem; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--ikincil); font: inherit; font-weight: 600; cursor: pointer; }
 .giris-sekmeler button[aria-selected="true"] { color: var(--metin); border-bottom-color: var(--cyan); }
 .sifre-kutu { max-width: 34rem; margin-top: 2rem; }
@@ -1265,6 +1266,7 @@ a.geri-dugme { display: inline-flex; align-items: center; text-decoration: none;
 .kat-A { --kat: #5fe3ff; } .kat-B { --kat: #6fe0b0; } .kat-C { --kat: #ffc66e; } .kat-D { --kat: #7fb0ff; } .kat-E { --kat: #b9a3ff; } .kat-F { --kat: #ff9ec4; } .kat-G { --kat: #ff9d6e; } .kat-H { --kat: #d6e36a; }
 .yalniz-juri { display: none !important; }
 html.juri-var .yalniz-juri { display: revert !important; }
+.yalniz-uc { display: none !important; } html.uc-var .yalniz-uc { display: revert !important; }   /* kapalı sayfalar: yalnızca tam yetkili hesap (kilit.js) */
 .dugme-puanlama { background: #6d4fd8; color: #fff; }
 .dugme-puanlama:hover { background: #5c40c0; color: #fff; }
 .dugme[hidden], .dugmeler[hidden] { display: none; }

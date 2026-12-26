@@ -15,6 +15,8 @@ Lisans ve lisansüstü öğrencilerin NASA verisine dayanan, tarayıcıda çalı
 
 ## Yapı
 
+> 27 Aralık 2026'dan beri iç sayfaların içeriği, verileri, videoları ve başlangıç kiti bu depoda değildir; ikinci bir karara kadar kapalıdır. Aşağıdaki listede geçen bu dosyalar özel depolamadadır (`CLAUDE.md` → Kapalı içerik).
+
 - Herkese açık: `index.html`, `hakkinda.html`, `juri.html`, `takimlar.html`, `oduller.html`, `giris.html`
 - İç katman (`ic.html` ana sayfa), menü sırası: Brief (`gorev`), Kaynaklar (`kaynaklar`, `vaka-analizleri`), Takımlar (`ic-takimlar`), `adimlar`, `takvim`, `degerlendirme`, `takim-rolleri`, Eğitimler (`yol-haritasi`), Referanslar (`referanslar`, `referanslar-yazilimlar`, `referanslar-ajanslar`, `referanslar-vaka`), Teslim (`teslim`, girişli). `nihai-sonuc.html` Brief'e yönlendirir.
 - `assets/css/style.css`, `assets/js/` (`i18n.js`, `main.js`, `auth.js`, `calendar.js`, `takimlar.js`, `teslim.js`; eski sayfa betikleri `ortak.js`, `gorev.js`, `kaynaklar.js`, `yol-haritasi.js`)

@@ -2,7 +2,7 @@
    Doldurulan alanlar herkese açık Jüri sayfasında kendiliğinden görünür. */
 (function () {
   'use strict';
-  var I = window.I18N, t = I.t, A = window.Auth, G = window.Gorsel;
+  var I = window.I18N, t = I.t, A = window.Auth, G = window.Gorsel, S = window.Site;
   var form = document.getElementById('juri-profil');
   if (!form || !A.oturumVar()) return;
   var KOVA = 'profil-foto', ALAN = ['unvan', 'uzmanlik', 'kurum', 'pozisyon', 'egitim', 'biyografi', 'calismalar', 'linkedin', 'kurum_link', 'sirket_link', 'sosyal_link'];

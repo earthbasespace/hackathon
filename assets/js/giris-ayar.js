@@ -3,6 +3,7 @@
 window.GirisAyar = {
   url: 'https://jtpopxzrlndhzctnaeex.supabase.co',
   anahtar: 'sb_publishable_A3XgMMAuPYNzM6n3POoakQ_McEU9jik',
+  takimGirisi: false,   // ikinci bir karara kadar kapalı; açınca veritabanındaki ozel.takim_girisi_acik() da true olmalı
   alan: 'giris.invalid',
   kova: 'takim-sayfalari',              // girişsiz küme
   kovaRehber: 'rehber',                 // bilgilendirme rehberi (girişli)

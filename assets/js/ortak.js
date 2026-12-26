@@ -29,6 +29,7 @@
   };
 
   Y.disMi = function (u) {
+    if (window.Kilit && window.Kilit.bizim(u)) return false;   // özel kovadaki kendi dosyamız
     return /^https:\/\//i.test(u);
   };
 
@@ -50,6 +51,7 @@
   };
 
   Y.veri = function (yol) {
+    if (window.Kilit && window.Kilit.kapali(yol)) return window.Kilit.veri(yol);
     return fetch(yol, { cache: 'no-cache' }).then(function (r) {
       if (!r.ok) throw new Error(yol + ' yüklenemedi (' + r.status + ')');
       return r.json();

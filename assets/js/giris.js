@@ -7,7 +7,7 @@
   var sekmeler = Array.prototype.slice.call(document.querySelectorAll('[data-sekme]'));
   var idAlan = document.getElementById('giris-id'), sifre = document.getElementById('giris-sifre');
   var mesaj = document.getElementById('giris-mesaj'), dugme = form.querySelector('[type=submit]');
-  var secili = 'takim', hata = null, sozluk = false;
+  var TAKIM = window.GirisAyar.takimGirisi, secili = TAKIM ? 'takim' : 'juri', hata = null, sozluk = false;
 
   // Yalnızca bilinen site içi sayfalara dön; yoksa iç ana sayfa.
   function hedef() {
@@ -80,6 +80,7 @@
       b.tabIndex = ac ? 0 : -1;
       if (ac) form.setAttribute('aria-labelledby', b.id);
     });
+    if (!TAKIM) { sekmeler[0].parentNode.hidden = true; document.querySelector('.giris-ortak').hidden = true; document.getElementById('takim-kapali').hidden = false; }
     if (!sozluk) return;   // sözlük gelince yeniden çizilir
     kutular.forEach(function (k) {   // jüride kayıt ücreti kutusu yok; kapalı alan tarayıcı denetimine de girmez
       k.disabled = !gerekli(k);
@@ -89,7 +90,7 @@
     onayNot.textContent = onayMetni();
     dugmeDurumu();
     document.getElementById('giris-id-etiket').textContent = secili === 'takim' ? t('giris.takim-id') : t('giris.juri-id');
-    mesaj.textContent = !hata ? '' : hata === 'bilgi' ? t('giris.hata-bilgi') : hata === 'onay' ? onayMetni() : hata === 'cok' ? t('giris.hata-cok') : hata === 'sekme-juri' ? t('giris.hata-sekme-juri') : hata === 'sekme-takim' ? t('giris.hata-sekme-takim') : t('giris.hata-ag');
+    mesaj.textContent = !hata ? '' : hata === 'bilgi' ? t('giris.hata-bilgi') : hata === 'onay' ? onayMetni() : hata === 'kapali' ? t('giris.takim-kapali') : hata === 'cok' ? t('giris.hata-cok') : hata === 'sekme-juri' ? t('giris.hata-sekme-juri') : hata === 'sekme-takim' ? t('giris.hata-sekme-takim') : t('giris.hata-ag');
   }
   function sec(b) { secili = b.getAttribute('data-sekme'); hata = null; ciz(); }
 

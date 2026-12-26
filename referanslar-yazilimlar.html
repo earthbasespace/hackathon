@@ -16,6 +16,7 @@
   <meta name="twitter:image" content="https://earthbasespace.github.io/hackathon/assets/img/paylasim.png">
   <meta property="og:url" content="https://earthbasespace.github.io/hackathon/referanslar-yazilimlar.html">
   <link rel="canonical" href="https://earthbasespace.github.io/hackathon/referanslar-yazilimlar.html">
+  <meta name="robots" content="noindex">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#04070c">
   <link rel="icon" href="assets/img/favicon.ico" sizes="16x16 32x32 48x48">
@@ -23,10 +24,10 @@
   <link rel="icon" href="assets/img/simge-512.png" type="image/png" sizes="512x512">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" sizes="180x180">
   <link rel="preload" href="assets/fonts/saira-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261226-1722">
-  <script>document.documentElement.className = 'js'; try { if (localStorage.getItem('ayussu-oturum')) document.documentElement.className += ' oturum-var' + ({ '1': ' juri-var', ai: ' juri-var ai-var' }[sessionStorage.getItem('ayussu-juri')] || ''); } catch (e) { /* yok say */ }</script>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261227-0053">
+  <script>document.documentElement.className = 'js'; try { if (localStorage.getItem('ayussu-oturum')) { var j = sessionStorage.getItem('ayussu-juri') || ''; document.documentElement.className += ' oturum-var' + (j ? ' juri-var' : '') + (/a/.test(j) ? ' ai-var' : '') + (/u/.test(j) ? ' uc-var' : ''); } } catch (e) { /* yok say */ }</script>
 </head>
-<body data-sayfa="referanslar-yazilimlar" data-katman="ic">
+<body data-sayfa="referanslar-yazilimlar" data-katman="ic" data-kilit="uc" data-betik="">
   <a class="atla" href="#icerik" data-i18n="genel.atla">İçeriğe geç</a>
   <div class="arka" aria-hidden="true">
     <picture>
@@ -58,54 +59,54 @@
     <nav class="ic-menu" aria-label="İç menü" data-i18n-attr="aria-label:nav.ic-menu">
       <div class="kap">
         <ul class="sekme-liste ic-sekmeler">
-        <li><a href="ic.html" data-i18n="nav.rehber">Yönerge</a></li>
-        <li><a href="gorev.html" data-i18n="nav.brief">Program</a></li>
-        <li><a href="kaynaklar.html" data-i18n="nav.kaynaklar">Kaynaklar</a></li>
-        <li><a href="adimlar.html" data-i18n="nav.adimlar">Adımlar</a></li>
-        <li><a href="takvim.html" data-i18n="nav.takvim">Takvim</a></li>
-        <li><a href="takim-rolleri.html" data-i18n="nav.takim-rolleri">Takım rolleri</a></li>
-        <li><a href="yol-haritasi.html" data-i18n="nav.yol-haritasi">Fazlar</a></li>
-        <li><a href="referanslar.html" aria-current="page" data-i18n="nav.referanslar">Referanslar</a></li>
-        <li><a href="medya.html" data-i18n="nav.medya">Medya</a></li>
-        <li><a href="sss.html" data-i18n="nav.sss">SSS</a></li>
-        <li><a href="juri-sorulari.html" data-i18n="nav.juri-sorulari">Jüri soruları</a></li>
-        <li class="oturum-ici"><a href="promptlar.html" data-i18n="nav.promptlar">Prompt'lar</a></li>
+        <li class="yalniz-juri"><a href="ic.html" data-i18n="nav.rehber">Yönerge</a></li>
+        <li class="yalniz-uc"><a href="gorev.html" data-i18n="nav.brief">Program</a></li>
+        <li class="yalniz-uc"><a href="kaynaklar.html" data-i18n="nav.kaynaklar">Kaynaklar</a></li>
+        <li class="yalniz-uc"><a href="adimlar.html" data-i18n="nav.adimlar">Adımlar</a></li>
+        <li class="yalniz-uc"><a href="takvim.html" data-i18n="nav.takvim">Takvim</a></li>
+        <li class="yalniz-uc"><a href="takim-rolleri.html" data-i18n="nav.takim-rolleri">Takım rolleri</a></li>
+        <li class="yalniz-uc"><a href="yol-haritasi.html" data-i18n="nav.yol-haritasi">Fazlar</a></li>
+        <li class="yalniz-uc"><a href="referanslar.html" aria-current="page" data-i18n="nav.referanslar">Referanslar</a></li>
+        <li class="yalniz-uc"><a href="medya.html" data-i18n="nav.medya">Medya</a></li>
+        <li class="yalniz-uc"><a href="sss.html" data-i18n="nav.sss">SSS</a></li>
+        <li class="yalniz-juri"><a href="juri-sorulari.html" data-i18n="nav.juri-sorulari">Jüri soruları</a></li>
+        <li class="yalniz-uc"><a href="promptlar.html" data-i18n="nav.promptlar">Prompt'lar</a></li>
         </ul>
         <ul class="ic-hizli">
-        <li><a class="hizli ad-teslim" href="teslim.html" data-i18n="nav.teslim">Teslim</a></li>
-        <li><a class="hizli ad-degerlendirme" href="degerlendirme.html" data-i18n="nav.degerlendirme">Değerlendirme</a></li>
+        <li class="yalniz-juri"><a class="hizli ad-teslim" href="teslim.html" data-i18n="nav.teslim">Teslim</a></li>
+        <li class="yalniz-juri"><a class="hizli ad-degerlendirme" href="degerlendirme.html" data-i18n="nav.degerlendirme">Değerlendirme</a></li>
         <li><a class="hizli ad-juri" href="ic-juri.html" data-i18n="nav.juri">Jüri</a></li>
-        <li><a class="hizli ad-takimlar" href="ic-takimlar.html" data-i18n="nav.ic-takimlar">Takımlar</a></li>
+        <li class="yalniz-juri"><a class="hizli ad-takimlar" href="ic-takimlar.html" data-i18n="nav.ic-takimlar">Takımlar</a></li>
         <li class="yalniz-juri"><a class="hizli ad-puanlama" href="puanlama.html" data-i18n="nav.puanlama">Puanlama</a></li>
         <li class="yalniz-ai"><a class="hizli ad-ai" href="ai-degerlendirme.html" data-i18n="nav.ai-degerlendirme">AI değerlendirme</a></li>
-        <li><a class="hizli ad-siralama" href="ic-siralama.html" data-i18n="nav.siralama">Sıralama</a></li>
-        <li class="oturum-ici"><a class="hizli ad-kolokyum" href="kolokyum.html" data-i18n="nav.kolokyum">Kolokyum</a></li>
+        <li class="yalniz-juri"><a class="hizli ad-siralama" href="ic-siralama.html" data-i18n="nav.siralama">Sıralama</a></li>
+        <li class="yalniz-uc"><a class="hizli ad-kolokyum" href="kolokyum.html" data-i18n="nav.kolokyum">Kolokyum</a></li>
         </ul>
       </div>
     </nav>
     <nav class="ic-acilir" id="ic-acilir" aria-label="İç menü" data-i18n-attr="aria-label:nav.ic-menu">
       <div class="kap">
         <ul class="nav-liste">
-        <li><a href="ic.html" data-i18n="nav.rehber">Yönerge</a></li>
-        <li><a href="gorev.html" data-i18n="nav.brief">Program</a></li>
-        <li><a href="kaynaklar.html" data-i18n="nav.kaynaklar">Kaynaklar</a></li>
-        <li><a href="adimlar.html" data-i18n="nav.adimlar">Adımlar</a></li>
-        <li><a href="takvim.html" data-i18n="nav.takvim">Takvim</a></li>
-        <li><a href="takim-rolleri.html" data-i18n="nav.takim-rolleri">Takım rolleri</a></li>
-        <li><a href="yol-haritasi.html" data-i18n="nav.yol-haritasi">Fazlar</a></li>
-        <li><a href="referanslar.html" aria-current="page" data-i18n="nav.referanslar">Referanslar</a></li>
-        <li><a href="medya.html" data-i18n="nav.medya">Medya</a></li>
-        <li><a href="sss.html" data-i18n="nav.sss">SSS</a></li>
-        <li><a href="juri-sorulari.html" data-i18n="nav.juri-sorulari">Jüri soruları</a></li>
-        <li class="oturum-ici"><a href="promptlar.html" data-i18n="nav.promptlar">Prompt'lar</a></li>
-        <li><a class="hizli ad-teslim" href="teslim.html" data-i18n="nav.teslim">Teslim</a></li>
-        <li><a class="hizli ad-degerlendirme" href="degerlendirme.html" data-i18n="nav.degerlendirme">Değerlendirme</a></li>
+        <li class="yalniz-juri"><a href="ic.html" data-i18n="nav.rehber">Yönerge</a></li>
+        <li class="yalniz-uc"><a href="gorev.html" data-i18n="nav.brief">Program</a></li>
+        <li class="yalniz-uc"><a href="kaynaklar.html" data-i18n="nav.kaynaklar">Kaynaklar</a></li>
+        <li class="yalniz-uc"><a href="adimlar.html" data-i18n="nav.adimlar">Adımlar</a></li>
+        <li class="yalniz-uc"><a href="takvim.html" data-i18n="nav.takvim">Takvim</a></li>
+        <li class="yalniz-uc"><a href="takim-rolleri.html" data-i18n="nav.takim-rolleri">Takım rolleri</a></li>
+        <li class="yalniz-uc"><a href="yol-haritasi.html" data-i18n="nav.yol-haritasi">Fazlar</a></li>
+        <li class="yalniz-uc"><a href="referanslar.html" aria-current="page" data-i18n="nav.referanslar">Referanslar</a></li>
+        <li class="yalniz-uc"><a href="medya.html" data-i18n="nav.medya">Medya</a></li>
+        <li class="yalniz-uc"><a href="sss.html" data-i18n="nav.sss">SSS</a></li>
+        <li class="yalniz-juri"><a href="juri-sorulari.html" data-i18n="nav.juri-sorulari">Jüri soruları</a></li>
+        <li class="yalniz-uc"><a href="promptlar.html" data-i18n="nav.promptlar">Prompt'lar</a></li>
+        <li class="yalniz-juri"><a class="hizli ad-teslim" href="teslim.html" data-i18n="nav.teslim">Teslim</a></li>
+        <li class="yalniz-juri"><a class="hizli ad-degerlendirme" href="degerlendirme.html" data-i18n="nav.degerlendirme">Değerlendirme</a></li>
         <li><a class="hizli ad-juri" href="ic-juri.html" data-i18n="nav.juri">Jüri</a></li>
-        <li><a class="hizli ad-takimlar" href="ic-takimlar.html" data-i18n="nav.ic-takimlar">Takımlar</a></li>
+        <li class="yalniz-juri"><a class="hizli ad-takimlar" href="ic-takimlar.html" data-i18n="nav.ic-takimlar">Takımlar</a></li>
         <li class="yalniz-juri"><a class="hizli ad-puanlama" href="puanlama.html" data-i18n="nav.puanlama">Puanlama</a></li>
         <li class="yalniz-ai"><a class="hizli ad-ai" href="ai-degerlendirme.html" data-i18n="nav.ai-degerlendirme">AI değerlendirme</a></li>
-        <li><a class="hizli ad-siralama" href="ic-siralama.html" data-i18n="nav.siralama">Sıralama</a></li>
-        <li class="oturum-ici"><a class="hizli ad-kolokyum" href="kolokyum.html" data-i18n="nav.kolokyum">Kolokyum</a></li>
+        <li class="yalniz-juri"><a class="hizli ad-siralama" href="ic-siralama.html" data-i18n="nav.siralama">Sıralama</a></li>
+        <li class="yalniz-uc"><a class="hizli ad-kolokyum" href="kolokyum.html" data-i18n="nav.kolokyum">Kolokyum</a></li>
         <li class="oturum-yok"><a href="giris.html" class="nav-giris" data-i18n="nav.giris" data-i18n-html><span lang="tr">Giriş</span> / <span lang="en">Login</span></a></li>
         <li class="oturum-ici"><a class="nav-hesap" href="panel.html" data-hesap data-i18n="nav.panel">Hesabım</a></li>
         <li class="oturum-ici"><a href="profil.html" data-profil data-i18n="nav.profil">Profil</a></li>
@@ -127,118 +128,9 @@
   </nav>
   <main id="icerik" tabindex="-1">
 <!-- icerik -->
-    <div class="kap sayfa">
-      <header class="sayfa-bas">
-        <p class="ust-etiket" data-i18n="yaz.etiket">Referanslar</p>
-        <h1 data-i18n="yaz.baslik">Yazılımlar</h1>
-      <p class="giris" data-i18n="yaz.giris">Araç başına bir cümle. Fiyatlar değişir, burada yazılmaz.</p>
-      </header>
-      <p class="not-kutu" data-i18n="yaz.not">Yarışmada başlangıç kitindeki araçlar geçerlidir. Bu liste yalnızca başvuru içindir.</p>
-      <section class="bolum-blok" aria-labelledby="mimari-b">
-        <h2 id="mimari-b" data-i18n="yaz.mimari">Mimari yapay zekâ ve render</h2>
-        <div class="kat-yigin">
-        <section class="kart kat" aria-labelledby="kat-render">
-          <h3 id="kat-render" class="kat-baslik"><span class="ikon-kutu"><svg class="ikon" aria-hidden="true" focusable="false"><use href="assets/img/ikonlar.svg#kamera"></use></svg></span><span data-i18n="yaz.render.baslik">Eskizden ve modelden render (mimariye özel)</span></h3>
-          <ul class="izgara izgara-3 arac-liste">
-            <li class="kart kart-dikey"><h4 class="arac-ad">Vizcom</h4><p class="soluk-metin kucuk" data-i18n="yaz.render.1">Tasarım eskizini yapay zekâyla render'a çevirir.</p><p class="alt-bag"><a class="dis-bag" href="https://vizcom.com/" target="_blank" rel="noopener noreferrer"><span data-i18n="genel.resmi-site">Resmî site</span><span class="gizli" data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></a></p></li>
-            <li class="kart kart-dikey"><h4 class="arac-ad">xFigura</h4><p class="soluk-metin kucuk" data-i18n="yaz.render.2">Mimarlar için bulut tabanlı yapay zekâ tuvali: eskizden render ve varyasyon.</p><p class="alt-bag"><a class="dis-bag" href="https://xfigura.ai/" target="_blank" rel="noopener noreferrer"><span data-i18n="genel.resmi-site">Resmî site</span><span class="gizli" data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></a></p></li>
-            <li class="kart kart-dikey"><h4 class="arac-ad">Suapp AIR</h4><p class="soluk-metin kucuk" data-i18n="yaz.render.3">SketchUp için yapay zekâ render eklentisi.</p><p class="alt-bag"><a class="dis-bag" href="https://suapp.ai/" target="_blank" rel="noopener noreferrer"><span data-i18n="genel.resmi-site">Resmî site</span><span class="gizli" data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></a></p></li>
-            <li class="kart kart-dikey"><h4 class="arac-ad">ArchiVinci</h4><p class="soluk-metin kucuk" data-i18n="yaz.render.4">Eskiz, plan ve model görüntüsünden mimari render üretir.</p><p class="alt-bag"><a class="dis-bag" href="https://www.archivinci.com/" target="_blank" rel="noopener noreferrer"><span data-i18n="genel.resmi-site">Resmî site</span><span class="gizli" data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></a></p></li>
-            <li class="kart kart-dikey"><h4 class="arac-ad">Figure</h4><p class="soluk-metin kucuk" data-i18n="yaz.render.5">Katılımcıların önerdiği araç; resmî sayfası doğrulanmadı.</p><p class="alt-bag"><span class="cip cip--hazir" data-i18n="cip.hazir">Hazırlanıyor</span></p></li>
-            <li class="kart kart-dikey"><h4 class="arac-ad">Da Vinci</h4><p class="soluk-metin kucuk" data-i18n="yaz.render.6">Katılımcıların önerdiği araç; hangi ürün olduğu netleşmedi.</p><p class="alt-bag"><span class="cip cip--hazir" data-i18n="cip.hazir">Hazırlanıyor</span></p></li>
-          </ul>
-        </section>
-        <section class="kart kat" aria-labelledby="kat-gorsel">
-          <h3 id="kat-gorsel" class="kat-baslik"><span class="ikon-kutu"><svg class="ikon" aria-hidden="true" focusable="false"><use href="assets/img/ikonlar.svg#kivilcim"></use></svg></span><span data-i18n="yaz.gorsel.baslik">Metinden görüntü (genel)</span></h3>
-          <ul class="izgara izgara-3 arac-liste">
-            <li class="kart kart-dikey"><h4 class="arac-ad">Midjourney</h4><p class="soluk-metin kucuk" data-i18n="yaz.gorsel.1">Metinden yüksek kaliteli görsel üretir.</p><p class="alt-bag"><a class="dis-bag" href="https://www.midjourney.com/" target="_blank" rel="noopener noreferrer"><span data-i18n="genel.resmi-site">Resmî site</span><span class="gizli" data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></a></p></li>
-            <li class="kart kart-dikey"><h4 class="arac-ad">Adobe Firefly</h4><p class="soluk-metin kucuk" data-i18n="yaz.gorsel.2">Adobe'nin metinden görüntü modeli; Photoshop ile çalışır.</p><p class="alt-bag"><a class="dis-bag" href="https://www.adobe.com/products/firefly.html" target="_blank" rel="noopener noreferrer"><span data-i18n="genel.resmi-site">Resmî site</span><span class="gizli" data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></a></p></li>
-            <li class="kart kart-dikey"><h4 class="arac-ad">Ideogram</h4><p class="soluk-metin kucuk" data-i18n="yaz.gorsel.3">Metinden görsel; görselde yazıyı iyi işler.</p><p class="alt-bag"><a class="dis-bag" href="https://ideogram.ai/" target="_blank" rel="noopener noreferrer"><span data-i18n="genel.resmi-site">Resmî site</span><span class="gizli" data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></a></p></li>
-            <li class="kart kart-dikey"><h4 class="arac-ad">Google Gemini Image</h4><p class="soluk-metin kucuk" data-i18n="yaz.gorsel.4">Google'ın görüntü üretme ve düzenleme modeli.</p><p class="alt-bag"><a class="dis-bag" href="https://deepmind.google/models/gemini-image/" target="_blank" rel="noopener noreferrer"><span data-i18n="genel.resmi-site">Resmî site</span><span class="gizli" data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></a></p></li>
-            <li class="kart kart-dikey"><h4 class="arac-ad">Stability AI</h4><p class="soluk-metin kucuk" data-i18n="yaz.gorsel.5">Stable Diffusion modellerinin geliştiricisi.</p><p class="alt-bag"><a class="dis-bag" href="https://stability.ai/" target="_blank" rel="noopener noreferrer"><span data-i18n="genel.resmi-site">Resmî site</span><span class="gizli" data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></a></p></li>
-          </ul>
-        </section>
-        <section class="kart kat" aria-labelledby="kat-video">
-          <h3 id="kat-video" class="kat-baslik"><span class="ikon-kutu"><svg class="ikon" aria-hidden="true" focusable="false"><use href="assets/img/ikonlar.svg#film"></use></svg></span><span data-i18n="yaz.video.baslik">Metinden ve görüntüden video</span></h3>
-          <ul class="izgara izgara-3 arac-liste">
-            <li class="kart kart-dikey"><h4 class="arac-ad">Runway</h4><p class="soluk-metin kucuk" data-i18n="yaz.video.1">Metinden ve görüntüden kısa video üretir.</p><p class="alt-bag"><a class="dis-bag" href="https://runway.com/" target="_blank" rel="noopener noreferrer"><span data-i18n="genel.resmi-site">Resmî site</span><span class="gizli" data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></a></p></li>
-            <li class="kart kart-dikey"><h4 class="arac-ad">Luma AI</h4><p class="soluk-metin kucuk" data-i18n="yaz.video.2">Görüntüden ve metinden video modelleri.</p><p class="alt-bag"><a class="dis-bag" href="https://lumalabs.ai/" target="_blank" rel="noopener noreferrer"><span data-i18n="genel.resmi-site">Resmî site</span><span class="gizli" data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></a></p></li>
-            <li class="kart kart-dikey"><h4 class="arac-ad">Kling</h4><p class="soluk-metin kucuk" data-i18n="yaz.video.3">Görüntüden videoda güçlü, uygun maliyetli seçenek.</p><p class="alt-bag"><a class="dis-bag" href="https://kling.ai/" target="_blank" rel="noopener noreferrer"><span data-i18n="genel.resmi-site">Resmî site</span><span class="gizli" data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></a></p></li>
-            <li class="kart kart-dikey"><h4 class="arac-ad">Google Veo</h4><p class="soluk-metin kucuk" data-i18n="yaz.video.4">Google'ın video üretme modeli.</p><p class="alt-bag"><a class="dis-bag" href="https://deepmind.google/models/veo/" target="_blank" rel="noopener noreferrer"><span data-i18n="genel.resmi-site">Resmî site</span><span class="gizli" data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></a></p></li>
-            <li class="kart kart-dikey"><h4 class="arac-ad">Pika</h4><p class="soluk-metin kucuk" data-i18n="yaz.video.5">Kısa klipler için hızlı video üretimi.</p><p class="alt-bag"><a class="dis-bag" href="https://pika.art/" target="_blank" rel="noopener noreferrer"><span data-i18n="genel.resmi-site">Resmî site</span><span class="gizli" data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></a></p></li>
-          </ul>
-        </section>
-        <section class="kart kat" aria-labelledby="kat-yuruyus">
-          <h3 id="kat-yuruyus" class="kat-baslik"><span class="ikon-kutu"><svg class="ikon" aria-hidden="true" focusable="false"><use href="assets/img/ikonlar.svg#rota"></use></svg></span><span data-i18n="yaz.yuruyus.baslik">Mimari yürüyüş videosu</span></h3>
-          <ul class="izgara izgara-3 arac-liste">
-            <li class="kart kart-dikey"><h4 class="arac-ad">Veras</h4><p class="soluk-metin kucuk" data-i18n="yaz.yuruyus.1">Revit, SketchUp ve Rhino modelinden render ve kısa video.</p><p class="alt-bag"><a class="dis-bag" href="https://www.chaos.com/veras" target="_blank" rel="noopener noreferrer"><span data-i18n="genel.resmi-site">Resmî site</span><span class="gizli" data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></a></p></li>
-            <li class="kart kart-dikey"><h4 class="arac-ad">Rendair</h4><p class="soluk-metin kucuk" data-i18n="yaz.yuruyus.2">Render görüntüsünden kısa mimari video üretir.</p><p class="alt-bag"><a class="dis-bag" href="https://rendair.ai/" target="_blank" rel="noopener noreferrer"><span data-i18n="genel.resmi-site">Resmî site</span><span class="gizli" data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></a></p></li>
-            <li class="kart kart-dikey"><h4 class="arac-ad">LookX</h4><p class="soluk-metin kucuk" data-i18n="yaz.yuruyus.3">Mimari görsel ve video üretimi.</p><p class="alt-bag"><a class="dis-bag" href="https://www.lookx.ai/" target="_blank" rel="noopener noreferrer"><span data-i18n="genel.resmi-site">Resmî site</span><span class="gizli" data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></a></p></li>
-            <li class="kart kart-dikey"><h4 class="arac-ad">mnml.ai</h4><p class="soluk-metin kucuk" data-i18n="yaz.yuruyus.4">Mimari render ve görüntüden animasyon.</p><p class="alt-bag"><a class="dis-bag" href="https://mnml.ai/" target="_blank" rel="noopener noreferrer"><span data-i18n="genel.resmi-site">Resmî site</span><span class="gizli" data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></a></p></li>
-            <li class="kart kart-dikey"><h4 class="arac-ad">Dreamina</h4><p class="soluk-metin kucuk" data-i18n="yaz.yuruyus.5">Render, eskiz ve plandan yürüyüş videosu.</p><p class="alt-bag"><a class="dis-bag" href="https://dreamina.capcut.com/seedance/ai-walkthrough-generator" target="_blank" rel="noopener noreferrer"><span data-i18n="genel.resmi-site">Resmî site</span><span class="gizli" data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></a></p></li>
-          </ul>
-        </section>
-        <section class="kart kat" aria-labelledby="kat-gercek">
-          <h3 id="kat-gercek" class="kat-baslik"><span class="ikon-kutu"><svg class="ikon" aria-hidden="true" focusable="false"><use href="assets/img/ikonlar.svg#ekran"></use></svg></span><span data-i18n="yaz.gercek.baslik">Yapay zekâsız gerçek zamanlı render</span></h3>
-          <ul class="izgara izgara-3 arac-liste">
-            <li class="kart kart-dikey"><h4 class="arac-ad">Twinmotion</h4><p class="soluk-metin kucuk" data-i18n="yaz.gercek.1">Unreal tabanlı, hızlı mimari görselleştirme.</p><p class="alt-bag"><a class="dis-bag" href="https://www.twinmotion.com/" target="_blank" rel="noopener noreferrer"><span data-i18n="genel.resmi-site">Resmî site</span><span class="gizli" data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></a></p></li>
-            <li class="kart kart-dikey"><h4 class="arac-ad">Enscape</h4><p class="soluk-metin kucuk" data-i18n="yaz.gercek.2">Revit, SketchUp, Rhino içinde canlı render.</p><p class="alt-bag"><a class="dis-bag" href="https://www.chaos.com/enscape" target="_blank" rel="noopener noreferrer"><span data-i18n="genel.resmi-site">Resmî site</span><span class="gizli" data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></a></p></li>
-            <li class="kart kart-dikey"><h4 class="arac-ad">Lumion</h4><p class="soluk-metin kucuk" data-i18n="yaz.gercek.3">Mimari sahneleri hızla görselleştirir.</p><p class="alt-bag"><a class="dis-bag" href="https://lumion.com/" target="_blank" rel="noopener noreferrer"><span data-i18n="genel.resmi-site">Resmî site</span><span class="gizli" data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></a></p></li>
-            <li class="kart kart-dikey"><h4 class="arac-ad">Unreal Engine</h4><p class="soluk-metin kucuk" data-i18n="yaz.gercek.4">Gerçek zamanlı 3D motoru; mimari sunumda da kullanılır.</p><p class="alt-bag"><a class="dis-bag" href="https://www.unrealengine.com/" target="_blank" rel="noopener noreferrer"><span data-i18n="genel.resmi-site">Resmî site</span><span class="gizli" data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></a></p></li>
-            <li class="kart kart-dikey"><h4 class="arac-ad">Chaos Vantage</h4><p class="soluk-metin kucuk" data-i18n="yaz.gercek.5">V-Ray sahnelerini gerçek zamanlı gezdirir.</p><p class="alt-bag"><a class="dis-bag" href="https://www.chaos.com/vantage" target="_blank" rel="noopener noreferrer"><span data-i18n="genel.resmi-site">Resmî site</span><span class="gizli" data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></a></p></li>
-          </ul>
-        </section>
-        <section class="kart kat" aria-labelledby="kat-cevrimdisi">
-          <h3 id="kat-cevrimdisi" class="kat-baslik"><span class="ikon-kutu"><svg class="ikon" aria-hidden="true" focusable="false"><use href="assets/img/ikonlar.svg#kup"></use></svg></span><span data-i18n="yaz.cevrimdisi.baslik">Yapay zekâsız çevrimdışı render motorları</span></h3>
-          <ul class="izgara izgara-3 arac-liste">
-            <li class="kart kart-dikey"><h4 class="arac-ad">V-Ray</h4><p class="soluk-metin kucuk" data-i18n="yaz.cevrimdisi.1">Fotogerçekçi render motoru.</p><p class="alt-bag"><a class="dis-bag" href="https://www.chaos.com/vray" target="_blank" rel="noopener noreferrer"><span data-i18n="genel.resmi-site">Resmî site</span><span class="gizli" data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></a></p></li>
-            <li class="kart kart-dikey"><h4 class="arac-ad">Corona</h4><p class="soluk-metin kucuk" data-i18n="yaz.cevrimdisi.2">Kolay ayarlı fotogerçekçi render.</p><p class="alt-bag"><a class="dis-bag" href="https://www.chaos.com/corona" target="_blank" rel="noopener noreferrer"><span data-i18n="genel.resmi-site">Resmî site</span><span class="gizli" data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></a></p></li>
-            <li class="kart kart-dikey"><h4 class="arac-ad">Blender Cycles</h4><p class="soluk-metin kucuk" data-i18n="yaz.cevrimdisi.3">Blender'ın ücretsiz ışın izleme motoru.</p><p class="alt-bag"><a class="dis-bag" href="https://www.blender.org/" target="_blank" rel="noopener noreferrer"><span data-i18n="genel.resmi-site">Resmî site</span><span class="gizli" data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></a></p></li>
-            <li class="kart kart-dikey"><h4 class="arac-ad">KeyShot</h4><p class="soluk-metin kucuk" data-i18n="yaz.cevrimdisi.4">Ürün ve tasarım render'ı.</p><p class="alt-bag"><a class="dis-bag" href="https://www.keyshot.com/" target="_blank" rel="noopener noreferrer"><span data-i18n="genel.resmi-site">Resmî site</span><span class="gizli" data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></a></p></li>
-            <li class="kart kart-dikey"><h4 class="arac-ad">Arnold</h4><p class="soluk-metin kucuk" data-i18n="yaz.cevrimdisi.5">Autodesk'in ışın izleme motoru.</p><p class="alt-bag"><a class="dis-bag" href="https://www.autodesk.com/products/arnold" target="_blank" rel="noopener noreferrer"><span data-i18n="genel.resmi-site">Resmî site</span><span class="gizli" data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></a></p></li>
-            <li class="kart kart-dikey"><h4 class="arac-ad">Redshift</h4><p class="soluk-metin kucuk" data-i18n="yaz.cevrimdisi.6">GPU tabanlı hızlı render motoru.</p><p class="alt-bag"><a class="dis-bag" href="https://www.maxon.net/en/redshift" target="_blank" rel="noopener noreferrer"><span data-i18n="genel.resmi-site">Resmî site</span><span class="gizli" data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></a></p></li>
-          </ul>
-        </section>
-        </div>
-      </section>
-      <section class="bolum-blok" aria-labelledby="oyun-b">
-        <h2 id="oyun-b" data-i18n="yaz.oyun">Oyun yazılımları</h2>
-        <div class="kat-yigin">
-        <section class="kart kat" aria-labelledby="kat-motor">
-          <h3 id="kat-motor" class="kat-baslik"><span class="ikon-kutu"><svg class="ikon" aria-hidden="true" focusable="false"><use href="assets/img/ikonlar.svg#motor"></use></svg></span><span data-i18n="yaz.motor.baslik">Eski usul oyun motorları</span></h3>
-          <ul class="izgara izgara-3 arac-liste">
-            <li class="kart kart-dikey"><h4 class="arac-ad">Three.js</h4><p class="soluk-metin kucuk" data-i18n="yaz.motor.1">Tarayıcıda 3D için JavaScript kütüphanesi.</p><p class="alt-bag"><a class="dis-bag" href="https://threejs.org/" target="_blank" rel="noopener noreferrer"><span data-i18n="genel.resmi-site">Resmî site</span><span class="gizli" data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></a></p></li>
-            <li class="kart kart-dikey"><h4 class="arac-ad">Babylon.js</h4><p class="soluk-metin kucuk" data-i18n="yaz.motor.2">Tarayıcı tabanlı 3D motor.</p><p class="alt-bag"><a class="dis-bag" href="https://www.babylonjs.com/" target="_blank" rel="noopener noreferrer"><span data-i18n="genel.resmi-site">Resmî site</span><span class="gizli" data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></a></p></li>
-            <li class="kart kart-dikey"><h4 class="arac-ad">PlayCanvas</h4><p class="soluk-metin kucuk" data-i18n="yaz.motor.3">Tarayıcıda çalışan 3D motor ve editör.</p><p class="alt-bag"><a class="dis-bag" href="https://playcanvas.com/" target="_blank" rel="noopener noreferrer"><span data-i18n="genel.resmi-site">Resmî site</span><span class="gizli" data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></a></p></li>
-            <li class="kart kart-dikey"><h4 class="arac-ad">Godot</h4><p class="soluk-metin kucuk" data-i18n="yaz.motor.4">Açık kaynak 2D/3D oyun motoru.</p><p class="alt-bag"><a class="dis-bag" href="https://godotengine.org/" target="_blank" rel="noopener noreferrer"><span data-i18n="genel.resmi-site">Resmî site</span><span class="gizli" data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></a></p></li>
-            <li class="kart kart-dikey"><h4 class="arac-ad">Unity</h4><p class="soluk-metin kucuk" data-i18n="yaz.motor.5">Yaygın oyun motoru.</p><p class="alt-bag"><a class="dis-bag" href="https://unity.com/" target="_blank" rel="noopener noreferrer"><span data-i18n="genel.resmi-site">Resmî site</span><span class="gizli" data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></a></p></li>
-            <li class="kart kart-dikey"><h4 class="arac-ad">Unreal Engine</h4><p class="soluk-metin kucuk" data-i18n="yaz.motor.6">Yüksek kaliteli 3D oyun motoru.</p><p class="alt-bag"><a class="dis-bag" href="https://www.unrealengine.com/" target="_blank" rel="noopener noreferrer"><span data-i18n="genel.resmi-site">Resmî site</span><span class="gizli" data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></a></p></li>
-          </ul>
-        </section>
-        <section class="kart kat" aria-labelledby="kat-sanat">
-          <h3 id="kat-sanat" class="kat-baslik"><span class="ikon-kutu"><svg class="ikon" aria-hidden="true" focusable="false"><use href="assets/img/ikonlar.svg#firca"></use></svg></span><span data-i18n="yaz.sanat.baslik">Eski usul sanat, animasyon ve ses</span></h3>
-          <ul class="izgara izgara-3 arac-liste">
-            <li class="kart kart-dikey"><h4 class="arac-ad">Blender</h4><p class="soluk-metin kucuk" data-i18n="yaz.sanat.1">Ücretsiz 3D modelleme ve animasyon.</p><p class="alt-bag"><a class="dis-bag" href="https://www.blender.org/" target="_blank" rel="noopener noreferrer"><span data-i18n="genel.resmi-site">Resmî site</span><span class="gizli" data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></a></p></li>
-            <li class="kart kart-dikey"><h4 class="arac-ad">Krita</h4><p class="soluk-metin kucuk" data-i18n="yaz.sanat.2">Ücretsiz dijital çizim.</p><p class="alt-bag"><a class="dis-bag" href="https://krita.org/" target="_blank" rel="noopener noreferrer"><span data-i18n="genel.resmi-site">Resmî site</span><span class="gizli" data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></a></p></li>
-            <li class="kart kart-dikey"><h4 class="arac-ad">Aseprite</h4><p class="soluk-metin kucuk" data-i18n="yaz.sanat.3">Piksel sanat ve animasyon.</p><p class="alt-bag"><a class="dis-bag" href="https://aseprite.org/" target="_blank" rel="noopener noreferrer"><span data-i18n="genel.resmi-site">Resmî site</span><span class="gizli" data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></a></p></li>
-            <li class="kart kart-dikey"><h4 class="arac-ad">Mixamo</h4><p class="soluk-metin kucuk" data-i18n="yaz.sanat.4">Hazır karakter animasyonları.</p><p class="alt-bag"><a class="dis-bag" href="https://www.mixamo.com/" target="_blank" rel="noopener noreferrer"><span data-i18n="genel.resmi-site">Resmî site</span><span class="gizli" data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></a></p></li>
-            <li class="kart kart-dikey"><h4 class="arac-ad">Audacity</h4><p class="soluk-metin kucuk" data-i18n="yaz.sanat.5">Ücretsiz ses düzenleme.</p><p class="alt-bag"><a class="dis-bag" href="https://www.audacityteam.org/" target="_blank" rel="noopener noreferrer"><span data-i18n="genel.resmi-site">Resmî site</span><span class="gizli" data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></a></p></li>
-            <li class="kart kart-dikey"><h4 class="arac-ad">MuseScore</h4><p class="soluk-metin kucuk" data-i18n="yaz.sanat.6">Ücretsiz nota yazımı ve müzik.</p><p class="alt-bag"><a class="dis-bag" href="https://musescore.org/" target="_blank" rel="noopener noreferrer"><span data-i18n="genel.resmi-site">Resmî site</span><span class="gizli" data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></a></p></li>
-          </ul>
-        </section>
-        <section class="kart kat" aria-labelledby="kat-ai">
-          <h3 id="kat-ai" class="kat-baslik"><span class="ikon-kutu"><svg class="ikon" aria-hidden="true" focusable="false"><use href="assets/img/ikonlar.svg#kivilcim"></use></svg></span><span data-i18n="yaz.ai.baslik">Yeni nesil (yapay zekâ) oyun tasarım uygulamaları</span></h3>
-          <ul class="izgara izgara-3 arac-liste">
-            <li class="kart kart-dikey"><h4 class="arac-ad">Tripo</h4><p class="soluk-metin kucuk" data-i18n="yaz.ai.1">Görselden ve metinden 3D model (kitte kullanılır).</p><p class="alt-bag"><a class="dis-bag" href="https://www.tripo3d.ai/" target="_blank" rel="noopener noreferrer"><span data-i18n="genel.resmi-site">Resmî site</span><span class="gizli" data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></a></p></li>
-            <li class="kart kart-dikey"><h4 class="arac-ad">Scenario</h4><p class="soluk-metin kucuk" data-i18n="yaz.ai.2">Oyun sanatı, doku ve varlık üretimi.</p><p class="alt-bag"><a class="dis-bag" href="https://www.scenario.com/" target="_blank" rel="noopener noreferrer"><span data-i18n="genel.resmi-site">Resmî site</span><span class="gizli" data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></a></p></li>
-            <li class="kart kart-dikey"><h4 class="arac-ad">ElevenLabs</h4><p class="soluk-metin kucuk" data-i18n="yaz.ai.3">Metinden ses efekti.</p><p class="alt-bag"><a class="dis-bag" href="https://elevenlabs.io/sound-effects" target="_blank" rel="noopener noreferrer"><span data-i18n="genel.resmi-site">Resmî site</span><span class="gizli" data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></a></p></li>
-            <li class="kart kart-dikey"><h4 class="arac-ad">Suno</h4><p class="soluk-metin kucuk" data-i18n="yaz.ai.4">Metinden müzik.</p><p class="alt-bag"><a class="dis-bag" href="https://suno.com/" target="_blank" rel="noopener noreferrer"><span data-i18n="genel.resmi-site">Resmî site</span><span class="gizli" data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></a></p></li>
-            <li class="kart kart-dikey"><h4 class="arac-ad">Rosebud AI</h4><p class="soluk-metin kucuk" data-i18n="yaz.ai.5">Metinden tarayıcı oyunu üretir.</p><p class="alt-bag"><a class="dis-bag" href="https://rosebud.ai/" target="_blank" rel="noopener noreferrer"><span data-i18n="genel.resmi-site">Resmî site</span><span class="gizli" data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></a></p></li>
-            <li class="kart kart-dikey"><h4 class="arac-ad">Ludo.ai</h4><p class="soluk-metin kucuk" data-i18n="yaz.ai.6">Oyun fikri, varlık ve tasarım için tümleşik araç.</p><p class="alt-bag"><a class="dis-bag" href="https://ludo.ai/" target="_blank" rel="noopener noreferrer"><span data-i18n="genel.resmi-site">Resmî site</span><span class="gizli" data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></a></p></li>
-          </ul>
-        </section>
-        </div>
-      </section>
+    <div class="kap sayfa" data-kilit-yer>
+      <p role="status" data-i18n="genel.yukleniyor">Yükleniyor...</p>
+      <noscript><p class="not-kutu" data-i18n="genel.noscript">Bu liste JavaScript açıkken görünür.</p></noscript>
     </div>
 <!-- /icerik -->
   </main>
@@ -249,10 +141,9 @@
       <p data-i18n="alt.metin" data-i18n-html>Bu site <a class="son-kisi" href="https://www.linkedin.com/in/said-bilal-dar%C4%B1yemez/" target="_blank" rel="noopener noreferrer">Said Bilal Darıyemez</a> tarafından hazırlanmıştır. Etkinliğin hakları EarthBase (Kanada) ve Mimar Sait Aynacı'ya aittir; <a class="son-kisi" href="https://www.linkedin.com/in/said-bilal-dar%C4%B1yemez/" target="_blank" rel="noopener noreferrer">Said Bilal Darıyemez</a> konsorsiyum üyesidir. Öğrenci projelerinin hakları sahiplerine aittir; organizatörler projeleri sosyal medya platformlarında sunma hakkını saklı tutar.</p>
     </div>
   </footer>
-  <script src="assets/js/i18n.js?v=20261226-1722"></script>
-  <script src="assets/js/giris-ayar.js?v=20261226-1722"></script>
-  <script src="assets/js/auth.js?v=20261226-1722"></script>
-  <script src="assets/js/main.js?v=20261226-1722"></script>
-  <script src="assets/js/geri-bildirim.js?v=20261226-1722"></script>
+  <script src="assets/js/i18n.js?v=20261227-0053"></script>
+  <script src="assets/js/giris-ayar.js?v=20261227-0053"></script>
+  <script src="assets/js/auth.js?v=20261227-0053"></script>
+  <script src="assets/js/kilit.js?v=20261227-0053"></script>
 </body>
 </html>

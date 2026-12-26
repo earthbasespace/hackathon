@@ -10,7 +10,7 @@
 
   function juriOne() {
     var j = document.getElementById('juri-yonerge'), y = document.getElementById('yarismaci');
-    if (y.compareDocumentPosition(j) & Node.DOCUMENT_POSITION_FOLLOWING) y.parentNode.insertBefore(j, y);
+    if (y && y.compareDocumentPosition(j) & Node.DOCUMENT_POSITION_FOLLOWING) y.parentNode.insertBefore(j, y);
   }
   if (document.documentElement.classList.contains('juri-var')) juriOne();   // önceki sayfadan bilinen jüri: sayfa sonradan kaymasın
 

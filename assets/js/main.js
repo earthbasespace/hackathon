@@ -15,6 +15,7 @@
   function guvenliUrl(u) { return typeof u === 'string' && /^(https:\/\/[^\s]+|\.\/[A-Za-z0-9_\-./#?=&]+|[a-z0-9\-]+\.html(#[\w-]+)?)$/i.test(u.trim()) ? u.trim() : ''; }
   function ikon(ad) { return '<svg class="ikon" aria-hidden="true" focusable="false"><use href="assets/img/ikonlar.svg#' + esc(ad) + '"></use></svg>'; }
   function veri(yol) {
+    if (window.Kilit && window.Kilit.kapali(yol)) return window.Kilit.veri(yol);   // depoda olmayan veri
     return fetch(yol, { cache: 'no-cache' }).then(function (r) {
       if (!r.ok) throw new Error(yol + ' yüklenemedi (' + r.status + ')');
       return r.json();

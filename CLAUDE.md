@@ -1,7 +1,7 @@
 # Site bakımı (Claude Code için)
 
-Bu depo, öğrencilere verilen başlangıç kitini (`kit/`) ve rehber siteyi barındırır.
-Bu dosya site bakımıyla ilgilidir; öğrencilerin Claude Code kuralları `kit/5-CLAUDE.md` içindedir.
+Bu depo rehber siteyi barındırır. Öğrencilere verilen başlangıç kiti `_gizli/kapali/uc/dosya/kit/` altındadır (aşağıda: Kapalı içerik).
+Bu dosya site bakımıyla ilgilidir; öğrencilerin Claude Code kuralları kitteki `5-CLAUDE.md` içindedir.
 
 ## Kullanıcı verisi (kalıcı kural)
 Kullanıcı verisini silen, görünmez yapan, anahtar adını değiştiren ya da tabloyu yeniden kuran hiçbir değişiklik yapma.
@@ -13,8 +13,17 @@ Anahtar adı veya veri biçimi değişecekse eski veriyi okuyup yeniye taşıyan
 ## Push'tan önce çalıştır
 0. `python3 tools/yedek.py` ve `sh tools/veri-koruma-kontrol.sh` — hata verirse push etme, önce düzelt.
 1. `sh tools/stamp-version.sh` — tüm HTML'lerde CSS/JS `?v=` etiketini günceller. Atlanırsa tarayıcılar eski JS/CSS'i önbellekten kullanır.
-2. `kit/` değiştiyse en son `sh tools/kit-zip.sh` — zip'i yeniden üretir.
+2. Kapalı içerik değiştiyse `python3 tools/kapali-yukle.py`. (`tools/kit-zip.sh` ve `tools/telif-esitle.sh` kit depodayken geçerliydi; çalıştırma.)
 3. `python3 -m json.tool` ile `data/*.json` dosyalarını doğrula.
+
+## Kapalı içerik (27 Aralık 2026'dan beri)
+Program, Fazlar, Adımlar, Takım rolleri, Kaynaklar, Vaka analizleri, Referanslar, Prompt'lar, Takvim, Kolokyum, Medya, SSS, Ödüller, Yönerge ve
+Değerlendirme sayfalarının metni, verisi, videoları ve `kit/` bu depoda DEĞİLDİR; depoya geri koyma.
+- Kaynak dosyalar yalnızca yerelde `_gizli/kapali/` altındadır (`uc/` tam yetkili jüriler, `juri/` bütün jüriler). Bu klasörün başka kopyası Supabase'deki özel `kapali` kovasıdır.
+- Değişiklikten sonra `python3 tools/kapali-yukle.py` çalıştır. Sayfa kabuğu yine `tools/kabuk-esitle.py`, açılış `assets/js/kilit.js`.
+- Bir sayfayı yeniden açmak: `_gizli/kapali/…/sayfa/<ad>.html` içeriğini sayfadaki `<!-- icerik -->` arasına, verisini `data/` altına, sözlüğünü `i18n/` içine geri koy;
+  `kabuk-esitle.py` → `KAPALI`dan ve `kilit.js` → `UC_VERI`/`JURI_VERI`den çıkar.
+- Takım girişini yeniden açmak: `giris-ayar.js` → `takimGirisi: true` ve `supabase/migrations/20261227091000_takim_girisi_kapali.sql` sonundaki not.
 
 ## Notlar
 - İçerik `data/*.json` içindedir; sayfalar yalnızca iskelettir.

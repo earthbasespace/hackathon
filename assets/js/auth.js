@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   var A = window.GirisAyar, I = window.I18N;
-  var DEPO = 'ayussu-oturum';
+  var DEPO = 'ayussu-oturum', TAM = [2, 4, 12];   // TAM: kapalı sayfaları da gören jüri numaraları (asıl denetim: ozel.icerik_tam)
   var kok = document.documentElement;
   var istemciSozu = null, profilSozu = null;
 
@@ -54,6 +54,7 @@
       return istemci().then(function (c) { return c.from('profiller').select('rol,misafir').eq('kullanici_id', r.data.user.id).single(); });
     }).then(function (p) {
       if (p.error) throw new Error('ag');
+      if (!A.takimGirisi && (p.data.rol === 'takim' || p.data.misafir)) throw new Error('kapali');
       if ((p.data.rol === 'takim') !== katilimci) throw new Error(katilimci ? 'sekme-juri' : 'sekme-takim');
       if (p.data.misafir) return;   // misafir hiçbir şey yazamaz
       return onayYaz(onay, katilimci).catch(function () { return onayYaz(onay, katilimci); });   // bir kez yeniden dene
@@ -84,9 +85,9 @@
 
   /* Jüriye özel menü öğeleri (CSS: .yalniz-juri, html.juri-var; AI puanlarını giren hesapta ayrıca .yalniz-ai, html.ai-var). Yalnızca görünüm: yetki veritabanındadır.
      Sekme deposundaki iz, sonraki sayfada menünün geç belirmesini önler (kabuk-esitle.py → kapi). */
-  function juriIsaret(v, ai) {
-    kok.classList.toggle('juri-var', v); kok.classList.toggle('ai-var', !!(v && ai));
-    try { if (v) sessionStorage.setItem('ayussu-juri', ai ? 'ai' : '1'); else sessionStorage.removeItem('ayussu-juri'); } catch (e) { /* yok say */ }
+  function juriIsaret(v, ai, tam) {
+    kok.classList.toggle('juri-var', v); kok.classList.toggle('uc-var', !!(v && tam)); kok.classList.toggle('ai-var', !!(v && ai));
+    try { if (v) sessionStorage.setItem('ayussu-juri', '1' + (ai ? 'a' : '') + (tam ? 'u' : '')); else sessionStorage.removeItem('ayussu-juri'); } catch (e) { /* yok say */ }
   }
 
   /* {rol, takim_no, geriOkur, baslangic, juriNo, alanlar, aiAdina} ya da oturum yoksa null. Bağlantı hatasında reddedilir. */
@@ -108,7 +109,8 @@
         ]).then(function (r) {
           var p = r[0], y = r[1].data || {};
           if (p.error || (r[1].error && p.data.rol === 'juri')) throw new Error('ag');
-          return { juriNo: y.no || null, alanlar: y.alanlar || [], aiAdina: y.ai_adina || [], aiDegerlendirici: y.ai_degerlendirici === true, gozlemci: y.gozlemci === true, rol: p.data.rol, takim_no: p.data.takim_no, geriOkur: p.data.geri_okur === true, misafir: p.data.misafir === true, gorunenAd: p.data.gorunen_ad || '', baslangic: !!(o.user.user_metadata || {}).baslangic_sifresi };
+          if (!A.takimGirisi && (p.data.rol === 'takim' || p.data.misafir)) return cikis().then(function () { return null; });   // eski oturum da kapanır
+          return { juriNo: y.no || null, tam: TAM.indexOf(y.no) >= 0, alanlar: y.alanlar || [], aiAdina: y.ai_adina || [], aiDegerlendirici: y.ai_degerlendirici === true, gozlemci: y.gozlemci === true, rol: p.data.rol, takim_no: p.data.takim_no, geriOkur: p.data.geri_okur === true, misafir: p.data.misafir === true, gorunenAd: p.data.gorunen_ad || '', baslangic: !!(o.user.user_metadata || {}).baslangic_sifresi };
         });
       });
     });
@@ -243,7 +245,7 @@
       var p = r[0];
       if (!p && document.body.hasAttribute('data-giris')) { giriseGit(sayfa + '.html' + location.hash); return; }
       goster();
-      juriIsaret(!!p && p.rol === 'juri' && !p.misafir, !!p && p.aiDegerlendirici);
+      juriIsaret(!!p && p.rol === 'juri' && !p.misafir, !!p && p.aiDegerlendirici, !!p && p.tam);
       if (p) hesapGoster(p);
       if (p && p.rol === 'takim' && !p.misafir) logoYukle();
       if (p && (p.rol === 'takim' || p.geriOkur || p.juriNo) && p.baslangic) bant(p);   // ortak jüri hesabında bant yok

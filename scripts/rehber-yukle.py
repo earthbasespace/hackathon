@@ -2,7 +2,7 @@
 """Bilgilendirme rehberinin PDF'ini sayfa sayfa görüntüye çevirir. PDF'in kendisi siteye ve repoya girmez.
 
 Kullanım:  python3 scripts/rehber-yukle.py PDF_YOLU            (_gizli/rehber-onizleme/ içine yazar)
-           python3 scripts/rehber-yukle.py PDF_YOLU --yukle    ("rehber" kovasına yükler, data/rehber.json'u yazar)
+           python3 scripts/rehber-yukle.py PDF_YOLU --yukle    ("rehber" kovasına yükler, _gizli/kapali/uc/data/rehber.json'u yazar)
 PyMuPDF ve Pillow gerekir. Word belgesi önce PDF olarak kaydedilir.
 """
 import io
@@ -39,7 +39,7 @@ if "--yukle" in sys.argv:
     for i, r in enumerate(resimler):
         istek(ayar, "POST", "/storage/v1/object/%s/sayfa-%02d.webp" % (KOVA, i + 1), ham=r,
               basliklar={"Content-Type": "image/webp", "x-upsert": "true", "cache-control": "max-age=300"})
-    with open(os.path.join(KOK, "data", "rehber.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(KOK, "_gizli", "kapali", "uc", "data", "rehber.json"), "w", encoding="utf-8") as f:
         json.dump({"not": "Elle düzenleme: scripts/rehber-yukle.py yazar. Sayfa görüntüleri özel kovadadır, yalnızca girişli hesaplar açar.",
                    "sayfa": len(resimler), "en": belge[0].rect.width, "boy": belge[0].rect.height, "baglar": baglar}, f, ensure_ascii=False, indent=2)
         f.write("\n")

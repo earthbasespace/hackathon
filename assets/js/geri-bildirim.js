@@ -385,6 +385,7 @@
       if (profil.rol === 'juri') {
         if (profil.geriOkur && document.getElementById('gl-liste')) listeAl();
         var panel = document.getElementById('cv-liste');
+        if (!panel && !profil.tam) return;   // SSS sayfası kapalı
         if (!panel) {   // öbür sayfalarda sağ altta "Gelen sorular" bağlantısı
           dugme = document.createElement('a');
           dugme.href = 'sss.html#cevapla';

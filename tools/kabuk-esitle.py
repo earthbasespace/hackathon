@@ -80,10 +80,15 @@ SAYFALAR = {
 # Arama motorlarına kapalı sayfalar.
 NOINDEX = {"giris", "panel", "teslim", "takimlar", "ic-takimlar", "404", "puant", "puanlama", "ai-degerlendirme", "profil", "promptlar", "siralama", "ic-siralama", "ic-juri", "kolokyum", "juri-sorulari"}
 # Oturum isteyen sayfalar: head içindeki betik, içerik çizilmeden giriş ekranına yönlendirir.
-GIRISLI = {"panel", "teslim", "profil", "promptlar", "kolokyum"}
+GIRISLI = {"panel", "teslim", "profil", "takimlar", "ic-takimlar", "siralama", "ic-siralama", "juri-sorulari"}
 # Yalnızca jüri: oturum yoksa ipucu vermeden ana sayfaya gider (rol denetimi puant.js, puanlama.js ve veritabanı kurallarında).
 JURI_SAYFA = {"puant", "puanlama", "ai-degerlendirme"}
 # nihai-sonuc.html artık Program'a (gorev.html#nihai-sonuc) yönlendiren ayrı, kabuksuz bir sayfadır.
+
+# İçeriği depoda olmayan sayfalar (kilit.js, _gizli/kapali/): değer, en az gereken seviye. "uc" = tam yetkili hesaplar, "juri" = bütün jüriler.
+KAPALI = dict({s: "uc" for s in ("gorev", "yol-haritasi", "adimlar", "takim-rolleri", "kaynaklar", "vaka-analizleri", "referanslar", "referanslar-yazilimlar",
+                                 "referanslar-ajanslar", "referanslar-vaka", "promptlar", "takvim", "kolokyum", "medya", "sss", "oduller")}, ic="juri", degerlendirme="juri")
+JURI_ICI = {"takimlar", "ic-takimlar", "siralama", "ic-siralama", "teslim", "juri-sorulari", "puanlama"}   # içeriği veritabanından gelir; menüde yalnızca jüriye
 
 # Herkese açık menü: (hedef, i18n anahtarı, TR etiket)
 MENU_DIS = [
@@ -165,21 +170,28 @@ def menu_dugme(hedef):
             '<span data-i18n="nav.menu">Menü</span></button>' % hedef)
 
 
+def gorunur(sid):
+    """Menü öğesinin li sınıfı: kapalı sayfa yalnızca açabilene görünür."""
+    s = KAPALI.get(sid) or ("juri" if sid in JURI_ICI else "")
+    return "yalniz-" + s if s else ""
+
+
 def li(hedef, anahtar, etiket, aktif, sinif=""):
     cur = ' aria-current="page"' if aktif else ""
     c = ' class="%s"' % sinif if sinif else ""
     if anahtar == "nav.promptlar":
-        return '        <li class="oturum-ici"><a href="%s.html"%s data-i18n="%s">%s</a></li>' % (hedef, cur, anahtar, etiket)
+        return '        <li class="%s"><a href="%s.html"%s data-i18n="%s">%s</a></li>' % (gorunur(hedef), hedef, cur, anahtar, etiket)
     if anahtar == "nav.giris":   # büyük harfe çevrilince "LOGİN" olmasın: her sözcük kendi dilinde
         return '        <li><a href="%s.html"%s%s data-i18n="%s" data-i18n-html>%s</a></li>' % (hedef, c, cur, anahtar, GIRIS_HTML)
     if hedef == "siralama":
         c = ' class="hizli ad-siralama"'
-    return '        <li><a href="%s.html"%s%s data-i18n="%s">%s</a></li>' % (hedef, c, cur, anahtar, etiket)
+    g = ' class="%s"' % gorunur(hedef) if gorunur(hedef) else ""
+    return '        <li%s><a href="%s.html"%s%s data-i18n="%s">%s</a></li>' % (g, hedef, c, cur, anahtar, etiket)
 
 
 def hizli_li(aktif):
     return ['        <li%s><a class="hizli ad-%s" href="%s.html"%s data-i18n="%s">%s</a></li>'
-            % (' class="%s"' % s if s else "", renk, h, ' aria-current="page"' if h == aktif else "", k, e) for h, k, e, renk, s in HIZLI]
+            % (' class="%s"' % (s if s == "yalniz-ai" else gorunur(h) or s) if gorunur(h) or s else "", renk, h, ' aria-current="page"' if h == aktif else "", k, e) for h, k, e, renk, s in HIZLI]
 
 
 def hesap_li(sid):
@@ -208,7 +220,7 @@ def ust(sid, katman, aktif):
     </div>
   </header>
 """ % (logo("index"), "\n".join(satir), DIL, menu_dugme("ana-menu"))
-    rehber = '        <li><a href="ic.html"%s data-i18n="nav.rehber">Yönerge</a></li>' % (' aria-current="page"' if sid == "ic" else "")
+    rehber = '        <li class="yalniz-juri"><a href="ic.html"%s data-i18n="nav.rehber">Yönerge</a></li>' % (' aria-current="page"' if sid == "ic" else "")
     ogeler = [li(h, k, e, h == aktif) for h, k, e in MENU_IC]
     sekmeler = [rehber] + ogeler
     hizli = hizli_li(aktif)
@@ -302,7 +314,7 @@ def kapi(sid):
     if sid in JURI_SAYFA:
         git = " else location.replace('index.html');"
     return ("  <script>document.documentElement.className = 'js'; try { if (localStorage.getItem('ayussu-oturum')) "
-            "document.documentElement.className += ' oturum-var' + ({ '1': ' juri-var', ai: ' juri-var ai-var' }[sessionStorage.getItem('ayussu-juri')] || '');%s } catch (e) { /* yok say */ }</script>\n" % git)
+            "{ var j = sessionStorage.getItem('ayussu-juri') || ''; document.documentElement.className += ' oturum-var' + (j ? ' juri-var' : '') + (/a/.test(j) ? ' ai-var' : '') + (/u/.test(j) ? ' uc-var' : ''); }%s } catch (e) { /* yok say */ }</script>\n" % git)
 
 
 def taban():
@@ -333,7 +345,7 @@ def sayfa_yaz(sid):
     v = re.search(r"\?v=([0-9-]+)", eski)
     v = v.group(1) if v else "0"
     tam_baslik = SITE_TR if sid == "index" else "%s · %s" % (baslik, SITE_TR)
-    betikler = ["i18n.js", "giris-ayar.js", "auth.js", "main.js", "geri-bildirim.js"] + ekler
+    betikler = ["i18n.js", "giris-ayar.js", "auth.js", "kilit.js"] + ([] if sid in KAPALI else ["main.js", "geri-bildirim.js"] + ekler)   # kapalı sayfada gerisini kilit.js yükler
     betik_html = "\n".join('  <script src="assets/js/%s?v=%s"></script>' % (b, v) for b in betikler)
     html = """<!DOCTYPE html>
 <html lang="tr" class="no-js">
@@ -371,8 +383,8 @@ def sayfa_yaz(sid):
         "arka": arka(sid), "ust": ust(sid, katman, grup), "serit": serit(sid, grup), "icerik": icerik,
         "alt": alt(), "betik": betik_html,
         "kapi": kapi(sid),
-        "girisli": " data-giris" if sid in GIRISLI else "",
-        "robots": '  <meta name="robots" content="%s">\n' % ("noindex, noimageindex" if "takimlar.js" in ekler else "noindex") if sid in NOINDEX else "",
+        "girisli": (" data-giris" if sid in GIRISLI else "") + (' data-kilit="%s" data-betik="%s"' % (KAPALI[sid], " ".join(ekler)) if sid in KAPALI else ""),
+        "robots": '  <meta name="robots" content="%s">\n' % ("noindex, noimageindex" if "takimlar.js" in ekler else "noindex") if sid in NOINDEX or sid in KAPALI else "",
     }
     open(yol, "w", encoding="utf-8").write(html)
 
@@ -380,7 +392,7 @@ def sayfa_yaz(sid):
 def site_haritasi():
     """sitemap.xml: arama motorlarına açık sayfalar."""
     adresler = "".join("  <url><loc>%s</loc></url>\n" % (SITE_URL + ("" if s == "index" else s + ".html"))
-                       for s in SAYFALAR if s not in NOINDEX)
+                       for s in SAYFALAR if s not in NOINDEX and s not in KAPALI)
     with open(os.path.join(KOK, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n' % adresler)
 

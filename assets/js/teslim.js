@@ -217,7 +217,7 @@
     if (!p) return null;
     return A.istemci().then(function (c) {
       db = c;
-      return Promise.all([S.veri('data/phases.json'), db.from('teslim_baglanti').select('takim_no,alan,url,guncelleme').then(veri),
+      return Promise.all([S.veri('data/fazlar-kisa.json'), db.from('teslim_baglanti').select('takim_no,alan,url,guncelleme').then(veri),
         db.from('takim_faz').select('takim_no,faz,guncelleme,kim').then(veri), db.from('takimlar').select('no,ad,tanitim').then(veri), I.hazir,
         db.from('teslim_ek').select('takim_no,alan,url,guncelleme').then(veri), db.rpc('takim_kilit').then(veri)]);
     }).then(function (r) {
