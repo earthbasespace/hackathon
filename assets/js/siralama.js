@@ -12,7 +12,6 @@
   var L = window.Alan, TESLIM_ALAN = L.TESLIM;
   // Eksen: 15 Aralık 00:00 – 27 Aralık 00:00 (İstanbul); 12 eşit gün sütunu, son sütun 26 Aralık.
   var BAS = Date.parse('2026-12-15T00:00:00+03:00'), GUN = 864e5, GUN_SAYI = 12, BIT = BAS + GUN_SAYI * GUN;
-  var SON_TESLIM = Date.parse('2026-12-26T09:00:00+03:00');
   var veri = null, kendi = null, secili = 'faz', hata = false, takimlar = {};
 
   function zaman(z) {
@@ -105,12 +104,11 @@
     for (var i = 0; i < GUN_SAYI; i++) h += '<span style="left:' + (i / GUN_SAYI * 100) + '%;width:' + (100 / GUN_SAYI) + '%">' + (15 + i) + '</span>';
     return h + '</div>';
   }
-  function izgara() {   // gün çizgileri, bugün ve son teslim
+  function izgara() {   // gün çizgileri ve bugün
     var h = '';
     for (var i = 1; i < GUN_SAYI; i++) h += '<i class="sir-gun" style="left:' + (i / GUN_SAYI * 100) + '%"></i>';
     var simdi = Date.now();
     if (simdi > BAS && simdi < BIT) h += '<i class="sir-bugun" style="left:' + konum(simdi) + '%"></i>';
-    if (secili === 'teslim') h += '<i class="sir-son" style="left:' + konum(SON_TESLIM) + '%"></i>';
     return h;
   }
 

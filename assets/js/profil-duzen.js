@@ -311,11 +311,11 @@
         (x.sayi ? ' <small>' + S.esc(x.sayi) + '</small>' : '') + '<span class="gizli">: ' + S.esc(x.ok ? t('profil.c-tamam') : x.istege ? t('profil.c-istege') : t('profil.c-eksik')) + '</span></button></li>';
     }).join('');
   }
-  // 26 Aralık 09.00 sonrası form yalnızca okunur; veritabanı da reddeder.
+  // Kilit kapanınca (ozel.takim_kilit_zamani) form yalnızca okunur; veritabanı da reddeder.
   function kilitCiz(kapali) {
     kilitli = kapali;
     var p = $('pd-kilit');
-    p.textContent = kapali ? t('kilit.teslim') : t('kilit.once'); p.hidden = false;
+    p.textContent = kapali ? t('kilit.teslim') : ''; p.hidden = !kapali;
     if (kapali) kutu.querySelectorAll('input, textarea, button, select:not(#pd-kisi)').forEach(function (x) { x.disabled = true; });
   }
   function duzenleAc(id) {

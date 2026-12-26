@@ -57,16 +57,6 @@
       "dipnot": true
     },
     {
-      "id": "son-teslim",
-      "tarih": "2026-12-26",
-      "bas": "09:00",
-      "baslik": {
-        "tr": "Projelerin son teslim saati",
-        "en": "Final submission deadline",
-        "fr": "Date limite de la remise finale"
-      }
-    },
-    {
       "id": "kolokyum",
       "tarih": "2026-12-26",
       "bas": "10:00",

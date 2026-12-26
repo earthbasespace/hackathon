@@ -92,7 +92,7 @@
     var no = profil.takim_no, f = fazDurum[0] || {}, eski = eskiDolu(no);
     var liste = GRUP.filter(function (g) { return g.id === grup; })[0].alanlar;
     return '<h2 id="teslim-b" class="gizli">' + esc(t('teslim.baglantilar')) + ' · ' + esc(t('takim.ad')) + ' ' + no + '</h2>' +
-      '<p class="not-kutu">' + S.ikon(kilitli ? 'kilit' : 'takvim') + ' ' + esc(kilitli ? t('kilit.teslim') : t('kilit.once')) + '</p>' +
+      (kilitli ? '<p class="not-kutu">' + S.ikon('kilit') + ' ' + esc(t('kilit.teslim')) + '</p>' : '') +
       '<div class="teslim-sekmeler" role="tablist" aria-labelledby="teslim-b">' + GRUP.map(function (g) {
         var n = g.alanlar.filter(function (a) { return bul(no, a).url; }).length;
         return '<button type="button" role="tab" id="g-' + g.id + '" data-grup="' + g.id + '" aria-controls="teslim-panel" aria-selected="' + (g.id === grup) + '"' + (g.id === grup ? '' : ' tabindex="-1"') + '>' +
