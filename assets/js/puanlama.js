@@ -22,7 +22,7 @@
   function hucreHtml(n, k, x, i) {
     var a = anahtar(n, k.id, i + 1), v = puan[a] || '';
     return '<td class="' + (notVar(a) ? 'notlu' : '') + (diger[a] ? ' digerli' : '') + '"><input type="text" class="pl-hucre' + (v ? ' dolu' : '') + '" data-a="' + a + '" value="' + v + '" inputmode="numeric" maxlength="1" autocomplete="off" tabindex="' + (a === secili ? 0 : -1) + '"' +
-      (dokunma.matches || kilit[n] ? ' readonly' : '') + (kilit[n] ? ' aria-disabled="true"' : '') + ' aria-label="' + esc(t('takim.ad') + ' ' + n + ', ' + k.id + (i + 1) + ' ' + I.sec(x.ad)) + '"></td>';
+      (dokunma.matches || kilit[n] || profil.gozlemci ? ' readonly' : '') + (kilit[n] ? ' aria-disabled="true"' : '') + ' aria-label="' + esc(t('takim.ad') + ' ' + n + ', ' + k.id + (i + 1) + ' ' + I.sec(x.ad)) + '"></td>';
   }
   function notSatir(k) {   // takım notu: k 'genel' (bütün takım) ya da kategori harfi
     return '<tr class="pl-notlar"><th scope="row"><span class="pl-ad">' + S.ikon('kalem') + '<span>' + esc(notBaslik(k)) + '<small>' + esc(k === 'genel' ? t('puanlama.not-butun') : L.ad(k)) + '</small></span></span></th>' + TAKIM.map(function (n) {
@@ -52,6 +52,7 @@
       '<small>' + esc(t('takim.ad')) + '</small><b>' + n + '</b><span class="pl-takim-ad">' + esc(k.ad || '') + '</span><span class="gizli"> ' + esc(t('genel.yeni-sekme')) + '</span></a>';
   }
   function kilitDugme(n) {
+    if (profil.gozlemci) return '';   // gözlemci (juri_yetki.gozlemci) her şeyi görür, puan ve kilit yazamaz; veritabanı da reddeder
     return '<button type="button" class="pl-kilit" data-kilit="' + n + '" aria-pressed="' + !!kilit[n] + '" aria-label="' + esc(t('takim.ad') + ' ' + n + ': ' + (kilit[n] ? t('puanlama.kilit-ac') : t('puanlama.kilitle'))) + '" title="' + esc(kilit[n] ? t('puanlama.kilit-ac') : t('puanlama.kilitle')) + '">' + S.ikon(kilit[n] ? 'kilit' : 'kilit-acik') + '</button>';
   }
   function tabloCiz() {
@@ -194,6 +195,7 @@
 
   function ver(a, v) {   // v: 1–5 ya da null (puan geri alınır, satır silinmez)
     var h = hucre(a), p = a.split('|');
+    if (profil.gozlemci) { h.value = puan[a] || ''; return; }
     if (kilit[p[0]]) { h.value = puan[a] || ''; uyar(t('puanlama.kilitli-uyari')); return; }
     h.value = v || ''; h.removeAttribute('aria-invalid');
     if ((puan[a] || null) === v) return;
@@ -241,10 +243,10 @@
     secici.setAttribute('data-a', a);
     secici.className = 'pl-secici kat-' + p[1];
     secici.innerHTML = '<div class="pl-secici-ust"><p>' + esc(genel ? t('takim.ad') + ' ' + p[0] + ' · ' + notBaslik(p[1]) : h.getAttribute('aria-label')) + '</p><button type="button" class="pl-kapat" aria-label="' + esc(t('puanlama.kapat')) + '">×</button></div>' + (genel || kapali ? '' : '<div class="pl-secenek">' + tanim.olcek.map(function (o) {
-      return '<button type="button" data-puan="' + o.puan + '" aria-pressed="' + (o.puan === v) + '"><b>' + o.puan + '</b><span>' + esc(I.sec(o.ad)) + '</span></button>';
+      return '<button type="button" data-puan="' + o.puan + '" aria-pressed="' + (o.puan === v) + '"' + (profil.gozlemci ? ' disabled' : '') + '><b>' + o.puan + '</b><span>' + esc(I.sec(o.ad)) + '</span></button>';
     }).join('') + '</div>' + (v ? '<button type="button" class="pl-geri" data-puan="0">' + esc(t('puanlama.geri-al')) + '</button>' : '') + '<div class="pl-oneri-kap">' + oneriHtml(a) + '</div>') +
-      notAlan(t('puanlama.ozel'), t('puanlama.ozel-ne'), notlar[a], false, genel ? 3 : 2) + notAlan(t('puanlama.genel'), acikYazi(a), genelNot[a], true, genel ? 3 : 2) +
-      '<button type="button" class="pl-acik" role="switch" aria-checked="' + !kapaliNot[a] + '"><i aria-hidden="true"></i>' + esc(t('puanlama.not-goster')) + '</button><div class="pl-diger">' + digerHtml(a) + '</div>';
+      notAlan(t('puanlama.ozel'), t('puanlama.ozel-ne'), notlar[a], false, genel ? 3 : 2) + (profil.gozlemci ? '' : notAlan(t('puanlama.genel'), acikYazi(a), genelNot[a], true, genel ? 3 : 2) +
+      '<button type="button" class="pl-acik" role="switch" aria-checked="' + !kapaliNot[a] + '"><i aria-hidden="true"></i>' + esc(t('puanlama.not-goster')) + '</button>') + '<div class="pl-diger">' + digerHtml(a) + '</div>';
     secici.hidden = false;
     yerles(h);
     if (genel) secici.querySelector('textarea').focus();

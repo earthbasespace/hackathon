@@ -104,11 +104,11 @@
         }
         return Promise.all([
           c.from('profiller').select('rol,takim_no,geri_okur,gorunen_ad,misafir').eq('kullanici_id', o.user.id).single(),
-          c.from('juri_yetki').select('no,alanlar,ai_adina,ai_degerlendirici').maybeSingle()   // yalnızca kişisel jüri hesabında satır vardır
+          c.from('juri_yetki').select('no,alanlar,ai_adina,ai_degerlendirici,gozlemci').maybeSingle()   // yalnızca kişisel jüri hesabında satır vardır
         ]).then(function (r) {
           var p = r[0], y = r[1].data || {};
           if (p.error || (r[1].error && p.data.rol === 'juri')) throw new Error('ag');
-          return { juriNo: y.no || null, alanlar: y.alanlar || [], aiAdina: y.ai_adina || [], aiDegerlendirici: y.ai_degerlendirici === true, rol: p.data.rol, takim_no: p.data.takim_no, geriOkur: p.data.geri_okur === true, misafir: p.data.misafir === true, gorunenAd: p.data.gorunen_ad || '', baslangic: !!(o.user.user_metadata || {}).baslangic_sifresi };
+          return { juriNo: y.no || null, alanlar: y.alanlar || [], aiAdina: y.ai_adina || [], aiDegerlendirici: y.ai_degerlendirici === true, gozlemci: y.gozlemci === true, rol: p.data.rol, takim_no: p.data.takim_no, geriOkur: p.data.geri_okur === true, misafir: p.data.misafir === true, gorunenAd: p.data.gorunen_ad || '', baslangic: !!(o.user.user_metadata || {}).baslangic_sifresi };
         });
       });
     });

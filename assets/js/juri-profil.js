@@ -124,7 +124,7 @@
   document.addEventListener('dil-degisti', function () { if (son) $('jp-mesaj').textContent = son(); if (veri) Object.keys(GORSEL).forEach(function (n) { gorselMesaj(n); onizle(n); }); });
 
   Promise.all([A.profil(), A.istemci(), I.hazir]).then(function (r) {
-    if (!r[0] || !r[0].juriNo) return;
+    if (!r[0] || !r[0].juriNo || r[0].gozlemci) return;   // gözlemcinin jüri profili yoktur
     c = r[1]; no = r[0].juriNo;
     // Form ancak kayıt geldikten sonra açılır; erken yazılan yazı ezilmesin, boş form kaydı silmesin.
     return yukle().then(function () { document.getElementById('juri-profil-kap').hidden = false; });
