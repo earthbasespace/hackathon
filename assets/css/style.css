@@ -1485,7 +1485,7 @@ button.alan-cip { position: relative; padding: 0; border: 0; cursor: help; flex:
 .proje-kunye .cip { text-transform: none; letter-spacing: 0; } .proje-kunye .kriter-cipler { margin-bottom: .8rem; } #pd-mesaj, #pd-uye-mesaj { margin-top: .5rem; } #profil-duzen .jp-baslik { margin-top: .9rem; } #pd-uye select { min-height: 44px; padding: .3rem .6rem; max-width: 100%; }
 
 /* İç menü: solda sayfalar, sağda renkli kısayollar; sığmayınca kısayollar alt satıra iner */
-.ic-menu .kap { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 0 .8rem; max-width: 92rem; }
+.ic-menu .kap { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 .8rem; max-width: 92rem; }
 .ic-menu .ic-sekmeler { flex: 0 1 auto; min-width: 0; }
 .ic-hizli { list-style: none; margin: 0; padding: .3rem 0; display: flex; gap: .3rem; } .ic-hizli li { margin: 0; }
 .hizli, .nav-liste .hizli { background: var(--ad); color: #03060a; font: 700 .8rem/1.2 var(--baslik); text-decoration: none; border-radius: 5px; white-space: nowrap; }
