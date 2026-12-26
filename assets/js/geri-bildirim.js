@@ -57,6 +57,13 @@
     return ({ org: t('soru.kime-org'), juri: t('soru.kime-juri'), arzuhan: t('soru.kime-arzuhan'), cem: t('soru.kime-cem'), bilal: t('soru.kime-bilal'),
       dr: t('soru.kime-dr'), yl: t('soru.kime-yl'), takimlar: t('soru.kime-takimlar') })[k] || '';
   }
+  /* Jüri üyeleri de tek tek seçilebilir (jüri profillerinden gelir); listede zaten kısa adıyla olanlar yinelenmez. */
+  var KIME_JURI = [];
+  function kimeJuriAl() {
+    return A.istemci().then(function (c) { return c.rpc('juri_profil_genel'); }).then(function (r) {
+      KIME_JURI = (r.data || []).slice().sort(function (a, b) { return a.no - b.no; }).map(function (x) { return x.ad; }).filter(function (a) { return a && !/^(Arzuhan|Cem|Said Bilal) /.test(a); });
+    }).catch(function () { /* liste gelmezse genel "Jüri" seçeneği kalır */ });
+  }
   window.SoruKonu = { liste: KONU, ad: konuAd };
 
   /* ---------- Soru formu (pop-up, ana sayfa ve Sık sorulanlardaki kutu) ---------- */
@@ -74,10 +81,12 @@
     var form = hedef.firstChild, sec = form.querySelectorAll('select'), takim = sec[0], adSec = sec[1], adYaz = document.getElementById(on + '-adyaz'), alan = form.querySelector('textarea');
     var konu = sec[2], kime = sec[3], kimeYaz = document.getElementById(on + '-kimeyaz'), gorsel = document.getElementById(on + '-gorsel');
     konu.innerHTML = '<option value=""></option>' + KONU.map(function (k) { return '<option value="' + k + '"></option>'; }).join('');
-    kime.innerHTML = '<option value=""></option>' + KIME.map(function (k) { return '<option value="' + k + '"></option>'; }).join('') + '<option value="baska"></option>';
-    function kimeDeger() { return kime.value === 'baska' ? kimeYaz.value.trim() : kime.value ? kimeMetin(kime.value) : ''; }
+    kime.innerHTML = '<option value=""></option>' + KIME.map(function (k) { return '<option value="' + k + '"></option>'; }).join('') + '<optgroup data-juri>' +
+      KIME_JURI.map(function (a) { return '<option value="j:' + S.esc(a) + '"></option>'; }).join('') + '</optgroup><option value="baska"></option>';
+    if (!KIME_JURI.length) kime.querySelector('optgroup').remove();
+    function kimeDeger() { return kime.value === 'baska' ? kimeYaz.value.trim() : /^j:/.test(kime.value) ? kime.value.slice(2) : kime.value ? kimeMetin(kime.value) : ''; }
     function kimeKur(v) {   // kayıtlı metni listeyle eşleştirir; eşleşmezse "Başka" + metin
-      var k = KIME.filter(function (x) { return kimeMetin(x) === v; })[0];
+      var k = KIME.filter(function (x) { return kimeMetin(x) === v; })[0] || (KIME_JURI.indexOf(v) >= 0 ? 'j:' + v : null);
       kime.value = !v ? '' : k || 'baska'; kimeYaz.value = !v || k ? '' : v; kimeGoster();
     }
     function kimeGoster() {
@@ -128,7 +137,8 @@
       var e = form.querySelectorAll('label'), m = form.querySelector('.form-mesaj'), d = form.querySelector('[type=submit]');
       e[0].textContent = t('geri.takim'); e[1].textContent = t('geri.ad'); e[2].textContent = t('soru.konu'); e[3].textContent = t('soru.kime'); e[4].textContent = t('geri.etiket');
       Array.prototype.forEach.call(konu.options, function (o) { o.textContent = o.value ? konuAd(o.value) : t('soru.konu-sec'); });
-      Array.prototype.forEach.call(kime.options, function (o) { o.textContent = !o.value ? t('soru.kime-sec') : o.value === 'baska' ? t('soru.kime-baska') : kimeMetin(o.value); });
+      Array.prototype.forEach.call(kime.options, function (o) { o.textContent = !o.value ? t('soru.kime-sec') : o.value === 'baska' ? t('soru.kime-baska') : /^j:/.test(o.value) ? o.value.slice(2) : kimeMetin(o.value); });
+      if (kime.querySelector('optgroup')) kime.querySelector('optgroup').label = t('jsoru.uyeler');
       kimeYaz.setAttribute('aria-label', t('soru.kime-yaz')); kimeYaz.placeholder = t('soru.kime-yaz');
       Array.prototype.forEach.call(takim.options, function (o) { o.textContent = !o.value ? t('geri.takim-sec') : t('takim.ad') + ' ' + o.value; });
       adSec.options[0].textContent = t('geri.ad-sec');
@@ -199,6 +209,7 @@
     listeCiz();
     benimCiz();
     panelCiz();
+    if (rozetSayi) rozetCiz();
   }
 
   /* ---------- Eski geri bildirimler (ic.html, yalnızca yetkili hesap; yeniden eskiye, en çok 500) ---------- */
@@ -347,9 +358,27 @@
     }).catch(function (e) { console.warn('[soru] ' + e.message); });
   }
 
+  /* Takım: cevaplamadığı jüri sorusu varsa menüde sayı ve sağ altta bağlantı (juri-sorulari.html). */
+  var rozetSayi = 0, rozetDugme = null;
+  function rozetCiz() {
+    document.querySelectorAll('.bas a[href="juri-sorulari.html"]').forEach(function (a) {
+      var r = a.nextElementSibling;
+      if (!r) { r = document.createElement('b'); r.className = 'nav-rozet'; a.insertAdjacentElement('afterend', r); }
+      r.hidden = !rozetSayi; r.textContent = rozetSayi; r.setAttribute('aria-label', t('soru.bekleyen') + ': ' + rozetSayi);
+    });
+    if (rozetSayi && !rozetDugme && document.body.getAttribute('data-sayfa') !== 'juri-sorulari') {
+      rozetDugme = document.createElement('a'); rozetDugme.href = 'juri-sorulari.html'; rozetDugme.className = 'geri-dugme juri-soru-dugme'; document.body.appendChild(rozetDugme);
+    }
+    if (rozetDugme) { rozetDugme.hidden = !rozetSayi; rozetDugme.textContent = t('jsoru.yeni') + ' (' + rozetSayi + ')'; }
+  }
+  function rozetAl() {
+    A.istemci().then(function (c) { return c.rpc('juri_soru_bekleyen'); }).then(function (r) { if (!r.error) { rozetSayi = Number(r.data) || 0; rozetCiz(); } }).catch(function () { /* bağlantı yok: sayı çıkmaz */ });
+  }
+  window.JuriSoruRozet = rozetAl;
+
   function durum() {
     if (!A.oturumVar()) { if (dugme) { dugme.remove(); dugme = null; } return; }
-    Promise.all([A.profil(), S.veri('data/teams.json'), uyeAl()]).then(function (r) {
+    Promise.all([A.profil(), S.veri('data/teams.json'), uyeAl(), kimeJuriAl()]).then(function (r) {
       if (!r[0] || dugme) return;
       profil = r[0]; adet = r[1].adet;
       if (profil.misafir) return;   // misafir yalnızca görür: soru sormaz, cevaplamaz
@@ -366,6 +395,8 @@
         metinler();
         return;
       }
+      rozetAl();
+      setInterval(function () { if (!document.hidden) rozetAl(); }, 60000);
       dugme = document.createElement('button');
       dugme.type = 'button';
       dugme.className = 'geri-dugme';

@@ -1,6 +1,6 @@
 {
  "not": "Kolokyum içeriği (kolokyum.html ve takvim.html). Takım sırası ve oturum başlangıçları data/events.json'daki kolokyum olayındadır.",
- "baslik": { "tr": "EARTH BASE HACKATHON: MİLLİ AY ÜSSÜ AI APP TASARIMI", "en": "EARTH BASE HACKATHON: NATIONAL LUNAR BASE AI APP DESIGN", "fr": "EARTH BASE HACKATHON : CONCEPTION AI APP DE LA BASE LUNAIRE NATIONALE" },
+ "baslik": { "tr": "EARTH BASE HACKATHON: MİLLİ AY ÜSSÜ AI APP TASARIMI YARIŞMASI", "en": "EARTH BASE HACKATHON: NATIONAL LUNAR BASE AI APP DESIGN CHALLENGE", "fr": "EARTH BASE HACKATHON : CONCEPTION AI APP DE LA BASE LUNAIRE NATIONALE" },
  "tarih": { "tr": "26 Aralık 2026", "en": "26 December 2026", "fr": "26 décembre 2026" },
  "kriter": [
   { "ikon": "takim", "metin": {
@@ -32,9 +32,9 @@
     {"ad": "Prof. Dr. Ülkü Duman", "foto": "assets/img/konusmaci-duman.webp", "gorev": {"tr": "Gazi Üniversitesi Mimarlık Fakültesi Dekanı", "en": "Dean, Gazi University Faculty of Architecture", "fr": "Décanat, Faculté d’architecture de l’Université Gazi"}, "konu": {"tr": "Gazi Üniversitesi Mimarlık Fakültesi adına açılış konuşması", "en": "Opening speech on behalf of the Gazi University Faculty of Architecture", "fr": "Allocution d’ouverture au nom de la Faculté d’architecture de l’Université Gazi"}},
     {"ad": "Duygu Savur", "uye": 3, "gorev": {"tr": "MİMOD Genç", "en": "MİMOD Genç", "fr": "MİMOD Genç"}, "konu": {"tr": "MİMOD Genç adına açılış konuşması", "en": "Opening speech on behalf of MİMOD Genç", "fr": "Allocution d’ouverture au nom de MİMOD Genç"}} ] },
   { "tur": "oturum", "no": 0, "ad": { "tr": "I. Oturum", "en": "Session I", "fr": "Séance I" } },
-  { "tur": "ara", "bas": "13:00", "bit": "13:40", "ad": { "tr": "Öğle arası", "en": "Lunch break", "fr": "Pause repas" } },
+  { "tur": "ara", "bas": "13:45", "bit": "14:25", "ad": { "tr": "Öğle arası", "en": "Lunch break", "fr": "Pause repas" } },
   { "tur": "oturum", "no": 1, "ad": { "tr": "II. Oturum", "en": "Session II", "fr": "Séance II" } },
-  { "tur": "ara", "bas": "16:15", "bit": "16:35", "ad": { "tr": "Kahve arası", "en": "Coffee break", "fr": "Pause café" } },
+  { "tur": "ara", "bas": "17:00", "bit": "17:20", "ad": { "tr": "Kahve arası", "en": "Coffee break", "fr": "Pause café" } },
   { "tur": "oturum", "no": 2, "ad": { "tr": "III. Oturum", "en": "Session III", "fr": "Séance III" } }
  ],
  "program_not": [

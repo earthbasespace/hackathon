@@ -27,7 +27,7 @@ done
 # 3) Yeni migration'larda tablo silme, boşaltma, yeniden adlandırma, takım tablolarından satır silme yok mu?
 #    Taban: 20261221120000_veri_koruma.sql (bu dosya ve öncesi denetlenmiş kabul edilir).
 TABAN=20261221120000
-TAKIM_TABLOLARI='takimlar|profiller|takim_faz|faz_bitis|faz_gecmis|teslim_baglanti|teslim_ek|teslim_gecmis|onay_kayit|uyeler|uye_profil|takim_profil|soru|geri_bildirim|juri_puan|takim_ekran'
+TAKIM_TABLOLARI='takimlar|profiller|takim_faz|faz_bitis|faz_gecmis|teslim_baglanti|teslim_ek|teslim_gecmis|onay_kayit|uyeler|uye_profil|takim_profil|soru|geri_bildirim|juri_puan|takim_ekran|juri_soru_cevap'
 for f in supabase/migrations/*.sql; do
   ad=$(basename "$f"); no=${ad%%_*}
   [ "$no" -gt "$TABAN" ] 2>/dev/null || continue

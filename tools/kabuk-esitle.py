@@ -74,10 +74,11 @@ SAYFALAR = {
     "referanslar-vaka":       ("ic",  "referanslar",   "Uzay mimarlığı", []),
     "medya":                  ("ic",  "medya",         "Medya", ["medya.js"]),
     "sss":                    ("ic",  "sss",           "Sık sorulanlar", ["sss.js"]),
+    "juri-sorulari":          ("ic",  "juri-sorulari", "Jüri soruları", ["gorsel.js", "juri-soru.js"]),
     "puant":                  ("ic",  None,            "Puanlama", ["puant.js"]),
 }
 # Arama motorlarına kapalı sayfalar.
-NOINDEX = {"giris", "panel", "teslim", "takimlar", "ic-takimlar", "404", "puant", "puanlama", "ai-degerlendirme", "profil", "promptlar", "siralama", "ic-siralama", "ic-juri", "kolokyum"}
+NOINDEX = {"giris", "panel", "teslim", "takimlar", "ic-takimlar", "404", "puant", "puanlama", "ai-degerlendirme", "profil", "promptlar", "siralama", "ic-siralama", "ic-juri", "kolokyum", "juri-sorulari"}
 # Oturum isteyen sayfalar: head içindeki betik, içerik çizilmeden giriş ekranına yönlendirir.
 GIRISLI = {"panel", "teslim", "profil", "promptlar", "kolokyum"}
 # Yalnızca jüri: oturum yoksa ipucu vermeden ana sayfaya gider (rol denetimi puant.js, puanlama.js ve veritabanı kurallarında).
@@ -104,6 +105,7 @@ MENU_IC = [
     ("referanslar", "nav.referanslar", "Referanslar"),
     ("medya", "nav.medya", "Medya"),
     ("sss", "nav.sss", "SSS"),
+    ("juri-sorulari", "nav.juri-sorulari", "Jüri soruları"),   # jüri takımlara sorar
     ("promptlar", "nav.promptlar", "Prompt'lar"),   # yalnızca giriş yapınca
 ]
 # İç menünün sağındaki renkli düğmeler: giriş sonrası ana sayfadakilerle aynı sıra ve renk (CSS: .ad-*). Üçüncü değer: li sınıfı.

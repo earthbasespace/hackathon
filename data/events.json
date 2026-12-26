@@ -60,7 +60,7 @@
       "id": "kolokyum",
       "tarih": "2026-12-26",
       "bas": "10:00",
-      "bit": "18:30",
+      "bit": "19:15",
       "baslik": {
         "tr": "Kolokyum",
         "en": "Colloquium",
@@ -77,9 +77,9 @@
       "juri_dk": 10,
       "ara_dk": 5,
       "oturumlar": [
-        { "bas": "10:25", "takimlar": [5, 1, 8, 9] },
-        { "bas": "13:40", "takimlar": [2, 7, 10, 4] },
-        { "bas": "16:35", "takimlar": [11, 6, 3] }
+        { "bas": "11:10", "takimlar": [5, 1, 8, 9] },
+        { "bas": "14:25", "takimlar": [2, 7, 10, 4] },
+        { "bas": "17:20", "takimlar": [11, 6, 3] }
       ]
     }
   ]

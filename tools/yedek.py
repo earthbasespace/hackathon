@@ -12,7 +12,7 @@ import json, os, sys, glob, datetime, urllib.request, urllib.error
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TABLOLAR = ['faz_bitis', 'takim_faz', 'teslim_baglanti', 'teslim_ek', 'teslim_gecmis', 'faz_gecmis', 'juri_puan',
             'juri_profil', 'juri_yetki', 'juri_kriter_puan', 'juri_onay', 'takim_profil', 'takim_ekran', 'uye_profil', 'soru', 'onay_kayit',
-            'uyeler', 'juri_takim_kilit', 'juri_ai_oneri', 'juri_not']
+            'uyeler', 'juri_takim_kilit', 'juri_ai_oneri', 'juri_not', 'juri_soru', 'juri_soru_cevap']
 SAYFA = 1000
 
 
