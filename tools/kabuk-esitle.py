@@ -54,6 +54,7 @@ SAYFALAR = {
     "ic-juri":                ("ic",  "ic-juri",       "Jüri", ["bilgi.js", "alan.js", "juri.js"]),
     "ic-siralama":            ("ic",  "ic-siralama",   "Sıralama", ["bilgi.js", "alan.js", "siralama.js"]),
     "puanlama":               ("ic",  "puanlama",      "Puanlama", ["bilgi.js", "alan.js", "puanlama.js"]),
+    "ai-degerlendirme":       ("ic",  "ai-degerlendirme", "AI değerlendirme", ["bilgi.js", "alan.js", "ai-degerlendirme.js"]),
     "ic":                     ("ic",  None,            "Yönerge", ["rehber.js", "juri-yonerge.js"]),
     "gorev":                  ("ic",  "gorev",         "Program", ["ortak.js", "gorev.js"]),
     "kaynaklar":              ("ic",  "kaynaklar",     "Kaynaklar", ["ortak.js", "kaynaklar.js"]),
@@ -76,11 +77,11 @@ SAYFALAR = {
     "puant":                  ("ic",  None,            "Puanlama", ["puant.js"]),
 }
 # Arama motorlarına kapalı sayfalar.
-NOINDEX = {"giris", "panel", "teslim", "takimlar", "ic-takimlar", "404", "puant", "puanlama", "profil", "promptlar", "siralama", "ic-siralama", "ic-juri", "kolokyum"}
+NOINDEX = {"giris", "panel", "teslim", "takimlar", "ic-takimlar", "404", "puant", "puanlama", "ai-degerlendirme", "profil", "promptlar", "siralama", "ic-siralama", "ic-juri", "kolokyum"}
 # Oturum isteyen sayfalar: head içindeki betik, içerik çizilmeden giriş ekranına yönlendirir.
 GIRISLI = {"panel", "teslim", "profil", "promptlar", "kolokyum"}
 # Yalnızca jüri: oturum yoksa ipucu vermeden ana sayfaya gider (rol denetimi puant.js, puanlama.js ve veritabanı kurallarında).
-JURI_SAYFA = {"puant", "puanlama"}
+JURI_SAYFA = {"puant", "puanlama", "ai-degerlendirme"}
 # nihai-sonuc.html artık Program'a (gorev.html#nihai-sonuc) yönlendiren ayrı, kabuksuz bir sayfadır.
 
 # Herkese açık menü: (hedef, i18n anahtarı, TR etiket)
@@ -112,6 +113,7 @@ HIZLI = [
     ("ic-juri", "nav.juri", "Jüri", "juri", ""),   # içeride kalır; herkese açık site juri.html
     ("ic-takimlar", "nav.ic-takimlar", "Takımlar", "takimlar", ""),
     ("puanlama", "nav.puanlama", "Puanlama", "puanlama", "yalniz-juri"),   # yalnızca jüri girişinde
+    ("ai-degerlendirme", "nav.ai-degerlendirme", "AI değerlendirme", "ai", "yalniz-ai"),   # yalnızca AI puanlarını giren jüri hesabında
     ("ic-siralama", "nav.siralama", "Sıralama", "siralama", ""),
     ("kolokyum", "nav.kolokyum", "Kolokyum", "kolokyum", "oturum-ici"),   # yalnızca giriş yapınca
 ]
@@ -298,7 +300,7 @@ def kapi(sid):
     if sid in JURI_SAYFA:
         git = " else location.replace('index.html');"
     return ("  <script>document.documentElement.className = 'js'; try { if (localStorage.getItem('ayussu-oturum')) "
-            "document.documentElement.className += ' oturum-var' + (sessionStorage.getItem('ayussu-juri') ? ' juri-var' : '');%s } catch (e) { /* yok say */ }</script>\n" % git)
+            "document.documentElement.className += ' oturum-var' + ({ '1': ' juri-var', ai: ' juri-var ai-var' }[sessionStorage.getItem('ayussu-juri')] || '');%s } catch (e) { /* yok say */ }</script>\n" % git)
 
 
 def taban():
