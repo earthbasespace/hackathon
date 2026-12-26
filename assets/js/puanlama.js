@@ -256,7 +256,8 @@
     var r = h.getBoundingClientRect(), b = secici.getBoundingClientRect();
     secici.classList.remove('olc');
     secici.style.left = Math.max(8, Math.min(document.documentElement.clientWidth - b.width - 8, r.left + r.width / 2 - b.width / 2)) + 'px';
-    secici.style.top = (r.bottom + 6 + b.height > window.innerHeight ? Math.max(8, r.top - 6 - b.height) : r.bottom + 6) + 'px';
+    var ust = document.querySelector('.bas').getBoundingClientRect().bottom + 6, son = window.innerHeight - 8 - b.height;   // kutu üst menünün altında kalmasın
+    secici.style.top = Math.max(8, r.bottom + 6 <= son ? Math.max(ust, r.bottom + 6) : Math.min(Math.max(ust, r.top - 6 - b.height), Math.max(ust, son))) + 'px';
   }
   function kapat() { secici.hidden = true; secici.removeAttribute('data-a'); }
 
