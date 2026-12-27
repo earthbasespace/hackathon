@@ -654,5 +654,10 @@
   "baslik.kapanis": "Message de clôture · EarthBase Hackathon : Défi de conception AI APP de la Base lunaire nationale",
   "kapanis.dugme": "Un message d’EarthBase",
   "panel.teslim": "Mettre à jour votre remise",
-  "baslik.ic-kapanis": "Message de clôture · EarthBase Hackathon : Défi de conception AI APP de la Base lunaire nationale"
+  "baslik.ic-kapanis": "Message de clôture · EarthBase Hackathon : Défi de conception AI APP de la Base lunaire nationale",
+  "jsoru.link-ekle": "Ajouter un lien",
+  "jsoru.link-not": "Facultatif, 5 liens au maximum (Drive, YouTube, site). Vérifiez que le lien est accessible à tous.",
+  "jsoru.link-kaldir": "Supprimer le lien",
+  "jsoru.link": "Lien",
+  "jsoru.link-hata": "Le lien n’est pas valide. Collez l’adresse complète commençant par https://."
 }

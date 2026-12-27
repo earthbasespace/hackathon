@@ -359,6 +359,7 @@ def sayfa_yaz(sid):
   <meta name="viewport" content="width=device-width, initial-scale=1">
 %(taban)s  <title data-i18n="baslik.%(sid)s">%(tam)s</title>
   <meta name="description" content="%(acik)s" data-i18n-attr="content:meta.aciklama">
+  <meta name="author" content="Said Bilal Darıyemez">
   <meta property="og:title" content="%(tam)s" data-i18n-attr="content:baslik.%(sid)s">
   <meta property="og:description" content="%(acik)s" data-i18n-attr="content:meta.aciklama">
   <meta property="og:type" content="website">

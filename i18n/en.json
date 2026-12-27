@@ -654,5 +654,10 @@
   "baslik.kapanis": "Closing message · EarthBase Hackathon: National Lunar Base AI APP Design Challenge",
   "kapanis.dugme": "A message from EarthBase",
   "panel.teslim": "Update your submission",
-  "baslik.ic-kapanis": "Closing message · EarthBase Hackathon: National Lunar Base AI APP Design Challenge"
+  "baslik.ic-kapanis": "Closing message · EarthBase Hackathon: National Lunar Base AI APP Design Challenge",
+  "jsoru.link-ekle": "Add link",
+  "jsoru.link-not": "Optional, up to 5 links (Drive, YouTube, website). Make sure the link is publicly viewable.",
+  "jsoru.link-kaldir": "Remove link",
+  "jsoru.link": "Link",
+  "jsoru.link-hata": "The link is not valid. Paste the full address starting with https://."
 }

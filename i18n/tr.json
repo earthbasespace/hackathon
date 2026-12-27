@@ -653,5 +653,10 @@
   "kilit.juri-giris": "Jüri girişi",
   "kilit.hata": "Sayfa yüklenemedi",
   "kilit.hata-metin": "İnternet bağlantını denetle ve sayfayı yenile.",
-  "kapanis.dugme": "EarthBase'ten mesajınız var"
+  "kapanis.dugme": "EarthBase'ten mesajınız var",
+  "jsoru.link-ekle": "Link ekle",
+  "jsoru.link-not": "İsteğe bağlı, en çok 5 link (Drive, YouTube, site). Linkin herkese açık olduğundan emin olun.",
+  "jsoru.link-kaldir": "Linki kaldır",
+  "jsoru.link": "Link",
+  "jsoru.link-hata": "Link geçerli değil. https:// ile başlayan tam adresi yapıştırın."
 }

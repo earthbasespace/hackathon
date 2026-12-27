@@ -1710,3 +1710,8 @@ html:not(.oturum-var) .ic-sekmeler li.oturum-ici { display: none !important; }
   .gb-kutulu a.mesaj-dugme, body[data-sayfa="juri-sorulari"] a.mesaj-dugme { width: 44px; padding: 0; justify-content: center; }
   .gb-kutulu a.mesaj-dugme span, body[data-sayfa="juri-sorulari"] a.mesaj-dugme span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
+/* Jüri soruları: görsel ve link ekleme yan yana; link listesi */
+.jso-ekler { display: grid; gap: 0 1.5rem; } @media (min-width: 760px) { .jso-ekler { grid-template-columns: 1fr 1fr; } } .jso-ekler > div { min-width: 0; }
+.jso-linkler { display: grid; gap: .35rem; margin: .7rem 0 0; padding: 0; list-style: none; } .jso-linkler[hidden] { display: none; } .jso-linkler li { min-width: 0; margin: 0; }
+.jso-linkler a { display: inline-flex; align-items: center; gap: .45rem; max-width: 100%; min-height: 32px; } .jso-linkler a span:not(.gizli) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .jso-linkler .ikon { width: 1.1rem; height: 1.1rem; }
+.jso-link-yaz li { display: flex; gap: .3rem; } .jso-link-yaz input { flex: 1; min-width: 0; } .jso-link-yaz button { flex: none; width: 44px; height: 44px; border: 0; background: none; color: var(--metin); font: 700 1.15rem/1 var(--baslik); cursor: pointer; }
