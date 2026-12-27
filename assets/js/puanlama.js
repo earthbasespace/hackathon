@@ -1,3 +1,4 @@
+/* © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE). */
 /* Puanlama (puanlama.html): sütunlar takımlar, satırlar kriterler (data/kriterler.json). Jüri yalnızca atandığı kategorilere 1–5 puan verir.
    Yetki ve gizlilik veritabanındadır (juri_kriter_puan: herkes yalnızca kendi puanını okur ve yazar). Ortak jüri hesabı puant.html'e gider.
    Hücreye dokununca 1–5 düğmeleri açılır; bilgisayarda sayı yazılıp Enter'a da basılabilir. Kayıt kendiliğindendir; bağlantı koparsa

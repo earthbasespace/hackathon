@@ -1,3 +1,4 @@
+/* © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE). */
 /* Takvim: data/events.json → olay kartları.
    Her olayda "Google Takvim'e ekle" bağlantısı ve .ics indirme vardır. Saatler Türkiye saatidir (UTC+3).
    .ics dosyası tarayıcıda üretilir (dış istek yok). */

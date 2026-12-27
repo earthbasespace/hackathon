@@ -1,3 +1,4 @@
+/* © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE). */
 /* Giriş ekranı: iki sekme (Katılımcı, Jüri / Organizatör), tek form. Onaylar zorunludur: katılımcıda üç, jüride iki kutu (kayıt ücreti yok).
    Onay metinleri data/onaylar.json içindedir. */
 (function () {

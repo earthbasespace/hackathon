@@ -1,3 +1,4 @@
+/* © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE). */
 /* Ortak davranış: menü, dil düğmeleri, arka plan kayması, adımlar, kişiler, kurumlar. */
 (function () {
   'use strict';

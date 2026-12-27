@@ -1,3 +1,4 @@
+/* © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE). */
 /* Teslim: iki bölüm (Teslim Paketi, Yükle), dokuz bağlantı alanı. Eski anahtarlar korunur: AI APP = simulasyon, GAMEPLAY = yedek;
    yeni beş alan teslim_ek tablosundadır. Artık istenmeyen alanlarda (gunluk: "Önceki alan", diger1 ve diger2: "Ek dosya") kayıt varsa görünür kalır.
    Takım kendi bağlantılarını kaydeder; takımın fazı Fazlar sayfasında "Fazı bitirdim" ile işaretlenen en yüksek fazdır

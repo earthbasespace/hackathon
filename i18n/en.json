@@ -20,7 +20,7 @@
   "nav.takimlar": "Teams",
   "nav.oduller": "Awards",
   "nav.giris": "<span lang=\"tr\">Giriş</span> / <span lang=\"en\">Login</span>",
-  "alt.metin": "This site was prepared by <a class=\"son-kisi\" href=\"https://www.linkedin.com/in/said-bilal-dar%C4%B1yemez/\" target=\"_blank\" rel=\"noopener noreferrer\">Said Bilal Darıyemez</a>. The event rights belong to EarthBase (Canada) and Architect Sait Aynacı; <a class=\"son-kisi\" href=\"https://www.linkedin.com/in/said-bilal-dar%C4%B1yemez/\" target=\"_blank\" rel=\"noopener noreferrer\">Said Bilal Darıyemez</a> is a consortium member. Student projects belong to their authors; the organizers reserve the right to present the projects on social media platforms.",
+  "alt.metin": "The event rights belong to EarthBase (Canada) and Architect Sait Aynacı. Student projects belong to their authors.",
   "meta.aciklama": "EarthBase Hackathon: National Lunar Base AI APP Design Challenge. Undergraduate and graduate students design a browser-based 3D lunar base simulation built on NASA data.",
   "nav.ic-menu": "Inner menu",
   "baslik.degerlendirme": "Evaluation Criteria · EarthBase Hackathon: National Lunar Base AI APP Design Challenge",
@@ -653,5 +653,6 @@
   "kapanis.oku": "Read the message →",
   "baslik.kapanis": "Closing message · EarthBase Hackathon: National Lunar Base AI APP Design Challenge",
   "kapanis.dugme": "A message from EarthBase",
-  "panel.teslim": "Update your submission"
+  "panel.teslim": "Update your submission",
+  "baslik.ic-kapanis": "Closing message · EarthBase Hackathon: National Lunar Base AI APP Design Challenge"
 }

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE).
 """Hesapları (11 takım, 1 jüri/organizatör, 1 misafir (salt okur) ve .env.local'de GERI_OKUR_ID varsa geri bildirim okuyucusu) açar ve profillerini yazar. Tekrar çalıştırılabilir:
 var olan hesabın şifresine dokunmaz. Çıktıya şifre yazılmaz.
 

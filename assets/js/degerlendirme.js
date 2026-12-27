@@ -1,3 +1,4 @@
+/* © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE). */
 /* Değerlendirme: A–H alanları infografiği (data/kriterler.json, alan.js). Bileşenler Program sayfasıyla ortaktır:
    puan formülü ve oran çubuğu, kriter çipleri, gün şeridi (Faz 0–7). */
 (function () {

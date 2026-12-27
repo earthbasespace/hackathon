@@ -1,3 +1,4 @@
+/* © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE). */
 /* Ana sayfa: tanıtım, adımlar, tarihler, düğmeler (data/site.json). */
 (function () {
   'use strict';

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE).
 """Bir hesabın şifresini başlangıç değerine döndürür. Çıktıya şifre yazılmaz.
 
 Kullanım:  python3 scripts/sifre-sifirla.py 4       (takım no)

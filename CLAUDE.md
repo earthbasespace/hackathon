@@ -19,11 +19,11 @@ Anahtar adı veya veri biçimi değişecekse eski veriyi okuyup yeniye taşıyan
 ## Kapalı içerik (27 Aralık 2026'dan beri)
 Program, Fazlar, Adımlar, Takım rolleri, Kaynaklar, Vaka analizleri, Referanslar, Prompt'lar, Takvim, Kolokyum, Medya, SSS, Ödüller, Yönerge ve
 Değerlendirme sayfalarının metni, verisi, videoları ve `kit/` bu depoda DEĞİLDİR; depoya geri koyma.
-- Kaynak dosyalar yalnızca yerelde `_gizli/kapali/` altındadır (`uc/` tam yetkili jüriler, `juri/` bütün jüriler). Bu klasörün başka kopyası Supabase'deki özel `kapali` kovasıdır.
+- Kaynak dosyalar yalnızca yerelde `_gizli/kapali/` altındadır (`uc/` tam yetkili jüriler, `juri/` bütün jüriler, `ortak/` jüriler ve takımlar: SSS). Bu klasörün başka kopyası Supabase'deki özel `kapali` kovasıdır.
 - Değişiklikten sonra `python3 tools/kapali-yukle.py` çalıştır. Sayfa kabuğu yine `tools/kabuk-esitle.py`, açılış `assets/js/kilit.js`.
 - Bir sayfayı yeniden açmak: `_gizli/kapali/…/sayfa/<ad>.html` içeriğini sayfadaki `<!-- icerik -->` arasına, verisini `data/` altına, sözlüğünü `i18n/` içine geri koy;
   `kabuk-esitle.py` → `KAPALI`dan ve `kilit.js` → `UC_VERI`/`JURI_VERI`den çıkar.
-- Takım girişi revize için açık (27 Aralık 2026): takım yalnızca Teslim, profil ve herkese açık sayfaları görür. Kapatmak: `giris-ayar.js` → `takimGirisi: false` ve
+- Takım girişi revize için açık (27 Aralık 2026): takım yalnızca Teslim, profil, SSS, Jüri soruları ve herkese açık sayfaları görür. Kapatmak: `giris-ayar.js` → `takimGirisi: false` ve
   veritabanında `ozel.takim_revize_acik()` → false (`20261227150000_takim_revize_girisi.sql`). Her şeyi açmak: `takimTam: true` ve `20261227091000_takim_girisi_kapali.sql` sonundaki not.
 
 ## Notlar

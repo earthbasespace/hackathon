@@ -1,3 +1,4 @@
+/* © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE). */
 /* Görseller (profil fotoğrafları, takım fotoğrafı, logolar): kırpma penceresi; çıktı en çok 400 px, JPEG ~150 KB, 200 KB üstü reddedilir (kova da reddeder). */
 window.Gorsel = {
   rastgele: function () {

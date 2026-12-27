@@ -1,3 +1,4 @@
+/* © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE). */
 /* Program sayfası (gorev.html; eski adı Brief): data/site.json → gorev.bolumler.
    Bölümler, sayfadaki [data-gorev-bolum="id id ..."] kaplarına sırayla yerleşir; ayrı "Ayrıntılar" sarmalayıcısı yoktur. */
 (function () {

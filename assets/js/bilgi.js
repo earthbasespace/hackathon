@@ -1,3 +1,4 @@
+/* © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE). */
 /* Bilgi balonu: tek yeniden kullanılabilir bileşen. Fare üstüne gelince, "i"ye dokununca ya da Enter/Boşluk ile açılır; Escape ve dışarı tıklama kapatır.
    HTML:  <button type="button" class="bilgi" data-bilgi="Cümle|Madde|Madde" data-i18n-attr="data-bilgi:anahtar">i</button>
    JS:    Site.bilgi('Cümle|Madde|Madde', 'Alan adı')

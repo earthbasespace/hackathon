@@ -1,3 +1,4 @@
+/* © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE). */
 /* Soru sor (eski adıyla geri bildirim): yalnızca girişliyken.
    Takım hesabı: sağ altta her sayfada "Soru sor" düğmesi; Sık sorulanlarda (sss.html) ayrıca kutu.
    Soran takımını, adını, konuyu (faz ya da menü başlığı) ve kime sorduğunu seçer. Bütün sorular Sık sorulanlarda konularına göre herkese görünür (sss.js).
@@ -385,7 +386,6 @@
       if (profil.rol === 'juri') {
         if (profil.geriOkur && document.getElementById('gl-liste')) listeAl();
         var panel = document.getElementById('cv-liste');
-        if (!panel && !profil.tam) return;   // SSS sayfası kapalı
         if (!panel) {   // öbür sayfalarda sağ altta "Gelen sorular" bağlantısı
           dugme = document.createElement('a');
           dugme.href = 'sss.html#cevapla';
@@ -396,7 +396,6 @@
         metinler();
         return;
       }
-      if (!window.GirisAyar.takimTam) return;   // sorular sayfaları takıma kapalı
       rozetAl();
       setInterval(function () { if (!document.hidden) rozetAl(); }, 60000);
       dugme = document.createElement('button');
@@ -423,14 +422,14 @@
     }).catch(function () { /* bağlantı yok: düğme çıkmaz */ });
   }
 
-  /* Jüri ve takım: her sayfada sağ altta kapanış mesajı bağlantısı (kapanis.html). */
+  /* Jüri ve takım: her sayfada sağ altta kapanış mesajı bağlantısı (giriş içindeki ic-kapanis.html). */
   var mesajBag = null;
   function mesajDugme() {
     if (!A.oturumVar()) { if (mesajBag) { mesajBag.remove(); mesajBag = null; } return; }
     A.profil().then(function (p) {
-      if (!p || p.misafir || mesajBag || document.body.getAttribute('data-sayfa') === 'kapanis') return;
+      if (!p || p.misafir || mesajBag || /kapanis$/.test(document.body.getAttribute('data-sayfa'))) return;
       mesajBag = document.createElement('a');
-      mesajBag.href = 'kapanis.html'; mesajBag.className = 'geri-dugme mesaj-dugme';
+      mesajBag.href = 'ic-kapanis.html'; mesajBag.className = 'geri-dugme mesaj-dugme';
       mesajYazi(); document.body.appendChild(mesajBag);
     }).catch(function () { /* bağlantı yok: düğme çıkmaz */ });
   }

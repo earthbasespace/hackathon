@@ -1,3 +1,4 @@
+/* © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE). */
 /* Prompt'lar: giriş yapan herkese hazır komutlar (data/promptlar.json). Kart başına tek "Kopyala" düğmesi. */
 (function () {
   'use strict';

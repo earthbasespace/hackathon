@@ -1,3 +1,4 @@
+/* © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE). */
 /* Puan alanları A–H: ad, balon, renk, en çok puan ve G/H hesabı. Değerlendirme, Jüri, Puanlama, Sıralama ve Kolokyum ortak kullanır.
    Lejant: <div data-lejant></div>. Rozet: Alan.cip('A') (üzerine gelince ya da dokununca bilgi.js balonu açılır). */
 (function () {

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE).
 """Takım listesi PDF'inden iki görüntü kümesi üretir ve özel Storage kovalarına yükler. PDF ve görüntüler repoya girmez.
 
   acik   (takim-sayfalari, girişsiz):      başlık, "Kişi | Unvan" tablosu, beceri grafiği; özet sayfası adsız kurallarla.

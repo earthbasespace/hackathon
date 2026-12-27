@@ -1,4 +1,5 @@
 #!/bin/sh
+# © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE).
 # Tüm HTML sayfalarındaki CSS/JS sürüm etiketini (?v=...) şimdiki tarih-saate göre günceller.
 # Böylece tarayıcılar eski CSS/JS dosyasını önbellekten kullanmaz.
 # Push'tan ÖNCE çalıştır:  sh tools/stamp-version.sh

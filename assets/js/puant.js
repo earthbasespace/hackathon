@@ -1,3 +1,4 @@
+/* © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE). */
 /* Ortak jüri hesabının ilk puanlama tablosu (puant.html, 1–10). Kişisel jüri hesapları A–F kriterlerini puanlama.html'de puanlar.
    Takım ve girişsiz ziyaretçi ipucu görmeden yönlendirilir.
    Asıl koruma veritabanındadır (juri_puan tablosu, yalnızca ozel.juri_mi()). Öğrenci adı yoktur: takım no × rol × jüri üyesi. */

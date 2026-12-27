@@ -1,3 +1,4 @@
+/* © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE). */
 /* Kaynaklar sayfası: data/kaynaklar.json. Possible One pop-up tablosu: data/possible-one.json. */
 (function () {
   'use strict';

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE).
 """Takım listesi PDF'inden üye adlarını ve statülerini okuyup "uyeler" tablosuna yazar (soru formu ve Fazlar'daki ad listesi).
 Statü (unvan) rol ve unvan ekinden üretilir, hocanın kısaltmalarıyla: "DR · Koordinatör", "YL · Takım Lideri", "L · Lisans", "K12 · Genç Kâşif" ...
 Lise öğrencisinin sınıfı ve okulu yazılmaz; yalnızca "K12 · Genç Kâşif" (lise takımında lider ise "K12 · Takım Lideri").

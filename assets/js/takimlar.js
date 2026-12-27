@@ -1,3 +1,4 @@
+/* © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE). */
 /* Takım kartları ve takım sayfası pop-up'ı (takimlar.html, ic-takimlar.html).
    Görüntüler özel kovalardadır; her açılışta kısa süreli imzalı bağlantı alınır (Storage politikaları: supabase/migrations/).
    - takimlar.html: herkese açık küme, oturum olsa da.

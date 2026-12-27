@@ -1,3 +1,4 @@
+/* © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE). */
 /* Jüri yönergesi (ic.html, Jüri bölümü): önce yönerge, altında oryantasyon videosu. Yalnızca jüri görür ve jüride
    Jüri bölümü Yarışmacı'nın önüne geçer. Yetki veritabanındadır; dosyalar "juri-yonerge" özel kovasından kısa süreli imzalı bağlantıyla açılır.
    Yönerge, öğrenci yönergesiyle aynı görüntüleyicide sayfa görüntüsü olarak açılır (rehber.js); PDF verilmez. Videoda indirme düğmesi ve sağ tık yoktur. */

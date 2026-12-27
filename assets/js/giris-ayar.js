@@ -1,10 +1,11 @@
+/* © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE). */
 /* Supabase bağlantı ayarları. Buradaki anahtar herkese açık (publishable/anon) anahtardır; veriyi RLS kuralları korur.
    service_role / secret anahtar buraya ASLA yazılmaz. */
 window.GirisAyar = {
   url: 'https://jtpopxzrlndhzctnaeex.supabase.co',
   anahtar: 'sb_publishable_A3XgMMAuPYNzM6n3POoakQ_McEU9jik',
   takimGirisi: true,    // takımlar girer (veritabanı: ozel.takim_revize_acik())
-  takimTam: false,      // false: takım yalnızca Teslim, profil ve herkese açık sayfaları görür; misafir giremez (veritabanı: ozel.takim_girisi_acik())
+  takimTam: false,      // false: takım yalnızca Teslim, profil, SSS, Jüri soruları ve herkese açık sayfaları görür; misafir giremez (veritabanı: ozel.takim_girisi_acik())
   alan: 'giris.invalid',
   kova: 'takim-sayfalari',              // girişsiz küme
   kovaRehber: 'rehber',                 // bilgilendirme rehberi (girişli)

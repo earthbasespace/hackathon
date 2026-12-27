@@ -1,4 +1,5 @@
 #!/bin/sh
+# © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE).
 # Veri koruma kontrolü. Her güncellemeden (push'tan) ÖNCE çalıştır:  sh tools/veri-koruma-kontrol.sh
 # Kullanıcı verisini silebilecek ya da görünmez yapabilecek bir değişiklik varsa hata verir (çıkış kodu 1).
 set -u

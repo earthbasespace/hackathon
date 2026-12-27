@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE).
 """Kullanıcı verisinin yedeği. Her güncellemeden ÖNCE çalıştır:  python3 tools/yedek.py
 
 .env.local'daki SUPABASE_URL ve SUPABASE_SERVICE_ROLE_KEY ile tabloları okur (yalnızca okur),

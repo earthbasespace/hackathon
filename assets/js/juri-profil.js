@@ -1,3 +1,4 @@
+/* © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE). */
 /* Profilim: jüri üyesi kendi profilini düzenler (juri_profil; görseller özel "profil-foto" kovasında juri-<no>/ klasörü).
    Doldurulan alanlar herkese açık Jüri sayfasında kendiliğinden görünür. */
 (function () {

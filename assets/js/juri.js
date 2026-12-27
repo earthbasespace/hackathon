@@ -1,3 +1,4 @@
+/* © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE). */
 /* Jüri: herkese açık liste (juri.html, iç menüyle ic-juri.html) ve puanlama alanı tablosu (degerlendirme.html). Kişiler juri_profil_genel() RPC'sinden,
    gruplar ve ön bilgilerin İngilizcesi data/juri.json'dan. Fotoğraf ve logolar özel kovadan imzalı bağlantıyla açılır. */
 (function () {

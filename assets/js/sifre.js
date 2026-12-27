@@ -1,3 +1,4 @@
+/* © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE). */
 /* Profil: şifre değiştirme.
    Takım hesabında: önce kim olduğu seçilir (takım listesinden ya da "Diğer" ile yazılarak), sonra şifre güncellenir ya da
    başlangıç şifresine sıfırlanır. Güncel şifre, kimin ve nasıl değiştirdiği takımdaki herkese gösterilir (sifre_durum;

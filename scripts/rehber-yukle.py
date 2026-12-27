@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE).
 """Bilgilendirme rehberinin PDF'ini sayfa sayfa görüntüye çevirir. PDF'in kendisi siteye ve repoya girmez.
 
 Kullanım:  python3 scripts/rehber-yukle.py PDF_YOLU            (_gizli/rehber-onizleme/ içine yazar)

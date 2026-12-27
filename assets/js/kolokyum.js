@@ -1,3 +1,4 @@
+/* © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE). */
 /* Kolokyum: kolokyum.html (yalnızca girişli) ve Takvim'in altı aynı içeriği gösterir. Metin data/kolokyum.json'da;
    takım sırası, oturum başlangıcı ve süreler (sunum, soru-cevap, jüri, ara) data/events.json'daki kolokyum olayında, saatler buradan hesaplanır. */
 (function () {

@@ -1,11 +1,12 @@
+/* © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE). */
 /* Kapalı içerik. Bazı sayfaların metni, verisi, belgeleri ve videoları depoda değildir; Supabase'de özel "kapali" kovasındadır.
-   İzin veritabanındadır (supabase/migrations/20261227090000_kapali_icerik.sql): uc/… tam yetkili hesaplar, juri/… jüri hesapları.
-   Sayfa: <body data-kilit="uc|juri" data-betik="a.js b.js">; içerik gelince yerine konur, sayfanın betikleri ondan sonra yüklenir.
+   İzin veritabanındadır (supabase/migrations/20261227090000_kapali_icerik.sql): uc/… tam yetkili hesaplar, juri/… jüri hesapları, ortak/… jüriler ve takımlar.
+   Sayfa: <body data-kilit="uc|juri|ortak" data-betik="a.js b.js">; içerik gelince yerine konur, sayfanın betikleri ondan sonra yüklenir.
    Kaynak dosyalar yalnızca yerelde, _gizli/kapali/ altındadır; yüklemek için: python3 tools/kapali-yukle.py */
 (function () {
   'use strict';
   var I = window.I18N, A = window.Auth, KOVA = 'kapali', IMZA_SN = 21600;
-  var JURI_VERI = ['kriterler', 'fazlar-kisa'], UC_VERI = ['site', 'events', 'kolokyum', 'phases', 'possible-one', 'promptlar', 'kaynaklar', 'medya', 'sss', 'rehber'];
+  var JURI_VERI = ['kriterler', 'fazlar-kisa'], UC_VERI = ['site', 'events', 'kolokyum', 'phases', 'possible-one', 'promptlar', 'kaynaklar', 'medya', 'rehber'], ORTAK_VERI = ['sss'];
   // Tırnak içinde tek başına duran dosya yolu: "assets/video/x.mp4", "./kit/x.zip"
   var DOSYA = /(["'])(?:\.\/)?((?:assets\/(?:video|dosyalar)\/|assets\/img\/(?:ornek-|konusmaci-|sema-|ay-ussu-komutani)|kit\/|oyunlar\/)[\w.\/-]+)\1/g;
 
@@ -29,7 +30,7 @@
   }
   function yolu(v) {
     var m = /^data\/([\w-]+)\.json$/.exec(v), ad = m && m[1];
-    return !ad ? '' : JURI_VERI.indexOf(ad) >= 0 ? 'juri/data/' + ad + '.json' : UC_VERI.indexOf(ad) >= 0 ? 'uc/data/' + ad + '.json' : '';
+    return !ad ? '' : JURI_VERI.indexOf(ad) >= 0 ? 'juri/data/' + ad + '.json' : UC_VERI.indexOf(ad) >= 0 ? 'uc/data/' + ad + '.json' : ORTAK_VERI.indexOf(ad) >= 0 ? 'ortak/data/' + ad + '.json' : '';
   }
   /* seviye: 'uc' (her şey), 'juri' ya da '' (yok). Yalnızca görünüm içindir. */
   function seviye(p) { return !p || p.rol !== 'juri' || p.misafir ? '' : p.tam ? 'uc' : 'juri'; }
@@ -69,9 +70,9 @@
     var sayfa = govde.getAttribute('data-sayfa');
     // Sözlüğün kapalı bölümü: dil değişince o dilinki de eklenir.
     I.ek = function (dil) {
-      return Promise.all((gerek === 'uc' ? ['juri', 'uc'] : sv === 'uc' ? ['juri', 'uc'] : ['juri']).map(function (k) { return indir(k + '/i18n/' + dil + '.json').then(JSON.parse); }));
+      return Promise.all((gerek === 'ortak' ? ['ortak'] : gerek === 'uc' ? ['juri', 'uc'] : sv === 'uc' ? ['juri', 'uc'] : ['juri']).map(function (k) { return indir(k + '/i18n/' + dil + '.json').then(JSON.parse); }));
     };
-    return Promise.all([indir((sv === 'uc' && (gerek === 'uc' || sayfa === 'ic') ? 'uc' : 'juri') + '/sayfa/' + sayfa + '.html').then(imzala), I.hazir.then(function () { return I.degistir(I.dil); })]).then(function (r) {
+    return Promise.all([indir((gerek === 'ortak' ? 'ortak' : sv === 'uc' && (gerek === 'uc' || sayfa === 'ic') ? 'uc' : 'juri') + '/sayfa/' + sayfa + '.html').then(imzala), I.hazir.then(function () { return I.degistir(I.dil); })]).then(function (r) {
       ana.innerHTML = r[0];
       I.uygula(ana);
       betikler(['main.js', 'geri-bildirim.js'].concat((govde.getAttribute('data-betik') || '').split(' ').filter(Boolean)));
@@ -81,6 +82,7 @@
   }
   Promise.all([A.profil(), I.hazir]).then(function (r) {
     var sv = seviye(r[0]);
+    if (gerek === 'ortak' && r[0] && !r[0].misafir) return ac(sv);
     if (sv === 'uc' || (sv && sv === gerek)) return ac(sv);
     ileti('kilit.baslik', 'kilit.metin', !r[0]);
     betikler(['main.js', 'geri-bildirim.js']);

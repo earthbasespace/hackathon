@@ -1,3 +1,4 @@
+/* © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE). */
 /* Bilgilendirme rehberi (ic.html): yalnızca girişli hesaplar görür. Sayfalar özel kovadan kısa süreli imzalı bağlantıyla açılır.
    Sayfa değiştirme, yakınlaştırma, sürükleyerek kaydırma, tam ekran. İndirme düğmesi yoktur; sağ tık ve sürükleyip kaydetme kapalıdır
    (ekran görüntüsü engellenemez). Sayfa sayısı ve sayfadaki bağlantılar: data/rehber.json (scripts/rehber-yukle.py yazar). */

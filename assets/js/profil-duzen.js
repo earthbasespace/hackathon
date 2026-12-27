@@ -1,3 +1,4 @@
+/* © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE). */
 /* Profil: takım hesabı kendi takımının profilini, projesini, ekran görüntülerini ve üye künyelerini düzenler
    (takim_profil, takim_ekran, uye_profil; "profil-foto" ve "takim-ekran" kovaları). Üstte tamamlanma çipleri.
    Görseller kırpma penceresinden geçer (gorsel.js) ve hemen kaydedilir; formlardaki Kaydet yalnızca yazılar içindir.

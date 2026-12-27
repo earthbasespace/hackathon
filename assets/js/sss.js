@@ -1,3 +1,4 @@
+/* © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE). */
 /* Sık sorulanlar: data/sss.json → her [data-sss] kutusu (Brief, Fazlar, sss.html). Soru başına açılır kutu.
    [data-sss-cevap] (yalnızca sss.html): katılımcıların bütün soruları, konularına göre gruplu (sss_sorular, herkese açık).
    Takım, tarih, kime, durum (cevap bekliyor / cevaplandı) ve cevaplayan herkese görünür; soranın adı yalnızca girişli hesaplara döner. */

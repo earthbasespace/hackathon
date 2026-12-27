@@ -1,4 +1,5 @@
 #!/bin/sh
+# © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE).
 # Başlangıç kitini tek pakete çevirir: kit/baslangic-kiti.zip
 # kit/ içindeki .md dosyaları değişince çalıştır:  sh tools/kit-zip.sh
 # Zip içinde beş kit dosyası ve LISANS.txt bulunur (klasör yok).

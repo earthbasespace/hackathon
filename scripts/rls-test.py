@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE).
 """Erişim kurallarını gerçek anon anahtar ve gerçek oturumlarla sınar.
 Gerçek hesapları ve şifrelerini kullanmaz: geçici bir takım (Takım 11), bir jüri ve bir geri bildirim okuyucusu hesabı açar, sonunda siler
 (onay ve geri bildirim satırları hesapla birlikte silinir).

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE).
 """TR/EN/FR sözlüklerini denetler ve TR sözlüğünü sayfalardan günceller.
 
 - Sayfalardaki data-i18n / data-i18n-attr anahtarlarının Türkçe metni HTML'den okunur ve i18n/tr.json'a yazılır

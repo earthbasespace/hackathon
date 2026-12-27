@@ -1,3 +1,4 @@
+/* © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE). */
 /* TR/EN/FR dil desteği. Çerçeve yok.
    - Sözlükler: i18n/tr.json, i18n/en.json, i18n/fr.json (düz anahtar → metin; eksikleri tools/i18n-esitle.py bulur).
    - HTML: data-i18n="anahtar" (metin), data-i18n-html (anahtarın değeri HTML olarak basılır; yalnızca kendi sözlüğümüz),

@@ -1,3 +1,4 @@
+# © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE).
 """Yerel Supabase scriptlerinin ortak parçası. Anahtarlar yalnızca .env.local'den okunur ve hiçbir yere yazdırılmaz."""
 import json
 import os

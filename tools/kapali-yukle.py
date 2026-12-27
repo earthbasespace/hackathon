@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
+# © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE).
 """Kapalı içeriği (_gizli/kapali/) Supabase'deki özel "kapali" kovasına yükler. Kaynaklar yalnızca yereldedir, repoya girmez.
 
   _gizli/kapali/uc/…    tam yetkili hesaplar        sayfa/*.html, data/*.json, i18n/*.json, dosya/ (video, PDF, kit)
   _gizli/kapali/juri/…  bütün jüri hesapları
+  _gizli/kapali/ortak/… jüriler ve takımlar (SSS)
 
 Kullanım:  python3 tools/kapali-yukle.py            (hepsi)
            python3 tools/kapali-yukle.py uc/data    (yalnızca bu yolla başlayanlar)
@@ -21,7 +23,7 @@ for kok, _, adlar in os.walk(KAYNAK):
     for ad in sorted(adlar):
         yol = os.path.join(kok, ad)
         hedef = os.path.relpath(yol, KAYNAK)
-        if hedef.split(os.sep)[0] not in ("uc", "juri") or not hedef.startswith(on) or ad.startswith("."):
+        if hedef.split(os.sep)[0] not in ("uc", "juri", "ortak") or not hedef.startswith(on) or ad.startswith("."):
             continue
         tur = "text/plain; charset=utf-8" if ad.endswith((".md", ".txt")) else mimetypes.guess_type(ad)[0] or "application/octet-stream"
         istek(ayar, "POST", "/storage/v1/object/kapali/" + urllib.parse.quote(hedef), ham=open(yol, "rb").read(),

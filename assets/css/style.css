@@ -1,3 +1,4 @@
+/* © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE). */
 /* Görsel dil: koyu uzay, soğuk gri regolit, cyan parlama, ince HUD çizgileri.
    Yazı tipleri yerelde (assets/fonts, SIL OFL). Dış kaynak yok. */
 
@@ -1005,8 +1006,6 @@ a.geri-dugme { display: inline-flex; align-items: center; text-decoration: none;
 .medya-oge img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; }
 .medya-ad { margin: 0; }
 .medya-oge .dugme { justify-self: start; }
-.son-kisi { color: inherit; text-decoration: underline; text-decoration-color: rgba(95, 227, 255, .45); text-underline-offset: 3px; }
-.son-kisi:hover { color: var(--cyan); }
 /* Sık sorulanlar (Brief, Fazlar, sss.html) */
 .sss-liste { display: grid; gap: .6rem; max-width: 52rem; }
 .sss-oge { border: 1px solid var(--cizgi); border-radius: var(--kose); background: var(--panel-koyu); padding: .7rem 1rem; }
@@ -1697,3 +1696,17 @@ a.mesaj-dugme .ikon { width: 1.25rem; height: 1.25rem; color: inherit; }
 body:is([data-sayfa="puanlama"], [data-sayfa="ai-degerlendirme"]) a.mesaj-dugme { width: 44px; padding: 0; justify-content: center; }
 body:is([data-sayfa="puanlama"], [data-sayfa="ai-degerlendirme"]) a.mesaj-dugme span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ana-profil .dugme { margin: 0 .3rem .5rem; }
+/* Üç düğme üst üste gelince (takımda bekleyen jüri sorusu varken) mesaj en üstte */
+body:has(a.juri-soru-dugme:not([hidden])) a.mesaj-dugme { bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 104px); }
+@media (max-width: 759px) {
+  .gb-kutulu a.mesaj-dugme, body[data-sayfa="juri-sorulari"] a.mesaj-dugme { display: inline-flex; bottom: max(1rem, env(safe-area-inset-bottom)); }
+  .gb-kutulu:has(a.juri-soru-dugme:not([hidden])) a.mesaj-dugme { bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 52px); }
+}
+/* Menüdeki soru sayısı yazının yanında kalsın */
+.ic-sekmeler li:has(> .nav-rozet:not([hidden])) { display: inline-flex !important; align-items: center; white-space: nowrap; }
+html:not(.oturum-var) .ic-sekmeler li.oturum-ici { display: none !important; }
+/* Telefonda soru ve cevap formlarını örtmesin: yalnızca simge */
+@media (max-width: 759px) {
+  .gb-kutulu a.mesaj-dugme, body[data-sayfa="juri-sorulari"] a.mesaj-dugme { width: 44px; padding: 0; justify-content: center; }
+  .gb-kutulu a.mesaj-dugme span, body[data-sayfa="juri-sorulari"] a.mesaj-dugme span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}

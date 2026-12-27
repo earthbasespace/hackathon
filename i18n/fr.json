@@ -20,7 +20,7 @@
   "nav.takimlar": "Équipes",
   "nav.oduller": "Prix",
   "nav.giris": "<span lang=\"fr\">Connexion</span> / <span lang=\"en\">Login</span>",
-  "alt.metin": "Ce site a été préparé par <a class=\"son-kisi\" href=\"https://www.linkedin.com/in/said-bilal-dar%C4%B1yemez/\" target=\"_blank\" rel=\"noopener noreferrer\">Said Bilal Darıyemez</a>. Les droits de l’événement appartiennent à EarthBase (Canada) et à l’architecte Sait Aynacı; <a class=\"son-kisi\" href=\"https://www.linkedin.com/in/said-bilal-dar%C4%B1yemez/\" target=\"_blank\" rel=\"noopener noreferrer\">Said Bilal Darıyemez</a> est membre du consortium. Les projets étudiants appartiennent à leurs auteurs; l’équipe organisatrice se réserve le droit de présenter les projets sur les réseaux sociaux.",
+  "alt.metin": "Les droits de l’événement appartiennent à EarthBase (Canada) et à l’architecte Sait Aynacı. Les projets étudiants appartiennent à leurs auteurs.",
   "meta.aciklama": "EarthBase Hackathon : Défi de conception AI APP de la Base lunaire nationale. Des étudiants de premier cycle et des cycles supérieurs conçoivent une simulation 3D de base lunaire dans le navigateur, fondée sur les données de la NASA.",
   "nav.ic-menu": "Menu interne",
   "baslik.degerlendirme": "Critères d’évaluation · EarthBase Hackathon : Défi de conception AI APP de la Base lunaire nationale",
@@ -653,5 +653,6 @@
   "kapanis.oku": "Lire le message →",
   "baslik.kapanis": "Message de clôture · EarthBase Hackathon : Défi de conception AI APP de la Base lunaire nationale",
   "kapanis.dugme": "Un message d’EarthBase",
-  "panel.teslim": "Mettre à jour votre remise"
+  "panel.teslim": "Mettre à jour votre remise",
+  "baslik.ic-kapanis": "Message de clôture · EarthBase Hackathon : Défi de conception AI APP de la Base lunaire nationale"
 }

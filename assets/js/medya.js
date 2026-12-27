@@ -1,3 +1,4 @@
+/* © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE). */
 /* Medya sayfası: data/medya.json içindeki fotoğraflar ve görseller; her biri indirilebilir. Liste boşsa sayfadaki not kalır. */
 (function () {
   'use strict';

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE).
 """Tüm sayfaların ortak kabuğunu (head, üst bölüm, sekme şeridi, alt bölüm, betikler) yeniden yazar.
 
 Derleme adımı değildir: sayfalar düz HTML olarak depoda durur ve doğrudan düzenlenebilir.
@@ -53,6 +54,7 @@ SAYFALAR = {
     "panel":                  ("ic",  None,            "Hesabım", ["panel.js"]),
     "profil":                 ("ic",  None,            "Profil", ["gorsel.js", "sifre.js", "profil-duzen.js", "juri-profil.js"]),
     "ic-juri":                ("ic",  "ic-juri",       "Jüri", ["bilgi.js", "alan.js", "juri.js"]),
+    "ic-kapanis":             ("ic",  None,            "Kapanış mesajı", []),   # içeriği kapanis.html ile aynı (oradan alınır)
     "ic-siralama":            ("ic",  "ic-siralama",   "Sıralama", ["bilgi.js", "alan.js", "siralama.js"]),
     "puanlama":               ("ic",  "puanlama",      "Puanlama", ["bilgi.js", "alan.js", "puanlama.js"]),
     "ai-degerlendirme":       ("ic",  "ai-degerlendirme", "AI değerlendirme", ["bilgi.js", "alan.js", "ai-degerlendirme.js"]),
@@ -79,17 +81,17 @@ SAYFALAR = {
     "puant":                  ("ic",  None,            "Puanlama", ["puant.js"]),
 }
 # Arama motorlarına kapalı sayfalar.
-NOINDEX = {"giris", "panel", "teslim", "takimlar", "ic-takimlar", "404", "puant", "puanlama", "ai-degerlendirme", "profil", "promptlar", "siralama", "ic-siralama", "ic-juri", "kolokyum", "juri-sorulari"}
+NOINDEX = {"giris", "panel", "teslim", "takimlar", "ic-takimlar", "404", "puant", "puanlama", "ai-degerlendirme", "profil", "promptlar", "siralama", "ic-siralama", "ic-juri", "kolokyum", "juri-sorulari", "ic-kapanis"}
 # Oturum isteyen sayfalar: head içindeki betik, içerik çizilmeden giriş ekranına yönlendirir.
-GIRISLI = {"panel", "teslim", "profil", "takimlar", "ic-takimlar", "siralama", "ic-siralama", "juri-sorulari"}
+GIRISLI = {"panel", "teslim", "profil", "takimlar", "ic-takimlar", "siralama", "ic-siralama", "juri-sorulari", "ic-kapanis"}
 # Yalnızca jüri: oturum yoksa ipucu vermeden ana sayfaya gider (rol denetimi puant.js, puanlama.js ve veritabanı kurallarında).
 JURI_SAYFA = {"puant", "puanlama", "ai-degerlendirme"}
 # nihai-sonuc.html artık Program'a (gorev.html#nihai-sonuc) yönlendiren ayrı, kabuksuz bir sayfadır.
 
-# İçeriği depoda olmayan sayfalar (kilit.js, _gizli/kapali/): değer, en az gereken seviye. "uc" = tam yetkili hesaplar, "juri" = bütün jüriler.
+# İçeriği depoda olmayan sayfalar (kilit.js, _gizli/kapali/): değer, en az gereken seviye. "uc" = tam yetkili hesaplar, "juri" = bütün jüriler, "ortak" = jüriler ve takımlar.
 KAPALI = dict({s: "uc" for s in ("gorev", "yol-haritasi", "adimlar", "takim-rolleri", "kaynaklar", "vaka-analizleri", "referanslar", "referanslar-yazilimlar",
-                                 "referanslar-ajanslar", "referanslar-vaka", "promptlar", "takvim", "kolokyum", "medya", "sss", "oduller")}, ic="juri", degerlendirme="juri")
-JURI_ICI = {"takimlar", "ic-takimlar", "siralama", "ic-siralama", "juri-sorulari", "puanlama", "ic-juri"}   # içeriği veritabanından gelir; menüde yalnızca jüriye
+                                 "referanslar-ajanslar", "referanslar-vaka", "promptlar", "takvim", "kolokyum", "medya", "oduller")}, ic="juri", degerlendirme="juri", sss="ortak")
+JURI_ICI = {"takimlar", "ic-takimlar", "siralama", "ic-siralama", "puanlama", "ic-juri"}   # içeriği veritabanından gelir; menüde yalnızca jüriye
 
 # Herkese açık menü: (hedef, i18n anahtarı, TR etiket)
 MENU_DIS = [
@@ -173,6 +175,8 @@ def menu_dugme(hedef):
 
 def gorunur(sid):
     """Menü öğesinin li sınıfı: kapalı sayfa yalnızca açabilene görünür."""
+    if sid in ("sss", "juri-sorulari"):   # soru sayfaları: jüri ve takım
+        return "oturum-ici"
     s = KAPALI.get(sid) or ("juri" if sid in JURI_ICI else "")
     return "yalniz-" + s if s else ""
 
@@ -298,12 +302,11 @@ def alt():
     ikonlar = "".join(
         '<li><a href="%s" target="_blank" rel="noopener noreferrer"><svg class="ikon" aria-hidden="true" focusable="false"><use href="assets/img/ikonlar.svg#%s"></use></svg>'
         '<span class="gizli">EarthBase %s <span data-i18n="genel.yeni-sekme">(yeni sekmede açılır)</span></span></a></li>' % (u, i, ad) for ad, u, i in SOSYAL)
-    # Said Bilal Darıyemez adı LinkedIn profiline bağlıdır (alt.metin HTML olarak basılır).
     return """  <footer class="son">
     <div class="kap son-ic">
       <p class="son-marka"><img src="assets/img/logo-yatay.png" srcset="assets/img/logo-yatay.png 1x, assets/img/logo-yatay-2x.png 2x" alt="" width="46" height="32"><span data-i18n="site.logo">%s</span></p>
       <ul class="son-sosyal">%s</ul>
-      <p data-i18n="alt.metin" data-i18n-html>Bu site <a class="son-kisi" href="https://www.linkedin.com/in/said-bilal-dar%%C4%%B1yemez/" target="_blank" rel="noopener noreferrer">Said Bilal Darıyemez</a> tarafından hazırlanmıştır. Etkinliğin hakları EarthBase (Kanada) ve Mimar Sait Aynacı'ya aittir; <a class="son-kisi" href="https://www.linkedin.com/in/said-bilal-dar%%C4%%B1yemez/" target="_blank" rel="noopener noreferrer">Said Bilal Darıyemez</a> konsorsiyum üyesidir. Öğrenci projelerinin hakları sahiplerine aittir; organizatörler projeleri sosyal medya platformlarında sunma hakkını saklı tutar.</p>
+      <p data-i18n="alt.metin">Etkinliğin hakları EarthBase (Kanada) ve Mimar Sait Aynacı'ya aittir. Öğrenci projelerinin hakları sahiplerine aittir.</p>
     </div>
   </footer>
 """ % (TR["site.logo"], ikonlar)
@@ -337,7 +340,8 @@ def sayfa_yaz(sid):
     katman, grup, baslik, ekler = SAYFALAR[sid]
     yol = os.path.join(KOK, sid + ".html")
     eski = open(yol, encoding="utf-8").read() if os.path.exists(yol) else ""
-    m = re.search(r"<!-- icerik -->.*?<!-- /icerik -->", eski, re.S)
+    kaynak = open(os.path.join(KOK, "kapanis.html"), encoding="utf-8").read() if sid == "ic-kapanis" else eski
+    m = re.search(r"<!-- icerik -->.*?<!-- /icerik -->", kaynak, re.S)
     if not m:
         sys.exit("İçerik işareti bulunamadı: %s.html" % sid)
     icerik = m.group(0)

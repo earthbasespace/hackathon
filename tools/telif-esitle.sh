@@ -1,4 +1,5 @@
 #!/bin/sh
+# © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE).
 # Telif metninin tek kaynağı: data/site.json → site.telif
 # Bu betik şunları o metinden yeniden yazar: LICENSE (depo kökü), kit/LISANS.txt,
 # README.md ve kit/README.md içindeki işaretli telif notu. Alt bilgi metni sitede doğrudan site.json'dan okunur.

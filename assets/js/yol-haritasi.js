@@ -1,3 +1,4 @@
+/* © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE). */
 /* Yol haritası: data/phases.json → rota, pop-up, ilerleme.
    Girişsiz ya da jüri: ilerleme bu tarayıcıda (localStorage: yuzey-ilerleme-v1).
    Takım hesabı: ilerleme takım kaydında (faz_bitis). "Fazı bitirdim" diyen kişi listeden adını seçer; zaman sunucuda damgalanır

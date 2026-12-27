@@ -1,10 +1,11 @@
+/* © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE). */
 /* Giriş katmanı (Supabase Auth). Kitaplık yalnızca gerektiğinde yüklenir: oturum varken ya da giriş yapılırken.
    Güvenlik burada değil, veritabanı kurallarındadır (supabase/migrations). */
 (function () {
   'use strict';
   var A = window.GirisAyar, I = window.I18N;
   var DEPO = 'ayussu-oturum', TAM = [2, 4, 5, 12];   // TAM: kapalı sayfaları da gören jüri numaraları (asıl denetim: ozel.icerik_tam)
-  var TAKIMA_KAPALI = ['takimlar', 'ic-takimlar', 'siralama', 'ic-siralama', 'juri-sorulari'];   // içeriği veritabanından gelen sayfalar; ötekiler kilit.js ile kapalı
+  var TAKIMA_KAPALI = ['takimlar', 'ic-takimlar', 'siralama', 'ic-siralama'];   // içeriği veritabanından gelen sayfalar; ötekiler kilit.js ile kapalı
   var kok = document.documentElement;
   var istemciSozu = null, profilSozu = null;
 

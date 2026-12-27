@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE).
 """Kişisel jüri hesaplarını açar, puanlama alanlarını ve profil ön bilgilerini yazar. Tekrar çalıştırılabilir:
 var olan hesabın şifresine, jürinin düzenlediği profile ve puanlara dokunmaz; ekrana şifre yazmaz.
 

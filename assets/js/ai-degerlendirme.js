@@ -1,3 +1,4 @@
+/* © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE). */
 /* AI değerlendirme (ai-degerlendirme.html): yalnızca juri_yetki.ai_degerlendirici hesabı açar. Takım seçilir; dosyaları, takımın genel yorumu ve
    A–F kriterleri (1–5 puan, yorum, artılar, eksiler) aynı ekrandadır. Kayıt juri_ai_oneri tablosunadır: öteki jüriler Puanlama'da okur, takımlar görmez,
    hiçbir toplama girmez. Yazma yetkisi veritabanındadır. Artılar ve eksiler satır satır yazılır, tabloda "|" ile ayrılır.

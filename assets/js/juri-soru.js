@@ -1,3 +1,4 @@
+/* © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE). */
 /* Jüri soruları (juri-sorulari.html): jüri bir, birkaç ya da bütün takımlara soru sorar; her takım bir cevap verir, sonra düzeltebilir.
    Özel soruyu yalnızca sorulan takım ve jüri, herkese açık soruyu herkes görür. Kimin neyi göreceğine ve yazacağına
    veritabanı karar verir (supabase/migrations/20261226172500_juri_soru.sql). Görseller küçültülüp kapalı kovaya yüklenir. */
