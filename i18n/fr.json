@@ -646,5 +646,10 @@
   "kilit.juri-giris": "Connexion du jury",
   "kilit.hata": "La page n’a pas pu être chargée",
   "kilit.hata-metin": "Vérifiez votre connexion Internet et actualisez la page.",
-  "site.kisa-ad": "EarthBase Hackathon : Défi de conception AI APP de la Base lunaire nationale"
+  "site.kisa-ad": "EarthBase Hackathon : Défi de conception AI APP de la Base lunaire nationale",
+  "kapanis.baslik": "Message de clôture",
+  "kapanis.dil-notu": "Le message est présenté dans sa version originale turque.",
+  "kapanis.unvan": "Direction de l’organisation",
+  "kapanis.oku": "Lire le message →",
+  "baslik.kapanis": "Message de clôture · EarthBase Hackathon : Défi de conception AI APP de la Base lunaire nationale"
 }

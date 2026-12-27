@@ -646,5 +646,10 @@
   "kilit.juri-giris": "Jury login",
   "kilit.hata": "The page could not be loaded",
   "kilit.hata-metin": "Check your internet connection and refresh the page.",
-  "site.kisa-ad": "EarthBase Hackathon: National Lunar Base AI APP Design Challenge"
+  "site.kisa-ad": "EarthBase Hackathon: National Lunar Base AI APP Design Challenge",
+  "kapanis.baslik": "Event closing message",
+  "kapanis.dil-notu": "The message is shown in its original Turkish.",
+  "kapanis.unvan": "Organizing Director",
+  "kapanis.oku": "Read the message →",
+  "baslik.kapanis": "Closing message · EarthBase Hackathon: National Lunar Base AI APP Design Challenge"
 }

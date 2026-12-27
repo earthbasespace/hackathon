@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   var A = window.GirisAyar, I = window.I18N;
-  var DEPO = 'ayussu-oturum', TAM = [2, 4, 12];   // TAM: kapalı sayfaları da gören jüri numaraları (asıl denetim: ozel.icerik_tam)
+  var DEPO = 'ayussu-oturum', TAM = [2, 4, 5, 12];   // TAM: kapalı sayfaları da gören jüri numaraları (asıl denetim: ozel.icerik_tam)
   var kok = document.documentElement;
   var istemciSozu = null, profilSozu = null;
 

@@ -47,6 +47,7 @@ SAYFALAR = {
     "takimlar":               ("dis", None,            "Takımlar", ["takimlar.js"]),
     "siralama":               ("dis", None,            "Sıralama", ["bilgi.js", "alan.js", "siralama.js"]),
     "oduller":                ("dis", None,            "Ödüller", []),
+    "kapanis":                ("dis", None,            "Kapanış mesajı", []),
     "giris":                  ("dis", None,            "Giriş", ["giris.js"]),
     "404":                    ("dis", None,            "Sayfa bulunamadı", []),
     "panel":                  ("ic",  None,            "Hesabım", ["panel.js"]),
