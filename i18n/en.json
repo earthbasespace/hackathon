@@ -671,5 +671,6 @@
   "pt.alan": "Category",
   "pt.eksik": "{n} blank",
   "pt.not": "– : the juror has not scored yet. \"Blank\": number of criteria that juror has not scored. Under each name are the categories they score and the highest total they can give. The average equals the jury score on the Ranking page. Tap a team to see the criteria detail. AI scores (E, F) and written notes are not in this table.",
-  "baslik.puan-tablosu": "Score table · EarthBase Hackathon: National Lunar Base AI APP Design Challenge"
+  "baslik.puan-tablosu": "Score table · EarthBase Hackathon: National Lunar Base AI APP Design Challenge",
+  "jsoru.ek-kapali": "Adding files and links is closed. You can still answer in writing."
 }

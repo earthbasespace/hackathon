@@ -21,6 +21,7 @@ Program, Fazlar, Adımlar, Takım rolleri, Kaynaklar, Vaka analizleri, Referansl
 Değerlendirme sayfalarının metni, verisi, videoları ve `kit/` bu depoda DEĞİLDİR; depoya geri koyma.
 - Kaynak dosyalar yalnızca yerelde `_gizli/kapali/` altındadır (`uc/` tam yetkili jüriler, `juri/` bütün jüriler, `ortak/` jüriler ve takımlar: SSS). Bu klasörün başka kopyası Supabase'deki özel `kapali` kovasıdır.
 - Değişiklikten sonra `python3 tools/kapali-yukle.py` çalıştır. Sayfa kabuğu yine `tools/kabuk-esitle.py`, açılış `assets/js/kilit.js`.
+- Takımların dosya ve link yüklemesi 27 Aralık 2026 21.00'de kapandı (görüntüleme ve jüri sorularına yazılı cevap açık). Açmak: `ozel.takim_kilit_zamani()` → 'infinity' (`20261227220000_takim_yukleme_kapali.sql`).
 - Bir sayfayı yeniden açmak: `_gizli/kapali/…/sayfa/<ad>.html` içeriğini sayfadaki `<!-- icerik -->` arasına, verisini `data/` altına, sözlüğünü `i18n/` içine geri koy;
   `kabuk-esitle.py` → `KAPALI`dan ve `kilit.js` → `UC_VERI`/`JURI_VERI`den çıkar.
 - Takım girişi revize için açık (27 Aralık 2026): takım yalnızca Teslim, profil, SSS, Jüri soruları ve herkese açık sayfaları görür. Kapatmak: `giris-ayar.js` → `takimGirisi: false` ve

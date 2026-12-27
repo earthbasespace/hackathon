@@ -670,5 +670,6 @@
   "pt.hepsi": "Tümü (A–D)",
   "pt.ortalama": "Ortalama",
   "pt.alan": "Kategori",
-  "pt.eksik": "{n} boş"
+  "pt.eksik": "{n} boş",
+  "jsoru.ek-kapali": "Dosya ve link ekleme kapandı. Yazılı cevap verebilirsin."
 }

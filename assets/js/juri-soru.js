@@ -7,7 +7,7 @@
   var I = window.I18N, t = I.t, A = window.Auth, S = window.Site, G = window.Gorsel, esc = S.esc;
   var KOVA = 'soru-gorsel', EN_COK = 3, LINK_COK = 5, ADET = 11;
   var c = null, profil = null, sorular = null, imza = '', hata = false, uyeler = {}, fazlar = [], adres = {}, duzenlenen = null, gidiyor = false, mesaj = null;
-  var taslak = {}, cevapDurum = {}, acikKapali = {}, juri = false, takim = 0;
+  var taslak = {}, cevapDurum = {}, acikKapali = {}, juri = false, takim = 0, kilitli = false;   // kilitli: takım dosya ve link ekleyemez, yazılı cevap verir
   function el(id) { return document.getElementById(id); }
   var form = el('jso-form'), kutu = el('jso-takimlar'), hedef = el('jso-hedef'), metin = el('jso-metin'), liste = el('jso-liste'), bize = el('jso-bize-liste');
 
@@ -219,7 +219,7 @@
     return ust + '<form class="form gb-form cv-form" data-id="' + i + '" novalidate><label for="jso-ad-' + i + '">' + esc(t('geri.ad')) + '</label><select id="jso-ad-' + i + '" required><option value="">' + esc(t('geri.ad-sec')) + '</option>' +
       (uyeler[takim] || []).map(function (u) { return '<option value="' + esc(u.ad) + '"' + (u.ad === d.ad ? ' selected' : '') + '>' + esc(u.ad + (u.unvan ? ' (' + u.unvan + ')' : '')) + '</option>'; }).join('') + '</select>' +
       '<label for="jso-c-' + i + '">' + esc(t('jsoru.cevabiniz')) + '</label><textarea id="jso-c-' + i + '" rows="4" maxlength="3000" aria-describedby="jso-n-' + i + '" required>' + esc(d.cevap || '') + '</textarea>' +
-      '<p class="alan-not" id="jso-n-' + i + '">' + esc(s.acik ? t('jsoru.cevap-acik') : t('jsoru.cevap-ozel')) + '</p><div class="jso-ekler"><div data-secici></div><div data-linkler></div></div>' +
+      '<p class="alan-not" id="jso-n-' + i + '">' + esc(s.acik ? t('jsoru.cevap-acik') : t('jsoru.cevap-ozel')) + '</p>' + (kilitli ? (x ? linkHtml(x.baglanti) + gorselHtml(x.gorsel) : '') + '<p class="alan-not">' + S.ikon('kilit') + ' ' + esc(t('jsoru.ek-kapali')) + '</p>' : '<div class="jso-ekler"><div data-secici></div><div data-linkler></div></div>') +
       '<p class="form-mesaj" role="status">' + (m === 'eksik' ? esc(t('jsoru.eksik-cevap')) : m === 'link' ? esc(t('jsoru.link-hata')) : m === 'hata' ? esc(t('geri.hata')) : '') + '</p>' +
       '<div class="gb-dugmeler"><button type="submit" class="dugme dugme-ana"' + (m === 'gidiyor' ? ' disabled' : '') + '>' + esc(x ? t('geri.kaydet') : t('jsoru.cevapla')) + '</button>' + (x ? '<button type="button" class="dugme" data-cevap-vazgec="' + i + '">' + esc(t('geri.vazgec')) + '</button>' : '') + '</div></form></li>';
   }
@@ -234,7 +234,7 @@
       el('jso-bize').hidden = false;
       bizim.sort(function (x, y) { return !!benimCevap(x) - !!benimCevap(y); });
       bize.innerHTML = bizim.length ? bizim.map(bizeKart).join('') : '<li class="soluk-metin">' + esc(t('jsoru.bize-yok')) + '</li>';
-      bize.querySelectorAll('form').forEach(function (f) {
+      if (!kilitli) bize.querySelectorAll('form').forEach(function (f) {
         var d = al_taslak(Number(f.getAttribute('data-id')));
         seciciKur(f.querySelector('[data-secici]'), d.gorsel, f.querySelector('textarea'));
         linkKur(f.querySelector('[data-linkler]'), d.link, 'jso-' + f.getAttribute('data-id'));
@@ -278,7 +278,7 @@
       cevapDurum[id] = 'tamam'; delete taslak[id]; delete bos[id];
       if (window.JuriSoruRozet) window.JuriSoruRozet();
       return al(true);
-    }).catch(function (er) { cevapDurum[id] = 'hata'; console.warn('[juri-soru] ' + er.message); ciz(); });
+    }).catch(function (er) { if (/takim-kilitli/.test(er.message)) kilitli = true; cevapDurum[id] = 'hata'; console.warn('[juri-soru] ' + er.message); ciz(); });
   });
   bize.addEventListener('click', function (e) {
     var b = e.target.closest('button'), id;
@@ -321,9 +321,10 @@
       juri = profil.rol === 'juri' && !profil.misafir; takim = profil.rol === 'takim' ? profil.takim_no : 0;
       suzCiz();
       if (!r[1]) return;
-      return Promise.all([c.from('uyeler').select('takim_no,ad,unvan'), juri ? c.from('uye_profil').select('takim_no,ad,faz,faz_lideri') : { data: [] }]).then(function (u) {
+      return Promise.all([c.from('uyeler').select('takim_no,ad,unvan'), juri ? c.from('uye_profil').select('takim_no,ad,faz,faz_lideri') : { data: [] }, takim ? c.rpc('takim_kilit') : { data: [] }]).then(function (u) {
         (u[0].data || []).sort(function (a, b) { return a.ad.localeCompare(b.ad, 'tr'); }).forEach(function (x) { (uyeler[x.takim_no] = uyeler[x.takim_no] || []).push(x); });
         fazlar = u[1].data || [];
+        kilitli = !!(u[2].data && u[2].data[0] && u[2].data[0].kilitli);
         el('jso-benim-kap').hidden = !juri;
         if (juri) formKur();
       });

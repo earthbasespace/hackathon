@@ -85,7 +85,7 @@
     return '<li class="kart alan-kart' + (s.url ? ' dolu' : '') + '"><form data-alan="' + a + '" novalidate><div class="teslim-ust"><span class="ikon-kutu">' + S.ikon(IKON[a] || 'liste') + '</span><div><label for="u-' + a + '">' + (no12(a) ? '<b class="alan-no">' + no12(a) + '</b> ' : '') + esc(ad) + '</label>' +
       '<p class="teslim-bicim">' + (eski ? esc(t('teslim.onceki-not')) : alanBicim(a).map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('')) + '</p></div>' + (eski ? '' : S.bilgi(alanBilgi(a), ad)) + '</div><div class="alan-satir">' +
       '<input id="u-' + a + '" type="url" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://" maxlength="2000" value="' + esc(deger) + '"' + (kilitli ? ' readonly' : '') + ' aria-describedby="m-' + a + '">' +
-      '<button id="k-' + a + '" class="dugme dugme-kucuk"' + (kilitli ? ' disabled' : '') + '>' + esc(t('teslim.kaydet')) + '<span class="gizli"> ' + esc(ad) + '</span></button></div>' +
+      (kilitli ? '' : '<button id="k-' + a + '" class="dugme dugme-kucuk">' + esc(t('teslim.kaydet')) + '<span class="gizli"> ' + esc(ad) + '</span></button>') + '</div>' +
       '<p class="alan-tarih">' + (s.url ? varIsaret(ad, s.guncelleme, s.url) : yokIsaret()) + (s.guncelleme && s.url ? ' <span>' + esc(t('teslim.guncelleme')) + ' ' + esc(tarih(s.guncelleme)) + '</span>' : '') + '</p>' +
       mesajHtml(a) + '</form></li>';
   }

@@ -671,5 +671,6 @@
   "pt.alan": "Catégorie",
   "pt.eksik": "{n} vides",
   "pt.not": "– : le juré n'a pas encore noté. « Vides » : nombre de critères qu'il n'a pas encore notés. Sous chaque nom : les catégories notées et le total maximal possible. La moyenne est la même que la note du jury sur la page Classement. Touchez une équipe pour voir le détail par critère. Les notes de l'IA (E, F) et les notes écrites ne figurent pas dans ce tableau.",
-  "baslik.puan-tablosu": "Tableau des notes · EarthBase Hackathon : Défi de conception AI APP de la Base lunaire nationale"
+  "baslik.puan-tablosu": "Tableau des notes · EarthBase Hackathon : Défi de conception AI APP de la Base lunaire nationale",
+  "jsoru.ek-kapali": "L'ajout de fichiers et de liens est fermé. Vous pouvez encore répondre par écrit."
 }
