@@ -659,5 +659,17 @@
   "jsoru.link-not": "Optional, up to 5 links (Drive, YouTube, website). Make sure the link is publicly viewable.",
   "jsoru.link-kaldir": "Remove link",
   "jsoru.link": "Link",
-  "jsoru.link-hata": "The link is not valid. Paste the full address starting with https://."
+  "jsoru.link-hata": "The link is not valid. Paste the full address starting with https://.",
+  "nav.puan-tablosu": "Score table",
+  "pt.giris": "Which juror gave which team how many points. Only Sait Aynacı and the technical lead, Said Bilal Darıyemez, can see this page; other jurors and teams cannot. Scores cannot be changed here.",
+  "pt.kategori": "Choose category",
+  "pt.hepsi": "All (A–D)",
+  "pt.indir": "Download as Excel",
+  "pt.ozet": "Summary",
+  "pt.ayrinti": "Criteria detail",
+  "pt.ortalama": "Average",
+  "pt.alan": "Category",
+  "pt.eksik": "{n} blank",
+  "pt.not": "– : the juror has not scored yet. \"Blank\": number of criteria that juror has not scored. Under each name are the categories they score and the highest total they can give. The average equals the jury score on the Ranking page. Tap a team to see the criteria detail. AI scores (E, F) and written notes are not in this table.",
+  "baslik.puan-tablosu": "Score table · EarthBase Hackathon: National Lunar Base AI APP Design Challenge"
 }

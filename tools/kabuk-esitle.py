@@ -58,6 +58,7 @@ SAYFALAR = {
     "ic-siralama":            ("ic",  "ic-siralama",   "Sıralama", ["bilgi.js", "alan.js", "siralama.js"]),
     "puanlama":               ("ic",  "puanlama",      "Puanlama", ["bilgi.js", "alan.js", "puanlama.js"]),
     "ai-degerlendirme":       ("ic",  "ai-degerlendirme", "AI değerlendirme", ["bilgi.js", "alan.js", "ai-degerlendirme.js"]),
+    "puan-tablosu":           ("ic",  "puan-tablosu",  "Puan tablosu", ["bilgi.js", "alan.js", "puan-tablosu.js"]),   # yalnızca juri_yetki.puan_tablosu hesabı
     "ic":                     ("ic",  None,            "Yönerge", ["rehber.js", "juri-yonerge.js"]),
     "gorev":                  ("ic",  "gorev",         "Program", ["ortak.js", "gorev.js"]),
     "kaynaklar":              ("ic",  "kaynaklar",     "Kaynaklar", ["ortak.js", "kaynaklar.js"]),
@@ -81,11 +82,11 @@ SAYFALAR = {
     "puant":                  ("ic",  None,            "Puanlama", ["puant.js"]),
 }
 # Arama motorlarına kapalı sayfalar.
-NOINDEX = {"giris", "panel", "teslim", "takimlar", "ic-takimlar", "404", "puant", "puanlama", "ai-degerlendirme", "profil", "promptlar", "siralama", "ic-siralama", "ic-juri", "kolokyum", "juri-sorulari", "ic-kapanis"}
+NOINDEX = {"giris", "panel", "teslim", "takimlar", "ic-takimlar", "404", "puant", "puanlama", "ai-degerlendirme", "puan-tablosu", "profil", "promptlar", "siralama", "ic-siralama", "ic-juri", "kolokyum", "juri-sorulari", "ic-kapanis"}
 # Oturum isteyen sayfalar: head içindeki betik, içerik çizilmeden giriş ekranına yönlendirir.
 GIRISLI = {"panel", "teslim", "profil", "takimlar", "ic-takimlar", "siralama", "ic-siralama", "juri-sorulari", "ic-kapanis"}
 # Yalnızca jüri: oturum yoksa ipucu vermeden ana sayfaya gider (rol denetimi puant.js, puanlama.js ve veritabanı kurallarında).
-JURI_SAYFA = {"puant", "puanlama", "ai-degerlendirme"}
+JURI_SAYFA = {"puant", "puanlama", "ai-degerlendirme", "puan-tablosu"}
 # nihai-sonuc.html artık Program'a (gorev.html#nihai-sonuc) yönlendiren ayrı, kabuksuz bir sayfadır.
 
 # İçeriği depoda olmayan sayfalar (kilit.js, _gizli/kapali/): değer, en az gereken seviye. "uc" = tam yetkili hesaplar, "juri" = bütün jüriler, "ortak" = jüriler ve takımlar.
@@ -124,6 +125,7 @@ HIZLI = [
     ("ic-takimlar", "nav.ic-takimlar", "Takımlar", "takimlar", ""),
     ("puanlama", "nav.puanlama", "Puanlama", "puanlama", "yalniz-juri"),   # yalnızca jüri girişinde
     ("ai-degerlendirme", "nav.ai-degerlendirme", "AI değerlendirme", "ai", "yalniz-ai"),   # yalnızca AI puanlarını giren jüri hesabında
+    ("puan-tablosu", "nav.puan-tablosu", "Puan tablosu", "tablo", "yalniz-puan"),   # yalnızca bütün jürilerin puanlarını gören hesapta
     ("ic-siralama", "nav.siralama", "Sıralama", "siralama", ""),
     ("kolokyum", "nav.kolokyum", "Kolokyum", "kolokyum", "oturum-ici"),   # yalnızca giriş yapınca
 ]
@@ -196,7 +198,7 @@ def li(hedef, anahtar, etiket, aktif, sinif=""):
 
 def hizli_li(aktif):
     return ['        <li%s><a class="hizli ad-%s" href="%s.html"%s data-i18n="%s">%s</a></li>'
-            % (' class="%s"' % (s if s == "yalniz-ai" else gorunur(h) or s) if gorunur(h) or s else "", renk, h, ' aria-current="page"' if h == aktif else "", k, e) for h, k, e, renk, s in HIZLI]
+            % (' class="%s"' % (s if s in ("yalniz-ai", "yalniz-puan") else gorunur(h) or s) if gorunur(h) or s else "", renk, h, ' aria-current="page"' if h == aktif else "", k, e) for h, k, e, renk, s in HIZLI]
 
 
 def hesap_li(sid):
@@ -318,7 +320,7 @@ def kapi(sid):
     if sid in JURI_SAYFA:
         git = " else location.replace('index.html');"
     return ("  <script>document.documentElement.className = 'js'; try { if (localStorage.getItem('ayussu-oturum')) "
-            "{ var j = sessionStorage.getItem('ayussu-juri') || ''; document.documentElement.className += ' oturum-var' + (j ? ' juri-var' : '') + (/a/.test(j) ? ' ai-var' : '') + (/u/.test(j) ? ' uc-var' : ''); }%s } catch (e) { /* yok say */ }</script>\n" % git)
+            "{ var j = sessionStorage.getItem('ayussu-juri') || ''; document.documentElement.className += ' oturum-var' + (j ? ' juri-var' : '') + (/a/.test(j) ? ' ai-var' : '') + (/u/.test(j) ? ' uc-var' : '') + (/p/.test(j) ? ' puan-var' : ''); }%s } catch (e) { /* yok say */ }</script>\n" % git)
 
 
 def taban():

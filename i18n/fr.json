@@ -659,5 +659,17 @@
   "jsoru.link-not": "Facultatif, 5 liens au maximum (Drive, YouTube, site). Vérifiez que le lien est accessible à tous.",
   "jsoru.link-kaldir": "Supprimer le lien",
   "jsoru.link": "Lien",
-  "jsoru.link-hata": "Le lien n’est pas valide. Collez l’adresse complète commençant par https://."
+  "jsoru.link-hata": "Le lien n’est pas valide. Collez l’adresse complète commençant par https://.",
+  "nav.puan-tablosu": "Tableau des notes",
+  "pt.giris": "Quel juré a donné combien de points à quelle équipe. Seuls Sait Aynacı et le responsable technique, Said Bilal Darıyemez, voient cette page ; ni les autres jurés ni les équipes. Les notes ne se modifient pas ici.",
+  "pt.kategori": "Choisir la catégorie",
+  "pt.hepsi": "Tout (A–D)",
+  "pt.indir": "Télécharger en Excel",
+  "pt.ozet": "Résumé",
+  "pt.ayrinti": "Détail par critère",
+  "pt.ortalama": "Moyenne",
+  "pt.alan": "Catégorie",
+  "pt.eksik": "{n} vides",
+  "pt.not": "– : le juré n'a pas encore noté. « Vides » : nombre de critères qu'il n'a pas encore notés. Sous chaque nom : les catégories notées et le total maximal possible. La moyenne est la même que la note du jury sur la page Classement. Touchez une équipe pour voir le détail par critère. Les notes de l'IA (E, F) et les notes écrites ne figurent pas dans ce tableau.",
+  "baslik.puan-tablosu": "Tableau des notes · EarthBase Hackathon : Défi de conception AI APP de la Base lunaire nationale"
 }

@@ -40,6 +40,7 @@
   "nav.ic-takimlar": "Takımlar",
   "nav.puanlama": "Puanlama",
   "nav.ai-degerlendirme": "AI değerlendirme",
+  "nav.puan-tablosu": "Puan tablosu",
   "nav.kolokyum": "Kolokyum",
   "genel.yukleniyor": "Yükleniyor...",
   "genel.noscript": "Bu liste JavaScript açıkken görünür.",
@@ -238,6 +239,13 @@
   "sifre.sifirla": "Başlangıç şifresine sıfırla",
   "sifre.sifirla-not": "Sıfırlayınca şifre, giriş ID'nizle aynı olur.",
   "baslik.promptlar": "Prompt'lar · EarthBase Hackathon: Milli Ay Üssü AI APP Tasarımı Yarışması",
+  "baslik.puan-tablosu": "Puan tablosu · EarthBase Hackathon: Milli Ay Üssü AI APP Tasarımı Yarışması",
+  "pt.giris": "Hangi jüri hangi takıma kaç puan verdi. Bu sayfayı yalnızca Sait Aynacı ve teknik sorumlu Said Bilal Darıyemez görür; öteki jüriler ve takımlar göremez. Puanlar buradan değiştirilemez.",
+  "pt.indir": "Excel olarak indir",
+  "pt.not": "– : jüri henüz puan vermedi. \"Boş\": o jürinin daha puanlamadığı kriter sayısı. Jüri adının altında puanladığı kategoriler ve verebileceği en yüksek puan yazar. Ortalama, Sıralama sayfasındaki jüri puanıyla aynıdır. Takıma dokununca kriter ayrıntısı açılır. AI puanları (E, F) ve yazılı notlar bu tabloda yoktur.",
+  "pt.ayrinti": "Kriter ayrıntısı",
+  "pt.kategori": "Kategori seç",
+  "pt.ozet": "Özet",
   "baslik.puanlama": "Puanlama · EarthBase Hackathon: Milli Ay Üssü AI APP Tasarımı Yarışması",
   "puanlama.yardim": "Hücreye dokun, 1–5 seç: hemen kaydedilir. Klavyede sayıyı yazıp Enter'a bas. Aynı kutuda iki not yazabilirsin: özel notu yalnızca sen görürsün, genel notu öteki jüriler de adınla görür. \"Takım notu\" satırları bütün takım ya da o kategori içindir. \"AI değerlendirmesi\" satırındaki sayı AI puanlarının ortalamasıdır; dokununca puanlar ve yorumlar açılır, toplam puana eklenmez. Takımın altındaki kilit, yalnızca senin o takıma verdiğin puanları yanlışlıkla değişmesin diye kilitler. G ve H kendiliğinden hesaplanır.",
   "puanlama.tablo": "Puanlama tablosu",
@@ -658,5 +666,9 @@
   "jsoru.link-not": "İsteğe bağlı, en çok 5 link (Drive, YouTube, site). Linkin herkese açık olduğundan emin olun.",
   "jsoru.link-kaldir": "Linki kaldır",
   "jsoru.link": "Link",
-  "jsoru.link-hata": "Link geçerli değil. https:// ile başlayan tam adresi yapıştırın."
+  "jsoru.link-hata": "Link geçerli değil. https:// ile başlayan tam adresi yapıştırın.",
+  "pt.hepsi": "Tümü (A–D)",
+  "pt.ortalama": "Ortalama",
+  "pt.alan": "Kategori",
+  "pt.eksik": "{n} boş"
 }
