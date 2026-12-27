@@ -14,6 +14,7 @@
   var BOLUM = ['showreel', 'proje', 'dr', 'yl', 'fazsunum', 'veri', 'kurallar', 'konsept', 'pitch', 'yedek', 'kazanim', 'katki'];
   var CERCEVE = ['sunum'].concat(BOLUM), ALANLAR = CERCEVE.concat('simulasyon', 'rapor'), ESKI = ['gunluk', 'diger1', 'diger2'], EK = ['showreel', 'pitch', 'kurallar', 'konsept', 'rapor', 'proje', 'dr', 'yl', 'fazsunum', 'kazanim', 'katki'];
   var IKON = { simulasyon: 'ekran', yedek: 'oyun', showreel: 'film', pitch: 'kivilcim', sunum: 'sunum', veri: 'veri', kurallar: 'liste', konsept: 'rota', rapor: 'takvim', proje: 'sunum', dr: 'sunum', yl: 'sunum', fazsunum: 'sunum', kazanim: 'kivilcim', katki: 'kivilcim' };
+  var TAM = window.GirisAyar.takimTam;   // false: takım yalnızca kendi teslimini görür
   var grup = location.hash === '#yukle' ? 'yukle' : 'paket';
   var FAZ_EN = ['Setup', 'Understanding and research', 'Planning', 'Assets', 'Core', 'Interface', 'Testing and polish', 'Publishing and presentation'];
   var FAZ_FR = ['Installation', 'Compréhension et recherche', 'Planification', 'Modèles', 'Noyau', 'Interface', 'Tests et peaufinage', 'Publication et présentation'];
@@ -100,10 +101,10 @@
       }).join('') + '</div>' +
       '<div id="teslim-panel" role="tabpanel" aria-labelledby="g-' + grup + '"><ul class="izgara izgara-2 alan-liste">' + liste.map(function (a) { return kartHtml(no, a); }).join('') + '</ul>' +
       '<p class="alan-not">' + esc(t('teslim.paylasim')) + '</p>' +
-      (grup === 'yukle' ? '<p class="alan-not"><a href="promptlar.html">' + esc(t('teslim.prompt-bag')) + '</a></p>' : '') + '</div>' +
+      (grup === 'yukle' && TAM ? '<p class="alan-not"><a href="promptlar.html">' + esc(t('teslim.prompt-bag')) + '</a></p>' : '') + '</div>' +
       (eski.length ? '<ul class="izgara izgara-2 alan-liste onceki-alan">' + eski.map(function (a) { return kartHtml(no, a); }).join('') + '</ul>' : '') +
       '<p class="teslim-faz"><b>' + esc(t('teslim.faz-sec')) + ':</b> ' + (f.faz == null ? esc(t('teslim.faz-yok')) : esc(fazAd(f.faz)) + (f.guncelleme ? ' · ' + esc(tarih(f.guncelleme)) : '') + (f.kim ? ' · ' + esc(f.kim) : '')) +
-      ' <a href="yol-haritasi.html">' + esc(t('nav.yol-haritasi')) + '</a></p>' + tumHtml();
+      (TAM ? ' <a href="yol-haritasi.html">' + esc(t('nav.yol-haritasi')) + '</a>' : '') + '</p>' + (TAM ? tumHtml() : '<div class="bolum-blok">' + planHtml() + '</div>');
   }
 
   // Artı: yüklendi (bağlantı varsa basınca doğrudan açılır, yoksa zamanı gösterir). Eksi: henüz yok.
@@ -152,7 +153,7 @@
     return '<button type="button" class="faz-no" aria-expanded="false" data-bilgi="' + esc([fazAd(i), z ? tarih(z) + (elle ? ' *' : '') : '', kim || ''].filter(Boolean).join('|')) + '" aria-label="' + esc(fazAd(i)) + '">' + i + '</button>';
   }
   function ozetAl() {
-    if (profil.rol !== 'takim') return;
+    if (profil.rol !== 'takim' || !TAM) return;
     // Alanların yüklenme zamanı sıralama verisinden gelir (herkese açık, bağlantı içermez)
     db.rpc('siralama').then(veri).then(function (l) { zamanlar = {}; l.forEach(function (r) { var m = zamanlar[r.takim_no] = {}; (r.teslimler || []).forEach(function (b) { m[b.alan] = b.zaman; }); }); if (ozet) ciz(); }, function (e) { console.warn('[teslim] ' + e.message); });
     db.rpc('teslim_durum').then(veri).then(function (l) { ozet = l; ozetHata = false; }, function (e) { ozetHata = true; console.warn('[teslim] ' + e.message); }).then(ciz);

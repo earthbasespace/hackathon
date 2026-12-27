@@ -168,6 +168,7 @@
   "baslik.oduller": "Ödüller · EarthBase Hackathon: Milli Ay Üssü AI APP Tasarımı Yarışması",
   "baslik.panel": "Hesabım · EarthBase Hackathon: Milli Ay Üssü AI APP Tasarımı Yarışması",
   "profil.baslik": "Takım profilini düzenle",
+  "panel.teslim": "Teslimini güncelle",
   "baslik.profil": "Profil · EarthBase Hackathon: Milli Ay Üssü AI APP Tasarımı Yarışması",
   "juri-profil.not": "Doldurduğun alanlar herkese açık Jüri sayfasında görünür.",
   "juri-profil.gor": "Jüri sayfasını aç",
@@ -650,5 +651,6 @@
   "kilit.metin": "İkinci bir duyuruya kadar bu bölüm ziyarete kapalıdır.",
   "kilit.juri-giris": "Jüri girişi",
   "kilit.hata": "Sayfa yüklenemedi",
-  "kilit.hata-metin": "İnternet bağlantını denetle ve sayfayı yenile."
+  "kilit.hata-metin": "İnternet bağlantını denetle ve sayfayı yenile.",
+  "kapanis.dugme": "EarthBase'ten mesajınız var"
 }

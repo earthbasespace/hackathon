@@ -4,6 +4,7 @@
   'use strict';
   var A = window.GirisAyar, I = window.I18N;
   var DEPO = 'ayussu-oturum', TAM = [2, 4, 5, 12];   // TAM: kapalı sayfaları da gören jüri numaraları (asıl denetim: ozel.icerik_tam)
+  var TAKIMA_KAPALI = ['takimlar', 'ic-takimlar', 'siralama', 'ic-siralama', 'juri-sorulari'];   // içeriği veritabanından gelen sayfalar; ötekiler kilit.js ile kapalı
   var kok = document.documentElement;
   var istemciSozu = null, profilSozu = null;
 
@@ -34,6 +35,7 @@
     return istemciSozu;
   }
 
+  function girisKapali(d) { return d.misafir ? !A.takimTam : d.rol === 'takim' && !A.takimGirisi; }
   function idDuzelt(id) {
     return String(id || '').trim().replace(/[İIı]/g, 'i').toLowerCase().replace(/\s+/g, '');
   }
@@ -54,7 +56,7 @@
       return istemci().then(function (c) { return c.from('profiller').select('rol,misafir').eq('kullanici_id', r.data.user.id).single(); });
     }).then(function (p) {
       if (p.error) throw new Error('ag');
-      if (!A.takimGirisi && (p.data.rol === 'takim' || p.data.misafir)) throw new Error('kapali');
+      if (girisKapali(p.data)) throw new Error('kapali');
       if ((p.data.rol === 'takim') !== katilimci) throw new Error(katilimci ? 'sekme-juri' : 'sekme-takim');
       if (p.data.misafir) return;   // misafir hiçbir şey yazamaz
       return onayYaz(onay, katilimci).catch(function () { return onayYaz(onay, katilimci); });   // bir kez yeniden dene
@@ -109,7 +111,7 @@
         ]).then(function (r) {
           var p = r[0], y = r[1].data || {};
           if (p.error || (r[1].error && p.data.rol === 'juri')) throw new Error('ag');
-          if (!A.takimGirisi && (p.data.rol === 'takim' || p.data.misafir)) return cikis().then(function () { return null; });   // eski oturum da kapanır
+          if (girisKapali(p.data)) return cikis().then(function () { return null; });   // eski oturum da kapanır
           return { juriNo: y.no || null, tam: TAM.indexOf(y.no) >= 0, alanlar: y.alanlar || [], aiAdina: y.ai_adina || [], aiDegerlendirici: y.ai_degerlendirici === true, gozlemci: y.gozlemci === true, rol: p.data.rol, takim_no: p.data.takim_no, geriOkur: p.data.geri_okur === true, misafir: p.data.misafir === true, gorunenAd: p.data.gorunen_ad || '', baslangic: !!(o.user.user_metadata || {}).baslangic_sifresi };
         });
       });
@@ -244,6 +246,7 @@
     Promise.all([profil(), I.hazir]).then(function (r) {
       var p = r[0];
       if (!p && document.body.hasAttribute('data-giris')) { giriseGit(sayfa + '.html' + location.hash); return; }
+      if (p && p.rol === 'takim' && !A.takimTam && TAKIMA_KAPALI.indexOf(sayfa) >= 0) { location.replace('panel.html'); return; }
       goster();
       juriIsaret(!!p && p.rol === 'juri' && !p.misafir, !!p && p.aiDegerlendirici, !!p && p.tam);
       if (p) hesapGoster(p);

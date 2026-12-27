@@ -396,6 +396,7 @@
         metinler();
         return;
       }
+      if (!window.GirisAyar.takimTam) return;   // sorular sayfaları takıma kapalı
       rozetAl();
       setInterval(function () { if (!document.hidden) rozetAl(); }, 60000);
       dugme = document.createElement('button');
@@ -422,7 +423,23 @@
     }).catch(function () { /* bağlantı yok: düğme çıkmaz */ });
   }
 
+  /* Jüri ve takım: her sayfada sağ altta kapanış mesajı bağlantısı (kapanis.html). */
+  var mesajBag = null;
+  function mesajDugme() {
+    if (!A.oturumVar()) { if (mesajBag) { mesajBag.remove(); mesajBag = null; } return; }
+    A.profil().then(function (p) {
+      if (!p || p.misafir || mesajBag || document.body.getAttribute('data-sayfa') === 'kapanis') return;
+      mesajBag = document.createElement('a');
+      mesajBag.href = 'kapanis.html'; mesajBag.className = 'geri-dugme mesaj-dugme';
+      mesajYazi(); document.body.appendChild(mesajBag);
+    }).catch(function () { /* bağlantı yok: düğme çıkmaz */ });
+  }
+  function mesajYazi() { if (mesajBag) mesajBag.innerHTML = S.ikon('zarf') + '<span>' + S.esc(t('kapanis.dugme')) + '</span>'; }
+
   I.hazir.then(durum);
+  I.hazir.then(mesajDugme);
+  document.addEventListener('oturum-degisti', mesajDugme);
+  document.addEventListener('dil-degisti', mesajYazi);
   document.addEventListener('oturum-degisti', durum);
   document.addEventListener('dil-degisti', metinler);
 })();

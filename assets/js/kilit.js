@@ -82,7 +82,7 @@
   Promise.all([A.profil(), I.hazir]).then(function (r) {
     var sv = seviye(r[0]);
     if (sv === 'uc' || (sv && sv === gerek)) return ac(sv);
-    ileti('kilit.baslik', 'kilit.metin', !sv);
+    ileti('kilit.baslik', 'kilit.metin', !r[0]);
     betikler(['main.js', 'geri-bildirim.js']);
   }).catch(function (e) {
     console.warn('[kilit] ' + e.message);

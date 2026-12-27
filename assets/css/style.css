@@ -1689,3 +1689,11 @@ a.juri-soru-dugme { bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 52px);
 .kapanis-kart .kapanis-oku { margin-top: .35rem; color: var(--cyan); font-weight: 600; }
 .afis .dugme { margin: 0 .6rem .7rem 0; }
 @media (max-width: 768px) { .afis .dugme { margin-inline: 0; } }
+/* Sağ altta kapanış mesajı düğmesi; başka düğme varsa onun üstünde durur */
+a.mesaj-dugme { gap: .5rem; border-color: var(--cyan); background: var(--cyan); color: #03060a; } a.mesaj-dugme:hover { background: var(--cyan-acik); color: #03060a; }
+body:has(.geri-dugme:not(.mesaj-dugme)) a.mesaj-dugme { bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 52px); }
+a.mesaj-dugme .ikon { width: 1.25rem; height: 1.25rem; color: inherit; }
+/* Puanlama tablolarında kutuları örtmesin: yalnızca simge */
+body:is([data-sayfa="puanlama"], [data-sayfa="ai-degerlendirme"]) a.mesaj-dugme { width: 44px; padding: 0; justify-content: center; }
+body:is([data-sayfa="puanlama"], [data-sayfa="ai-degerlendirme"]) a.mesaj-dugme span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ana-profil .dugme { margin: 0 .3rem .5rem; }

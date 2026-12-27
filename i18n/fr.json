@@ -651,5 +651,7 @@
   "kapanis.dil-notu": "Le message est présenté dans sa version originale turque.",
   "kapanis.unvan": "Direction de l’organisation",
   "kapanis.oku": "Lire le message →",
-  "baslik.kapanis": "Message de clôture · EarthBase Hackathon : Défi de conception AI APP de la Base lunaire nationale"
+  "baslik.kapanis": "Message de clôture · EarthBase Hackathon : Défi de conception AI APP de la Base lunaire nationale",
+  "kapanis.dugme": "Un message d’EarthBase",
+  "panel.teslim": "Mettre à jour votre remise"
 }

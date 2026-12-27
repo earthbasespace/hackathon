@@ -89,7 +89,7 @@ JURI_SAYFA = {"puant", "puanlama", "ai-degerlendirme"}
 # İçeriği depoda olmayan sayfalar (kilit.js, _gizli/kapali/): değer, en az gereken seviye. "uc" = tam yetkili hesaplar, "juri" = bütün jüriler.
 KAPALI = dict({s: "uc" for s in ("gorev", "yol-haritasi", "adimlar", "takim-rolleri", "kaynaklar", "vaka-analizleri", "referanslar", "referanslar-yazilimlar",
                                  "referanslar-ajanslar", "referanslar-vaka", "promptlar", "takvim", "kolokyum", "medya", "sss", "oduller")}, ic="juri", degerlendirme="juri")
-JURI_ICI = {"takimlar", "ic-takimlar", "siralama", "ic-siralama", "teslim", "juri-sorulari", "puanlama"}   # içeriği veritabanından gelir; menüde yalnızca jüriye
+JURI_ICI = {"takimlar", "ic-takimlar", "siralama", "ic-siralama", "juri-sorulari", "puanlama", "ic-juri"}   # içeriği veritabanından gelir; menüde yalnızca jüriye
 
 # Herkese açık menü: (hedef, i18n anahtarı, TR etiket)
 MENU_DIS = [
@@ -116,7 +116,7 @@ MENU_IC = [
 ]
 # İç menünün sağındaki renkli düğmeler: giriş sonrası ana sayfadakilerle aynı sıra ve renk (CSS: .ad-*). Üçüncü değer: li sınıfı.
 HIZLI = [
-    ("teslim", "nav.teslim", "Teslim", "teslim", ""),
+    ("teslim", "nav.teslim", "Teslim", "teslim", "oturum-ici"),   # jüri ve takım
     ("degerlendirme", "nav.degerlendirme", "Değerlendirme", "degerlendirme", ""),
     ("ic-juri", "nav.juri", "Jüri", "juri", ""),   # içeride kalır; herkese açık site juri.html
     ("ic-takimlar", "nav.ic-takimlar", "Takımlar", "takimlar", ""),
