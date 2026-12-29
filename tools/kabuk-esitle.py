@@ -80,11 +80,13 @@ SAYFALAR = {
     "sss":                    ("ic",  "sss",           "Sık sorulanlar", ["sss.js"]),
     "juri-sorulari":          ("ic",  "juri-sorulari", "Jüri soruları", ["gorsel.js", "juri-soru.js"]),
     "puant":                  ("ic",  None,            "Puanlama", ["puant.js"]),
+    "odul-toreni":            ("ic",  "odul-toreni",   "Ödül töreni", []),
+    "odul-teslim":            ("ic",  "odul-teslim",   "Ödül töreni teslim", ["odul.js"]),
 }
 # Arama motorlarına kapalı sayfalar.
-NOINDEX = {"giris", "panel", "teslim", "takimlar", "ic-takimlar", "404", "puant", "puanlama", "ai-degerlendirme", "puan-tablosu", "profil", "promptlar", "siralama", "ic-siralama", "ic-juri", "kolokyum", "juri-sorulari", "ic-kapanis"}
+NOINDEX = {"giris", "panel", "teslim", "takimlar", "ic-takimlar", "404", "puant", "puanlama", "ai-degerlendirme", "puan-tablosu", "profil", "promptlar", "siralama", "ic-siralama", "ic-juri", "kolokyum", "juri-sorulari", "ic-kapanis", "odul-toreni", "odul-teslim"}
 # Oturum isteyen sayfalar: head içindeki betik, içerik çizilmeden giriş ekranına yönlendirir.
-GIRISLI = {"panel", "teslim", "profil", "takimlar", "ic-takimlar", "siralama", "ic-siralama", "juri-sorulari", "ic-kapanis"}
+GIRISLI = {"panel", "teslim", "profil", "takimlar", "ic-takimlar", "siralama", "ic-siralama", "juri-sorulari", "ic-kapanis", "odul-toreni", "odul-teslim"}
 # Yalnızca jüri: oturum yoksa ipucu vermeden ana sayfaya gider (rol denetimi puant.js, puanlama.js ve veritabanı kurallarında).
 JURI_SAYFA = {"puant", "puanlama", "ai-degerlendirme", "puan-tablosu"}
 # nihai-sonuc.html artık Program'a (gorev.html#nihai-sonuc) yönlendiren ayrı, kabuksuz bir sayfadır.
@@ -119,7 +121,7 @@ MENU_IC = [
 ]
 # İç menünün sağındaki renkli düğmeler: giriş sonrası ana sayfadakilerle aynı sıra ve renk (CSS: .ad-*). Üçüncü değer: li sınıfı.
 HIZLI = [
-    ("teslim", "nav.teslim", "Teslim", "teslim", "oturum-ici"),   # jüri ve takım
+    ("teslim", "nav.teslim", "Teslim", "teslim", "yalniz-juri"),
     ("degerlendirme", "nav.degerlendirme", "Değerlendirme", "degerlendirme", ""),
     ("ic-juri", "nav.juri", "Jüri", "juri", ""),   # içeride kalır; herkese açık site juri.html
     ("ic-takimlar", "nav.ic-takimlar", "Takımlar", "takimlar", ""),
@@ -128,6 +130,8 @@ HIZLI = [
     ("puan-tablosu", "nav.puan-tablosu", "Puan tablosu", "tablo", "yalniz-puan"),   # yalnızca bütün jürilerin puanlarını gören hesapta
     ("ic-siralama", "nav.siralama", "Sıralama", "siralama", ""),
     ("kolokyum", "nav.kolokyum", "Kolokyum", "kolokyum", "oturum-ici"),   # yalnızca giriş yapınca
+    ("odul-teslim", "nav.odul-teslim", "ÖDÜL TÖRENİ teslim", "odul-teslim", "oturum-ici"),   # takım ve jüri: ödül kipinde yalnızca bu ikisi görünür
+    ("odul-toreni", "nav.odul-toreni", "ÖDÜL TÖRENİ", "odul", "oturum-ici"),
 ]
 # Referanslar'ın alt sayfaları (yalnız o sayfalarda küçük bir şerit)
 REFERANS = [("referanslar", "NASA Space Apps Challenge"), ("referanslar-yazilimlar", "Yazılımlar"),
@@ -177,8 +181,8 @@ def menu_dugme(hedef):
 
 def gorunur(sid):
     """Menü öğesinin li sınıfı: kapalı sayfa yalnızca açabilene görünür."""
-    if sid in ("sss", "juri-sorulari"):   # soru sayfaları: jüri ve takım
-        return "oturum-ici"
+    if sid in ("sss", "juri-sorulari"):   # soru sayfaları
+        return "yalniz-juri"
     s = KAPALI.get(sid) or ("juri" if sid in JURI_ICI else "")
     return "yalniz-" + s if s else ""
 
@@ -206,7 +210,7 @@ def hesap_li(sid):
     cur = ' aria-current="page"' if sid == "panel" else ""
     return ['        <li class="oturum-yok"><a href="giris.html" class="nav-giris"%s data-i18n="nav.giris" data-i18n-html>%s</a></li>' % (' aria-current="page"' if sid == "giris" else "", GIRIS_HTML),
             '        <li class="oturum-ici"><a class="nav-hesap" href="panel.html"%s data-hesap data-i18n="nav.panel">Hesabım</a></li>' % cur,
-            '        <li class="oturum-ici"><a href="profil.html"%s data-profil data-i18n="nav.profil">Profil</a></li>' % (' aria-current="page"' if sid == "profil" else ""),
+            '        <li class="oturum-ici tam-gerek"><a href="profil.html"%s data-profil data-i18n="nav.profil">Profil</a></li>' % (' aria-current="page"' if sid == "profil" else ""),
             '        <li class="oturum-ici"><a href="index.html" data-cikis data-i18n="nav.cikis">Çıkış</a></li>']
 
 
@@ -240,7 +244,7 @@ def ust(sid, katman, aktif):
         <a class="ust-bag" href="index.html" data-i18n="nav.dis-site">Herkese açık site</a>
         <a class="ust-bag oturum-yok" href="giris.html" data-i18n="nav.giris" data-i18n-html>%s</a>
         <a class="ust-bag nav-hesap oturum-ici" href="panel.html"%s data-hesap data-i18n="nav.panel">Hesabım</a>
-        <a class="ust-bag oturum-ici" href="profil.html"%s data-profil data-i18n="nav.profil">Profil</a>
+        <a class="ust-bag oturum-ici tam-gerek" href="profil.html"%s data-profil data-i18n="nav.profil">Profil</a>
         <a class="ust-bag oturum-ici" href="index.html" data-cikis data-i18n="nav.cikis">Çıkış</a>
       </div>
 %s

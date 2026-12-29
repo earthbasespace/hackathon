@@ -33,7 +33,7 @@
     return !ad ? '' : JURI_VERI.indexOf(ad) >= 0 ? 'juri/data/' + ad + '.json' : UC_VERI.indexOf(ad) >= 0 ? 'uc/data/' + ad + '.json' : ORTAK_VERI.indexOf(ad) >= 0 ? 'ortak/data/' + ad + '.json' : '';
   }
   /* seviye: 'uc' (her şey), 'juri' ya da '' (yok). Yalnızca görünüm içindir. */
-  function seviye(p) { return !p || p.rol !== 'juri' || p.misafir ? '' : p.tam ? 'uc' : 'juri'; }
+  function seviye(p) { return !p || p.rol !== 'juri' || p.misafir || p.odul ? '' : p.tam ? 'uc' : 'juri'; }
 
   window.Kilit = {
     seviye: seviye,
@@ -82,7 +82,7 @@
   }
   Promise.all([A.profil(), I.hazir]).then(function (r) {
     var sv = seviye(r[0]);
-    if (gerek === 'ortak' && r[0] && !r[0].misafir) return ac(sv);
+    if (gerek === 'ortak' && r[0] && !r[0].misafir && !r[0].odul) return ac(sv);
     if (sv === 'uc' || (sv && sv === gerek)) return ac(sv);
     ileti('kilit.baslik', 'kilit.metin', !r[0]);
     betikler(['main.js', 'geri-bildirim.js']);

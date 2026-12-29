@@ -1744,3 +1744,14 @@ html:not(.oturum-var) .ic-sekmeler li.oturum-ici { display: none !important; }
 @media (max-width: 699px) { .pt-kap { margin-inline: -.5rem; } #pt-ayrinti tr > :first-child { width: 9rem; min-width: 9rem; font-size: .76rem; } .pt-tablo tr > :first-child { min-width: 5rem; padding-left: .5rem; } }
 @media (min-width: 700px) { .pt-tablo tr > .pt-ort { position: sticky; right: 0; z-index: 1; } .pt-tablo thead tr > .pt-ort { z-index: 3; } }
 @media (min-width: 1200px) { .pt-sayfa { width: min(90rem, 100% - 4rem); max-width: none; } }
+
+/* Ödül töreni: iki sayfa. .tam-gerek: ödül kipindeki hesaplarda (takımlar, öteki jüriler) gizli menü öğesi. */
+html:not(.juri-var) .tam-gerek.oturum-ici { display: none !important; }
+.ad-odul { --ad: #ffd84d; } .ad-odul-teslim { --ad: #7be08a; }
+.odul-yakinda { display: grid; justify-items: center; gap: .9rem; padding: 2.4rem 1.2rem; text-align: center; font-size: 1.1rem; } .odul-yakinda p { margin: 0; }
+.odul-formul { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: 0 0 1.1rem; } .odul-formul span { padding: .1rem .7rem; border: 1px solid var(--cizgi-guclu); border-radius: 999px; }
+.odul-alan-ad { margin: 0 0 .25rem; font-size: 1.05rem; line-height: 1.25; }
+.odul-icerik { display: flex; align-items: center; gap: .5rem; margin: 0 0 .8rem; padding: .5rem .7rem; border-left: 3px solid var(--amber); background: var(--panel-koyu); font-size: .92rem; } .odul-icerik .ikon { flex: none; color: var(--amber); }
+.odul-dosya-b { margin: .9rem 0 .45rem; font-weight: 600; text-transform: uppercase; } .odul-dosya { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem .9rem; margin: 0 0 .5rem; } .odul-dosya .metin-bag, .odul-hucre .metin-bag { margin: 0; } .odul-dosya-ac { display: inline-flex; align-items: center; gap: .4rem; text-align: left; overflow-wrap: anywhere; }
+.odul-sec { width: 100%; justify-content: center; } .alan-kart .alan-satir input { min-width: 0; } .odul-tek { max-width: 36rem; }
+.odul-hucre { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .3rem .9rem; } .odul-link { display: inline-flex; align-items: center; gap: .4rem; } .odul-hucre small { color: var(--ikincil); } .juri-tablo.odul-tablo { min-width: 0; }
