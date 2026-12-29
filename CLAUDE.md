@@ -24,8 +24,9 @@ Değerlendirme sayfalarının metni, verisi, videoları ve `kit/` bu depoda DEĞ
 - Takımların dosya ve link yüklemesi 27 Aralık 2026 21.00'de kapandı (görüntüleme ve jüri sorularına yazılı cevap açık). Açmak: `ozel.takim_kilit_zamani()` → 'infinity' (`20261227220000_takim_yukleme_kapali.sql`).
 - Bir sayfayı yeniden açmak: `_gizli/kapali/…/sayfa/<ad>.html` içeriğini sayfadaki `<!-- icerik -->` arasına, verisini `data/` altına, sözlüğünü `i18n/` içine geri koy;
   `kabuk-esitle.py` → `KAPALI`dan ve `kilit.js` → `UC_VERI`/`JURI_VERI`den çıkar.
-- Takım girişi revize için açık (27 Aralık 2026): takım yalnızca Teslim, profil, SSS, Jüri soruları ve herkese açık sayfaları görür. Kapatmak: `giris-ayar.js` → `takimGirisi: false` ve
-  veritabanında `ozel.takim_revize_acik()` → false (`20261227150000_takim_revize_girisi.sql`). Her şeyi açmak: `takimTam: true` ve `20261227091000_takim_girisi_kapali.sql` sonundaki not.
+- Takım girişi kapalı (29 Aralık 2026): `giris-ayar.js` → `takimGirisi: false`, `ozel.takim_revize_acik()` → false. 2, 4, 5 ve 12 numaralı jüriler dışındaki
+  hesaplar da donduruldu (`auth.users.banned_until`; veri ve şifreler duruyor). Geri açmak: `20261229210000_hesap_dondurma.sql` başındaki not.
+  Takımlara her şeyi açmak: ayrıca `takimTam: true` ve `20261227091000_takim_girisi_kapali.sql` sonundaki not.
 
 ## Notlar
 - İçerik `data/*.json` içindedir; sayfalar yalnızca iskelettir.

@@ -99,6 +99,7 @@
   "bant.kapat": "Ignorer",
   "giris.juri-id": "Identifiant du jury ou de l’organisation",
   "giris.hata-bilgi": "Identifiant ou mot de passe incorrect.",
+  "giris.hata-donuk": "La connexion à ce compte a été fermée.",
   "giris.hata-cok": "Trop de tentatives. Attendez un moment et réessayez.",
   "giris.hata-ag": "Impossible de joindre le serveur. Vérifiez votre connexion et réessayez.",
   "panel.juri": "Jury / Organisation",

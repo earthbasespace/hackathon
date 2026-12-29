@@ -91,7 +91,7 @@
     onayNot.textContent = onayMetni();
     dugmeDurumu();
     document.getElementById('giris-id-etiket').textContent = secili === 'takim' ? t('giris.takim-id') : t('giris.juri-id');
-    mesaj.textContent = !hata ? '' : hata === 'bilgi' ? t('giris.hata-bilgi') : hata === 'onay' ? onayMetni() : hata === 'kapali' ? t('giris.takim-kapali') : hata === 'cok' ? t('giris.hata-cok') : hata === 'sekme-juri' ? t('giris.hata-sekme-juri') : hata === 'sekme-takim' ? t('giris.hata-sekme-takim') : t('giris.hata-ag');
+    mesaj.textContent = !hata ? '' : hata === 'bilgi' ? t('giris.hata-bilgi') : hata === 'onay' ? onayMetni() : hata === 'kapali' ? t('giris.takim-kapali') : hata === 'donuk' ? t('giris.hata-donuk') : hata === 'cok' ? t('giris.hata-cok') : hata === 'sekme-juri' ? t('giris.hata-sekme-juri') : hata === 'sekme-takim' ? t('giris.hata-sekme-takim') : t('giris.hata-ag');
   }
   function sec(b) { secili = b.getAttribute('data-sekme'); hata = null; ciz(); }
 

@@ -4,7 +4,7 @@
 window.GirisAyar = {
   url: 'https://jtpopxzrlndhzctnaeex.supabase.co',
   anahtar: 'sb_publishable_A3XgMMAuPYNzM6n3POoakQ_McEU9jik',
-  takimGirisi: true,    // takımlar girer (veritabanı: ozel.takim_revize_acik())
+  takimGirisi: false,   // true: takımlar girer (veritabanı: ozel.takim_revize_acik())
   takimTam: false,      // false: takım yalnızca Teslim, profil, SSS, Jüri soruları ve herkese açık sayfaları görür; misafir giremez (veritabanı: ozel.takim_girisi_acik())
   alan: 'giris.invalid',
   kova: 'takim-sayfalari',              // girişsiz küme

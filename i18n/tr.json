@@ -305,6 +305,7 @@
   "bant.kapat": "Bandı kapat",
   "giris.juri-id": "Jüri / Organizatör ID",
   "giris.hata-bilgi": "ID ya da şifre yanlış.",
+  "giris.hata-donuk": "Bu hesabın girişi kapatıldı.",
   "giris.hata-cok": "Çok fazla deneme yapıldı. Biraz bekleyip yeniden dene.",
   "giris.hata-ag": "Sunucuya ulaşılamadı. Bağlantını denetleyip yeniden dene.",
   "panel.juri": "Jüri / Organizatör",

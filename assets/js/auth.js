@@ -53,7 +53,7 @@
     return istemci().then(function (c) {
       return c.auth.signInWithPassword({ email: id + '@' + A.alan, password: sifre });
     }).then(function (r) {
-      if (r.error) throw new Error(r.error.status === 400 ? 'bilgi' : r.error.status === 429 ? 'cok' : 'ag');
+      if (r.error) throw new Error(r.error.code === 'user_banned' ? 'donuk' : r.error.status === 400 ? 'bilgi' : r.error.status === 429 ? 'cok' : 'ag');
       return istemci().then(function (c) { return c.from('profiller').select('rol,misafir').eq('kullanici_id', r.data.user.id).single(); });
     }).then(function (p) {
       if (p.error) throw new Error('ag');

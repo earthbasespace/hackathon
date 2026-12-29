@@ -99,6 +99,7 @@
   "bant.kapat": "Dismiss",
   "giris.juri-id": "Jury / Organizer ID",
   "giris.hata-bilgi": "Wrong ID or password.",
+  "giris.hata-donuk": "Sign-in for this account has been closed.",
   "giris.hata-cok": "Too many attempts. Wait a moment and try again.",
   "giris.hata-ag": "Could not reach the server. Check your connection and try again.",
   "panel.juri": "Jury / Organizer",
