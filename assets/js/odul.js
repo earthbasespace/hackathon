@@ -22,14 +22,15 @@
   function kart(a) {
     var s = bul(sahip, a), dolu = s.url || s.dosya, bu = mesgul === a, kapali = mesgul ? ' disabled' : '';
     return '<li class="kart alan-kart' + (dolu ? ' dolu' : '') + '"><form data-alan="' + a + '" novalidate><div class="teslim-ust"><span class="ikon-kutu odul-' + a + '">' + S.ikon(ALAN[a].ikon) + '</span><div><h3 class="odul-alan-ad">' + esc(ad(a)) + '</h3>' +
-      '<p class="teslim-bicim">' + ALAN[a].tur.map(function (x) { return '<span>' + x.toUpperCase() + '</span>'; }).join('') + '<span>' + esc(t('odul.link')) + '</span></p></div></div>' +
-      (a === 'sunum' || a === 'takdim' ? '<p class="odul-icerik">' + S.ikon('bilgi') + ' <span>' + esc(t('odul.icerik')) + '</span></p>' : '') +
+      '<p class="teslim-bicim">' + ALAN[a].tur.map(function (x) { return '<span>' + x.toUpperCase() + '</span>'; }).join('') + '<span>' + esc(t('odul.link')) + '</span></p></div></div><div class="odul-govde">' +
       '<label for="o-' + a + '">' + esc(t('odul.link')) + '</label><div class="alan-satir"><input id="o-' + a + '" type="url" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://" maxlength="2000" value="' + esc(taslak[a] != null ? taslak[a] : s.url) + '" aria-describedby="om-' + a + '">' +
       '<button type="submit" id="ok-' + a + '" class="dugme dugme-kucuk"' + kapali + '>' + esc(t('teslim.kaydet')) + '<span class="gizli"> ' + esc(ad(a)) + '</span></button></div>' +
-      '<p class="odul-dosya-b">' + esc(t('odul.dosya')) + '</p>' + (s.dosya ? '<p class="odul-dosya">' + dosyaDugme(s) + ' <button type="button" class="metin-bag" data-kaldir="' + a + '"' + kapali + '>' + esc(t('odul.kaldir')) + '<span class="gizli"> ' + esc(s.dosya_ad) + '</span></button></p>' : '') +
+      '<p class="odul-dosya-b">' + esc(t('odul.dosya')) + '</p>' +
       '<input type="file" class="gizli" id="of-' + a + '" tabindex="-1" aria-hidden="true" accept="' + ALAN[a].tur.map(function (x) { return '.' + x; }).join(',') + '">' +
       '<button type="button" id="os-' + a + '" class="dugme odul-sec" data-sec="' + a + '"' + kapali + ' aria-describedby="om-' + a + '">' + S.ikon('teslim') + ' ' + esc(bu ? t('odul.yukleniyor') : s.dosya ? t('odul.degistir') : t('odul.sec')) + '<span class="gizli"> ' + esc(ad(a)) + '</span></button>' +
-      (dolu && s.guncelleme ? '<p class="alan-tarih">' + esc(t('teslim.guncelleme')) + ' ' + esc(tarih(s.guncelleme)) + '</p>' : '') + '<p class="form-mesaj" role="status" id="om-' + a + '"></p></form></li>';
+      (s.dosya ? '<p class="odul-dosya">' + dosyaDugme(s) + ' <button type="button" class="metin-bag" data-kaldir="' + a + '"' + kapali + '>' + esc(t('odul.kaldir')) + '<span class="gizli"> ' + esc(s.dosya_ad) + '</span></button></p>' : '') +
+      (dolu && s.guncelleme ? '<p class="alan-tarih">' + esc(t('teslim.guncelleme')) + ' ' + esc(tarih(s.guncelleme)) + '</p>' : '') + '<p class="form-mesaj" role="status" id="om-' + a + '"></p>' +
+      (a === 'sunum' || a === 'takdim' ? '<p class="odul-icerik">' + S.ikon('bilgi') + ' <span>' + esc(t('odul.icerik')) + '</span></p>' : '') + '</div></form></li>';
   }
   /* Sıralama'daki şemanın aynısı: [Showreel] + [Gameplay] + [Sunum] = Ödül kabul sunumu. Renkler karttaki simgelerle aynıdır. */
   var KABUL = ['showreel', 'gameplay', 'sunum'];
@@ -44,7 +45,7 @@
     var takim = profil.rol === 'takim';
     return '<section class="bolum-blok" aria-labelledby="odul-b"><h2 id="odul-b">' + esc(takim ? t('odul.kabul') : t('odul.takdim')) + '</h2>' +
       (takim ? sema() : '') +
-      '<ul class="izgara ' + (takim ? 'izgara-3' : 'odul-tek') + ' alan-liste">' + alanlar.map(kart).join('') + '</ul><p class="alan-not">' + esc(t('odul.sinir')) + '</p></section>';
+      '<ul class="izgara ' + (takim ? 'izgara-3' : 'odul-tek') + ' alan-liste odul-kartlar">' + alanlar.map(kart).join('') + '</ul><p class="alan-not">' + esc(t('odul.sinir')) + '</p></section>';
   }
   function hucre(s, etiket) { return '<td data-etiket="' + esc(etiket) + '">' + (s.url || s.dosya ? '<span class="odul-hucre">' + (s.url ? linkBag(s, t('odul.link')) : '') + (s.dosya ? dosyaDugme(s, t('odul.dosya')) : '') + '<small>' + esc(tarih(s.guncelleme)) + '</small></span>' : '<span class="durum-isaret durum-isaret--yok" role="img" aria-label="' + esc(t('teslim.yok')) + '" title="' + esc(t('teslim.yok')) + '">−</span>') + '</td>'; }
   function tabloHtml(id, baslik, bas, l, sahibi, ust) {
