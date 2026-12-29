@@ -21,7 +21,7 @@
 
   function kart(a) {
     var s = bul(sahip, a), dolu = s.url || s.dosya, bu = mesgul === a, kapali = mesgul ? ' disabled' : '';
-    return '<li class="kart alan-kart' + (dolu ? ' dolu' : '') + '"><form data-alan="' + a + '" novalidate><div class="teslim-ust"><span class="ikon-kutu">' + S.ikon(ALAN[a].ikon) + '</span><div><h3 class="odul-alan-ad">' + esc(ad(a)) + '</h3>' +
+    return '<li class="kart alan-kart' + (dolu ? ' dolu' : '') + '"><form data-alan="' + a + '" novalidate><div class="teslim-ust"><span class="ikon-kutu odul-' + a + '">' + S.ikon(ALAN[a].ikon) + '</span><div><h3 class="odul-alan-ad">' + esc(ad(a)) + '</h3>' +
       '<p class="teslim-bicim">' + ALAN[a].tur.map(function (x) { return '<span>' + x.toUpperCase() + '</span>'; }).join('') + '<span>' + esc(t('odul.link')) + '</span></p></div></div>' +
       (a === 'sunum' || a === 'takdim' ? '<p class="odul-icerik">' + S.ikon('bilgi') + ' <span>' + esc(t('odul.icerik')) + '</span></p>' : '') +
       '<label for="o-' + a + '">' + esc(t('odul.link')) + '</label><div class="alan-satir"><input id="o-' + a + '" type="url" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://" maxlength="2000" value="' + esc(taslak[a] != null ? taslak[a] : s.url) + '" aria-describedby="om-' + a + '">' +
@@ -31,22 +31,31 @@
       '<button type="button" id="os-' + a + '" class="dugme odul-sec" data-sec="' + a + '"' + kapali + ' aria-describedby="om-' + a + '">' + S.ikon('teslim') + ' ' + esc(bu ? t('odul.yukleniyor') : s.dosya ? t('odul.degistir') : t('odul.sec')) + '<span class="gizli"> ' + esc(ad(a)) + '</span></button>' +
       (dolu && s.guncelleme ? '<p class="alan-tarih">' + esc(t('teslim.guncelleme')) + ' ' + esc(tarih(s.guncelleme)) + '</p>' : '') + '<p class="form-mesaj" role="status" id="om-' + a + '"></p></form></li>';
   }
+  /* Sıralama'daki şemanın aynısı: [Showreel] + [Gameplay] + [Sunum] = Ödül kabul sunumu. Renkler karttaki simgelerle aynıdır. */
+  var KABUL = ['showreel', 'gameplay', 'sunum'];
+  function simge(a) { return '<span class="alan-cip odul-' + a + '" aria-hidden="true">' + S.ikon(ALAN[a].ikon) + '</span>'; }
+  function sema() {
+    var arti = '<i class="sir-arti" aria-hidden="true">';
+    return '<div class="sir-sema odul-sema" role="img" aria-label="' + esc(KABUL.map(ad).join(' + ') + ' = ' + t('odul.kabul')) + '">' +
+      KABUL.map(function (a) { return '<div class="sir-kutu"><p>' + esc(ad(a)) + '</p>' + simge(a) + '</div>'; }).join(arti + '+</i>') + arti + '=</i>' +
+      '<div class="sir-kutu odul-toplam"><p>' + esc(t('odul.kabul')) + '</p><span class="sir-grup"><span>(</span>' + KABUL.map(simge).join('<i>+</i>') + '<span>)</span></span></div></div>';
+  }
   function yuklemeHtml() {
     var takim = profil.rol === 'takim';
     return '<section class="bolum-blok" aria-labelledby="odul-b"><h2 id="odul-b">' + esc(takim ? t('odul.kabul') : t('odul.takdim')) + '</h2>' +
-      (takim ? '<p class="odul-formul"><b>' + esc(t('odul.kabul')) + '</b> = ' + alanlar.map(function (a) { return '<span>' + esc(ad(a)) + '</span>'; }).join(' + ') + '</p>' : '') +
+      (takim ? sema() : '') +
       '<ul class="izgara ' + (takim ? 'izgara-3' : 'odul-tek') + ' alan-liste">' + alanlar.map(kart).join('') + '</ul><p class="alan-not">' + esc(t('odul.sinir')) + '</p></section>';
   }
   function hucre(s, etiket) { return '<td data-etiket="' + esc(etiket) + '">' + (s.url || s.dosya ? '<span class="odul-hucre">' + (s.url ? linkBag(s, t('odul.link')) : '') + (s.dosya ? dosyaDugme(s, t('odul.dosya')) : '') + '<small>' + esc(tarih(s.guncelleme)) + '</small></span>' : '<span class="durum-isaret durum-isaret--yok" role="img" aria-label="' + esc(t('teslim.yok')) + '" title="' + esc(t('teslim.yok')) + '">−</span>') + '</td>'; }
-  function tabloHtml(id, baslik, bas, l, sahibi) {
-    return '<section class="bolum-blok" aria-labelledby="' + id + '"><h2 id="' + id + '">' + esc(baslik) + '</h2><div class="tablo-kap" tabindex="0" role="region" aria-labelledby="' + id + '"><table class="juri-tablo odul-tablo"><thead><tr><th scope="col">' + esc(bas) + '</th>' + l.map(function (a) { return '<th scope="col">' + esc(ad(a)) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+  function tabloHtml(id, baslik, bas, l, sahibi, ust) {
+    return '<section class="bolum-blok" aria-labelledby="' + id + '"><h2 id="' + id + '">' + esc(baslik) + '</h2>' + (ust || '') + '<div class="tablo-kap" tabindex="0" role="region" aria-labelledby="' + id + '"><table class="juri-tablo odul-tablo"><thead><tr><th scope="col">' + esc(bas) + '</th>' + l.map(function (a) { return '<th scope="col">' + esc(ad(a)) + '</th>'; }).join('') + '</tr></thead><tbody>' +
       sahibi.map(function (x) { return '<tr><th scope="row">' + esc(x.ad) + '</th>' + l.map(function (a) { return hucre(bul(x.id, a), ad(a)); }).join('') + '</tr>'; }).join('') + '</tbody></table></div></section>';
   }
   function ciz() {
     if (!profil) return;
     var odak = document.activeElement && hedef.contains(document.activeElement) ? document.activeElement.id : '';
     hedef.innerHTML = (alanlar.length ? yuklemeHtml() : '') + (profil.odul ? '' :
-      tabloHtml('odul-t', t('odul.takim-tablo'), t('takim.ad'), ['showreel', 'gameplay', 'sunum'], takimlar.map(function (n) { return { id: 'takim-' + n, ad: t('takim.ad') + ' ' + n }; })) +
+      tabloHtml('odul-t', t('odul.takim-tablo'), t('takim.ad'), ['showreel', 'gameplay', 'sunum'], takimlar.map(function (n) { return { id: 'takim-' + n, ad: t('takim.ad') + ' ' + n }; }), sema()) +
       tabloHtml('odul-j', t('odul.juri-tablo'), t('hesap.juri-kisa'), ['takdim'], juriler.map(function (j) { return { id: 'juri-' + j.no, ad: j.ad }; })));
     if (odak && document.getElementById(odak)) document.getElementById(odak).focus({ preventScroll: true });
     setTimeout(function () {   // önce boş bölge, sonra metin: ekran okuyucu duyurur
