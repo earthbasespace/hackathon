@@ -6,7 +6,7 @@
   var A = window.GirisAyar, I = window.I18N;
   var DEPO = 'ayussu-oturum', TAM = [2, 4, 5, 12];   // TAM: kapalı sayfaları da gören jüri numaraları (asıl denetim: ozel.icerik_tam)
   var TAKIMA_KAPALI = ['takimlar', 'ic-takimlar', 'siralama', 'ic-siralama'];   // içeriği veritabanından gelen sayfalar; ötekiler kilit.js ile kapalı
-  var ODUL_SAYFA = ['odul-toreni', 'odul-teslim', 'ic-kapanis'];   // ödül kipindeki hesabın iç sayfaları
+  var ODUL_SAYFA = ['odul-toreni', 'odul-teslim', 'ic-oduller', 'ic-kapanis'];   // ödül kipindeki hesabın iç sayfaları
   var kok = document.documentElement;
   var istemciSozu = null, profilSozu = null;
 

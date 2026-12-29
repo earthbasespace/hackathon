@@ -80,13 +80,14 @@ SAYFALAR = {
     "sss":                    ("ic",  "sss",           "Sık sorulanlar", ["sss.js"]),
     "juri-sorulari":          ("ic",  "juri-sorulari", "Jüri soruları", ["gorsel.js", "juri-soru.js"]),
     "puant":                  ("ic",  None,            "Puanlama", ["puant.js"]),
-    "odul-toreni":            ("ic",  "odul-toreni",   "Ödül töreni", []),
+    "odul-toreni":            ("ic",  "odul-toreni",   "Ödül töreni program", []),
+    "ic-oduller":             ("ic",  "ic-oduller",    "Ödüller", []),
     "odul-teslim":            ("ic",  "odul-teslim",   "Ödül töreni teslim", ["odul.js"]),
 }
 # Arama motorlarına kapalı sayfalar.
-NOINDEX = {"giris", "panel", "teslim", "takimlar", "ic-takimlar", "404", "puant", "puanlama", "ai-degerlendirme", "puan-tablosu", "profil", "promptlar", "siralama", "ic-siralama", "ic-juri", "kolokyum", "juri-sorulari", "ic-kapanis", "odul-toreni", "odul-teslim"}
+NOINDEX = {"giris", "panel", "teslim", "takimlar", "ic-takimlar", "404", "puant", "puanlama", "ai-degerlendirme", "puan-tablosu", "profil", "promptlar", "siralama", "ic-siralama", "ic-juri", "kolokyum", "juri-sorulari", "ic-kapanis", "odul-toreni", "odul-teslim", "ic-oduller"}
 # Oturum isteyen sayfalar: head içindeki betik, içerik çizilmeden giriş ekranına yönlendirir.
-GIRISLI = {"panel", "teslim", "profil", "takimlar", "ic-takimlar", "siralama", "ic-siralama", "juri-sorulari", "ic-kapanis", "odul-toreni", "odul-teslim"}
+GIRISLI = {"panel", "teslim", "profil", "takimlar", "ic-takimlar", "siralama", "ic-siralama", "juri-sorulari", "ic-kapanis", "odul-toreni", "odul-teslim", "ic-oduller"}
 # Yalnızca jüri: oturum yoksa ipucu vermeden ana sayfaya gider (rol denetimi puant.js, puanlama.js ve veritabanı kurallarında).
 JURI_SAYFA = {"puant", "puanlama", "ai-degerlendirme", "puan-tablosu"}
 # nihai-sonuc.html artık Program'a (gorev.html#nihai-sonuc) yönlendiren ayrı, kabuksuz bir sayfadır.
@@ -130,8 +131,9 @@ HIZLI = [
     ("puan-tablosu", "nav.puan-tablosu", "Puan tablosu", "tablo", "yalniz-puan"),   # yalnızca bütün jürilerin puanlarını gören hesapta
     ("ic-siralama", "nav.siralama", "Sıralama", "siralama", ""),
     ("kolokyum", "nav.kolokyum", "Kolokyum", "kolokyum", "oturum-ici"),   # yalnızca giriş yapınca
-    ("odul-teslim", "nav.odul-teslim", "ÖDÜL TÖRENİ teslim", "odul-teslim", "oturum-ici"),   # takım ve jüri: ödül kipinde yalnızca bu ikisi görünür
-    ("odul-toreni", "nav.odul-toreni", "ÖDÜL TÖRENİ", "odul", "oturum-ici"),
+    ("odul-toreni", "nav.odul-toreni", "ÖDÜL TÖRENİ PROGRAM", "odul", "oturum-ici"),
+    ("ic-oduller", "nav.ic-oduller", "ÖDÜLLER", "odul-oduller", "oturum-ici"),
+    ("odul-teslim", "nav.odul-teslim", "ÖDÜL TÖRENİ TESLİM", "odul-teslim", "oturum-ici"),   # takım ve jüri: ödül kipinde yalnızca bu üçü görünür
 ]
 # Referanslar'ın alt sayfaları (yalnız o sayfalarda küçük bir şerit)
 REFERANS = [("referanslar", "NASA Space Apps Challenge"), ("referanslar-yazilimlar", "Yazılımlar"),
