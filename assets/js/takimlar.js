@@ -1,8 +1,8 @@
 /* © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE). */
 /* Takım kartları ve takım sayfası pop-up'ı (takimlar.html, ic-takimlar.html).
    Görüntüler özel kovalardadır; her açılışta kısa süreli imzalı bağlantı alınır (Storage politikaları: supabase/migrations/).
-   - takimlar.html: herkese açık küme, oturum olsa da.
-   - ic-takimlar.html: oturum varsa girişli küme (gerekçeler ve notlar), yoksa herkese açık küme.
+   - Herkes (girişsiz, takım ve ödül kipindeki jüri): takım adı, logo, proje bilgisi, ekran görüntüleri ve üye sayıları. Üye adı ve fotoğrafı yok.
+   - Tam yetkili jüri: ayrıca üye künyeleri ve adların yazdığı takım sayfası görüntüleri (body.takim-tam).
    Takım sayısı data/teams.json → adet; özet, takımlardan sonraki sayfadır.
    Pencerenin "Profil" sekmesi: herkese açık Proje bölümü (takim_proje_genel RPC, görüntüler "takim-ekran" kovasında), hiyerarşi haritası (sayılar herkese açık, takim_profil_genel RPC), takım adı/künye/açıklama;
    girişliye takım fotoğrafı ve üye künyeleri (uyeler + uye_profil, fotoğraflar "profil-foto" kovasında imzalı bağlantıyla). */
@@ -15,6 +15,10 @@
   var icSayfa = document.body.getAttribute('data-sayfa') === 'ic-takimlar';
   var veri = null, hazir = {}, kartlar = {};
   var pop = { el: null, no: null, olcek: 1, donus: null, istek: 0 };
+
+  var tam = false;   // üye adlarını görebilen hesap; yalnızca görünüm, yetki veritabanındadır
+  var tamSozu = A.profil().then(function (p) { tam = !!p && !p.odul && (p.rol === 'juri' || G.takimTam) && !p.misafir; }, function () { /* bağlantı yok: genel görünüm */ })
+    .then(function () { document.body.classList.toggle('takim-tam', tam); });
 
   function iki(n) { return (n < 10 ? '0' : '') + n; }
   function ad(no) { return no === OZET ? t('takimlar.ozet') : t('takim.ad') + ' ' + iki(no); }
@@ -141,9 +145,9 @@
   }
 
   function sekme(ne) {
-    var d = pop.el, sayfa = ne === 'sayfa' || pop.no === OZET;
+    var d = pop.el, sayfa = tam && (ne === 'sayfa' || pop.no === OZET);
     pop.sekme = sayfa ? 'sayfa' : 'profil';
-    d.querySelector('.ts-sekmeler').hidden = pop.no === OZET;
+    d.querySelector('.ts-sekmeler').hidden = pop.no === OZET || !tam;
     d.querySelectorAll('[data-ts]').forEach(function (b) {
       var sec = b.getAttribute('data-ts') === pop.sekme;
       b.setAttribute('aria-selected', String(sec));
@@ -216,7 +220,7 @@
     document.body.appendChild(d); goster(i); d.showModal();
   }
   function giris() {   // girişliye: takım profili, üye listesi ve üye profilleri
-    if (!A.oturumVar()) return Promise.resolve(null);
+    if (!tam) return Promise.resolve(null);
     if (!girisSozu) girisSozu = A.profil().then(function (p) {
       if (!p) return null;
       return A.istemci().then(function (c) {
@@ -332,10 +336,8 @@
       var ust = (g && g.ad ? '<h3 class="takim-adi">' + S.esc(g.ad) + '</h3>' : '') +
         (g && g.mini_aciklama ? '<p class="takim-aciklama">' + S.esc(g.mini_aciklama) + '</p>' : '');
       var h = '<div class="takim-profil"><div class="takim-profil-bas">' + (logo ? '<div class="takim-foto takim-foto--logo"' + S.buyutOz(ad(no) + ': ' + t('profil.takim-logo')) + '><img src="' + S.esc(logo) + '" alt=""></div>' : '') + (tp && tp.foto ? '<div class="takim-foto" data-ad="' + S.esc(ad(no) + ': ' + t('profil.takim-foto')) + '" data-foto="' + S.esc(tp.foto) + '"></div>' : logo ? '' : '<div class="takim-foto"></div>') +
-        '<div>' + (ust || bos) + (gi && gi.benim === no ? '<p><a class="dugme dugme-ana dugme-kucuk" href="profil.html#profil-duzen">' + S.esc(t('profil.baslik')) + '</a></p>' : '') + '</div></div>' + projeHtml(pr) + harita(g, uyeler) + '<h3>' + S.esc(t('takimlar.ekip')) + '</h3>';
-      if (!gi) h += '<p class="not-kutu">' + S.esc(t('takimlar.ekip-giris')) + ' <a href="giris.html?donus=' + encodeURIComponent(location.pathname.split('/').pop() + '#takim-' + no) + '">' + S.esc(t('giris.dugme')) + '</a></p>';
-      else if (!uyeler.length) h += bos;
-      else h += ekip(uyeler, up);
+        '<div>' + (ust || bos) + (gi && gi.benim === no ? '<p><a class="dugme dugme-ana dugme-kucuk" href="profil.html#profil-duzen">' + S.esc(t('profil.baslik')) + '</a></p>' : '') + '</div></div>' + projeHtml(pr) + harita(g, uyeler);
+      if (gi) h += '<h3>' + S.esc(t('takimlar.ekip')) + '</h3>' + (uyeler.length ? ekip(uyeler, up) : bos);
       kutu.innerHTML = h + '</div>';
       if (pr && pr.ekranlar.length) galeriYukle(kutu, r[2].c, pr.ekranlar);
       if (gi) kutu.querySelectorAll('[data-foto]').forEach(function (el) {
@@ -400,12 +402,12 @@
     .then(function (l) { l.forEach(function (x) { hazir[x.no] = x.hazir; }); ciz(); })
     .catch(function (e) { console.warn('[takimlar] ' + e.message); }) : null;
 
-  Promise.all([S.veri('data/teams.json'), I.hazir]).then(function (r) {
+  Promise.all([S.veri('data/teams.json'), I.hazir, tamSozu]).then(function (r) {
     veri = r[0];
     ciz();
     var m = location.hash.match(/^#(?:takim-(\d{1,2})|(ozet))$/);
     var no = m && (m[2] ? OZET : Number(m[1]));
-    if (m && no <= veri.adet && (m[2] || no >= 1)) ac(no);
+    if (m && (tam || no !== OZET) && no <= veri.adet && (m[2] || no >= 1)) ac(no);
   }).catch(function (e) { console.warn(e.message); });
   S.takimKart().then(function (m) { kartlar = m; ciz(); });
   document.addEventListener('dil-degisti', ciz);

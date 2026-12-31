@@ -13,7 +13,7 @@
   // Yalnızca bilinen site içi sayfalara dön; yoksa iç ana sayfa.
   function hedef() {
     var s = new URLSearchParams(location.search).get('donus') || '';
-    if (/^(teslim|ic-takimlar|ic-siralama|panel|promptlar|puanlama|ai-degerlendirme|puan-tablosu|odul-toreni|odul-teslim|ic-oduller)\.html$|^ic\.html(#juri-yonerge)?$|^(profil|panel)\.html(#sifre)?$/.test(s)) return s;
+    if (/^(teslim|ic-takimlar|ic-siralama|panel|promptlar|puanlama|ai-degerlendirme|puan-tablosu|odul-toreni|odul-teslim|ic-oduller|ic-takvim|ic-kolokyum)\.html$|^ic\.html(#juri-yonerge)?$|^(profil|panel)\.html(#sifre)?$/.test(s)) return s;
     return 'panel.html';
   }
   if (window.Auth.oturumVar()) { location.replace(hedef()); return; }

@@ -1773,3 +1773,29 @@ html:not(.juri-var) .tam-gerek.oturum-ici { display: none !important; }
 .tablo-kap:has(> .odul-tablo) { position: relative; } @media (min-width: 560px) { .odul-tablo:not(.odul-tablo--dort) thead th:first-child { width: 19rem; } } .odul-kim-ad { white-space: normal; }
 /* Ödüller sayfası */
 .odul-liste { margin: 1rem 0 0; padding: 0; list-style: none; } .odul-kart { display: flex; align-items: flex-start; gap: 1rem; } .odul-kart > div { min-width: 0; } .odul-no { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid #ffa95c; border-radius: 6px; color: #ffa95c; font: 800 1.2rem/1 var(--baslik); font-variant-numeric: tabular-nums; } .odul-kart h3 { margin: 0; font-size: 1.15rem; line-height: 1.3; } .odul-kart p { margin: .6rem 0 0; } .odul-kart .odul-alt { margin: .1rem 0 0; color: var(--ikincil); font-size: .9rem; }
+
+/* İç menüde bütün jürilere görünen öğeler (ödül kipindekiler dahil) */
+.hep-juri { display: none !important; } html:is(.juri-var, .juri-odul) .hep-juri { display: revert !important; }
+/* Üye adlarının yazdığı "Özet ve kurallar" görüntüsü yalnızca yetkili hesaba */
+body:not(.takim-tam) .takim-ozet { display: none; }
+/* Herkese açık üst menüde sekiz öğe: ad küçülür, hesap adı kesilmez, menü logoya binmez */
+@media (min-width: 1100px) {
+  .bas:not(.bas--ic) .bas-ic { column-gap: .6rem; }
+  .bas:not(.bas--ic) .logo, html.oturum-var .bas:not(.bas--ic) .logo { --ad-en: 300px; --ad-yuk: 30px; flex: none; }
+  .bas:not(.bas--ic) .logo img, html.oturum-var .bas:not(.bas--ic) .logo img { height: 30px; width: auto; }
+  .bas:not(.bas--ic) .nav-liste a, html.oturum-var .bas:not(.bas--ic) .nav-liste a { padding-left: .4rem; padding-right: .4rem; font-size: .85rem; }
+  .bas:not(.bas--ic) .hesap-bag span { max-width: none; }
+}
+@media (min-width: 1250px) { html:not(.oturum-var) .bas:not(.bas--ic) .logo { --ad-en: 370px; --ad-yuk: 36px; } html:not(.oturum-var) .bas:not(.bas--ic) .logo img { height: 36px; } }
+@media (min-width: 1100px) and (max-width: 1249px) {
+  .bas:not(.bas--ic) .logo, html.oturum-var .bas:not(.bas--ic) .logo { --ad-en: 230px; --ad-yuk: 26px; }
+  .bas:not(.bas--ic) .logo img, html.oturum-var .bas:not(.bas--ic) .logo img { height: 26px; }
+}
+/* Tam yetkili jüride on bir öğe: ad daha da küçülür, dar masaüstünde yalnızca simge kalır */
+@media (min-width: 1100px) {
+  html.uc-var .bas:not(.bas--ic) .logo { --ad-en: 190px; --ad-yuk: 24px; }
+  html.uc-var .bas:not(.bas--ic) .nav-liste a { padding-left: .3rem; padding-right: .3rem; font-size: .82rem; }
+  html.uc-var .bas:not(.bas--ic) .nav-liste .nav-hesap { padding-inline: .6rem; }
+  .bas:not(.bas--ic) .nav-liste li { flex: none; }
+}
+@media (min-width: 1100px) and (max-width: 1249px) { html.uc-var .bas:not(.bas--ic) .logo-ad { display: none; } }

@@ -1,0 +1,86 @@
+{
+  "not": "Takvimin tek kaynağı: Takvim sayfası, Brief > Takvim tablosu ve 'Durumun' kartları buradan okur. Saatler Türkiye saatidir (SS:DD); bit yoksa olay tek andır. dipnot: true olan başlığa * eklenir. Son teslim saati değişirse i18n (teslim.giris, teslim.son-tarih, takvim.giris, adim.teslim.metin) ve data/site.json (gorev > teslim) metinlerini de güncelle.",
+  "dipnot": {
+    "tr": "Takımlar, 15 ve 22 Aralık'taki planlı çalışma oturumlarına ek olarak, üyelerinin uygun olduğu gün ve saatlerde yüz yüze veya çevrim içi bir araya gelerek projelerini geliştirebilir.",
+    "en": "In addition to the scheduled sessions on December 15 and 22, teams can meet in person or online to work on their projects at any time that suits their members.",
+    "fr": "En plus des séances prévues les 15 et 22 décembre, les équipes peuvent se réunir en personne ou en ligne pour travailler sur leur projet à tout moment qui convient à leurs membres."
+  },
+  "olaylar": [
+    {
+      "id": "tanitim",
+      "tarih": "2026-12-08",
+      "bas": "13:30",
+      "bit": "15:20",
+      "baslik": {
+        "tr": "Tanıtım semineri",
+        "en": "Orientation seminar",
+        "fr": "Séance d’orientation"
+      },
+      "yer": {
+        "tr": "Gazi Üniversitesi Mimarlık Bölümü, Maltepe",
+        "en": "Gazi University, Department of Architecture, Maltepe",
+        "fr": "Université Gazi, Département d’architecture, Maltepe"
+      }
+    },
+    {
+      "id": "platform",
+      "tarih": "2026-12-11",
+      "bas": "09:00",
+      "baslik": {
+        "tr": "App platformunun erişime açılması",
+        "en": "App platform opens",
+        "fr": "Ouverture de la plateforme"
+      }
+    },
+    {
+      "id": "calisma-1",
+      "tarih": "2026-12-15",
+      "bas": "09:00",
+      "bit": "15:20",
+      "baslik": {
+        "tr": "Takım çalışmaları (yüz yüze ve/veya çevrim içi)",
+        "en": "Team working sessions (in person and/or online)",
+        "fr": "Séances de travail des équipes (en personne ou en ligne)"
+      },
+      "dipnot": true
+    },
+    {
+      "id": "calisma-2",
+      "tarih": "2026-12-22",
+      "bas": "09:00",
+      "bit": "15:20",
+      "baslik": {
+        "tr": "Takım çalışmaları (yüz yüze ve/veya çevrim içi)",
+        "en": "Team working sessions (in person and/or online)",
+        "fr": "Séances de travail des équipes (en personne ou en ligne)"
+      },
+      "dipnot": true
+    },
+    {
+      "id": "kolokyum",
+      "tarih": "2026-12-26",
+      "bas": "10:00",
+      "bit": "19:15",
+      "baslik": {
+        "tr": "Kolokyum",
+        "en": "Colloquium",
+        "fr": "Colloque"
+      },
+      "yer": {
+        "tr": "TMMOB Mimarlar Odası Ankara Şubesi, 5. Kat Toplantı Salonu, Kızılay",
+        "en": "Chamber of Architects (TMMOB), Ankara Branch, 5th Floor Meeting Room, Kızılay",
+        "fr": "Chambre des architectes (TMMOB), section d’Ankara, salle de réunion du 5e étage, Kızılay"
+      },
+      "logo": "assets/img/kurum-mo-siyah.webp",
+      "sunum_dk": 15,
+      "soru_dk": 10,
+      "juri_dk": 10,
+      "ara_dk": 5,
+      "oturumlar": [
+        { "bas": "11:10", "takimlar": [5, 1, 8, 9] },
+        { "bas": "14:25", "takimlar": [2, 7, 10, 4] },
+        { "bas": "17:20", "takimlar": [11, 6, 3] }
+      ]
+    }
+  ]
+}

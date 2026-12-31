@@ -1,5 +1,6 @@
 /* © 2026 Said Bilal Darıyemez. Tasarım ve yazılım. Tüm hakları saklıdır (LICENSE). */
-/* Kolokyum: kolokyum.html (yalnızca girişli) ve Takvim'in altı aynı içeriği gösterir. Metin data/kolokyum.json'da;
+/* Kolokyum: kolokyum.html ve Takvim'in altı (ic- hâlleri dahil) aynı içeriği gösterir. Metin herkese data/kolokyum-acik.json'da;
+   iç sayfada tam yetkili jüriye kapalı data/kolokyum.json (öğrenci konuşmacının adı yalnızca orada).
    takım sırası, oturum başlangıcı ve süreler (sunum, soru-cevap, jüri, ara) data/events.json'daki kolokyum olayında, saatler buradan hesaplanır. */
 (function () {
   'use strict';
@@ -49,7 +50,12 @@
       '<ol class="ko-akis">' + d.akis.map(adim).join('') + '</ol>' + d.program_not.map(function (m) { return '<p class="not-kutu">' + esc(I.sec(m)) + '</p>'; }).join('') + '</section>';
     window.Alan.lejant(); S.yuzler(); S.uyeYuz();
   }
-  Promise.all([S.veri('data/kolokyum.json'), S.veri('data/events.json'), I.hazir]).then(function (r) {
+  function metin() {
+    var acik = function () { return S.veri('data/kolokyum-acik.json'); };
+    if (document.body.getAttribute('data-katman') !== 'ic') return acik();
+    return window.Auth.profil().then(function (p) { return window.Kilit.seviye(p) === 'uc' ? S.veri('data/kolokyum.json') : acik(); }).catch(acik);
+  }
+  Promise.all([metin(), S.veri('data/events.json'), I.hazir]).then(function (r) {
     d = r[0]; olay = r[1].olaylar.filter(function (o) { return o.id === 'kolokyum'; })[0]; ciz();
     if (location.hash === '#kolokyum') kap.scrollIntoView();
   }).catch(function (e) { console.warn('[kolokyum] ' + e.message); });

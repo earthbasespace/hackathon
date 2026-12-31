@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   var I = window.I18N, A = window.Auth, KOVA = 'kapali', IMZA_SN = 21600;
-  var JURI_VERI = ['kriterler', 'fazlar-kisa'], UC_VERI = ['site', 'events', 'kolokyum', 'phases', 'possible-one', 'promptlar', 'kaynaklar', 'medya', 'rehber'], ORTAK_VERI = ['sss'];
+  var JURI_VERI = ['kriterler', 'fazlar-kisa'], UC_VERI = ['site', 'kolokyum', 'phases', 'possible-one', 'promptlar', 'kaynaklar', 'medya', 'rehber'], ORTAK_VERI = ['sss'];
   // Tırnak içinde tek başına duran dosya yolu: "assets/video/x.mp4", "./kit/x.zip"
   var DOSYA = /(["'])(?:\.\/)?((?:assets\/(?:video|dosyalar)\/|assets\/img\/(?:ornek-|konusmaci-|sema-|ay-ussu-komutani)|kit\/|oyunlar\/)[\w.\/-]+)\1/g;
 

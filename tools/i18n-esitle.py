@@ -56,7 +56,7 @@ for yol in glob.glob("assets/js/*.js"):
             js_anahtar.add(k)
 # Kapalı sayfaların anahtarları depodaki sözlükte değildir (_gizli/kapali/*/i18n): eksik sayılmaz.
 for yol in glob.glob("_gizli/kapali/*/i18n/tr.json"):
-    js_anahtar -= set(json.load(open(yol, encoding="utf-8")))
+    js_anahtar -= set(json.load(open(yol, encoding="utf-8"))) - set(json.load(open("i18n/tr.json", encoding="utf-8")))
 js_anahtar.update(("kilit.baslik", "kilit.metin", "kilit.juri-giris", "kilit.hata", "kilit.hata-metin"))   # kilit.js
 # Dinamik anahtarlar (main.js: 'adim.' + id + '.baslik' vb.)
 for aid in ("giris", "takim", "faz", "teslim"):

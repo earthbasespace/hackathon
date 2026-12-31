@@ -5,8 +5,9 @@
   'use strict';
   var A = window.GirisAyar, I = window.I18N;
   var DEPO = 'ayussu-oturum', TAM = [2, 4, 5, 12];   // TAM: kapalı sayfaları da gören jüri numaraları (asıl denetim: ozel.icerik_tam)
-  var TAKIMA_KAPALI = ['takimlar', 'ic-takimlar', 'siralama', 'ic-siralama'];   // içeriği veritabanından gelen sayfalar; ötekiler kilit.js ile kapalı
+  var TAKIMA_KAPALI = ['ic-takimlar', 'siralama', 'ic-siralama'];   // içeriği veritabanından gelen sayfalar; ötekiler kilit.js ile kapalı
   var ODUL_SAYFA = ['odul-toreni', 'odul-teslim', 'ic-oduller', 'ic-kapanis'];   // ödül kipindeki hesabın iç sayfaları
+  var ODUL_JURI = ['ic-takimlar', 'ic-takvim', 'ic-kolokyum'];   // ödül kipindeki jüriye bunlar da açık
   var kok = document.documentElement;
   var istemciSozu = null, profilSozu = null;
 
@@ -89,9 +90,10 @@
 
   /* Jüriye özel menü öğeleri (CSS: .yalniz-juri, html.juri-var; AI puanlarını giren hesapta ayrıca .yalniz-ai, html.ai-var; puan tablosunu gören hesapta .yalniz-puan, html.puan-var). Yalnızca görünüm: yetki veritabanındadır.
      Sekme deposundaki iz, sonraki sayfada menünün geç belirmesini önler (kabuk-esitle.py → kapi). */
-  function juriIsaret(v, ai, tam, tablo) {
+  function juriIsaret(v, ai, tam, tablo, odul) {   // odul: ödül kipindeki jüri (CSS: .hep-juri, html.juri-odul)
+    kok.classList.toggle('juri-odul', !!odul);
     kok.classList.toggle('juri-var', v); kok.classList.toggle('uc-var', !!(v && tam)); kok.classList.toggle('ai-var', !!(v && ai)); kok.classList.toggle('puan-var', !!(v && tablo));
-    try { if (v) sessionStorage.setItem('ayussu-juri', '1' + (ai ? 'a' : '') + (tam ? 'u' : '') + (tablo ? 'p' : '')); else sessionStorage.removeItem('ayussu-juri'); } catch (e) { /* yok say */ }
+    try { if (v) sessionStorage.setItem('ayussu-juri', '1' + (ai ? 'a' : '') + (tam ? 'u' : '') + (tablo ? 'p' : '')); else if (odul) sessionStorage.setItem('ayussu-juri', 'o'); else sessionStorage.removeItem('ayussu-juri'); } catch (e) { /* yok say */ }
   }
 
   /* {rol, takim_no, geriOkur, baslangic, juriNo, alanlar, aiAdina} ya da oturum yoksa null. Bağlantı hatasında reddedilir. */
@@ -250,10 +252,10 @@
     Promise.all([profil(), I.hazir]).then(function (r) {
       var p = r[0];
       if (!p && document.body.hasAttribute('data-giris')) { giriseGit(sayfa + '.html' + location.hash); return; }
-      if (p && p.odul && ODUL_SAYFA.indexOf(sayfa) < 0 && (document.body.getAttribute('data-katman') === 'ic' || TAKIMA_KAPALI.indexOf(sayfa) >= 0)) { juriIsaret(false); location.replace('odul-teslim.html'); return; }
+      if (p && p.odul && ODUL_SAYFA.indexOf(sayfa) < 0 && !(p.rol === 'juri' && ODUL_JURI.indexOf(sayfa) >= 0) && (document.body.getAttribute('data-katman') === 'ic' || TAKIMA_KAPALI.indexOf(sayfa) >= 0)) { juriIsaret(false); location.replace('odul-teslim.html'); return; }
       if (p && p.rol === 'takim' && !A.takimTam && TAKIMA_KAPALI.indexOf(sayfa) >= 0) { location.replace('panel.html'); return; }
       goster();
-      juriIsaret(!!p && p.rol === 'juri' && !p.misafir && !p.odul, !!p && p.aiDegerlendirici, !!p && p.tam, !!p && p.puanTablosu);
+      juriIsaret(!!p && p.rol === 'juri' && !p.misafir && !p.odul, !!p && p.aiDegerlendirici, !!p && p.tam, !!p && p.puanTablosu, !!p && p.rol === 'juri' && p.odul);
       if (p) hesapGoster(p);
       if (p && p.rol === 'takim' && !p.misafir && !p.odul) logoYukle();
       if (p && !p.odul && (p.rol === 'takim' || p.geriOkur || p.juriNo) && p.baslangic) bant(p);   // ortak jüri hesabında bant yok

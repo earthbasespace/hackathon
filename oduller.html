@@ -17,7 +17,6 @@
   <meta name="twitter:image" content="https://earthbasespace.github.io/hackathon/assets/img/paylasim.png">
   <meta property="og:url" content="https://earthbasespace.github.io/hackathon/oduller.html">
   <link rel="canonical" href="https://earthbasespace.github.io/hackathon/oduller.html">
-  <meta name="robots" content="noindex">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#04070c">
   <link rel="icon" href="assets/img/favicon.ico" sizes="16x16 32x32 48x48">
@@ -25,10 +24,10 @@
   <link rel="icon" href="assets/img/simge-512.png" type="image/png" sizes="512x512">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" sizes="180x180">
   <link rel="preload" href="assets/fonts/saira-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261229-2354">
-  <script>document.documentElement.className = 'js'; try { if (localStorage.getItem('ayussu-oturum')) { var j = sessionStorage.getItem('ayussu-juri') || ''; document.documentElement.className += ' oturum-var' + (j ? ' juri-var' : '') + (/a/.test(j) ? ' ai-var' : '') + (/u/.test(j) ? ' uc-var' : '') + (/p/.test(j) ? ' puan-var' : ''); } } catch (e) { /* yok say */ }</script>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261231-1558">
+  <script>document.documentElement.className = 'js'; try { if (localStorage.getItem('ayussu-oturum')) { var j = sessionStorage.getItem('ayussu-juri') || ''; document.documentElement.className += ' oturum-var' + (j === 'o' ? ' juri-odul' : j ? ' juri-var' : '') + (/a/.test(j) ? ' ai-var' : '') + (/u/.test(j) ? ' uc-var' : '') + (/p/.test(j) ? ' puan-var' : ''); } } catch (e) { /* yok say */ }</script>
 </head>
-<body data-sayfa="oduller" data-katman="dis" data-kilit="uc" data-betik="">
+<body data-sayfa="oduller" data-katman="dis">
   <a class="atla" href="#icerik" data-i18n="genel.atla">İçeriğe geç</a>
   <div class="arka" aria-hidden="true">
     <picture>
@@ -43,8 +42,10 @@
         <li><a href="index.html" data-i18n="nav.index">Ana sayfa</a></li>
         <li><a href="hakkinda.html" data-i18n="nav.hakkinda">Hakkında</a></li>
         <li><a href="juri.html" data-i18n="nav.juri">Jüri</a></li>
-        <li class="yalniz-juri"><a href="takimlar.html" data-i18n="nav.takimlar">Takımlar</a></li>
-        <li class="yalniz-uc"><a href="oduller.html" aria-current="page" data-i18n="nav.oduller">Ödüller</a></li>
+        <li><a href="takimlar.html" data-i18n="nav.takimlar">Takımlar</a></li>
+        <li><a href="takvim.html" data-i18n="nav.takvim">Takvim</a></li>
+        <li><a href="kolokyum.html" data-i18n="nav.kolokyum">Kolokyum</a></li>
+        <li><a href="oduller.html" aria-current="page" data-i18n="nav.oduller">Ödüller</a></li>
         <li class="yalniz-juri"><a href="siralama.html" class="hizli ad-siralama" data-i18n="nav.siralama">Sıralama</a></li>
         <li class="oturum-yok"><a href="giris.html" class="nav-giris" data-i18n="nav.giris" data-i18n-html><span lang="tr">Giriş</span> / <span lang="en">Login</span></a></li>
         <li class="oturum-ici"><a class="nav-hesap" href="panel.html" data-hesap data-i18n="nav.panel">Hesabım</a></li>
@@ -67,9 +68,32 @@
   </header>
   <main id="icerik" tabindex="-1">
 <!-- icerik -->
-    <div class="kap sayfa" data-kilit-yer>
-      <p role="status" data-i18n="genel.yukleniyor">Yükleniyor...</p>
-      <noscript><p class="not-kutu" data-i18n="genel.noscript">Bu liste JavaScript açıkken görünür.</p></noscript>
+    <div class="kap sayfa">
+      <header class="sayfa-bas">
+        <h1 data-i18n="odul.oduller">Ödüller</h1>
+      </header>
+      <section class="bolum-blok" aria-labelledby="odul-p">
+        <h2 id="odul-p" data-i18n="odul.proje">Proje ödülleri</h2>
+        <ol class="izgara izgara-2 odul-liste">
+          <li class="kart odul-kart"><span class="odul-no" aria-hidden="true">1</span><div><h3 data-i18n="odul.o1">En Yüksek Etki</h3><p class="odul-alt" data-i18n="odul.o1-alt">Highest Impact</p><p data-i18n="odul.o1-ne">Projesinde insanlığın ortak geleceğini ilgilendiren bir soruna cesur ve özgün bir çözüm öneren, ilham veren çalışmasıyla</p></div></li>
+          <li class="kart odul-kart"><span class="odul-no" aria-hidden="true">2</span><div><h3 data-i18n="odul.o2">En İyi Öğretici AI APP</h3><p class="odul-alt" data-i18n="odul.o2-alt">Best Educational Game</p><p data-i18n="odul.o2-ne">Projesinde oyuncuya hazır cevap vermek yerine onu düşündüren, öğrenmeyi keşfe dönüştüren yaratıcı çalışmasıyla</p></div></li>
+          <li class="kart odul-kart"><span class="odul-no" aria-hidden="true">3</span><div><h3 data-i18n="odul.o3">En İyi Misyon Konsepti</h3><p class="odul-alt" data-i18n="odul.o3-alt">Best Space Mission Concept</p><p data-i18n="odul.o3-ne">Projesinde görevi gerçek hayattaki sınırlarıyla birlikte planlayan ve tasarımını çok sayıda kullanıcıyla deneyerek olgunlaştıran çalışmasıyla</p></div></li>
+          <li class="kart odul-kart"><span class="odul-no" aria-hidden="true">4</span><div><h3 data-i18n="odul.o4">En İyi Test ve Doğrulama</h3><p class="odul-alt" data-i18n="odul.o4-alt">Best Testing and Validation</p><p data-i18n="odul.o4-ne">Projesinde yaptığı her şeyi tekrar tekrar sınayan ve tasarımını gerçek kullanıcıların görüşüyle geliştiren güvenilir çalışmasıyla</p></div></li>
+          <li class="kart odul-kart"><span class="odul-no" aria-hidden="true">5</span><div><h3 data-i18n="odul.o5">En İyi Veri Kullanımı</h3><p class="odul-alt" data-i18n="odul.o5-alt">Best Use of Data</p><p data-i18n="odul.o5-ne">Projesinde gerçek Ay verisini tasarımın her kararına yansıtan ve farklı seçenekleri deneyerek en iyisini arayan çalışmasıyla</p></div></li>
+          <li class="kart odul-kart"><span class="odul-no" aria-hidden="true">6</span><div><h3 data-i18n="odul.o6">En Özgün Tasarım Dili</h3><p class="odul-alt" data-i18n="odul.o6-alt">Most Original Design Language</p><p data-i18n="odul.o6-ne">Projesinde tek bir geometrik fikirden bütün bir üssü türeten, kendine özgü ve tutarlı bir tasarım dili kuran çalışmasıyla</p></div></li>
+          <li class="kart odul-kart"><span class="odul-no" aria-hidden="true">7</span><div><h3 data-i18n="odul.o7">En İyi Kaynak Yönetimi</h3><p class="odul-alt" data-i18n="odul.o7-alt">Best Resource Management</p><p data-i18n="odul.o7-ne">Projesinde zamanını, bütçesini ve kapsamını baştan planlayıp bu plana sadık kalan disiplinli çalışmasıyla</p></div></li>
+          <li class="kart odul-kart"><span class="odul-no" aria-hidden="true">8</span><div><h3 data-i18n="odul.o8">En İyi Sistem Tasarımı</h3><p class="odul-alt" data-i18n="odul.o8-alt">Best System Design</p><p data-i18n="odul.o8-ne">Projesinde suyu, havayı ve enerjiyi birbirini besleyen tek bir döngüde bir araya getiren, bütünü gözeten çalışmasıyla</p></div></li>
+          <li class="kart odul-kart"><span class="odul-no" aria-hidden="true">9</span><div><h3 data-i18n="odul.o9">En İyi Mimari Tasarım</h3><p class="odul-alt" data-i18n="odul.o9-alt">Best Architectural Design</p><p data-i18n="odul.o9-ne">Projesinde yaşam alanlarını yerleşimden malzemeye kadar ölçerek, karşılaştırarak ve gerekçelendirerek tasarlayan özenli çalışmasıyla</p></div></li>
+          <li class="kart odul-kart"><span class="odul-no" aria-hidden="true">10</span><div><h3 data-i18n="odul.o10">En Yaratıcı Mimari Konsept</h3><p class="odul-alt" data-i18n="odul.o10-alt">Most Creative Architectural Concept</p><p data-i18n="odul.o10-ne">Projesinde doğadan esinlenerek alışılmışın dışında bir yaşam alanı hayal eden ve bunu kendi çizimleriyle hayata geçiren çalışmasıyla</p></div></li>
+        </ol>
+      </section>
+      <section class="bolum-blok" aria-labelledby="odul-o">
+        <h2 id="odul-o" data-i18n="odul.ozel">Özel ödüller</h2>
+        <ol class="izgara izgara-2 odul-liste">
+          <li class="kart odul-kart"><span class="odul-no" aria-hidden="true">11</span><div><h3 data-i18n="odul.o11">Jüri Özel Ödülü</h3><p class="odul-alt" data-i18n="odul.o11-alt">Jury Special Award</p></div></li>
+          <li class="kart odul-kart"><span class="odul-no" aria-hidden="true">12</span><div><h3 data-i18n="odul.o12">EARTH BASE Canada Ödülü</h3><p class="odul-alt" data-i18n="odul.o12-alt">EARTH BASE Canada Award</p></div></li>
+        </ol>
+      </section>
     </div>
 <!-- /icerik -->
   </main>
@@ -80,9 +104,11 @@
       <p data-i18n="alt.metin">Etkinliğin hakları EarthBase (Kanada) ve Mimar Sait Aynacı'ya aittir. Öğrenci projelerinin hakları sahiplerine aittir.</p>
     </div>
   </footer>
-  <script src="assets/js/i18n.js?v=20261229-2354"></script>
-  <script src="assets/js/giris-ayar.js?v=20261229-2354"></script>
-  <script src="assets/js/auth.js?v=20261229-2354"></script>
-  <script src="assets/js/kilit.js?v=20261229-2354"></script>
+  <script src="assets/js/i18n.js?v=20261231-1558"></script>
+  <script src="assets/js/giris-ayar.js?v=20261231-1558"></script>
+  <script src="assets/js/auth.js?v=20261231-1558"></script>
+  <script src="assets/js/kilit.js?v=20261231-1558"></script>
+  <script src="assets/js/main.js?v=20261231-1558"></script>
+  <script src="assets/js/geri-bildirim.js?v=20261231-1558"></script>
 </body>
 </html>

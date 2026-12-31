@@ -44,7 +44,7 @@
       degerlendirme: t('nav.degerlendirme'), 'takim-rolleri': t('nav.takim-rolleri'), referanslar: t('nav.referanslar'), medya: t('nav.medya'), teslim: t('nav.teslim') })[k] || t('soru.konu-diger');
   }
   // Bulunulan sayfaya göre önerilen konu (Fazlar'da açık faz penceresi).
-  var SAYFA_KONU = { ic: 'yonerge', gorev: 'brief', kaynaklar: 'kaynaklar', 'ic-takimlar': 'takimlar', adimlar: 'adimlar', takvim: 'takvim', degerlendirme: 'degerlendirme',
+  var SAYFA_KONU = { ic: 'yonerge', gorev: 'brief', kaynaklar: 'kaynaklar', 'ic-takimlar': 'takimlar', adimlar: 'adimlar', takvim: 'takvim', 'ic-takvim': 'takvim', degerlendirme: 'degerlendirme',
     'takim-rolleri': 'takim-rolleri', referanslar: 'referanslar', 'referanslar-ajanslar': 'referanslar', 'referanslar-vaka': 'referanslar',
     'referanslar-yazilimlar': 'referanslar', 'vaka-analizleri': 'referanslar', medya: 'medya', teslim: 'teslim' };
   function sayfaKonu() {

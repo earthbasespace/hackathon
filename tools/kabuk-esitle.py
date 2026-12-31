@@ -65,8 +65,10 @@ SAYFALAR = {
     "vaka-analizleri":        ("ic",  "kaynaklar",     "Vaka analizleri", []),
     "ic-takimlar":            ("ic",  "ic-takimlar",   "Takımlar", ["takimlar.js"]),
     "adimlar":                ("ic",  "adimlar",       "Adımlar", []),
-    "takvim":                 ("ic",  "takvim",        "Takvim", ["bilgi.js", "alan.js", "calendar.js", "kolokyum.js"]),
-    "kolokyum":               ("ic",  "kolokyum",      "Kolokyum", ["bilgi.js", "alan.js", "kolokyum.js"]),
+    "takvim":                 ("dis", None,            "Takvim", ["bilgi.js", "alan.js", "calendar.js", "kolokyum.js"]),
+    "kolokyum":               ("dis", None,            "Kolokyum", ["bilgi.js", "alan.js", "kolokyum.js"]),
+    "ic-takvim":              ("ic",  "ic-takvim",     "Takvim", ["bilgi.js", "alan.js", "calendar.js", "kolokyum.js"]),
+    "ic-kolokyum":            ("ic",  "ic-kolokyum",   "Kolokyum", ["bilgi.js", "alan.js", "kolokyum.js"]),
     "teslim":                 ("ic",  "teslim",        "Teslim", ["bilgi.js", "teslim.js"]),
     "promptlar":              ("ic",  "promptlar",     "Prompt'lar", ["promptlar.js"]),
     "degerlendirme":          ("ic",  "degerlendirme", "Değerlendirme", ["bilgi.js", "alan.js", "degerlendirme.js", "juri.js"]),
@@ -84,18 +86,21 @@ SAYFALAR = {
     "ic-oduller":             ("ic",  "ic-oduller",    "Ödüller", []),
     "odul-teslim":            ("ic",  "odul-teslim",   "Ödül töreni teslim", ["odul.js"]),
 }
+# İçeriği başka bir sayfayla aynı olanlar: {sayfa: içeriğin alındığı sayfa}
+AYNI = {"ic-kapanis": "kapanis", "ic-takvim": "takvim", "ic-kolokyum": "kolokyum", "oduller": "ic-oduller"}
 # Arama motorlarına kapalı sayfalar.
-NOINDEX = {"giris", "panel", "teslim", "takimlar", "ic-takimlar", "404", "puant", "puanlama", "ai-degerlendirme", "puan-tablosu", "profil", "promptlar", "siralama", "ic-siralama", "ic-juri", "kolokyum", "juri-sorulari", "ic-kapanis", "odul-toreni", "odul-teslim", "ic-oduller"}
+NOINDEX = {"giris", "panel", "teslim", "takimlar", "ic-takimlar", "404", "puant", "puanlama", "ai-degerlendirme", "puan-tablosu", "profil", "promptlar", "siralama", "ic-siralama", "ic-juri", "kolokyum", "juri-sorulari", "ic-kapanis", "odul-toreni", "odul-teslim", "ic-oduller", "ic-takvim", "ic-kolokyum"}
 # Oturum isteyen sayfalar: head içindeki betik, içerik çizilmeden giriş ekranına yönlendirir.
-GIRISLI = {"panel", "teslim", "profil", "takimlar", "ic-takimlar", "siralama", "ic-siralama", "juri-sorulari", "ic-kapanis", "odul-toreni", "odul-teslim", "ic-oduller"}
+GIRISLI = {"panel", "teslim", "profil", "ic-takimlar", "ic-takvim", "ic-kolokyum", "siralama", "ic-siralama", "juri-sorulari", "ic-kapanis", "odul-toreni", "odul-teslim", "ic-oduller"}
 # Yalnızca jüri: oturum yoksa ipucu vermeden ana sayfaya gider (rol denetimi puant.js, puanlama.js ve veritabanı kurallarında).
 JURI_SAYFA = {"puant", "puanlama", "ai-degerlendirme", "puan-tablosu"}
 # nihai-sonuc.html artık Program'a (gorev.html#nihai-sonuc) yönlendiren ayrı, kabuksuz bir sayfadır.
 
 # İçeriği depoda olmayan sayfalar (kilit.js, _gizli/kapali/): değer, en az gereken seviye. "uc" = tam yetkili hesaplar, "juri" = bütün jüriler, "ortak" = jüriler ve takımlar.
 KAPALI = dict({s: "uc" for s in ("gorev", "yol-haritasi", "adimlar", "takim-rolleri", "kaynaklar", "vaka-analizleri", "referanslar", "referanslar-yazilimlar",
-                                 "referanslar-ajanslar", "referanslar-vaka", "promptlar", "takvim", "kolokyum", "medya", "oduller")}, ic="juri", degerlendirme="juri", sss="ortak")
-JURI_ICI = {"takimlar", "ic-takimlar", "siralama", "ic-siralama", "puanlama", "ic-juri"}   # içeriği veritabanından gelir; menüde yalnızca jüriye
+                                 "referanslar-ajanslar", "referanslar-vaka", "promptlar", "medya")}, ic="juri", degerlendirme="juri", sss="ortak")
+HEP_JURI = {"ic-takimlar", "ic-takvim", "ic-kolokyum"}   # iç menüde bütün jürilere (ödül kipindekiler dahil); takımlar herkese açık hâlini görür
+JURI_ICI = {"siralama", "ic-siralama", "puanlama", "ic-juri"}   # içeriği veritabanından gelir; menüde yalnızca jüriye
 
 # Herkese açık menü: (hedef, i18n anahtarı, TR etiket)
 MENU_DIS = [
@@ -103,6 +108,8 @@ MENU_DIS = [
     ("hakkinda", "nav.hakkinda", "Hakkında"),
     ("juri", "nav.juri", "Jüri"),
     ("takimlar", "nav.takimlar", "Takımlar"),
+    ("takvim", "nav.takvim", "Takvim"),
+    ("kolokyum", "nav.kolokyum", "Kolokyum"),
     ("oduller", "nav.oduller", "Ödüller"),
     ("siralama", "nav.siralama", "Sıralama"),   # renkli düğme (li)
 ]
@@ -111,7 +118,7 @@ MENU_IC = [
     ("gorev", "nav.brief", "Program"),
     ("kaynaklar", "nav.kaynaklar", "Kaynaklar"),
     ("adimlar", "nav.adimlar", "Adımlar"),
-    ("takvim", "nav.takvim", "Takvim"),
+    ("ic-takvim", "nav.takvim", "Takvim"),
     ("takim-rolleri", "nav.takim-rolleri", "Takım rolleri"),
     ("yol-haritasi", "nav.yol-haritasi", "Fazlar"),
     ("referanslar", "nav.referanslar", "Referanslar"),
@@ -130,7 +137,7 @@ HIZLI = [
     ("ai-degerlendirme", "nav.ai-degerlendirme", "AI değerlendirme", "ai", "yalniz-ai"),   # yalnızca AI puanlarını giren jüri hesabında
     ("puan-tablosu", "nav.puan-tablosu", "Puan tablosu", "tablo", "yalniz-puan"),   # yalnızca bütün jürilerin puanlarını gören hesapta
     ("ic-siralama", "nav.siralama", "Sıralama", "siralama", ""),
-    ("kolokyum", "nav.kolokyum", "Kolokyum", "kolokyum", "oturum-ici"),   # yalnızca giriş yapınca
+    ("ic-kolokyum", "nav.kolokyum", "Kolokyum", "kolokyum", ""),
     ("odul-toreni", "nav.odul-toreni", "ÖDÜL TÖRENİ PROGRAM", "odul", "oturum-ici"),
     ("ic-oduller", "nav.ic-oduller", "ÖDÜLLER", "odul-oduller", "oturum-ici"),
     ("odul-teslim", "nav.odul-teslim", "ÖDÜL TÖRENİ TESLİM", "odul-teslim", "oturum-ici"),   # takım ve jüri: ödül kipinde yalnızca bu üçü görünür
@@ -185,6 +192,8 @@ def gorunur(sid):
     """Menü öğesinin li sınıfı: kapalı sayfa yalnızca açabilene görünür."""
     if sid in ("sss", "juri-sorulari"):   # soru sayfaları
         return "yalniz-juri"
+    if sid in HEP_JURI:
+        return "hep-juri"
     s = KAPALI.get(sid) or ("juri" if sid in JURI_ICI else "")
     return "yalniz-" + s if s else ""
 
@@ -326,7 +335,7 @@ def kapi(sid):
     if sid in JURI_SAYFA:
         git = " else location.replace('index.html');"
     return ("  <script>document.documentElement.className = 'js'; try { if (localStorage.getItem('ayussu-oturum')) "
-            "{ var j = sessionStorage.getItem('ayussu-juri') || ''; document.documentElement.className += ' oturum-var' + (j ? ' juri-var' : '') + (/a/.test(j) ? ' ai-var' : '') + (/u/.test(j) ? ' uc-var' : '') + (/p/.test(j) ? ' puan-var' : ''); }%s } catch (e) { /* yok say */ }</script>\n" % git)
+            "{ var j = sessionStorage.getItem('ayussu-juri') || ''; document.documentElement.className += ' oturum-var' + (j === 'o' ? ' juri-odul' : j ? ' juri-var' : '') + (/a/.test(j) ? ' ai-var' : '') + (/u/.test(j) ? ' uc-var' : '') + (/p/.test(j) ? ' puan-var' : ''); }%s } catch (e) { /* yok say */ }</script>\n" % git)
 
 
 def taban():
@@ -348,7 +357,7 @@ def sayfa_yaz(sid):
     katman, grup, baslik, ekler = SAYFALAR[sid]
     yol = os.path.join(KOK, sid + ".html")
     eski = open(yol, encoding="utf-8").read() if os.path.exists(yol) else ""
-    kaynak = open(os.path.join(KOK, "kapanis.html"), encoding="utf-8").read() if sid == "ic-kapanis" else eski
+    kaynak = open(os.path.join(KOK, AYNI[sid] + ".html"), encoding="utf-8").read() if sid in AYNI else eski
     m = re.search(r"<!-- icerik -->.*?<!-- /icerik -->", kaynak, re.S)
     if not m:
         sys.exit("İçerik işareti bulunamadı: %s.html" % sid)
